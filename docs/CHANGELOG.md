@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 11:40 CST: v1.0.12
+2 files changed, 24 insertions(+)
+- changed `.gitignore`
+- added `beryl-vanity/director/benchmarks/SCORECARD.md`
+
 ## 2026-11-29 11:38 CST: v1.0.11
 7 files changed, 226 insertions(+)
 - added `beryl-vanity/director/STANDARD.md`

@@ -99,3 +99,6 @@ graphify-out/
 # private copies and local choices
 data/*.bak*
 data/tj-call-model
+
+# reference pictures stay on this computer
+beryl-vanity/director/benchmarks/*.jpg
