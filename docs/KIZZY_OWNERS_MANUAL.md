@@ -867,3 +867,7 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 08:24 CST: vLLM primer
 - `docs/KIZZY_VLLM_PRIMER.md`: the science, commands, and what vLLM-Omni means for Loft, Chateau and Highclere. Nothing installed or run.
+
+## 2026-11-29 08:50 CST: Loft changes and session savers
+- Loft square size is 512x512; `enhance:` turns on prompt expansion. Untested on a GPU. See `docs/KIZZY_LOFT_QUALITY.md`.
+- Claude sessions here query the graphify graph first and get "Pick up here" back after compaction.

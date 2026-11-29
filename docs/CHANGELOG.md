@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 08:50 CST: v1.0.8
+5 files changed, 50 insertions(+), 2 deletions(-)
+- changed `.gitattributes`
+- added `CLAUDE.md`
+- changed `beryl-vanity/lite/app.py`
+- added `docs/KIZZY_LOFT_QUALITY.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+
 ## 2026-11-29 08:28 CST: v1.0.7
 1 file changed, 18 insertions(+)
 - changed `docs/KIZZY_VLLM_PRIMER.md`
