@@ -914,3 +914,8 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 | Versions | Automatic after each Claude turn; `kizzy-version --push` publishes to GitHub |
 | When Claude stops | `kizzy-relay --resume` (starts by itself), `kizzy-spec` for spec-first work |
 Restart with `bash tools/kizzy-go.sh` to load server changes. Highclere changes (optics, snapshots) need a new server; none is rented. Full state and open problems: top of `beryl-vanity/HANDOFF.md`.
+
+## 2026-11-29 16:34 CST: Bye Bebe turns Kizzy off; switch back to Claude
+- Any **Bye Bebe** button now asks "Turn Kizzy off completely?" (OK runs the desktop Bye Bebe). Needs one restart to load.
+- On a Claude rate limit a window asks for the reset time; at that time the relay stops, work is saved and you are told to return. By hand: `kizzy-back "4:30 pm"`.
+- Kizzy desktop icon moved to Trash (Hi Bebe, Hi Baby, Bye Bebe stay).

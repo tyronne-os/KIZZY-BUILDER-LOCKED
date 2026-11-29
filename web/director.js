@@ -6,7 +6,12 @@
   if (!box || !btn) return;
   const say = (t, bad) => { note.textContent = t; note.style.color = bad ? '#ff8a80' : ''; };
   const api = async (p, b) => { const r = await fetch(p, b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : undefined); const d = await r.json(); if (!d.ok) throw new Error(d.error); return d; };
-  const estate = () => (document.querySelector('.ecard.on, .ecard.active, .ecard[aria-pressed="true"]')?.dataset.engine || 'highclere');
+  const estate = () => {
+    for (const [id, e] of [['#mLite', 'lite'], ['#mStandard', 'standard'], ['#mFlagship', 'flagship']]) {
+      if ($(id)?.getAttribute('aria-pressed') === 'true') return e;
+    }
+    return (typeof S !== 'undefined' && S.engine) || 'highclere';
+  };
 
   function keysDialog(st) {
     const d = document.createElement('dialog');

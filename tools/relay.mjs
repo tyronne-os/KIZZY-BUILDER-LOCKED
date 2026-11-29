@@ -25,6 +25,12 @@ const onlyDeepseek = flag('--only-deepseek');
 let root = process.cwd();
 
 if (flag('--reset')) { fs.rmSync(STATE, { force: true }); console.log('Every route will be tried again.'); process.exit(0); }
+if (args[0] === '--set-reset') {
+  const when = args.slice(1).join(' ').trim();
+  if (!when) { console.error('Use: kizzy-relay --set-reset "4:30 PM"'); process.exit(2); }
+  const r = spawnSync('node', [path.join(HOME, 'tools', 'wait-reset.mjs'), when], { stdio: 'inherit' });
+  process.exit(r.status || 0);
+}
 if (flag('--status')) {
   let s = {};
   try { s = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch {}

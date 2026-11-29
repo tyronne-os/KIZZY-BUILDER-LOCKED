@@ -4947,6 +4947,13 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
+    /* Turn Kizzy off completely: the same script as the desktop Bye Bebe, run apart from this process. */
+    if (p === '/api/off' && req.method === 'POST') {
+      const from = req.headers.origin || '';
+      if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(from)) return json(res, 403, { ok: false, error: 'only from Kizzy herself' });
+      spawn('setsid', ['-f', 'bash', path.join(ROOT, 'bye-bebe.sh')], { cwd: ROOT, detached: true, stdio: 'ignore' }).unref();
+      return json(res, 200, { ok: true });
+    }
     /* One Bye Bebe: every rented server, whatever screen asked (server/bye.mjs). */
     if (p === '/api/bye') {
       const guards = [

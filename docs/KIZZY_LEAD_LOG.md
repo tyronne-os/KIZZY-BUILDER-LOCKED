@@ -22,3 +22,15 @@
 - Result: There are 2 siren lights in the top bar. Center: green light with "TASK MODE on - 0:07 today - her server still billing $0.20". Right: red dot with "KIZZY LIVE - off". Nothing is cut off.
 - Changed: nothing
 - Last check: none run
+
+## 2026-11-29 14:38 CST
+- Asked: Claude was working on this and stopped at its limit. Check git status first, then continue. Try again
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: web/director.js
+- Last check: passed (sed -n 1,15p web/director.js; echo ---; grep -n 'estate' server/director.mjs | head -20)
+
+## 2026-11-29 14:39 CST
+- Asked: Claude was working on this and stopped at its limit. Check git status first, then continue. YES I WANT TO STAY HERE JUST TOO MAKER SURE EVERYTHING REMAINS CONSISTANT!BUILD THE RELAY AND CLAUDE GIIVES ME THE EXACT TIME RATE LIMIT ENDS "Approaching 5-hour limit Resets at 4:30 pm" so set it to ask me f
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: tools/tmp-rate-limit-handoff.py, tools/wait-reset.mjs, tools/relay.mjs
+- Last check: passed (node tools/tests/relay.test.mjs && echo '---' && node tools/relay.mjs --set-reset 2>&1 | head -3)

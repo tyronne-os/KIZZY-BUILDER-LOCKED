@@ -2,6 +2,21 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 16:35 CST: v1.0.30
+12 files changed, 288 insertions(+), 1 deletion(-)
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/server.mjs`
+- added `tools/kizzy-back.sh`
+- changed `tools/relay.mjs`
+- added `tools/tmp-rate-limit-handoff.py`
+- added `tools/wait-reset.mjs`
+- changed `web/director.js`
+- changed `web/index.html`
+- added `web/kizzy-off.js`
+- changed `web/studio.html`
+- changed `web/vanity-backend.html`
+
 ## 2026-11-29 14:23 CST: v1.0.29
 1 file changed, 39 insertions(+)
 - changed `beryl-vanity/HANDOFF.md`
