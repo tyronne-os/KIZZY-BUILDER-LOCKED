@@ -889,3 +889,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 13:17 CST: Save decides what is kept
 - A render appears on the screen (front and back mirror). **★ Save** (studio actions, or on the cluster's Render node) puts it in the right-hand session panel, the cluster's session gallery and the **Portfolio** (the grid below). Unsaved renders stay on disk: Portfolio, Type, "Unsaved renders". Older work stays in the Portfolio. Restart Kizzy to apply.
+
+## 2026-11-29 13:30 CST: gold Render node
+- Click the gold **Render** node for prompt, voice, picture, ten realism presets (`web/kv-looks.js`), manual look settings and shot settings (length, shape, seed, long-clip style). Jev Governance sits in the center in crimson. Restart Kizzy to apply.

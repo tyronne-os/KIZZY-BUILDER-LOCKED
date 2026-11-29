@@ -55,6 +55,23 @@ export function modelIn(prompt) {
 }
 
 const cos = (a, b) => { let d = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return d / (Math.sqrt(x * y) || 1); };
+/* Looks and manual settings from the cluster: only these fields, short text. */
+export function cleanLook(x) {
+  const out = {};
+  for (const k of ['location', 'time_of_day', 'key', 'fill_ratio', 'rim', 'white_balance_k', 'lens_mm', 't_stop', 'grade', 'skin', 'texture']) {
+    const v = x?.[k];
+    if (v !== undefined && v !== '' && v !== null) out[k] = String(v).replace(/[\u0000-\u001f]/g, ' ').slice(0, 160);
+  }
+  return out;
+}
+export function withLook(settings, look) {
+  const base = settings && !settings.error ? settings : {};
+  const { key, fill_ratio, rim, white_balance_k, ...rest } = look;
+  return { ...base, ...rest, light: { ...(base.light || {}), ...Object.fromEntries(Object.entries({ key, fill_ratio, rim, white_balance_k }).filter(([, v]) => v !== undefined)) } };
+}
+export const lookWords = (l) => [l.location, l.time_of_day, l.key, l.fill_ratio && `${l.fill_ratio} fill`, l.lens_mm && `${l.lens_mm} mm`, l.t_stop, l.white_balance_k && `${l.white_balance_k} K`, l.grade, l.skin, l.texture].filter(Boolean).join(', ');
+const SIZES = { '16:9': [1024, 576], '9:16': [576, 1024], '1:1': [768, 768] };
+
 const json = (raw) => { const t = String(raw).split(/<\/think>/).pop(); try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; } };
 
 export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, ask = nvidiaAsk, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), director = makeDirector({ root }) }) {
@@ -95,7 +112,10 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     return out && Number(out.score) >= 1 ? { score: Math.min(10, Number(out.score)), why: String(out.why || '').slice(0, 200) } : null;
   }
 
-  async function run({ prompt, image, tier, confirm, own, consent, privateRun = false }, emit, signal) {
+  async function run({ prompt, image, tier, confirm, own, consent, privateRun = false, shot = {}, look = {} }, emit, signal) {
+    const chosenLook = cleanLook(look);
+    const seconds = [5, 10, 15, 30, 60].includes(Number(shot.seconds)) ? Number(shot.seconds) : 5;
+    const [width, height] = SIZES[shot.ratio] || SIZES['16:9'];
     const began = Date.now();
     let mark = Date.now();
     const step = (stage, node, extra = {}) => { const ms = Date.now() - mark; mark = Date.now(); emit({ stage, node, ms, elapsed: Date.now() - began, ...extra }); };
@@ -119,11 +139,13 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     let directed = text, verdict = null;
     if (privateRun) {
       step(2, 'Realism Spec', { say: 'Private run: settings not sent out' });
-      step(2, 'Director', { say: 'Private run: prompt used as written' });
+      if (Object.keys(chosenLook).length) directed = `${text}. ${lookWords(chosenLook)}`;
+      step(2, 'Director', { say: 'Private run: prompt used as written, plus your look' });
       step(3, 'Jev Governance', { say: 'Private run: not checked' });
     } else {
       emit({ stage: 2, node: 'Realism Spec', running: true });
-      const settings = await director.spec(text, image).catch((e) => ({ error: e.message }));
+      let settings = await director.spec(text, image).catch((e) => ({ error: e.message }));
+      if (Object.keys(chosenLook).length) settings = withLook(settings, chosenLook); // TJ's preset or manual choices win
       step(2, 'Realism Spec', settings.error ? { say: `No settings: ${settings.error}` }
         : { say: `${settings.location}, ${settings.time_of_day}; key ${settings.light.key}; fill ${settings.light.fill_ratio}; ${settings.lens_mm} mm ${settings.t_stop}`, settings }); stop();
       emit({ stage: 2, node: 'Director', running: true });
@@ -144,12 +166,12 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
 
     const node = { floor: 'Kizzy Loft', mid: 'Kizzy Château', top: 'Kizzy Highclere' }[chosen];
     emit({ stage: 4, node, running: true, say: 'Rendering' });
-    const job = await call('POST', '/api/diffusion/long', { prompt: directed, shots: [directed], seconds: 5, engine: TIERS[chosen].engine, mode: 'cut', width: 1024, height: 576, audio: true, upscale: true, refImages: image ? [image] : [], own: own === true, consent: consent === true, project: 'default' });
+    const job = await call('POST', '/api/diffusion/long', { prompt: directed, shots: [directed], seconds, engine: TIERS[chosen].engine, mode: shot.mode === 'cut' ? 'cut' : 'chain', seed: Number.isInteger(Number(shot.seed)) && Number(shot.seed) >= 0 ? Number(shot.seed) : -1, width, height, audio: true, upscale: true, refImages: image ? [image] : [], own: own === true, consent: consent === true, project: 'default' });
     let state;
     /* A heartbeat while it renders: time so far against what this tier has really taken before. */
     const typical = stats().tiers[chosen]?.renderSeconds || null;
     const started = Date.now();
-    for (let i = 0; i < 600; i++) {
+    for (let i = 0; i < 600 * (seconds / 5); i++) {
       await wait(4000); stop();
       state = await call('GET', `/api/diffusion/long/${job.job}`);
       const sec = Math.round((Date.now() - started) / 1000);

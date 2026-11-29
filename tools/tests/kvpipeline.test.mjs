@@ -37,3 +37,10 @@ check('the naming words are still removed', modelIn('model: wan\nShe turns.').te
 blocked = true;
 let why = ''; try { await kv.run({ prompt: 'x', confirm: true }, () => {}); } catch (e) { why = e.message; }
 check('the safety gate stops the run', /safety gate/.test(why) && started.length === 3);
+
+blocked = false; passOn = 1; rounds = 0;
+const { cleanLook, withLook } = await import('../../server/kvpipeline.mjs');
+check('a preset wins over the Realism Spec, unknown fields dropped', withLook({ light: { key: 'x', rim: 'r' } }, cleanLook({ key: 'silk', lens_mm: '85', evil: 1 })).light.key === 'silk' && cleanLook({ evil: 1 }).evil === undefined);
+await kv.run({ prompt: 'long one', confirm: true, shot: { seconds: 15, ratio: '9:16', seed: 7, mode: 'cut' }, look: { lens_mm: '85' } }, () => {});
+const last = started.at(-1);
+check('length, shape, seed and mode reach the render', last.seconds === 15 && last.width === 576 && last.height === 1024 && last.seed === 7 && last.mode === 'cut' && last.prompt.endsWith('85mm'));

@@ -48,12 +48,19 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px sol
 .kvPanel .kvStep.run{color:#f6d77a;background:rgba(246,215,122,.14)}
 .kvPanel .kvExplain,.kvPanel .kvExplain .kvMono{font-size:26px;line-height:1.35}
 .kvPanel .kvScroll{font-size:24px;line-height:1.45}
+.kvSecTitle{color:#f6d77a;font:800 22px 'Geist',system-ui,sans-serif;letter-spacing:.12em;margin-bottom:10px}
+.kvLook{cursor:pointer;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid rgba(246,215,122,.3);background:#160b2a;color:#fff;font:18px 'Geist',system-ui,sans-serif;min-height:96px}
+.kvLook b{display:block;font-size:20px;margin-bottom:4px}.kvLook span{color:#b9a8dd;font-size:17px}
+.kvLook.on{border-color:#f6d77a;background:linear-gradient(135deg,#3a2a08,#160b2a);box-shadow:0 0 20px rgba(246,215,122,.45)}
+.kvField{display:flex;flex-direction:column;gap:6px;color:#d9c8ff;font:18px 'Geist',system-ui,sans-serif}
+.kvField select,.kvField input{font:19px 'Geist',system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid rgba(246,215,122,.4);background:#160b2a;color:#fff}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script src="/vendor/react.production.min.js"></script>
 <script src="/vendor/react-dom.production.min.js"></script>
+<script src="/kv-looks.js"></script>
 <script src="/vanity-backend.js"></script>
 <script src="/kizzy-follow.js"></script>
 </body>

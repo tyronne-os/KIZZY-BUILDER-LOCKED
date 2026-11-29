@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:30 CST: v1.0.23
+6 files changed, 113 insertions(+), 26 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/kvpipeline.mjs`
+- changed `tools/tests/kvpipeline.test.mjs`
+- added `web/kv-looks.js`
+- changed `web/vanity-backend.html`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:19 CST: v1.0.22
 2 files changed, 14 insertions(+), 3 deletions(-)
 - changed `web/vanity-backend.html`
