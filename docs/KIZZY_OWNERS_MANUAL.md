@@ -992,3 +992,8 @@ What it is: repeated sentences are removed from what she is shown, and a reply t
 Steps: use her as normal. Nothing to configure.
 
 Expected result: she no longer echoes the same sentence back at you, and a reply made mostly of lines she has already said is not carried forward into the conversation.
+
+## 2026-11-29 16:56 CST: Highclere review fixes
+- Fixed 10 review findings: no-lens render sends five inputs; own-server runs retrieve and score; Director failure is reported; a Jev rejection stops the render unless "Render even if Jev says no"; Stop cancels further shots; free-text T-stop/mm; snapshot no longer erased by heartbeats; drag onto Render; Private run label; temp clips removed.
+- Tests pass. Not tried on a Highclere server or by hand in the browser. Restart Kizzy to load.
+- Anthropic engineering plugin 1.2.0 installed (knowledge-work-plugins).

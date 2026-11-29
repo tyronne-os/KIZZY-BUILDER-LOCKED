@@ -2336,7 +2336,7 @@ const server = http.createServer(async (req, res) => {
         const hourly = highclereGpuInst.status().hourly;
         const beat = setInterval(() => highclereGpuInst.touch(), 60000);
         try {
-          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed, lens: reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : null });
+          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed, lens: reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : {} }); // Highclere declares five inputs
           const minutes = (Date.now() - began) / 60000;
           const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'hc-'));
           const video = path.join(dir, 'clip.mp4'), last = path.join(dir, 'last.png');
@@ -2553,6 +2553,7 @@ const server = http.createServer(async (req, res) => {
             const out = await berylFlagship({ prompt, image, ratio, project: b.project, lens: b.lens, seed: Number(b.seed ?? -1), audio: b.audio !== false,
                                               upscale: b.upscale !== false, enhance: !!b.enhance });
             const f = await hfSave(`beryl_flagship_${Date.now()}.mp4`, await fsp.readFile(out.video));
+            if (out.meta?.job === 'vultr') fsp.rm(path.dirname(out.video), { recursive: true, force: true }).catch(() => {});
             return json(res, 200, { ok: true, video: f.name, url: f.url, engine: 'beryl-flagship-kandinsky6-pro',
                                     seed: out.meta.seed, costUsd: out.meta.cost_usd_est, job: out.meta.job });
           }
@@ -2746,10 +2747,13 @@ const server = http.createServer(async (req, res) => {
         };
         LONG_JOBS.set(job.id, job);
         const renderShot = async (i, image) => {
+          if (job.cancel) throw new Error('stopped');
           if (ownGpu && !ownGpu.target()) throw new Error('your server is gone, so nothing was sent anywhere else');
           if (flagship) {
             const out = await berylFlagship({ prompt: shots[i], image, ratio, project: b.project, lens: b.lens, seed: seed + i, audio: b.audio !== false, upscale: b.upscale !== false });
-            return { video: await fsp.readFile(out.video), lastFrame: await fsp.readFile(out.last_frame) };
+            const made = { video: await fsp.readFile(out.video), lastFrame: await fsp.readFile(out.last_frame) };
+            if (out.meta?.job === 'vultr') fsp.rm(path.dirname(out.video), { recursive: true, force: true }).catch(() => {});
+            return made;
           }
           if (engine === 'lite') {
             /* A long render on our own card keeps the idle timer from destroying it halfway. */
@@ -2904,6 +2908,13 @@ const server = http.createServer(async (req, res) => {
         }
       })();
       return json(res, 202, { ok: true, job: job.id, frames, seconds, segments: job.segmentsTotal, estimateHours: job.estimateHours });
+    }
+    /* Stop: no further shots start. The one already on the GPU runs to its end. */
+    if (req.method === 'POST' && /^\/api\/diffusion\/long\/[^/]+\/cancel$/.test(p)) {
+      const job = LONG_JOBS.get(p.split('/')[4]);
+      if (!job) return json(res, 404, { ok: false, error: 'unknown job' });
+      job.cancel = true;
+      return json(res, 200, { ok: true });
     }
     if (req.method === 'GET' && p.startsWith('/api/diffusion/long/')) {
       const job = LONG_JOBS.get(p.slice('/api/diffusion/long/'.length));

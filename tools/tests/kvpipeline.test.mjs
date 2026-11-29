@@ -49,3 +49,24 @@ const root2 = path.resolve(import.meta.dirname, '../..');
 const lp = lensProfile(root2, { lens: 'Cooke S4 FF/i, warm' }, {});
 check('a lens named by the Realism Spec is mounted with its optics', lp?.id === 'cooke_s4' && lp.mm === 75 && typeof lp.vignette === 'number');
 check('an anamorphic choice carries its squeeze', lensProfile(root2, {}, { lens: 'Cooke Anamorphic/i' })?.squeeze === 2 && lensProfile(root2, { lens: 'none' }, {}) === null);
+
+/* Review fixes, 2026-11-29. */
+const base = { dataDir: dir, root: root2, outputs: dir, ask, embed: async (t) => t.map(() => [1, 1, 1]), wait: async () => {} };
+const seen = [];
+await kv.run({ prompt: 'own server shot', confirm: true, own: true }, (e) => seen.push(e));
+check('own server still retrieves and scores', !seen.some((e) => /private run/.test(e.say || '')) && seen.some((e) => e.score === 8));
+const down = []; const before = started.length; const said = [];
+await kvPipeline({ ...base, call, director: { ...director, compose: async () => '' } }).run({ prompt: 'porch', confirm: true, look: { grade: 'warm print' } }, (e) => said.push(e));
+check('a failed Director is reported and keeps the words and look', said.some((e) => /Director failed/.test(e.say || '')) && started[before].prompt === 'porch. warm print');
+const no = kvPipeline({ ...base, call, director: { ...director, confirm: async () => ({ pass: false, fix: 'light' }) } });
+const n = started.length; let refused = '';
+try { await no.run({ prompt: 'porch', confirm: true }, () => {}); } catch (e) { refused = e.message; }
+check('a shot Jev rejects does not render', /did not confirm/.test(refused) && started.length === n);
+await no.run({ prompt: 'porch', confirm: true, override: true }, () => {});
+check('override renders it anyway', started.length === n + 1);
+const ctl = new AbortController();
+const stopper = kvPipeline({ ...base, director, wait: async () => ctl.abort(), call: async (m, u) => { down.push(u); return { job: 'j9' }; } });
+try { await stopper.run({ prompt: 'long', confirm: true }, () => {}, ctl.signal); } catch {}
+check('Stop cancels the render job', down.includes('/api/diffusion/long/j9/cancel'));
+const odd = lensProfile(root2, { lens: 'Cooke S4 FF/i', t_stop: 'T2.0-T2.8', lens_mm: '65mm' }, {});
+check('a T-stop range and "65mm" become numbers', odd.t_stop === 'T2.0' && odd.mm === 65);

@@ -148,6 +148,7 @@
     const [image, setImage] = useState(null);
     const [file, setFile] = useState('');
     const [privateRun, setPrivateRun] = useState(false);
+    const [override, setOverride] = useState(false);
     const [gallery, setGallery] = useState([]);
     const [picked, setPicked] = useState(null);
     const abort = useRef(null);
@@ -319,7 +320,7 @@
       setOpen(false); setInfo({}); setLog([]); setElapsed(0); setFocus(null); setTab('now'); setStage(0); runStarted.current = Date.now(); setRunning(true); setLine('BACKEND · PIPELINE RUNNING');
       abort.current = new AbortController();
       try {
-        const r = await fetch('/api/kv/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, image, tier: 'top', confirm, own: true, consent, privateRun, shot, look: chooseLook() }), signal: abort.current.signal });
+        const r = await fetch('/api/kv/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, image, tier: 'top', confirm, own: true, consent, privateRun, override, shot, look: chooseLook() }), signal: abort.current.signal });
         if (!r.ok) throw new Error((await r.json()).error);
         const reader = r.body.getReader(), dec = new TextDecoder();
         let buf = '';
@@ -332,7 +333,7 @@
             const ev = JSON.parse(part);
             if (ev.error) throw new Error(ev.error);
             setStage(ev.stage);
-            setInfo((old) => ({ ...old, [ev.node]: ev }));
+            setInfo((old) => ({ ...old, [ev.node]: ev.heartbeat ? { ...old[ev.node], ...ev, percent: ev.percent ?? old[ev.node]?.percent } : ev }));
             if (ev.elapsed != null) setElapsed(ev.elapsed);
             if (!ev.heartbeat && ev.say) setLog((old) => [...old, { node: ev.node, say: ev.say, elapsed: ev.elapsed }]);
             if (ev.say) setLine(ev.say.toUpperCase().slice(0, 90));
@@ -358,16 +359,14 @@
           h('img', { src: `${A}woman.png`, alt: '', style: { height: 150, width: 'auto', marginLeft: -6, filter: 'drop-shadow(0 0 14px rgba(255,200,70,.35)) drop-shadow(0 8px 12px rgba(0,0,0,.6))' } })),
         h('h1', { className: 'kvTitle', style: { position: 'absolute', left: 760, width: W - 1060, top: 58, margin: 0, textAlign: 'center', pointerEvents: 'none', zIndex: 4 } }, 'WELCOME TO KIZZY HIGHCLERE'),
         h('div', { style: { position: 'absolute', right: 40, top: 30, display: 'flex', gap: 12, zIndex: 6 } },
-          running ? h('button', { className: 'kvBtn', onClick: () => abort.current?.abort() }, 'Stop') : null,
+          running ? h('button', { className: 'kvBtn', title: 'No more shots start; the one on the GPU finishes', onClick: () => abort.current?.abort() }, 'Stop') : null,
           embed ? null : h('a', { className: 'kvBtn', href: '/studio.html' }, 'Studio'),
           embed ? null : h('a', { className: 'kvBtn', href: '/' }, '⌂ Home')),
         h(Progress, { info, running, elapsed, log, learn, tab, setTab, focus }),
         h(Edges, { status: line }),
-        DEFS.map((d) => h('div', { key: d[0], onClick: d[0] === 'Ingestion' ? undefined : () => { setFocus(d[0]); setTab('now'); },
-          onDragOver: d[0] === 'Ingestion' ? (e) => e.preventDefault() : undefined,
-          onDrop: d[0] === 'Ingestion' ? (e) => { e.preventDefault(); const item = gallery.find((g) => g.file === e.dataTransfer.getData('text/plain')); if (item) reseed(item); } : undefined },
+        DEFS.map((d) => h('div', { key: d[0], onClick: d[0] === 'Ingestion' ? undefined : () => { setFocus(d[0]); setTab('now'); } },
           h(Node, { d, stage, info: info[d[0]], running, intake: d[0] === 'Ingestion' ? null : image, lensName: library?.lenses.find((x) => x.id === lens)?.name, onOpen: () => { setOpen(true); setTimeout(() => document.getElementById('kvLensBay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 750); } }))),
-        h('div', { onClick: () => { setFocus('Render'); setTab('now'); } }, h(Node, { d: RENDER, stage, info: info.Render, big: true, running, intake: image, onOpen: () => setOpen(true) })),
+        h('div', { onClick: () => { setFocus('Render'); setTab('now'); }, onDragOver: (e) => e.preventDefault(), onDrop: (e) => { e.preventDefault(); const item = gallery.find((g) => g.file === e.dataTransfer.getData('text/plain')); if (item) reseed(item); } }, h(Node, { d: RENDER, stage, info: info.Render, big: true, running, intake: image, onOpen: () => setOpen(true) })),
         /^\/api\/diffusion\/view\//.test(info.Render?.frameUrl || '') ? (() => { const name = decodeURIComponent(info.Render.frameUrl.split('/').pop()); const done = savedName === name;
           return h('button', { onClick: () => keep(name), style: { position: 'absolute', left: RX + RS - 260, top: BY + RS - 110, zIndex: 9, cursor: 'pointer', border: 0, padding: '18px 34px', borderRadius: 14, fontSize: 30, fontWeight: 800, color: done ? '#06210f' : '#2a1a02', background: done ? '#34d399' : 'linear-gradient(100deg,#b8860b,#f6d77a 40%,#fff6cf 60%,#d4a017)', boxShadow: '0 8px 30px rgba(0,0,0,.5)' } }, done ? '✓ Saved' : '★ Save'); })() : null,
         h('div', { style: { position: 'absolute', left: 50, right: 60, bottom: 8, height: 66, display: 'flex', gap: 10, alignItems: 'center', overflowX: 'auto' } },
@@ -423,7 +422,9 @@
                 h('input', { type: 'checkbox', checked: consent, onChange: (e) => { setConsent(e.target.checked); front({ ok: e.target.checked }); } }), 'This picture is a synthetic character I made, or an adult who agreed to explicit use.') : null,
               h('div', { style: { color: '#b9a8dd', fontSize: 18 } }, 'Renders only on your own estate server: press Hi Bebe in the studio first.'),
               h('label', { style: { color: '#d9c8ff', fontSize: 20, display: 'flex', gap: 10, alignItems: 'center' } },
-                h('input', { type: 'checkbox', checked: privateRun, onChange: (e) => setPrivateRun(e.target.checked) }), 'Private run: skip the Director and Jev (nothing sent out)'),
+                h('input', { type: 'checkbox', checked: privateRun, onChange: (e) => setPrivateRun(e.target.checked) }), 'Private run: skip the Director, Jev, memory and scoring (your words still go to the NVIDIA safety gate)'),
+              h('label', { style: { color: '#d9c8ff', fontSize: 20, display: 'flex', gap: 10, alignItems: 'center' } },
+                h('input', { type: 'checkbox', checked: override, onChange: (e) => setOverride(e.target.checked) }), 'Render even if Jev says no'),
               h('button', { onClick: start, style: { cursor: 'pointer', border: 0, padding: 24, borderRadius: 16, fontWeight: 800, fontSize: 26, letterSpacing: '.14em', color: '#2a1a02', background: 'linear-gradient(100deg,#b8860b,#f6d77a 30%,#fff6cf 50%,#d4a017 75%,#b8860b)' } }, 'START DIFFUSION PIPELINE'))))));
   }
   ReactDOM.createRoot(document.getElementById('root')).render(h(App));

@@ -77,7 +77,10 @@ export function lensProfile(root, settings = {}, look = {}) {
   const said = `${look.lens || ''} ${settings.lens || ''}`.toLowerCase();
   const l = lib.find((x) => said.includes(x.name.toLowerCase()) || (look.lens && look.lens === x.words));
   if (!l) return null;
-  return { id: l.id, name: l.name, mm: Number(look.lens_mm || settings.lens_mm || l.mm), t_stop: look.t_stop || settings.t_stop || l.stop, ...l.optics };
+  /* The optics engine needs one number each; the Director may write a range or a unit ("T2.0-T2.8", "65mm"). */
+  const first = (...v) => v.map((x) => /\d+(\.\d+)?/.exec(String(x ?? ''))?.[0]).find(Boolean);
+  const stop = String(look.t_stop || settings.t_stop || l.stop);
+  return { id: l.id, name: l.name, mm: Number(first(look.lens_mm, settings.lens_mm, l.mm)), t_stop: `${/^\s*f/i.test(stop) ? 'f/' : 'T'}${first(stop, l.stop)}`, ...l.optics };
 }
 const SIZES = { '16:9': [1024, 576], '9:16': [576, 1024], '1:1': [768, 768] };
 
@@ -121,7 +124,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     return out && Number(out.score) >= 1 ? { score: Math.min(10, Number(out.score)), why: String(out.why || '').slice(0, 200) } : null;
   }
 
-  async function run({ prompt, image, tier, confirm, own, consent, privateRun = false, shot = {}, look = {} }, emit, signal) {
+  async function run({ prompt, image, tier, confirm, own, consent, privateRun = false, override = false, shot = {}, look = {} }, emit, signal) {
     const chosenLook = cleanLook(look);
     const seconds = [5, 10, 15, 30, 60].includes(Number(shot.seconds)) ? Number(shot.seconds) : 5;
     const [width, height] = SIZES[shot.ratio] || SIZES['16:9'];
@@ -141,7 +144,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     step(1, 'Safety Gate', { say: 'Passed' }); stop();
 
     let found = [];
-    try { if (own) throw new Error('private run'); found = await search(text); step(1, 'Text Encoder', { say: found.length ? `Retrieved ${found.length} related notes` : 'Nothing related yet', retrieved: found.map((f) => ({ meta: f.meta, text: f.text.slice(0, 140) })) }); }
+    try { if (privateRun) throw new Error('private run'); found = await search(text); step(1, 'Text Encoder', { say: found.length ? `Retrieved ${found.length} related notes` : 'Nothing related yet', retrieved: found.map((f) => ({ meta: f.meta, text: f.text.slice(0, 140) })) }); }
     catch (e) { step(1, 'Text Encoder', { say: `Retrieval skipped: ${e.message}` }); }
 
     /* The cluster is Highclere only (TJ, 2026-11-29). Realism Spec -> Director -> Jev, then the paid render waits for confirm. */
@@ -159,16 +162,25 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
       step(2, 'Realism Spec', settings.error ? { say: `No settings: ${settings.error}` }
         : { say: `${settings.location}, ${settings.time_of_day}; key ${settings.light.key}; fill ${settings.light.fill_ratio}; ${settings.lens_mm} mm ${settings.t_stop}`, settings }); stop();
       emit({ stage: 2, node: 'Director', running: true });
-      let fix = '';
+      let fix = '', failed = '';
       for (let round = 0; round < 3; round++) {
-        directed = await director.compose(text, 'highclere', settings.error ? null : settings, fix).catch(() => directed);
+        let written = '';
+        try { written = String(await director.compose(text, 'highclere', settings.error ? null : settings, fix) || '').trim(); if (!written) failed = 'empty reply'; }
+        catch (e) { failed = e.message; }
+        if (!written) {
+          if (!round) directed = Object.keys(chosenLook).length ? `${text}. ${lookWords(chosenLook)}` : text;
+          step(2, 'Director', { say: `Director failed (${failed}): ${round ? 'keeping the last version' : 'using your words and look'}`, prompt: directed }); stop();
+          break;
+        }
+        directed = written; failed = '';
         step(2, 'Director', { say: round ? `Revision ${round}` : 'Five-block prompt written', prompt: directed }); stop();
         verdict = await director.confirm(directed).catch((e) => ({ error: e.message }));
         if (verdict.error || verdict.pass) break;
         fix = verdict.fix;
       }
-      step(3, 'Jev Governance', verdict.error ? { say: `Not checked: ${verdict.error}` }
-        : { say: verdict.pass ? 'CONFIRMED: meets the standard' : `NOT CONFIRMED after two revisions: ${verdict.fix}`, verdict }); stop();
+      step(3, 'Jev Governance', !verdict ? { say: 'Not checked: no Director prompt' } : verdict.error ? { say: `Not checked: ${verdict.error}` }
+        : { say: verdict.pass ? 'CONFIRMED: meets the standard' : `NOT CONFIRMED: ${verdict.fix}`, verdict }); stop();
+      if (verdict && !verdict.error && !verdict.pass && override !== true) throw new Error(`Jev did not confirm (${verdict.fix}). Nothing rendered: tick "Render even if Jev says no" to override.`);
     }
     const chosen = 'top';
     const lens = privateRun ? lensProfile(root, {}, chosenLook) : lensProfile(root, settingsUsed || {}, chosenLook);
@@ -183,7 +195,8 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     const typical = stats().tiers[chosen]?.renderSeconds || null;
     const started = Date.now();
     for (let i = 0; i < 600 * (seconds / 5); i++) {
-      await wait(4000); stop();
+      await wait(4000);
+      if (signal?.aborted) { await call('POST', `/api/diffusion/long/${job.job}/cancel`).catch(() => {}); throw new Error('stopped'); }
       state = await call('GET', `/api/diffusion/long/${job.job}`);
       const sec = Math.round((Date.now() - started) / 1000);
       emit({ stage: 4, node, running: true, heartbeat: true, elapsed: Date.now() - began, renderSeconds: sec, typical,
@@ -201,7 +214,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     const png = path.join(dataDir, `kv-frame-${job.job}.png`);
     try {
       await sh('ffmpeg', ['-v', 'error', '-y', '-sseof', '-0.2', '-i', path.join(outputs, path.basename(file)), '-frames:v', '1', '-update', '1', png], { timeout: 60000 });
-      if (own) throw new Error('private run');
+      if (privateRun) throw new Error('private run');
       const r = await realness(`data:image/png;base64,${fs.readFileSync(png).toString('base64')}`);
       score = r?.score ?? null; note = r?.why || '';
     } catch (e) { note = `Realness not scored: ${e.message}`.slice(0, 160); }

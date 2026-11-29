@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 16:58 CST: v1.0.35
+5 files changed, 70 insertions(+), 19 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/kvpipeline.mjs`
+- changed `server/server.mjs`
+- changed `tools/tests/kvpipeline.test.mjs`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 16:49 CST: v1.0.34
 2 files changed, 116 insertions(+)
 - changed `beryl-vanity/HANDOFF.md`
