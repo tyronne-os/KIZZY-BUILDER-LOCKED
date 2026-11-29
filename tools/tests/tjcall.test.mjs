@@ -89,5 +89,17 @@ const server = fs.readFileSync(new URL('../../server/server.mjs', import.meta.ur
 const page = fs.readFileSync(new URL('../../web/livevoice.js', import.meta.url), 'utf8');
 check('the page sends TJ mode to our own call and keeps its history apart', page.includes("own ? 'tj-live' : 'live'") && page.includes('const history = past(expert)') && server.includes("url.pathname === '/api/voice/tj-live'"));
 
+/* Break words, 2026-11-29. */
+{
+  model = 'http://127.0.0.1:11434/v1'; words = 'Kizzy, tap a break.'; const b = call(); await b.open(); await b.until('ready');
+  const was = asked.length; b.speak(); await b.until('turn_end');
+  check('"tap a break" rests her without asking her model', voiced.at(-1) === 'Okay. Taking a break.' && asked.length === was);
+  await sleep(1200); words = 'what time is it'; let n = b.got.length, v = voiced.length; b.speak(); await sleep(400);
+  check('while resting she ignores talk', voiced.length === v && asked.length === was && !b.got.slice(n).some((g) => g.type === 'user'));
+  words = 'Welcome back, sweetie!'; n = b.got.length; b.speak(); await b.until('turn_end', n);
+  check('"welcome back sweetie" wakes her', /get shit done/.test(voiced.at(-1)));
+  b.ws.close();
+}
+
 app.close(); fake.close(); fake.closeAllConnections();
 process.exit(failed ? 1 : 0);

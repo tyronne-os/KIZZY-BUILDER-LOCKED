@@ -109,7 +109,7 @@
   function setRest(on) {
     K.rest = on; el.classList.toggle('rest', on);
     $q('#kzBrb').textContent = on ? 'BACK' : 'BRB';
-    if (on) { hush(); K.dictating = false; el.classList.remove('dictating'); caption("Resting. Say \"Kizzy, I'm back\" or click me.", 6000); }
+    if (on) { hush(); K.dictating = false; el.classList.remove('dictating'); caption("Resting. Say \"Welcome back sweetie\" or click me.", 6000); }
     else { ui(K.on ? 'listening' : 'idle'); caption("I'm here.", 3000); }
   }
   for (const id of ['#kzMute', '#kzBrb']) for (const ev of ['pointerdown', 'pointerup']) $q(id).addEventListener(ev, (e) => e.stopPropagation());
@@ -210,7 +210,8 @@
       const text = (d.text || '').trim();
       if (!text || /^\W*$/.test(text) || /^(thank you|thanks for watching|you)\.?$/i.test(text)) { ui('listening'); return; }
       if (K.rest) {
-        if (/\bkizzy\b.*\b(back|wake|here)\b|\b(i'?m back|wake up)\b|\b(hi|hey),? (bebe|baby|babe|bibi)\b/i.test(text)) { setRest(false); await say('Hey you. Welcome back.'); }
+        if (/\bwelcome back,? sweet/i.test(text)) { setRest(false); await say("Back to get shit done mode. What's first?"); }
+        else if (/\bkizzy\b.*\b(back|wake|here)\b|\b(i'?m back|wake up)\b|\b(hi|hey),? (bebe|baby|babe|bibi)\b/i.test(text)) { setRest(false); await say('Hey you. Welcome back.'); }
         else ui('listening');
         return;
       }
@@ -243,7 +244,8 @@
     if (window.kizzyBebe?.(t)) return true;
     if (/^(bye,? )?bye,? (bebe|baby|babe|bibi)$/.test(t)) { await say('Bye bebe.'); setTimeout(() => setRest(true), 2200); return true; }
     if (/^(hi|hey|hello),? (bebe|baby|babe|bibi)$/.test(t)) { await say("Hey bebe. I'm here."); return true; }
-    if (/^(brb|be right back|i'?ll be right back|take a break|rest|go rest)$/.test(t)) return setRest(true);
+    if (/^(take|tap) a break$/.test(t)) { await say('Okay. Taking a break.'); setTimeout(() => setRest(true), 1800); return true; }
+    if (/^(brb|be right back|i'?ll be right back|rest|go rest)$/.test(t)) return setRest(true);
     if (/^(mute|mute yourself|volume off)$/.test(t)) return setMuted(true);
     if (/^(unmute|volume on)$/.test(t)) return setMuted(false);
     if (/^(stop listening|go to sleep|ears off)$/.test(t)) return stop();

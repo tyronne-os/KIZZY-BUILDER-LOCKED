@@ -1000,3 +1000,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 17:09 CST: Task mode voice
 - Task mode live calls now speak with NVIDIA Magpie (settings.taskVoice, default Aria, chosen by TJ), same as Task chat; the laptop voice is the fallback. TJ mode voice unchanged. Restart to load. TJ picked Aria.
+
+## 2026-11-29 17:13 CST: break words
+- "Kizzy, take a break" (or "tap a break") rests her; "Welcome back sweetie" wakes her to work. Works on the floating Kizzy and in live calls. Restart to load.

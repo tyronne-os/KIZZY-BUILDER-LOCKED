@@ -96,6 +96,10 @@ export function listener({ onStart, onEnd, playing }) {
   };
 }
 
+/* TJ's break words (2026-11-29). The name is matched loosely: the ears spell it several ways. */
+const BREAK = /^(?:(?:hey|ok|okay) )?(?:k\w+ )?(?:take|tap) a break$/;
+const BACK = /\bwelcome back sweet/;
+
 /* brain(): { baseUrl, model, system, maxTokens, keep }. allowed(): the house refusal rule (server/hollavoice.mjs). */
 export function tjCall(client, { hostedOk = false, brain, allowed, heard = () => {}, touch = () => {}, wake = {}, speak = null, ears = EARS, voice = VOICE, fetchImpl = fetch, waitMs = 90000 }) {
   let mind = null, history = [], reply = null, listen = null, utterance = 0, starting = false;
@@ -147,7 +151,23 @@ export function tjCall(client, { hostedOk = false, brain, allowed, heard = () =>
     body: JSON.stringify({ model: mind.model, messages, temperature: 0.8, ...(mind.headers ? {} : { reasoning_effort: 'none', frequency_penalty: 0.7, presence_penalty: 0.4, repeat_penalty: 1.18 }), ...extra }),
   });
 
-  let expert = '';
+  let expert = '', resting = false;
+
+  async function voiceOf(words, abort) {
+    /* Task mode may speak with its own voice; if that fails, or in any other mode, the laptop voice speaks. */
+    const own = speak ? await speak(words, expert).catch((e) => { console.warn(`[call voice] ${e.message}`); return null; }) : null;
+    if (own) return own;
+    const r = await fetchImpl(`${voice}/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: words }), signal: abort });
+    if (!r.ok) throw new Error(`her voice answered ${r.status}`);
+    return Buffer.from(await r.arrayBuffer());
+  }
+  /* A fixed line, without her model. */
+  async function announce(words) {
+    const audio = await voiceOf(words, signal(60000));
+    playUntil = Math.max(Date.now(), playUntil) + seconds(audio) * 1000;
+    send({ type: 'audio', text: words }, audio);
+    send({ type: 'turn_end', text: '' });
+  }
   async function begin(msg) {
     expert = String(msg.expert || '');
     await healthy(ears, 'her ears', wake.ears);
@@ -181,7 +201,21 @@ export function tjCall(client, { hostedOk = false, brain, allowed, heard = () =>
     const text = String(d.text || '').trim();
     if (mine !== utterance || closed.signal.aborted) return;
     if (!text || /^\W*$/.test(text) || NOISE_WORDS.test(text)) return send({ type: 'status', message: 'Listening…' });
+    const plain = text.toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (resting) {
+      if (!BACK.test(plain)) return send({ type: 'status', message: 'Resting. Say “welcome back sweetie”.' });
+      resting = false;
+      send({ type: 'user', text });
+      return announce("Back to get shit done mode. What's first?");
+    }
     send({ type: 'user', text });
+    if (BREAK.test(plain)) {
+      resting = true;
+      reply?.abort();
+      reply = null;
+      await announce('Okay. Taking a break.');
+      return send({ type: 'status', message: 'Resting. Say “welcome back sweetie”.' });
+    }
     const refusal = allowed({ text, kind: 'preset' });
     if (refusal) return send({ type: 'error', message: refusal });
     heard(text);
@@ -202,13 +236,7 @@ export function tjCall(client, { hostedOk = false, brain, allowed, heard = () =>
         if (mine.signal.aborted) return;
         const refusal = allowed({ text: `${text}\n${words}`, kind: 'preset' });
         if (refusal) { mine.abort(); return send({ type: 'error', message: refusal }); }
-        /* Task mode may speak with its own voice; if that fails, or in any other mode, the laptop voice speaks. */
-        let audio = speak ? await speak(words, expert).catch((e) => { console.warn(`[call voice] ${e.message}`); return null; }) : null;
-        if (!audio) {
-          const r = await fetchImpl(`${voice}/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: words }), signal: signal(60000, mine.signal) });
-          if (!r.ok) throw new Error(`her voice answered ${r.status}`);
-          audio = Buffer.from(await r.arrayBuffer());
-        }
+        const audio = await voiceOf(words, signal(60000, mine.signal));
         if (mine.signal.aborted) return;
         const at = Math.max(Date.now(), playUntil);
         playUntil = at + seconds(audio) * 1000;

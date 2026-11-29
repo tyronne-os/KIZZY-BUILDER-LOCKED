@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 17:14 CST: v1.0.37
+4 files changed, 56 insertions(+), 11 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/tjcall.mjs`
+- changed `tools/tests/tjcall.test.mjs`
+- changed `web/kizzy-agent.js`
+
 ## 2026-11-29 17:10 CST: v1.0.36
 5 files changed, 17 insertions(+), 6 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`
