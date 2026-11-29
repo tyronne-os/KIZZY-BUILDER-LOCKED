@@ -900,3 +900,17 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 - `beryl-vanity/highclere/optics.py`: depth-true lens look (Depth Anything V2 Small on the 480p pass, blur by focal length and T-stop, anamorphic ovals, distortion, vignette, colour fringe) applied after upscaling. Lens optics values in `web/kv-lenses.json`.
 - `web/kv-mount.json`: the Lens Mount; optical and capability lenses plug into **Kizzy Highclere Core**. TRELLIS.2 (TJ's fork) registered, not wired.
 - Nodes: Orchestrator shows as **Lens Mount**, Highclere as **Highclere Core**. Applies on the next new Highclere server; tested on a still with stand-in depth only.
+
+## 2026-11-29 14:20 CST: today's features at a glance
+| Feature | How to use it |
+|---|---|
+| Vanity menu | Landing page, VANITY: studio or backend cluster |
+| Gold Render panel | Click Render in the cluster: prompt, 🎙, picture, presets, lens bay, manual look, length |
+| Director | Studio: **Direct** button; cluster: runs by itself unless "Private run" |
+| Jev | Type `direct` in the studio prompt box to add its key |
+| Lens | Lens Bay (1st AC node) or let the Director choose |
+| Kizzy to cluster | → Cluster on her reply, or say "send that to the cluster" |
+| Keep a render | ★ Save (studio actions or cluster Render node) |
+| Versions | Automatic after each Claude turn; `kizzy-version --push` publishes to GitHub |
+| When Claude stops | `kizzy-relay --resume` (starts by itself), `kizzy-spec` for spec-first work |
+Restart with `bash tools/kizzy-go.sh` to load server changes. Highclere changes (optics, snapshots) need a new server; none is rented. Full state and open problems: top of `beryl-vanity/HANDOFF.md`.

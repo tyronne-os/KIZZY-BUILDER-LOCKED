@@ -5,44 +5,51 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
-## Pick up here (updated 2026-11-29 06:46 CST)
+## Pick up here (updated 2026-11-29 14:20 CST)
 
-Read this section first, then `docs/KIZZY_OWNERS_MANUAL.md` (numbered index at the top). Everything below this section is history; where it differs, this section rules.
+Read this section first, then the newest entries at the end of `docs/KIZZY_OWNERS_MANUAL.md`. Older history is below; where it differs, this section rules.
+
+**TJ's standing rules:** no GPU (Vultr or Hugging Face) until TJ says. Nothing points at Hugging Face from this computer. Never write the two-letter word. No unrequested policies, checks or lectures. Date and Central time on every entry.
 
 **Where things stand**
-- Branch `feat/beryl-studio-preview`. Last commit seen: 2026-11-28 12:51 CST. **Newer work is in the working tree, not committed:** master prompts, TJ live call, Kizzy Relay, NVIDIA connector, kizzy-spec, Kizzy Go, DeepSeek on Vultr Inference, Studio Krewe change, kizzy-version, kizzy-docs, kizzy-standard, Neocortex Framework node, new docs. Check `git status` before you start.
-- The 29 test files present at 06:38 CST all passed. Tools added after that run need their own test (`node tools/tests/version.test.mjs`).
-- Running Kizzy may be older than the files: **TJ restarts** it (`bash tools/kizzy-go.sh`) to load the changes. Do not restart or kill it yourself.
-- Money: check nothing is rented with `node tools/bye.mjs` (it destroys every rented GPU of ours, then reports). Do not run it while TJ is using a server.
+- Branch `feat/beryl-studio-preview`, saved locally by kizzy-version (see `VERSION`, `docs/CHANGELOG.md`). **Not pushed to GitHub** (`kizzy-version --push` on TJ's word).
+- Building models: DeepSeek V4.1 Flash 1017 on Vultr Inference free tier (working), then OpenCode Go (until the month ends), then NVIDIA. `kizzy-relay --status`. Claude rate limit starts `kizzy-relay --resume` by itself in Git projects.
+- **Vanity backend is the current work:** Highclere only. Nodes: 1st AC Lens Bay, Safety Gate, Text Encoder, Realism Spec, Director, Jev Governance (center), Lens Mount, Highclere Core, Post-Process, gold Render (opens the shot panel: prompt, voice, picture, 10 presets, 7 lenses, manual look, length/shape/seed). Title "WELCOME TO KIZZY HIGHCLERE".
+- Director: `server/director.mjs`, rulebook `beryl-vanity/director/STANDARD.md`, lenses `web/kv-lenses.json`, benchmarks in `beryl-vanity/director/benchmarks/` (local only).
+- Optics engine `beryl-vanity/highclere/optics.py` (depth-true lens look) and snapshot previews are in the Highclere app: they apply on the **next new** Highclere server. Tested on a still with stand-in depth only.
+- Lens Mount `web/kv-mount.json`: optics built; TRELLIS.2 code in `third_party/trellis2` registered, **not wired** (`docs/TRELLIS2_KNOWLEDGE.md`).
+- Save rule: only ★ Saved renders go to the session panel, session gallery and Portfolio.
+- Landing page: VANITY menu (studio or backend). Kizzy can send a prompt to the cluster ("send that to the cluster" or → Cluster).
+- **Restart Kizzy** (`bash tools/kizzy-go.sh`) to load all server changes made since this morning. TJ does the restart.
 
-**Do next, in this order (first one that needs no approval)**
-1. Prove one finished clip through the estate bar (Loft, Length 5 s). Needs TJ: it rents a server ($0.47/h).
-2. Try the TJ live call with a real microphone and speakers (free; needs TJ at the machine and one restart).
-3. Connect a Vultr Inference key (TJ) and confirm DeepSeek answers: `kizzy-relay --status`.
-4. Review and commit the working tree; push only on TJ's word.
-5. Vultr monthly limit (A40, A100), and a host whose policy allows adult work (TJ).
-6. Build Chateau's own server.
-7. Render the 12 Studio Krewe portraits; run one full team job.
-8. Screen mission on the real desktop with the right window in front.
-9. Voice agent (live talking Kizzy): still to be finished.
+**Do next (first that needs no approval)**
+1. Restart, then try: Direct button, a Kizzy → Cluster handoff, the gold panel, ★ Save.
+2. Jev: TJ types `direct` in the studio prompt box and pastes the Jev key (console.typesafe.ai/keys). Then score the two benchmarks and set Jev's pass bar (now 70%).
+3. TJ mode live call with a real microphone (free).
+4. When TJ allows renting: first Highclere render. Check snapshots, real depth in optics, three lenses on one shot (blind compare).
+5. Optics step 2/3 (Blender synthetic lens pairs, then a lens adapter): plan only, costs GPU.
+6. Move berylize.com off its Hugging Face Space before cancelling HF PRO.
+7. KIZZY STEALTH / Lab and TYRONNE-OS (planned Thursday 2026-12-03): `docs/KIZZY_STEALTH_PLAN.md`.
 
-**Watch out**
-- The studio's left Render button with Highclere selected and no Highclere server up starts a **paid** hosted job; the code shows no confirm step there. Not changed.
-- The studio Length menu defaults to 15 s (three shots). On our Loft card one shot took about 18 minutes.
-- Rented-server timers run on this laptop. If it sleeps, the server keeps billing.
-- Ask before adding any policy, gate or checklist. TJ did not ask for them.
-- Every new entry starts with date and Central time. Never use or market the two-letter abbreviation for artificial intelligence.
+**Open problems**
+- Krewe box will not start: old gateway ownership record in its state volume (same with old settings). Two lock files set aside, nothing deleted.
+- Snapshot backup to `/media/kizzy-memory` fails: permission denied (a local snapshot still saves).
+- Old keys are in Git history; TJ says they are deleted. The OpenCode key once in code answered 429, not refused: TJ to confirm it is revoked.
+- `berylize.com` is served by a Hugging Face Space.
+- Vultr address allowlist holds 108.212.164.85/32; a changed home address will break the connection.
 
-**How to check your work**
-```bash
-for t in tools/tests/*.test.mjs; do node "$t" >/dev/null 2>&1 || echo "FAILED $t"; done
-kizzy-standard            # reports what the engineering standard still misses
-git status --short
-```
+**Briefing: errors met today and what they taught**
+| Symptom | Cause | Fix / avoid |
+|---|---|---|
+| DeepSeek "end of life" / 404 on NVIDIA | NVIDIA retired the hosted model | Use Vultr Inference |
+| Inference key refused (401) | No inference subscription; account key pasted | Create the subscription, use its key |
+| Vultr "Unauthorized IP" | Allowlist entry deleted | Add the address /32 |
+| DeepSeek reply empty | Long thinking used the whole token limit | `reasoning_effort: low`, larger limit |
+| Voice mind 20 s | Slow NVIDIA model | nemotron-3-nano-omni (1 to 5 s) |
+| Optics smeared sky and hand | Barrel warp sampled outside; blur too strong | Zoom to cover, halve strength; real depth model still unproven |
+| Menu hidden under page | Header stacking order | Raise header z-index |
 
-**Why things broke before:** read "Error loops, debugging and lessons learned" just below.
-
----
+Check everything: `for t in tools/tests/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
 
 ## Error loops, debugging and lessons learned
 2026-11-29 06:46 CST. Sources: Git history, this handoff, the docs, the logs (no private text copied) and the 2026-11-29 session brief. Before you fix something, look for its symptom here. If a fix fails twice, stop, read the real error, and find the cause before a third try.
