@@ -9,6 +9,15 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 Read this section first, then the newest entries at the end of `docs/KIZZY_OWNERS_MANUAL.md`. Older history is below; where it differs, this section rules.
 
+**Issue fixed, 2026-11-29 16:46 CST: green light and timer looked like a running GPU**
+- Seen: Task mode showed a green siren and "on · 2:06:32 today". The Vultr dashboard showed "KIZZY HARNESS · Active".
+- Cause: the timer only counted time on the page in Task mode. KIZZY HARNESS is the Inference subscription, not a server.
+- Cost of those two hours: $0. Vultr API showed no instances or bare metal. Today's only server charge: kizzy-tj, about 1 minute at 2:49 PM, $0.48. Pending $6.42.
+- Fix (`web/kizzy-agent.js`): green only when a rented server is up; otherwise red/off and "no server running"; timer removed.
+- Sleep rule: only for rented servers (15 quiet minutes, or the session limit, 2 hours by default).
+- Also fixed: Kizzy repeating herself (`server/local-memory.mjs`, `server/server.mjs`, `server/tjcall.mjs`, test `tools/tests/repeat.test.mjs`). Not yet confirmed by TJ in a live chat.
+- Open: snapshot backup to /media/kizzy-memory fails (permission denied).
+
 **TJ's standing rules:** no GPU (Vultr or Hugging Face) until TJ says. Nothing points at Hugging Face from this computer. Never write the two-letter word. No unrequested policies, checks or lectures. Date and Central time on every entry.
 
 **Where things stand**
