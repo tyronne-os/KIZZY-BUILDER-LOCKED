@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 14:23 CST: v1.0.29
+1 file changed, 39 insertions(+)
+- changed `beryl-vanity/HANDOFF.md`
+
 ## 2026-11-29 14:16 CST: v1.0.28
 2 files changed, 56 insertions(+), 35 deletions(-)
 - changed `beryl-vanity/HANDOFF.md`

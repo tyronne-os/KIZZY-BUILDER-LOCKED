@@ -687,3 +687,42 @@ Before anything public and adult-oriented (get legal advice; this is not it):
 ## 2026-11-29 06:54 CST: versioning switched on
 - Every Claude turn is saved as a version (`VERSION`, `docs/CHANGELOG.md`). `kizzy-version --push` writes the notes and pushes to origin.
 - Open: the Krewe box does not start (old gateway ownership record in its state volume; same failure with the earlier settings). Snapshot backup fails: no access to `/media/kizzy-memory`.
+
+## 2026-11-29 14:23 CST: change notes up to 92e1423
+
+## Part 1 — Handoff
+
+### What changed and why
+
+Twenty-eight version bumps landed on 2026-11-29, from v1.0.1 to v1.0.28. Three kinds of work are mixed together.
+
+**A documentation layer was written.** Six new files under `docs/` (`VULTR_AND_HARNESS_STRATEGY.md`, `KIZZY_STEALTH_PLAN.md`, `KIZZY_VLLM_PRIMER.md`, `KIZZY_LOFT_QUALITY.md`, `TRELLIS2_KNOWLEDGE.md`, `KIZZY_DIRECTOR_NODE_PLAN.md`), plus `beryl-vanity/director/STANDARD.md`, `beryl-vanity/director/benchmarks/SCORECARD.md`, `beryl-vanity/chateau/KIZZY_CHATEAU_INSTRUCT.md`, `beryl-vanity/chateau/kizzy-chateau.json`, `CLAUDE.md` and a Credits table in `README.md`. Every one of these states its own status: the Château instruct is "not tested on renders yet", the Château config is "not rendered or measured yet", the Loft quality note says "Nothing here was rendered", the Director node plan says "A plan only; nothing below is built yet", the stealth plan says "nothing here is built, rented or bought yet". Treat them as written plans and rulebooks, not as descriptions of running behaviour.
+
+**Two code paths changed.** Highclere gained an optics engine: `beryl-vanity/highclere/optics.py` is new, and `app.py` now loads Depth Anything V2 Small on first use, takes a lens profile as a JSON string, and applies depth-based blur, distortion, fringing and vignetting after the 1080p upscale. `app.py` also writes render previews to `/root/kizzy-out/preview/latest.json`. Loft gained an `enhance:` prompt prefix and had its 1:1 size corrected from 640×640 to 512×512.
+
+**Repository hygiene changed.** `.gitattributes` registers a `graphify` merge driver for `graphify-out/graph.json`. `.gitignore` now keeps `beryl-vanity/director/benchmarks/*.jpg`, `data/keep-since` and `beryl-vanity/director/optics-samples/` on the local machine.
+
+`server/director.mjs` is new; the diff is cut off after its header comment, so only the stated design is visible: DeepSeek V4.1 Flash 1017 over Vultr Inference writes the five-block prompt and reviews frames, Jev confirms or rejects against `STANDARD.md`, and keys live in `~/.config/kizzy` at mode 600. The rest of that file, and the changes to `server/kvpipeline.mjs`, `server/server.mjs`, `server/nohf.mjs`, `server/providers.mjs`, `web/vanity-backend.html`, `web/vanity-backend.js`, `web/kv-lenses.json`, `web/kv-mount.json`, `tools/kizzy-version.mjs`, `sync-mirrors.sh`, the tests and `third_party/trellis2/` are listed in the commits but their diffs are not shown here.
+
+### How to continue
+
+1. **Revoke the old keys first.** `docs/KIZZY_STEALTH_PLAN.md` records that git history holds old keys: GitHub (1), NVIDIA (2), OpenCode (2), Hugging Face (1), Kaggle (1), with one OpenCode key still in use. Revoke each at its provider, make new ones, turn on two-step sign-in for GitHub, Vultr, NVIDIA, Hugging Face and email, review active sessions, and delete unrecognised Vultr API keys. Nothing else in the plan should start before this.
+
+2. **Unblock the Vultr API.** `docs/VULTR_AND_HARNESS_STRATEGY.md` says this computer's current address is blocked, so Kizzy cannot list or destroy servers. Allow the address in the Vultr console under Account, API, Access Control. Then create the Serverless Inference subscription and run `bash tools/kizzy-go.sh`.
+
+3. **Build the Director engine before the canvas.** `docs/KIZZY_DIRECTOR_NODE_PLAN.md` gives the order: Director and pre-check steps in `kvpipeline.mjs` with tests using stand-ins (no GPU needed), then the canvas nodes and lights, then calibration with Jev on the two benchmarks, then the post-render check on the first real render. Steps 1 to 3 cost nothing but Jev's fractions of a cent.
+
+4. **Calibrate before trusting the 70% bar.** Score TJ's two Grok benchmarks and five Loft clips with Jev, compare against TJ's eye, and set the bar where they agree.
+
+5. **Test the optics engine on real frames.** `optics.py` has no test file in this diff and no stated measurement. The profile fields it reads are `mm`, `t_stop`, `bokeh`, `depth_of_field`, `squeeze`, `distortion`, `fringe`, `vignette` and `name`; defaults are 65 mm, T2.0, 1.0, 0.35, 1, 0, 0, 0. Render the same shot with and without a profile and compare.
+
+6. **Run the Loft fair test when renting is allowed.** `docs/KIZZY_LOFT_QUALITY.md` specifies five prompts, seed 11, one change at a time, judged blind, kept only if it wins at least four of five.
+
+7. **Hold every Château experimental layer to the same bar.** `kizzy-chateau.json` says each item marked experimental must win a blind five-clip test before it becomes default. None is default now.
+
+### Error loops, debugging and lessons
+
+**Step callback missing on the pipeline version**
+- Symptom: `pro(**kwargs, callback_on_step_end=on_step)` raises `TypeError`.
+- Cause: the installed pipeline version has no step callback.
+-
