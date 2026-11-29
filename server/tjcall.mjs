@@ -144,7 +144,7 @@ export function tjCall(client, { hostedOk = false, brain, allowed, heard = () =>
 
   const chat = (messages, extra, abort) => fetchImpl(`${mind.baseUrl}/chat/completions`, {
     method: 'POST', headers: { 'content-type': 'application/json', ...(mind.headers || {}) }, signal: abort,
-    body: JSON.stringify({ model: mind.model, messages, temperature: 0.8, ...(mind.headers ? {} : { reasoning_effort: 'none' }), ...extra }),
+    body: JSON.stringify({ model: mind.model, messages, temperature: 0.8, ...(mind.headers ? {} : { reasoning_effort: 'none', frequency_penalty: 0.7, presence_penalty: 0.4, repeat_penalty: 1.18 }), ...extra }),
   });
 
   async function begin(msg) {

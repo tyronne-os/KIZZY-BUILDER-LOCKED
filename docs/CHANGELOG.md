@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 16:40 CST: v1.0.31
+6 files changed, 38 insertions(+), 4 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/local-memory.mjs`
+- changed `server/server.mjs`
+- changed `server/tjcall.mjs`
+- added `tools/tests/repeat.test.mjs`
+- changed `web/kizzy-agent.js`
+
 ## 2026-11-29 16:35 CST: v1.0.30
 12 files changed, 288 insertions(+), 1 deletion(-)
 - changed `docs/KIZZY_LEAD_LOG.md`

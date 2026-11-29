@@ -1772,6 +1772,8 @@ async function streamChat(messages, { model, temperature, maxTokens, tools = fal
   if ((settings.provider === 'local' || cfg.tj) && settings.thinking !== true) payload.reasoning_effort = 'none';
   if (settings.top_p != null) payload.top_p = settings.top_p;
   if (settings.top_k != null) payload.top_k = settings.top_k;
+  /* Her own models loop on a phrase without this (TJ, 2026-11-29). Local servers only. */
+  if (/\/\/(127\.0\.0\.1|localhost)[:/]/.test(cfg.baseUrl || '')) Object.assign(payload, { frequency_penalty: 0.7, presence_penalty: 0.4, repeat_penalty: 1.18 });
   const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
     method: 'POST',
     headers: headersFor(cfg),

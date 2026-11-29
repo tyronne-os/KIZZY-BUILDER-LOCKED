@@ -919,3 +919,6 @@ Restart with `bash tools/kizzy-go.sh` to load server changes. Highclere changes 
 - Any **Bye Bebe** button now asks "Turn Kizzy off completely?" (OK runs the desktop Bye Bebe). Needs one restart to load.
 - On a Claude rate limit a window asks for the reset time; at that time the relay stops, work is saved and you are told to return. By hand: `kizzy-back "4:30 pm"`.
 - Kizzy desktop icon moved to Trash (Hi Bebe, Hi Baby, Bye Bebe stay).
+
+## 2026-11-29 16:37 CST: Kizzy repeating herself
+- Her own models now run with repetition penalties, and replies that mostly repeat earlier ones are left out of what she is shown. The green light reads "free · awake ... today": it is not a rented server. Restart to load.

@@ -69,14 +69,36 @@ export function modeSkill(skillsDir, expert, { full = false } = {}) {
 }
 
 /* Error notes, mode banners, assistant-style replies and unanswered repeats teach a small model the wrong voice. */
+/* A small model copies whatever of its own it can still see. A reply that is mostly lines she already said is
+   left out of what she is shown, and a reply never carries the same sentence twice. */
+const lineKey = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export function freshLines(content, seen) {
+  const lines = String(content).match(/[^.!?…\n]+[.!?…]*["'”’]?/g) || [];
+  const kept = [], here = new Set();
+  let old = 0, real = 0;
+  for (const l of lines) {
+    const k = lineKey(l);
+    if (!k) continue;
+    real++;
+    if (seen.has(k) || here.has(k)) { old++; continue; }
+    here.add(k);
+    kept.push(l.trim());
+  }
+  for (const k of here) seen.add(k);
+  return real && old / real > 0.5 ? '' : kept.join(' ');
+}
+
 export function cleanHistory(messages) {
+  const seen = new Set();
   const bad = /^\s*(⚠|♥ TJ mode|▪ Task mode)|how can i (assist|help) you|as an ai\b|private notes|i'?m an ai (language )?model/i;
   const out = [];
   for (let m of messages) {
     if (m.role === 'assistant') {
       /* Drop error tails and her name tag; a reply that scripts his lines too is not kept at all. */
-      const content = String(m.content).split('⚠')[0].trim().replace(/^Kizzy:\s*/i, '');
+      let content = String(m.content).split('⚠')[0].trim().replace(/^Kizzy:\s*/i, '');
       if (!content || bad.test(content) || /(^|\n)\s*TJ:/.test(content)) continue;
+      content = freshLines(content, seen);
+      if (!content) continue;
       m = { ...m, content };
     }
     if (m.role === 'user' && out.at(-1)?.role === 'user') out.pop();

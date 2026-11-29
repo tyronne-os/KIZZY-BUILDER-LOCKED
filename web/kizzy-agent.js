@@ -873,8 +873,8 @@
     } else {
       light(siren, 'siren-on');
       const spent = Number(localStorage.getItem(taskKey()) || 0);
-      text.textContent = `on · ${clockText(spent * 1000)} today${st?.up ? ` · her server still billing ${cost}` : ''}`;
-      siren.title = text.title = 'Task mode runs on NVIDIA: nothing rented for it';
+      text.textContent = st?.up ? `her server still billing ${cost}` : `free · awake ${clockText(spent * 1000)} today`;
+      siren.title = text.title = 'This is how long Kizzy has been awake in Task mode today. No server is rented for it and nothing is billed.';
     }
     siren.setAttribute('aria-label', `${name.textContent} ${text.textContent}`);
     const btn = cpuBar.querySelector('#kzCpuBtn');
