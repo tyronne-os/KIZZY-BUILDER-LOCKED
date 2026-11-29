@@ -1,7 +1,7 @@
 /* Kizzy Director (2026-11-29 CST): DP and Senior DI Colorist for Kizzy Vanity, starting with Highclere.
    Two brains, two keys:
    - DeepSeek V4.1 Flash 1017 (Vultr Inference) writes the five-block prompt and reviews frames (it can see images).
-   - JEV, TJ's own OpenAI-compatible endpoint, is the governance check: it confirms or rejects against STANDARD.md.
+   - Jev (TypeSafe System One), the governance check: it confirms or rejects against STANDARD.md.
    Keys live in ~/.config/kizzy (mode 600), never in chats, logs or Git. */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,13 +26,13 @@ export function director({ root, fetchImpl = fetch } = {}) {
     const d = read();
     return {
       deepseek: { ...DEEPSEEK, key: d.deepseekKey || byo.keyOf('vultr-inference') },
-      jev: { base: String(d.jevBase || '').replace(/\/$/, ''), model: d.jevModel || '', key: d.jevKey || '' },
+      jev: { base: String(d.jevBase || 'https://api.typesafe.ai').replace(/\/$/, ''), model: d.jevModel || 'jev-latest', key: d.jevKey || '' },
     };
   };
 
   function status() {
     const k = keys();
-    return { deepseek: !!k.deepseek.key, jev: !!(k.jev.key && k.jev.base && k.jev.model), jevBase: k.jev.base, jevModel: k.jev.model };
+    return { deepseek: !!k.deepseek.key, jev: !!k.jev.key, jevBase: k.jev.base, jevModel: k.jev.model };
   }
 
   function setKeys({ deepseekKey, jevKey, jevBase, jevModel }) {
@@ -70,24 +70,39 @@ export function director({ root, fetchImpl = fetch } = {}) {
     return out.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   }
 
-  /* JEV as governance: pass or fail per item. A frame (data URL) is reviewed by DeepSeek first, since it can see. */
+  /* Jev (TypeSafe System One, docs.typesafe.ai, checked 2026-11-29) as governance. It answers typed questions with
+     probabilities, not text: one yes/no per standard item. It can see a rendered frame itself. */
+  const RULES = {
+    framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
+    environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
+    light: 'Light follows the standard: diffused key with negative fill around 3:1 to 4:1 indoors; outdoors silk, open shade or golden hour, never raw overhead sun.',
+    camera: 'Camera and optics follow the standard: cinema camera, 50 to 85 mm prime at T2.0 to T2.8, 180-degree shutter.',
+    colorist: 'The finish follows the standard: print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
+    texture: 'Skin, hair and fabric look unretouched: visible pores, individual hair strands, fabric weave, no waxy or oily sheen.',
+    life: 'The person looks alive: a small involuntary movement or natural expression, nothing frozen, doll-like or uncanny.',
+    banned_words: 'The text avoids the banned words: photorealistic, 8K, hyper-detailed, masterpiece, perfect, flawless, beautiful, CGI, render.',
+  };
   async function confirm(prompt, frame) {
     const k = keys();
-    let seen = '';
-    if (frame) {
-      seen = await ask(k.deepseek, [{ role: 'user', content: [
-        { type: 'text', text: 'Describe this frame for a cinematographer: light direction and ratio, highlight clipping, skin texture and undertone, grain, sharpening, eyes, anything waxy or synthetic. Plain facts, under 150 words.' },
-        { type: 'image_url', image_url: { url: frame } },
-      ] }], 800);
-    }
-    const raw = await ask(k.jev, [
-      { role: 'system', content: `You are the governance officer for Kizzy Vanity. Judge strictly against this standard:\n\n${standard()}\n\nReply with ONE JSON object only: {"pass": true|false, "items": {${ITEMS.map((i) => `"${i}": {"pass": true|false, "note": "short"}`).join(', ')}}, "fix": "one sentence"}` },
-      { role: 'user', content: `Prompt:\n${String(prompt).slice(0, 4000)}${seen ? `\n\nWhat the rendered frame shows:\n${seen}` : ''}` },
-    ], 1500);
-    const verdict = parseJson(raw);
-    if (!verdict || typeof verdict.pass !== 'boolean') throw new Error('JEV did not return a verdict');
-    verdict.pass = verdict.pass && ITEMS.every((i) => verdict.items?.[i]?.pass !== false);
-    return { ...verdict, seen };
+    if (!k.jev.key) throw new Error('Jev key missing: type "direct" in the Vanity prompt box to add it');
+    const id = 'frame-7f3c';
+    const image = /^data:image\/(png|jpe?g);base64,/.exec(frame || '');
+    const body = {
+      model: k.jev.model || 'jev-latest',
+      state: { standard: standard(), prompt: String(prompt).slice(0, 6000), ...(image ? { rendered_frame: id } : {}) },
+      questions: Object.fromEntries(Object.entries(RULES).map(([name, rule]) => [name, { type: 'noul', instructions: image ? `In the rendered frame and its prompt: ${rule}` : rule }])),
+      ...(image ? { assets: { [id]: { type: 'image', format: image[1], data_base64: frame.slice(image[0].length) } } } : {}),
+    };
+    const r = await fetchImpl(`${(k.jev.base || 'https://api.typesafe.ai').replace(/\/v1$/, '')}/v1/systemone`, {
+      method: 'POST', signal: AbortSignal.timeout(120000),
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${k.jev.key}`, ...(image ? { 'TypeSafe-Danger-Zone-Images': 'true' } : {}) },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) throw new Error(`Jev answered ${r.status}`);
+    const answers = (await r.json()).answers || {};
+    const items = Object.fromEntries(ITEMS.map((i) => { const p = answers[i]?.noul; return [i, { pass: typeof p === 'number' && p >= 0.7, note: typeof p === 'number' ? `${Math.round(p * 100)}% sure it meets the standard` : 'no answer' }]; }));
+    const failed = ITEMS.filter((i) => !items[i].pass);
+    return { pass: !failed.length, items, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : '' };
   }
 
   return { status, setKeys, compose, confirm };

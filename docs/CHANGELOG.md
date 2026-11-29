@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 11:42 CST: v1.0.13
+3 files changed, 41 insertions(+), 25 deletions(-)
+- changed `server/director.mjs`
+- changed `tools/tests/director.test.mjs`
+- changed `web/director.js`
+
 ## 2026-11-29 11:40 CST: v1.0.12
 2 files changed, 24 insertions(+)
 - changed `.gitignore`

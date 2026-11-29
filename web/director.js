@@ -14,8 +14,7 @@
       <b>Kizzy Director keys</b>
       <label>DeepSeek key (Vultr Inference) ${st.deepseek ? '· saved, leave blank' : ''}<input type="password" name="deepseekKey" autocomplete="off"></label>
       <label>JEV key ${st.jev ? '· saved, leave blank' : ''}<input type="password" name="jevKey" autocomplete="off"></label>
-      <label>JEV address (https://…/v1)<input name="jevBase" value="${st.jevBase || ''}"></label>
-      <label>JEV model name<input name="jevModel" value="${st.jevModel || ''}"></label>
+      <small>Jev key from console.typesafe.ai/keys. Model: jev-latest.</small>
       <menu style="display:flex;gap:8px;padding:0"><button value="save">Save</button><button value="cancel">Cancel</button></menu></form>`;
     document.body.append(d);
     d.addEventListener('close', async () => {
