@@ -861,3 +861,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 | `docs/KIZZY_KREWE.md`, `KIZZY_TJ_TEAM.md`, `KIZZY_HOLLA.md`, `KIZZY_INSTANT_INJECTION.md` | Feature manuals |
 | `docs/FACTORY.md`, `KIZZY_STEALTH.md`, `STORYVILLE_SECURITY.md`, `VULTR_STORYVILLE_PLAN.md`, `KIZZY_GPU_STRATEGY.md` | Servers and publishing |
 | `docs/KIZZY_LEAD_LOG.md`, `docs/TODO.md`, `docs/PICK_UP_HERE.md` | Logs and queues |
+
+## 2026-11-29 07:12 CST: Hugging Face off
+- Nothing in Kizzy reaches Hugging Face (`server/nohf.mjs`); the hf push remote is disabled. Task and Kizzy voice calls use local ears and voice with an NVIDIA mind (`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`); TJ mode unchanged, on this computer. Hosted video (Lite Space, Highclere job) is stopped too. Allow again: create `~/.config/kizzy/hf-on` and restart. Restart Kizzy to apply.

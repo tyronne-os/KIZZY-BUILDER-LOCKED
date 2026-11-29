@@ -1,12 +1,12 @@
-/* The Krewe's only way out of the lab: GitHub, Hugging Face and NVIDIA over HTTPS, nothing else.
+/* The Krewe's only way out of the lab: GitHub and NVIDIA over HTTPS, nothing else.
    It also carries Kizzy's orders in (127.0.0.1:18789 on the computer -> the Krewe). */
 const http = require('node:http');
 const net = require('node:net');
-const ALLOW = ['github.com', 'githubusercontent.com', 'huggingface.co', 'hf.co', 'nvidia.com'];
+const ALLOW = ['github.com', 'githubusercontent.com', 'nvidia.com'];
 const allowed = (host) => ALLOW.some((d) => host === d || host.endsWith('.' + d));
 const join = (a, b) => { a.pipe(b); b.pipe(a); const end = () => { a.destroy(); b.destroy(); }; a.on('error', end); b.on('error', end); a.on('close', end); b.on('close', end); };
 
-const proxy = http.createServer((req, res) => { res.writeHead(403); res.end('only HTTPS to GitHub, Hugging Face and NVIDIA\n'); });
+const proxy = http.createServer((req, res) => { res.writeHead(403); res.end('only HTTPS to GitHub and NVIDIA\n'); });
 proxy.on('connect', (req, sock, head) => {
   const [host, port] = String(req.url).toLowerCase().split(':');
   sock.on('error', () => {});

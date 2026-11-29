@@ -14,9 +14,7 @@ export const OWN = path.join(DIR, 'relay-routes.json');
 /* DeepSeek first (TJ's pick). The rest are stand-ins so work does not stop. */
 export const ROUTES = [
   { id: byo.DEEPSEEK[0], model: byo.DEEPSEEK[1], deepseek: true },
-  { id: 'vultr-inference', model: 'deepseek-v4.1-flash-1017', deepseek: true }, // $0.15 in, $0.60 out per million, 2026-11-29
   { id: 'opencode-go', model: 'deepseek-v4.1-flash', deepseek: true },
-  { id: 'opencode-zen', model: 'deepseek-v4.1-flash', deepseek: true },
   { id: 'nvidia-enterprise', model: 'nvidia/nemotron-3-ultra-550b-a55b' },
   { id: 'nvidia-enterprise', model: 'minimaxai/minimax-m3.1-flash' },
 ];

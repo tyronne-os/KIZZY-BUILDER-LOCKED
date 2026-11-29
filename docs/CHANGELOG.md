@@ -2,6 +2,18 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 07:13 CST: v1.0.2
+9 files changed, 93 insertions(+), 11 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `server/nohf.mjs`
+- changed `server/providers.mjs`
+- changed `server/relay.mjs`
+- changed `server/server.mjs`
+- changed `server/tjcall.mjs`
+- changed `sync-mirrors.sh`
+- changed `tools/krewe/gate.js`
+- added `tools/tests/nohf.test.mjs`
+
 ## 2026-11-29 07:07 CST: v1.0.1
 1 file changed, 86 insertions(+)
 - added `docs/VULTR_AND_HARNESS_STRATEGY.md`

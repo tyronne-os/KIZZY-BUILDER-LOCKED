@@ -97,7 +97,7 @@ export function listener({ onStart, onEnd, playing }) {
 }
 
 /* brain(): { baseUrl, model, system, maxTokens, keep }. allowed(): the house refusal rule (server/hollavoice.mjs). */
-export function tjCall(client, { brain, allowed, heard = () => {}, touch = () => {}, wake = {}, ears = EARS, voice = VOICE, fetchImpl = fetch, waitMs = 90000 }) {
+export function tjCall(client, { hostedOk = false, brain, allowed, heard = () => {}, touch = () => {}, wake = {}, ears = EARS, voice = VOICE, fetchImpl = fetch, waitMs = 90000 }) {
   let mind = null, history = [], reply = null, listen = null, utterance = 0, starting = false;
   let playUntil = 0, sent = [];
   const closed = new AbortController();
@@ -143,15 +143,17 @@ export function tjCall(client, { brain, allowed, heard = () => {}, touch = () =>
   }
 
   const chat = (messages, extra, abort) => fetchImpl(`${mind.baseUrl}/chat/completions`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, signal: abort,
-    body: JSON.stringify({ model: mind.model, messages, temperature: 0.8, reasoning_effort: 'none', ...extra }),
+    method: 'POST', headers: { 'content-type': 'application/json', ...(mind.headers || {}) }, signal: abort,
+    body: JSON.stringify({ model: mind.model, messages, temperature: 0.8, ...(mind.headers ? {} : { reasoning_effort: 'none' }), ...extra }),
   });
 
   async function begin(msg) {
     await healthy(ears, 'her ears', wake.ears);
     await healthy(voice, 'her voice', wake.voice);
     mind = brain();
-    if (!OWN_MODEL.test(mind.baseUrl || '')) throw new Error('TJ mode runs only on our own machines');
+    /* Only a call that is not TJ mode may use a hosted model, and only NVIDIA's. TJ's route never sets hostedOk. */
+    const nvidia = hostedOk && mind.baseUrl === 'https://integrate.api.nvidia.com/v1';
+    if (!nvidia && !OWN_MODEL.test(mind.baseUrl || '')) throw new Error('TJ mode runs only on our own machines');
     history = trimHistory((Array.isArray(msg.history) ? msg.history : [])
       .filter((m) => ['user', 'assistant'].includes(m?.role) && m.content)
       .map((m) => ({ role: m.role, content: String(m.content).slice(0, 400) })), mind.keep);

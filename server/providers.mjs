@@ -7,6 +7,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 
+import './nohf.mjs';
+
 const DIR = path.join(os.homedir(), '.config', 'kizzy');
 const FILE = path.join(DIR, 'providers.json');
 const SESSION = crypto.randomUUID();

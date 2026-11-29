@@ -3,6 +3,7 @@
  * KIZZY — local agent workspace
  * Binds to 127.0.0.1 only. No telemetry. No cloud.
  */
+import { hfOff } from './nohf.mjs'; // first: nothing may reach Hugging Face
 import http from 'node:http';
 import { hfVideoClient } from './hfvideo.mjs';
 import { sight } from './sight.mjs';
@@ -3785,6 +3786,8 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (p.startsWith('/api/live/')) {
       try {
         const act = p.slice('/api/live/'.length);
+        /* With Hugging Face off there is no hosted voice server to wake: the call runs here with an NVIDIA mind. */
+        if (hfOff && ['status', 'prewarm', 'wake', 'pause'].includes(act)) return json(res, 200, { ok: true, ready: true, stage: 'LOCAL', phase: 'ready', detail: 'Local voice, NVIDIA mind' });
         if (req.method === 'GET' && act === 'status') return json(res, 200, { ok: true, ...(await live.status()) });
         if (req.method === 'POST' && act === 'prewarm') {
           const asked = await body(req);
@@ -5099,6 +5102,14 @@ function liveHeard(text) {
   if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
 }
 
+/* Task and Kizzy calls: our ears and voice, NVIDIA's mind. No memory or persona files go to the hosted model. */
+function nvidiaCallBrain() {
+  const key = byo.keyOf('nvidia-enterprise') || byo.keyOf('nvidia-nim');
+  if (!key) throw new Error('connect your NVIDIA key in Providers first');
+  return { baseUrl: 'https://integrate.api.nvidia.com/v1', model: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', headers: { authorization: `Bearer ${key}` },
+    system: 'You are Kizzy, speaking on a live voice call. Be warm and direct. Everything you write is spoken aloud: answer in one or two short sentences.', maxTokens: 200, keep: 12 };
+}
+
 /* TJ's live call answers from the same places as typed TJ chat: our server when it is ready, else this computer. */
 function tjCallBrain() {
   const st = tjCpuInst?.status();
@@ -5120,7 +5131,13 @@ server.on('upgrade', (req, socket, head) => {
   if (url.pathname === '/api/voice/live') {
     /* Browsers do not apply same-origin rules to WebSockets, so check it here. */
     if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin)) return socket.destroy();
-    liveWss.handleUpgrade(req, socket, head, (ws) => live.bridge(ws, liveStart, liveHeard));
+    liveWss.handleUpgrade(req, socket, head, (ws) => (hfOff ? tjCall(ws, {
+      hostedOk: true,
+      brain: nvidiaCallBrain,
+      allowed,
+      heard: liveHeard,
+      wake: { ears: ensureEars, voice: ensureVoice },
+    }) : live.bridge(ws, liveStart, liveHeard)));
     return;
   }
   if (url.pathname === '/api/voice/tj-live') {
