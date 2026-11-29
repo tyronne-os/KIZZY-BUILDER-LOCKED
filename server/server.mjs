@@ -2334,7 +2334,7 @@ const server = http.createServer(async (req, res) => {
         const hourly = highclereGpuInst.status().hourly;
         const beat = setInterval(() => highclereGpuInst.touch(), 60000);
         try {
-          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed });
+          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed, lens: reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : null });
           const minutes = (Date.now() - began) / 60000;
           const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'hc-'));
           const video = path.join(dir, 'clip.mp4'), last = path.join(dir, 'last.png');
@@ -2548,7 +2548,7 @@ const server = http.createServer(async (req, res) => {
           const ratio = r > 1.2 ? '16:9' : (r < 0.83 ? '9:16' : '1:1');
           if (flagship) {
             /* FLAGSHIP launches from this machine with the `hf auth login` token: one login covers everything. */
-            const out = await berylFlagship({ prompt, image, ratio, project: b.project, seed: Number(b.seed ?? -1), audio: b.audio !== false,
+            const out = await berylFlagship({ prompt, image, ratio, project: b.project, lens: b.lens, seed: Number(b.seed ?? -1), audio: b.audio !== false,
                                               upscale: b.upscale !== false, enhance: !!b.enhance });
             const f = await hfSave(`beryl_flagship_${Date.now()}.mp4`, await fsp.readFile(out.video));
             return json(res, 200, { ok: true, video: f.name, url: f.url, engine: 'beryl-flagship-kandinsky6-pro',
@@ -2746,7 +2746,7 @@ const server = http.createServer(async (req, res) => {
         const renderShot = async (i, image) => {
           if (ownGpu && !ownGpu.target()) throw new Error('your server is gone, so nothing was sent anywhere else');
           if (flagship) {
-            const out = await berylFlagship({ prompt: shots[i], image, ratio, project: b.project, seed: seed + i, audio: b.audio !== false, upscale: b.upscale !== false });
+            const out = await berylFlagship({ prompt: shots[i], image, ratio, project: b.project, lens: b.lens, seed: seed + i, audio: b.audio !== false, upscale: b.upscale !== false });
             return { video: await fsp.readFile(out.video), lastFrame: await fsp.readFile(out.last_frame) };
           }
           if (engine === 'lite') {

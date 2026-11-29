@@ -20,6 +20,8 @@ from diffusers.utils import encode_video
 from huggingface_hub import snapshot_download
 from PIL import Image, ImageOps
 
+import optics
+
 PRO = ("kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers", "80d5e6c7f646c5f512b684e2da0765618d805894")
 VSR = ("kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers", "97dec7ebe8b617aecbaac1938d265c7b6cdb35a3")
 SKIP = ["assets/*", "*.bin", "*.pt", "*.pth", "*.ckpt", "*.pkl", "*.mp4", "*.webp"]
@@ -36,6 +38,15 @@ sr = Kandinsky6SRPipeline.from_pretrained(snapshot_download(VSR[0], revision=VSR
 sr.transformer.set_attention_backend("flex")
 sr.transformer.compile_repeated_blocks(fullgraph=True)
 sr.enable_model_cpu_offload()
+depth_pipe = None  # loaded on first use: Depth Anything V2 Small, for the optics engine
+
+
+def depths_of(frames):
+    global depth_pipe
+    if depth_pipe is None:
+        from transformers import pipeline
+        depth_pipe = pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=0)
+    return [np.asarray(d["predicted_depth"].float().cpu()) for d in depth_pipe(frames, batch_size=8)]
 
 
 def to_pil(frames):
@@ -86,7 +97,7 @@ class Previews:
         self.write()
 
 
-def generate(prompt, image, ratio, seed):
+def generate(prompt, image, ratio, seed, lens=""):
     """Prompts go to the model word for word."""
     prompt = CONTROL.sub("", str(prompt or "")).strip()[:4000]
     if not prompt:
@@ -113,6 +124,17 @@ def generate(prompt, image, ratio, seed):
         out = pro(**kwargs)
     frames = to_pil(out.frames[0])
     view.shot("Base pass, 480p", frames[len(frames) // 2])
+    try:
+        profile = json.loads(lens) if lens else {}
+    except ValueError:
+        profile = {}
+    depths = None
+    if profile:
+        view.phase("Reading depth for the lens")
+        try:
+            depths = depths_of(frames)  # on the 480p pass: fast, and enough for focus and blur
+        except Exception as e:
+            print("depth failed, no lens look:", e)
     view.phase("Upscaling to 1080p", 10)
     audio = out.audio[0][None] if getattr(out, "audio", None) is not None else None
     rate = pro.audio_sample_rate
@@ -122,6 +144,13 @@ def generate(prompt, image, ratio, seed):
     frames = to_pil(sr(video=frames, resolution_scale=2.25, num_inference_steps=2, generator=torch.Generator("cuda").manual_seed(seed)).frames[0])
     torch.cuda.empty_cache()
     view.shot("Upscaled, 1080p", frames[len(frames) // 2])
+    if depths:
+        view.phase(f"Lens: {profile.get('name', 'custom')}")
+        try:
+            frames = optics.apply(frames, depths, profile)
+            view.shot(f"Through the {profile.get('name', 'lens')}", frames[len(frames) // 2])
+        except Exception as e:
+            print("optics failed, frames left as rendered:", e)
     view.phase("Encoding the clip")
     raw = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False).name
     if audio is not None:
@@ -145,6 +174,7 @@ with gr.Blocks(title="Kizzy Highclere") as demo:
     video = gr.Video(label="Clip")
     used = gr.Number(label="Seed used", precision=0)
     took = gr.Number(label="GPU seconds")
-    gr.Button("Render").click(generate, [prompt, image, ratio, seed], [video, used, took], api_name="generate")
+    lens = gr.Textbox(label="Lens profile (JSON)", value="")
+    gr.Button("Render").click(generate, [prompt, image, ratio, seed, lens], [video, used, took], api_name="generate")
 
 demo.queue().launch(allowed_paths=["/root/kizzy-out"])

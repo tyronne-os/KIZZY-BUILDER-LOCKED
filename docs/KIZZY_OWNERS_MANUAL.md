@@ -895,3 +895,8 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 13:40 CST: lens bay
 - `web/kv-lenses.json`: seven lenses (Cooke S4 FF/i, Cooke Panchro 65/i, ARRI Signature Prime, ARRI/ZEISS Master Prime, Cooke Anamorphic/i, Hasselblad XCD 80, medium-format 110) with what each is for and whether a maker page confirms it. The Realism Spec picks one and says why; TJ can pick in the panel. The intake node is now **1st AC · Lens Bay**. Not tested on renders.
+
+## 2026-11-29 14:08 CST: Highclere Core, Lens Mount, optics engine
+- `beryl-vanity/highclere/optics.py`: depth-true lens look (Depth Anything V2 Small on the 480p pass, blur by focal length and T-stop, anamorphic ovals, distortion, vignette, colour fringe) applied after upscaling. Lens optics values in `web/kv-lenses.json`.
+- `web/kv-mount.json`: the Lens Mount; optical and capability lenses plug into **Kizzy Highclere Core**. TRELLIS.2 (TJ's fork) registered, not wired.
+- Nodes: Orchestrator shows as **Lens Mount**, Highclere as **Highclere Core**. Applies on the next new Highclere server; tested on a still with stand-in depth only.

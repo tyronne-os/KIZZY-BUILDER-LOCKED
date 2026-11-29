@@ -70,6 +70,15 @@ export function withLook(settings, look) {
   return { ...base, ...rest, light: { ...(base.light || {}), ...Object.fromEntries(Object.entries({ key, fill_ratio, rim, white_balance_k }).filter(([, v]) => v !== undefined)) } };
 }
 export const lookWords = (l) => [l.lens, l.location, l.time_of_day, l.key, l.fill_ratio && `${l.fill_ratio} fill`, l.lens_mm && `${l.lens_mm} mm`, l.t_stop, l.white_balance_k && `${l.white_balance_k} K`, l.grade, l.skin, l.texture].filter(Boolean).join(', ');
+/* The lens on the Lens Mount: matched by name from the library, sent to Highclere's optics engine. */
+export function lensProfile(root, settings = {}, look = {}) {
+  let lib = [];
+  try { lib = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lenses.json'), 'utf8')).lenses; } catch {}
+  const said = `${look.lens || ''} ${settings.lens || ''}`.toLowerCase();
+  const l = lib.find((x) => said.includes(x.name.toLowerCase()) || (look.lens && look.lens === x.words));
+  if (!l) return null;
+  return { id: l.id, name: l.name, mm: Number(look.lens_mm || settings.lens_mm || l.mm), t_stop: look.t_stop || settings.t_stop || l.stop, ...l.optics };
+}
 const SIZES = { '16:9': [1024, 576], '9:16': [576, 1024], '1:1': [768, 768] };
 
 const json = (raw) => { const t = String(raw).split(/<\/think>/).pop(); try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; } };
@@ -136,7 +145,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     catch (e) { step(1, 'Text Encoder', { say: `Retrieval skipped: ${e.message}` }); }
 
     /* The cluster is Highclere only (TJ, 2026-11-29). Realism Spec -> Director -> Jev, then the paid render waits for confirm. */
-    let directed = text, verdict = null;
+    let directed = text, verdict = null, settingsUsed = null;
     if (privateRun) {
       step(2, 'Realism Spec', { say: 'Private run: settings not sent out' });
       if (Object.keys(chosenLook).length) directed = `${text}. ${lookWords(chosenLook)}`;
@@ -146,6 +155,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
       emit({ stage: 2, node: 'Realism Spec', running: true });
       let settings = await director.spec(text, image).catch((e) => ({ error: e.message }));
       if (Object.keys(chosenLook).length) settings = withLook(settings, chosenLook); // TJ's preset or manual choices win
+      settingsUsed = settings.error ? null : settings;
       step(2, 'Realism Spec', settings.error ? { say: `No settings: ${settings.error}` }
         : { say: `${settings.location}, ${settings.time_of_day}; key ${settings.light.key}; fill ${settings.light.fill_ratio}; ${settings.lens_mm} mm ${settings.t_stop}`, settings }); stop();
       emit({ stage: 2, node: 'Director', running: true });
@@ -161,12 +171,13 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
         : { say: verdict.pass ? 'CONFIRMED: meets the standard' : `NOT CONFIRMED after two revisions: ${verdict.fix}`, verdict }); stop();
     }
     const chosen = 'top';
+    const lens = privateRun ? lensProfile(root, {}, chosenLook) : lensProfile(root, settingsUsed || {}, chosenLook);
     if (confirm !== true && own !== true) throw new Error('Highclere is a paid render: confirm it to run.');
-    step(3, 'Orchestrator', { say: 'Handoff to Kizzy Highclere', tier: chosen, prompt: directed }); stop();
+    step(3, 'Orchestrator', { say: lens ? `Mounted: ${lens.name}, ${lens.mm} mm ${lens.t_stop}` : 'No lens mounted: rendered as is', tier: chosen, prompt: directed, lens }); stop();
 
     const node = { floor: 'Kizzy Loft', mid: 'Kizzy Château', top: 'Kizzy Highclere' }[chosen];
     emit({ stage: 4, node, running: true, say: 'Rendering' });
-    const job = await call('POST', '/api/diffusion/long', { prompt: directed, shots: [directed], seconds, engine: TIERS[chosen].engine, mode: shot.mode === 'cut' ? 'cut' : 'chain', seed: Number.isInteger(Number(shot.seed)) && Number(shot.seed) >= 0 ? Number(shot.seed) : -1, width, height, audio: true, upscale: true, refImages: image ? [image] : [], own: own === true, consent: consent === true, project: 'default' });
+    const job = await call('POST', '/api/diffusion/long', { prompt: directed, shots: [directed], lens, seconds, engine: TIERS[chosen].engine, mode: shot.mode === 'cut' ? 'cut' : 'chain', seed: Number.isInteger(Number(shot.seed)) && Number(shot.seed) >= 0 ? Number(shot.seed) : -1, width, height, audio: true, upscale: true, refImages: image ? [image] : [], own: own === true, consent: consent === true, project: 'default' });
     let state;
     /* A heartbeat while it renders: time so far against what this tier has really taken before. */
     const typical = stats().tiers[chosen]?.renderSeconds || null;

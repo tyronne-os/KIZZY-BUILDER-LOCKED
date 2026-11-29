@@ -183,6 +183,7 @@ export const LOFT = {
 export const HIGHCLERE_PORT = 18787;
 export function highclereInit(root) {
   const app = fs.readFileSync(path.join(root, 'beryl-vanity', 'highclere', 'app.py'), 'utf8');
+  const optics = fs.readFileSync(path.join(root, 'beryl-vanity', 'highclere', 'optics.py'), 'utf8');
   const reqs = fs.readFileSync(path.join(root, 'beryl-vanity', 'lite', 'requirements.txt'), 'utf8');
   const b64 = (t) => Buffer.from(t).toString('base64');
   return `#!/bin/bash
@@ -196,6 +197,7 @@ export DEBIAN_FRONTEND=noninteractive HOME=/root
 apt-get update -qq && apt-get install -y -qq python3-venv rsync ffmpeg
 nvidia-smi
 echo ${b64(app)} | base64 -d > /opt/hc/app.py
+echo ${b64(optics)} | base64 -d > /opt/hc/optics.py
 echo ${b64(reqs)} | base64 -d > /opt/hc/requirements.txt
 say "getting Python 3.12"
 python3 -m venv /opt/uv

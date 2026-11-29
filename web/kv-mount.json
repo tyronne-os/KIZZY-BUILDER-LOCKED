@@ -1,0 +1,8 @@
+{
+ "_about": "The Lens Mount, 2026-11-29 CST. Everything Kizzy Highclere Core can take on is a lens: optical lenses change how a shot looks; capability lenses add a new skill. Plug in, plug out; the core stays the same.",
+ "core": { "name": "Kizzy Highclere Core", "model": "Kandinsky 6.0 Pro distilled + VSR 2.0 upscaler", "license": "MIT", "server": "own GPU server, beryl-vanity/highclere/app.py" },
+ "lenses": [
+  { "id": "optics", "name": "Optics engine", "type": "optical", "state": "built", "what": "Depth-true blur, anamorphic ovals, distortion, vignetting and colour fringing for the chosen lens", "code": "beryl-vanity/highclere/optics.py", "tested": "on a still with stand-in depth only" },
+  { "id": "trellis2", "name": "TRELLIS.2 · 3D", "type": "capability", "state": "registered, not wired", "what": "One picture in, a textured 3D asset out (Microsoft, 4B parameters)", "repo": "https://github.com/tyronne-os/HIGHCLERE-TRELLIS.2", "license": "MIT", "needs": "its own large NVIDIA GPU; the README times it on an H100" }
+ ]
+}

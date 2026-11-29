@@ -44,3 +44,8 @@ check('a preset wins over the Realism Spec, unknown fields dropped', withLook({ 
 await kv.run({ prompt: 'long one', confirm: true, shot: { seconds: 15, ratio: '9:16', seed: 7, mode: 'cut' }, look: { lens_mm: '85' } }, () => {});
 const last = started.at(-1);
 check('length, shape, seed and mode reach the render', last.seconds === 15 && last.width === 576 && last.height === 1024 && last.seed === 7 && last.mode === 'cut' && last.prompt.endsWith('85mm'));
+const { lensProfile } = await import('../../server/kvpipeline.mjs');
+const root2 = path.resolve(import.meta.dirname, '../..');
+const lp = lensProfile(root2, { lens: 'Cooke S4 FF/i, warm' }, {});
+check('a lens named by the Realism Spec is mounted with its optics', lp?.id === 'cooke_s4' && lp.mm === 75 && typeof lp.vignette === 'number');
+check('an anamorphic choice carries its squeeze', lensProfile(root2, {}, { lens: 'Cooke Anamorphic/i' })?.squeeze === 2 && lensProfile(root2, { lens: 'none' }, {}) === null);

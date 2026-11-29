@@ -103,3 +103,4 @@ data/tj-call-model
 # reference pictures stay on this computer
 beryl-vanity/director/benchmarks/*.jpg
 data/keep-since
+beryl-vanity/director/optics-samples/

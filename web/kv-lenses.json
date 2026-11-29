@@ -27,7 +27,12 @@
    "use": "close-ups and everyday drama",
    "words": "Cooke S4 prime rendering, slight warmth, very gentle contrast fall-off, flattering skin, round bokeh turning cat's-eye at the edges, source-coloured flares",
    "confirmed": "maker page (full-frame S4 FF/i)",
-   "source": "https://cookeoptics.com/lens/s4-ff-i/"
+   "source": "https://cookeoptics.com/lens/s4-ff-i/",
+   "optics": {
+    "bokeh": 1.0,
+    "vignette": 0.18,
+    "fringe": 0.0008
+   }
   },
   {
    "id": "cooke_panchro",
@@ -47,7 +52,13 @@
    "use": "period feel, tender portraits",
    "words": "Cooke Panchro rendering, gentle focus fall-off, soft natural aberrations, natural skin tones, subtle vintage character",
    "confirmed": "maker page (65 mm format version)",
-   "source": "https://cookeoptics.com/lens/panchro-65/"
+   "source": "https://cookeoptics.com/lens/panchro-65/",
+   "optics": {
+    "bokeh": 0.9,
+    "vignette": 0.3,
+    "fringe": 0.002,
+    "depth_of_field": 0.28
+   }
   },
   {
    "id": "arri_signature",
@@ -77,7 +88,11 @@
    "use": "premium modern drama, wides to close-ups",
    "words": "ARRI Signature Prime rendering, warm smooth skin, open shadows with crisp blacks, soft dreamy background blur",
    "confirmed": "maker page (summarised)",
-   "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes"
+   "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+   "optics": {
+    "bokeh": 1.1,
+    "vignette": 0.12
+   }
   },
   {
    "id": "master_prime",
@@ -95,7 +110,11 @@
    "use": "night, high contrast, precise thrillers",
    "words": "Master Prime rendering, high resolution and contrast, tightly controlled flare, no focus breathing, geometrically straight lines",
    "confirmed": "maker page (summarised; range 12-150 mm, only common sizes listed here)",
-   "source": "https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-primes/master-primes"
+   "source": "https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-primes/master-primes",
+   "optics": {
+    "bokeh": 0.9,
+    "vignette": 0.08
+   }
   },
   {
    "id": "anamorphic",
@@ -108,7 +127,14 @@
    "use": "wide cinematic vistas",
    "words": "anamorphic widescreen rendering, oval bokeh, gentle horizontal flare streaks, slight edge softness",
    "confirmed": "not confirmed: general anamorphic traits",
-   "source": "https://cookeoptics.com/cooke-look/"
+   "source": "https://cookeoptics.com/cooke-look/",
+   "optics": {
+    "bokeh": 1.1,
+    "squeeze": 2,
+    "distortion": 0.03,
+    "vignette": 0.3,
+    "fringe": 0.0015
+   }
   },
   {
    "id": "hasselblad_80",
@@ -123,7 +149,11 @@
    "use": "portrait, product, fashion",
    "words": "medium-format 80 mm portrait rendering, strong subject isolation, smooth bokeh, very fine tonal gradation and micro-detail",
    "confirmed": "maker page",
-   "source": "https://www.hasselblad.com/x-system/lenses/xcd-1-9-80/"
+   "source": "https://www.hasselblad.com/x-system/lenses/xcd-1-9-80/",
+   "optics": {
+    "bokeh": 1.2,
+    "vignette": 0.1
+   }
   },
   {
    "id": "mf_110",
@@ -139,7 +169,13 @@
    "use": "beauty and cover close-ups",
    "words": "medium-format 110 mm portrait compression, flattened flattering perspective, creamy fall-off, crisp textile weave and pores",
    "confirmed": "not confirmed: from TJ's standard and general craft",
-   "source": ""
+   "source": "",
+   "optics": {
+    "bokeh": 1.3,
+    "vignette": 0.1,
+    "depth_of_field": 0.25
+   }
   }
- ]
+ ],
+ "_optics": "optics: settings for beryl-vanity/highclere/optics.py (blur strength, anamorphic squeeze, distortion, vignette, colour fringe). Starting values by eye, not measured on real lenses."
 }

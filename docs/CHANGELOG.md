@@ -2,6 +2,22 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 14:08 CST: v1.0.25
+13 files changed, 220 insertions(+), 22 deletions(-)
+- changed `.gitignore`
+- changed `beryl-vanity/highclere/app.py`
+- added `beryl-vanity/highclere/optics.py`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/hfvideo.mjs`
+- changed `server/kvpipeline.mjs`
+- changed `server/server.mjs`
+- changed `server/vultr-live.mjs`
+- changed `tools/tests/kvcanvas.test.mjs`
+- changed `tools/tests/kvpipeline.test.mjs`
+- changed `web/kv-lenses.json`
+- added `web/kv-mount.json`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:40 CST: v1.0.24
 6 files changed, 188 insertions(+), 19 deletions(-)
 - changed `beryl-vanity/director/STANDARD.md`

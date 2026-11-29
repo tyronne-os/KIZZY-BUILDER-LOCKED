@@ -12,14 +12,14 @@
   /* name, description, column, row, stage, frame, position, transform */
   const DEFS = [
     ['Text Encoder', 'Embedding & retrieval', 0, 0, 1, 'F', '50% 30%', 'scale(1.25) rotate(-3deg)'],
-    ['Orchestrator', 'Handoff to Highclere', 1, 0, 3, 'F', '50% 55%', 'scale(1.15) rotate(-1deg)'],
+    ['Orchestrator', 'Plug-in lenses onto the core', 1, 0, 3, 'F', '50% 55%', 'scale(1.15) rotate(-1deg)'],
     ['Realism Spec', 'Settings from prompt & reference', 2, 0, 2, 'F', '50% 45%', 'scale(1.05)'],
     ['Ingestion', 'Keeps the lens kit · takes your shot', 0, 1, 0],
     ['Jev Governance', 'Eight checks before the GPU', 1, 1, 3, 'F', '60% 40%', 'scale(1.6) rotate(4deg)'],
     ['Director', 'DP & Senior DI Colorist', 2, 1, 2, 'C', '50% 22%', 'scale(1.8) rotate(-2deg)'],
     ['Safety Gate', 'Prompt screen', 0, 2, 1, 'F', '35% 45%', 'scale(1.4) rotate(2deg) scaleX(-1)'],
     ['Post-Process', 'Last frame & realness score', 1, 2, 5, 'C', '48% 30%', 'scale(1.15) rotate(-1deg) scaleX(-1)'],
-    ['Kizzy Highclere', 'Pro distill · own server', 2, 2, 4, 'C', '50% 28%', 'scale(1.35) rotate(1.5deg)'],
+    ['Kizzy Highclere', 'Parent model · optics engine', 2, 2, 4, 'C', '50% 28%', 'scale(1.35) rotate(1.5deg)'],
   ];
   const RENDER = ['Render', 'Final generation', 0, 0, 6, 'C', '50% 30%', 'none'];
   const PAIRS = [['Safety Gate', 'Ingestion'], ['Ingestion', 'Text Encoder'], ['Text Encoder', 'Realism Spec'], ['Realism Spec', 'Director'], ['Director', 'Jev Governance'], ['Jev Governance', 'Orchestrator'], ['Orchestrator', 'Kizzy Highclere'], ['Kizzy Highclere', 'Post-Process'], ['Kizzy Highclere', 'Render'], ['Post-Process', 'Render']];
@@ -87,7 +87,7 @@
   }
 
   /* On a film crew the 1st Assistant Camera maintains the camera and lenses: the intake node is that role now. */
-  const LABEL = { Ingestion: '1st AC · Lens Bay' };
+  const LABEL = { Ingestion: '1st AC · Lens Bay', Orchestrator: 'Lens Mount', 'Kizzy Highclere': 'Highclere Core' };
   const MANUAL = {
     key: ['Light', ['book light through unbleached muslin', 'oversized octabox at 45 degrees', 'overhead silk with bounce', 'window light', 'open shade', 'warm practicals']],
     fill_ratio: ['Fill ratio', ['2:1', '3:1', '4:1']],
@@ -167,6 +167,8 @@
     const [preset, setPreset] = useState('');
     const [lens, setLens] = useState('');
     const [library, setLibrary] = useState(null);
+    const [mount, setMount] = useState(null);
+    useEffect(() => { if (typeof fetch === 'function') fetch('/kv-mount.json').then((r) => r.json()).then(setMount).catch(() => {}); }, []);
     useEffect(() => { if (typeof fetch === 'function') fetch('/kv-lenses.json').then((r) => r.json()).then(setLibrary).catch(() => {}); }, []);
     const [manual, setManual] = useState({});
     const chooseLook = () => { const p = ((typeof window !== 'undefined' && window.KV_LOOKS) || []).find((l) => l.id === preset); const m = Object.fromEntries(Object.entries(manual).filter(([, v]) => v)); const { id, name, note, ...base } = p || {}; const l = library?.lenses.find((x) => x.id === lens); return { ...base, ...(l ? { lens: l.words, lens_mm: l.mm, t_stop: l.stop } : {}), ...m }; };
@@ -413,6 +415,9 @@
                     h('label', { className: 'kvField' }, 'Long clips', h('select', { value: shot.mode, onChange: (e) => setShot({ ...shot, mode: e.target.value }) }, h('option', { value: 'chain' }, 'Continue each shot'), h('option', { value: 'cut' }, 'Separate shots'))),
                     h('label', { className: 'kvField' }, 'Seed (-1 new)', h('input', { type: 'number', min: -1, value: shot.seed, onChange: (e) => setShot({ ...shot, seed: e.target.value === '' ? -1 : Number(e.target.value) }) }))),
                   h('div', { style: { color: '#b9a8dd', fontSize: 20, marginTop: 14, lineHeight: 1.4 } }, `${shot.seconds / 5} shot${shot.seconds > 5 ? 's' : ''} of 5 s each; the paid time grows with the length. Quality is fixed by Highclere (10 steps, upscaled to 1080p).`))),
+              mount ? h('div', null,
+                h('div', { className: 'kvSecTitle' }, `LENS MOUNT · ${mount.core.name.toUpperCase()}`),
+                h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 } }, mount.lenses.map((l) => h('div', { key: l.id, className: 'kvLook', title: `${l.what}${l.needs ? `\nNeeds: ${l.needs}` : ''}`, style: { cursor: 'default', opacity: l.state === 'built' ? 1 : 0.6 } }, h('b', null, `${l.state === 'built' ? '●' : '○'} ${l.name}`), h('span', null, `${l.type} · ${l.state}`))))) : null,
               image ? h('label', { style: { color: '#d9c8ff', fontSize: 20, display: 'flex', gap: 10, alignItems: 'center' } },
                 h('input', { type: 'checkbox', checked: consent, onChange: (e) => { setConsent(e.target.checked); front({ ok: e.target.checked }); } }), 'This picture is a synthetic character I made, or an adult who agreed to explicit use.') : null,
               h('div', { style: { color: '#b9a8dd', fontSize: 18 } }, 'Renders only on your own estate server: press Hi Bebe in the studio first.'),

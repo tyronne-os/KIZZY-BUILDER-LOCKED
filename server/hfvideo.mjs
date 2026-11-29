@@ -54,9 +54,10 @@ export function hfVideoClient(spaceUrl, token) {
       return { video: await download(video), lastFrame: await download(last), seed: used };
     },
     /* Beryl Lite Space (Kandinsky 6 Lite, free ZeroGPU): text or image -> 5 s video with sound. */
-    async lite({ image, prompt, ratio = '16:9', seed = -1 }) {
+    async lite({ image, prompt, ratio = '16:9', seed = -1, lens = null }) {
       const ref = image ? FILE(await upload(image, 'reference.png')) : null;
-      const [video, used] = await call('generate', [prompt, ref, ratio, seed]);
+      /* Only Highclere takes a lens profile; Loft keeps its four inputs. */
+      const [video, used] = await call('generate', lens ? [prompt, ref, ratio, seed, JSON.stringify(lens)] : [prompt, ref, ratio, seed]);
       return { video: await download(video), seed: used };
     },
     /* Returns { picture: Buffer, seed, gpuSeconds }. */
