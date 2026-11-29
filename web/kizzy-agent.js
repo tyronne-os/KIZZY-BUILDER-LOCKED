@@ -253,6 +253,13 @@
     if (/^(stop dictating|stop dictation|end dictation|dictation off)$/.test(t)) {
       K.dictating = false; el.classList.remove('dictating'); return say("Dictation off. It's in the box.");
     }
+    if (/\b(send|put|give) (that|it|this|the prompt) (to|in|into|on) (the )?(cluster|backend|gold node|vanity)\b/.test(t)) {
+      const last = [...S.messages].reverse().find((m) => m.role === 'assistant' && m.content);
+      const text = box()?.value.trim() || last?.content || '';
+      if (!text) return say('There is no prompt to send yet.');
+      await fetch('/api/kv/draft', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: text, from: 'Kizzy' }) });
+      return say('Sent to the cluster. It is waiting in the gold node.');
+    }
     if (/^(send it|send that|send|go ahead and send( it)?|ship it)$/.test(t)) {
       K.dictating = false; el.classList.remove('dictating');
       if (!box()?.value.trim()) return say('The box is empty, baby.');

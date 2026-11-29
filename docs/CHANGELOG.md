@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 12:58 CST: v1.0.16
+6 files changed, 109 insertions(+), 12 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/server.mjs`
+- changed `web/index.html`
+- changed `web/kizzy-agent.js`
+- changed `web/kizzy-follow.js`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 12:26 CST: v1.0.15
 6 files changed, 101 insertions(+), 57 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

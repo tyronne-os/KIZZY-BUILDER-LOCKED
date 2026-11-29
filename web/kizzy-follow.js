@@ -12,6 +12,7 @@
   const css = document.createElement('style');
   css.textContent = `
 #kzf{position:fixed;right:16px;bottom:16px;z-index:99999;font:13px/1.4 system-ui;color:#eee}
+#kzf .toKv{display:block;margin-top:4px;font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid #d9a94a;background:#2a1a02;color:#f6d77a;cursor:pointer}
 #kzf .face{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #d9a94a;cursor:pointer;display:block;margin-left:auto;box-shadow:0 6px 20px #0008}
 #kzf .panel{width:min(360px,calc(100vw - 32px));background:#17121f;border:1px solid #4a3a66;border-radius:14px;box-shadow:0 12px 40px #000a;margin-bottom:8px;display:flex;flex-direction:column;overflow:hidden}
 #kzf .head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #342a47}
@@ -50,7 +51,9 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   function drawLog() {
     const log = $('.log');
     log.replaceChildren(...S.messages.slice(-30).filter((m) => (S.mode === 'tj' ? true : m.lane === 'task')).map((m) => {
-      const d = document.createElement('div'); d.className = `m ${m.role}`; d.textContent = m.content; return d;
+      const d = document.createElement('div'); d.className = `m ${m.role}`; d.textContent = m.content;
+      if (m.role === 'assistant' && m.content.length > 40) { const b = document.createElement('button'); b.className = 'toKv'; b.textContent = '→ Cluster'; b.title = 'Put this in the Vanity cluster\'s gold node'; b.onclick = () => toCluster(m.content); d.append(b); }
+      return d;
     }));
     log.scrollTop = log.scrollHeight;
   }
@@ -115,9 +118,14 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     try { return c.toDataURL('image/jpeg', 0.85); } catch { return null; }
   }
 
+  async function toCluster(text) {
+    try { await api('/api/kv/draft', 'POST', { prompt: text, from: 'Kizzy' }); $('.state').textContent = 'Sent to the cluster\'s gold node'; }
+    catch (e) { $('.state').textContent = e.message; }
+  }
   async function send(words, picture) {
     if (S.busy || !words) return;
     const t = words.toLowerCase().replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/\b(send|put|give) (that|it|this|the prompt) (to|in|into|on) (the )?(cluster|backend|gold node|vanity)\b/.test(t)) { const last = [...S.messages].reverse().find((m) => m.role === 'assistant'); return last ? toCluster(last.content) : void ($('.state').textContent = 'Nothing from me to send yet'); }
     if (/^(hi|hey|hello) (bebe|baby)$/.test(t) && !S.server?.up) return bebe(true);
     if (/^(bye )?bye (bebe|baby|babe|bibi)$/.test(t)) return bebe(false);
     await load();

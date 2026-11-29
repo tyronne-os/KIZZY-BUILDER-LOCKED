@@ -46,6 +46,13 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <button class="iconbtn" id="voiceOrbBtn" title="Voice (speak replies)">
         <svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
+      <div class="vanityMenu" id="vanityMenu">
+        <button class="iconbtn vanityBtn" id="vanityBtn" aria-haspopup="true" aria-expanded="false" title="Kizzy Vanity">VANITY ▾</button>
+        <div class="vanityDrop" role="menu">
+          <a role="menuitem" href="/studio.html"><b>Diffusion studio</b><span>Prompt, estates, gallery</span></a>
+          <a role="menuitem" href="/vanity-backend.html"><b>Backend cluster</b><span>Realism Spec · Director · Jev · Highclere</span></a>
+        </div>
+      </div>
       <button class="iconbtn" id="settingsBtn" title="Settings & permissions">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
@@ -1287,5 +1294,18 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 <script src="vultr.js"></script>
 <script src="utilities.js"></script>
 <script src="/kizzy-agent.js"></script>
+<style>
+header:has(#vanityMenu){position:relative;z-index:60}
+.vanityMenu{position:relative;display:inline-block}
+.vanityBtn{width:auto!important;min-width:84px;white-space:nowrap;font:700 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#f6d77a!important;border:1px solid rgba(246,215,122,.45)!important;border-radius:99px;padding:6px 10px!important}
+.vanityDrop{position:absolute;right:0;top:calc(100% + 8px);min-width:260px;padding:6px;border-radius:14px;background:#120a1f;border:1px solid rgba(246,215,122,.35);box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:999;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .18s,transform .18s}
+.vanityMenu:hover .vanityDrop,.vanityMenu.open .vanityDrop{opacity:1;transform:none;pointer-events:auto}
+.vanityDrop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;color:#f4ecff;text-decoration:none}
+.vanityDrop a:hover{background:rgba(246,215,122,.12)}
+.vanityDrop span{font-size:12px;color:#b9a8dd}
+</style>
+<script>(() => { const m = document.getElementById('vanityMenu'), b = document.getElementById('vanityBtn');
+  b.onclick = (e) => { e.stopPropagation(); m.classList.toggle('open'); b.setAttribute('aria-expanded', m.classList.contains('open')); };
+  addEventListener('click', () => { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); })();</script>
 </body>
 </html>

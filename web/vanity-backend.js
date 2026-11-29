@@ -69,10 +69,15 @@
                   ? h('img', { key: 'i', src: intake, alt: '', style: { ...media, inset: 0, width: '100%', height: '100%', objectFit: big ? 'contain' : 'cover' } })
                   : h('div', { key: 'i', style: { position: 'absolute', inset: 0, background: 'transparent' } }), // clear until there is something real to show
               video || intake ? h('div', { key: 's', className: 'kvScan' }) : null,
+              /* Health check: each node shows what it really decided, over the developing picture. */
+              info?.settings || info?.verdict || info?.prompt ? h('div', { key: 'x', style: { position: 'absolute', left: 6, right: 6, top: 6, bottom: 34, overflow: 'hidden', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, padding: 6, borderRadius: 8, background: 'rgba(8,3,18,.72)', backdropFilter: 'blur(2px)' } },
+                info.verdict?.items ? Object.entries(info.verdict.items).map(([k, v]) => h('span', { key: k, className: 'kvMono', title: v.note, style: { fontSize: 10, padding: '2px 6px', borderRadius: 99, color: '#0d0618', background: v.pass ? '#34d399' : '#f87171' } }, k.replace('_', ' ')))
+                  : info.settings ? [info.settings.location, info.settings.time_of_day, info.settings.light?.fill_ratio && `fill ${info.settings.light.fill_ratio}`, info.settings.lens_mm && `${info.settings.lens_mm} mm`, info.settings.t_stop, info.settings.light?.white_balance_k && `${info.settings.light.white_balance_k} K`, ...(info.settings.conflicts || []).slice(0, 1).map((c) => `⚠ ${String(c).slice(0, 60)}`)].filter(Boolean).map((t, i) => h('span', { key: i, className: 'kvMono', style: { fontSize: 10, padding: '2px 6px', borderRadius: 99, color: String(t).startsWith('⚠') ? '#2a1a02' : '#f4ecff', background: String(t).startsWith('⚠') ? '#f6d77a' : 'rgba(201,165,255,.25)' } }, t))
+                    : h('div', { style: { fontSize: 11, lineHeight: 1.35, color: '#efe6ff' } }, String(info.prompt).slice(0, 260))) : null,
               h('div', { key: 'b', className: 'kvMono', style: { position: 'absolute', left: 8, bottom: 18, fontSize: 11, color: '#eafff3', background: 'rgba(0,0,0,.6)', padding: '3px 8px', borderRadius: 99 } },
                 info?.running ? 'RUNNING' : info ? '✓ DONE' : stage >= st ? 'IDLE' : 'QUEUED'),
               h('div', { key: 'p', style: { position: 'absolute', left: 8, right: 8, bottom: 8, height: 4, background: 'rgba(255,255,255,.25)', borderRadius: 9 } },
-                h('div', { style: { height: '100%', width: info?.running ? '55%' : info && reached ? '100%' : 0, transition: 'width 1s', background: info && !info.running ? '#34d399' : '#c9a5ff', borderRadius: 9 } })),
+                h('div', { style: { height: '100%', width: info?.running ? `${info.percent || 55}%` : info && reached ? '100%' : 0, transition: 'width 1s', background: info && !info.running ? '#34d399' : '#c9a5ff', borderRadius: 9 } })),
             ]),
         h('div', { style: { fontSize: 12, color: '#3b3b44', padding: '6px 4px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, info?.say || desc)));
   }
@@ -136,6 +141,44 @@
     const [outside, setOutside] = useState(null);
     const [consent, setConsent] = useState(false);
     const box = useRef(null);
+    const [fromKizzy, setFromKizzy] = useState(null);
+    const [mic, setMic] = useState(null);
+    const seenDraft = useRef(Date.now());
+    /* Kizzy can hand over a prompt she wrote in conversation (her floating panel, or "send that to the cluster"). */
+    useEffect(() => {
+      const t = setInterval(async () => {
+        if (document.hidden) return;
+        try {
+          const d = (await (await fetch('/api/kv/draft')).json()).draft;
+          if (d && d.at > seenDraft.current) { seenDraft.current = d.at; setPrompt(d.prompt); setFromKizzy(d.from || 'Kizzy'); setOpen(true); setLine('BACKEND · KIZZY SENT A PROMPT'); }
+        } catch {}
+      }, 2000);
+      return () => clearInterval(t);
+    }, []);
+    /* Speak the prompt: recorded here, written down by her ears on this computer (/api/stt). */
+    async function talk() {
+      if (mic) { mic.stop(); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream), node = ctx.createScriptProcessor(4096, 1, 1), chunks = [];
+        node.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+        src.connect(node); node.connect(ctx.destination);
+        setMic({ stop: async () => {
+          node.disconnect(); src.disconnect(); stream.getTracks().forEach((x) => x.stop()); setMic(null); setLine('BACKEND · WRITING DOWN WHAT YOU SAID');
+          const n = chunks.reduce((a, c) => a + c.length, 0), ratio = ctx.sampleRate / 16000, out = Math.floor(n / ratio), all = new Float32Array(n);
+          let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+          const b = new ArrayBuffer(44 + out * 2), v = new DataView(b), w = (p, s) => { for (let i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+          w(0, 'RIFF'); v.setUint32(4, 36 + out * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+          v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, out * 2, true);
+          for (let i = 0; i < out; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, all[Math.floor(i * ratio)])) * 32767, true);
+          ctx.close();
+          try { const d = await (await fetch('/api/stt', { method: 'POST', body: b })).json(); const said = (d.text || '').trim(); if (said) setPrompt((p) => (p ? `${p} ${said}` : said)); setLine(said ? 'BACKEND · ADDED WHAT YOU SAID' : 'BACKEND · HEARD NOTHING'); }
+          catch { setLine('BACKEND · HER EARS ARE OFF'); }
+        } });
+        setLine('BACKEND · LISTENING: PRESS THE MIC AGAIN TO FINISH');
+      } catch { setLine('BACKEND · MICROPHONE BLOCKED'); }
+    }
+    const paste = (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith('image/')); if (f) { e.preventDefault(); take(f); } };
     /* The front screen of the studio shows what the cluster is given and what it makes. */
     const front = (what) => { if (window.parent !== window) window.parent.postMessage({ ...{ kv: 'stage' }, ...what }, location.origin); };
     /* The front studio and this lab mirror each other: what is there appears here, and the other way round. */
@@ -284,19 +327,26 @@
             h('div', null, picked.prompt),
             picked.note ? h('div', { style: { color: '#b9a8dd', fontSize: 14 } }, picked.note) : null)) : null,
         h('div', { style: { position: 'absolute', inset: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(5,2,12,.78)', backdropFilter: 'blur(6px)', transition: 'clip-path .7s cubic-bezier(.2,.8,.2,1), visibility .7s', clipPath: `circle(${open ? 2200 : 0}px at ${ix}px ${iy}px)`, pointerEvents: open ? 'auto' : 'none', visibility: open ? 'visible' : 'hidden' } },
-          h('div', { style: { width: 760, borderRadius: 26, padding: 14, background: 'linear-gradient(100deg,#8a6410,#f6d77a 20%,#fff6cf 38%,#d4a017 56%,#8a6410 74%,#f9e08f)', boxShadow: '0 0 90px rgba(255,200,70,.4),0 30px 80px rgba(0,0,0,.7)' } },
-            h('div', { style: { borderRadius: 16, background: '#0d0618', padding: 28, display: 'flex', flexDirection: 'column', gap: 18 } },
+          h('div', { style: { width: 1480, borderRadius: 30, padding: 16, background: 'linear-gradient(100deg,#8a6410,#f6d77a 20%,#fff6cf 38%,#d4a017 56%,#8a6410 74%,#f9e08f)', boxShadow: '0 0 90px rgba(255,200,70,.4),0 30px 80px rgba(0,0,0,.7)' } },
+            h('div', { style: { borderRadius: 20, background: '#0d0618', padding: 40, display: 'flex', flexDirection: 'column', gap: 24 } },
               h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
-                h('div', { style: { fontSize: 22, fontWeight: 700, color: '#f6d77a', letterSpacing: '.06em' } }, 'INGESTION · TEXT OR IMAGE'),
-                h('button', { onClick: () => setOpen(false), 'aria-label': 'Close', style: { cursor: 'pointer', fontSize: 26, color: '#d9c8ff', background: 'none', border: 0 } }, '×')),
-              h('textarea', { ref: box, placeholder: 'Paste your prompt (and a picture if you like), then press Enter. Shift+Enter for a new line.', value: prompt, onChange: (e) => { setPrompt(e.target.value); front({ prompt: e.target.value }); }, onKeyDown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); start(); } }, style: { height: 130, resize: 'none', borderRadius: 12, border: '1px solid rgba(246,215,122,.4)', background: '#160b2a', color: '#fff', padding: 14, font: "16px 'Geist',system-ui,sans-serif" } }),
-              h('label', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: 110, borderRadius: 12, border: '1px dashed rgba(246,215,122,.6)', color: '#d9c8ff', cursor: 'pointer', fontSize: 15 } }, file ? `Image: ${file}` : 'Drop or choose an image (optional)', h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onChange: pick, style: { display: 'none' } })),
-              image ? h('label', { style: { color: '#d9c8ff', fontSize: 14, display: 'flex', gap: 10, alignItems: 'center' } },
+                h('div', { style: { fontSize: 38, fontWeight: 800, color: '#f6d77a', letterSpacing: '.06em' } }, 'INGESTION · TEXT, PICTURE OR VOICE'),
+                fromKizzy ? h('div', { className: 'kvMono', style: { fontSize: 18, color: '#2a1a02', background: '#f6d77a', borderRadius: 99, padding: '6px 16px' } }, `FROM ${fromKizzy.toUpperCase()}`) : null,
+                h('button', { onClick: () => { setOpen(false); setFromKizzy(null); }, 'aria-label': 'Close', style: { cursor: 'pointer', fontSize: 52, color: '#d9c8ff', background: 'none', border: 0 } }, '×')),
+              h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 360px', gap: 24 } },
+                h('div', { style: { position: 'relative' } },
+                  h('textarea', { ref: box, placeholder: 'Type, paste or speak the shot. Paste a picture too. Enter starts, Shift+Enter is a new line.', value: prompt, onPaste: paste, onChange: (e) => { setPrompt(e.target.value); setFromKizzy(null); front({ prompt: e.target.value }); }, onKeyDown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); start(); } }, style: { width: '100%', boxSizing: 'border-box', height: 380, resize: 'none', borderRadius: 16, border: '1px solid rgba(246,215,122,.4)', background: '#160b2a', color: '#fff', padding: 22, font: "26px/1.45 'Geist',system-ui,sans-serif" } }),
+                  h('button', { onClick: talk, title: mic ? 'Finish' : 'Speak the prompt', style: { position: 'absolute', right: 18, bottom: 18, width: 84, height: 84, borderRadius: '50%', border: 0, cursor: 'pointer', fontSize: 38, color: mic ? '#fff' : '#2a1a02', background: mic ? '#e0453a' : 'linear-gradient(135deg,#f6d77a,#d4a017)', boxShadow: mic ? '0 0 0 10px rgba(224,69,58,.25)' : '0 6px 20px rgba(0,0,0,.5)' } }, mic ? '■' : '🎙'),
+                  h('div', { className: 'kvMono', style: { position: 'absolute', left: 20, bottom: 14, fontSize: 16, color: '#8f7cb8' } }, `${prompt.length} characters`)),
+                h('label', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: 380, borderRadius: 16, border: '2px dashed rgba(246,215,122,.6)', color: '#d9c8ff', cursor: 'pointer', fontSize: 22, textAlign: 'center', overflow: 'hidden', background: image ? `#000 url(${image}) center/cover` : 'transparent' } },
+                  image ? h('span', { style: { background: 'rgba(0,0,0,.6)', padding: '6px 12px', borderRadius: 99, fontSize: 16 } }, 'Change picture') : 'Drop, paste or choose a reference picture (optional)',
+                  h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onChange: pick, style: { display: 'none' } }))),
+              image ? h('label', { style: { color: '#d9c8ff', fontSize: 20, display: 'flex', gap: 10, alignItems: 'center' } },
                 h('input', { type: 'checkbox', checked: consent, onChange: (e) => { setConsent(e.target.checked); front({ ok: e.target.checked }); } }), 'This picture is a synthetic character I made, or an adult who agreed to explicit use.') : null,
-              h('div', { style: { color: '#b9a8dd', fontSize: 13 } }, 'Renders only on your own estate server: press Hi Bebe in the studio first.'),
-              h('label', { style: { color: '#d9c8ff', fontSize: 14, display: 'flex', gap: 10, alignItems: 'center' } },
+              h('div', { style: { color: '#b9a8dd', fontSize: 18 } }, 'Renders only on your own estate server: press Hi Bebe in the studio first.'),
+              h('label', { style: { color: '#d9c8ff', fontSize: 20, display: 'flex', gap: 10, alignItems: 'center' } },
                 h('input', { type: 'checkbox', checked: privateRun, onChange: (e) => setPrivateRun(e.target.checked) }), 'Private run: skip the Director and Jev (nothing sent out)'),
-              h('button', { onClick: start, style: { cursor: 'pointer', border: 0, padding: 16, borderRadius: 12, fontWeight: 700, fontSize: 17, letterSpacing: '.14em', color: '#2a1a02', background: 'linear-gradient(100deg,#b8860b,#f6d77a 30%,#fff6cf 50%,#d4a017 75%,#b8860b)' } }, 'START DIFFUSION PIPELINE'))))));
+              h('button', { onClick: start, style: { cursor: 'pointer', border: 0, padding: 24, borderRadius: 16, fontWeight: 800, fontSize: 26, letterSpacing: '.14em', color: '#2a1a02', background: 'linear-gradient(100deg,#b8860b,#f6d77a 30%,#fff6cf 50%,#d4a017 75%,#b8860b)' } }, 'START DIFFUSION PIPELINE'))))));
   }
   ReactDOM.createRoot(document.getElementById('root')).render(h(App));
 })();

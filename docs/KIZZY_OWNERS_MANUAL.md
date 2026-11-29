@@ -877,3 +877,9 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 12:23 CST: Vanity backend is Highclere only
 - Cluster: Ingestion, Safety Gate, Text Encoder, **Realism Spec** (settings from words and reference), **Director** (five-block prompt), **Jev Governance** (eight checks, up to two revisions), Orchestrator, Highclere, Post-Process, Render. Loft and Chateau removed from the cluster. "Private run" skips Director and Jev. Restart Kizzy to load.
+
+## 2026-11-29 12:58 CST: Vanity menu, gold node, Kizzy handoff
+- Landing page: **VANITY ▾** menu opens the Diffusion studio or the Backend cluster.
+- Gold node opens a large overlay: type, paste (text or picture) or speak (🎙, written down by her ears on this computer).
+- Kizzy hands a prompt to the gold node: the **→ Cluster** button on her replies, or say "send that to the cluster". Restart Kizzy to load the server part.
+- Nodes show what they decided: Realism Spec settings and warnings, Director prompt, Jev lights per item.

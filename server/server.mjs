@@ -51,6 +51,7 @@ import { talkBridge } from './tjtalk.mjs';
 import { tjCall, callSystem } from './tjcall.mjs';
 import { director } from './director.mjs';
 let tjCpuInst = null;
+let kvDraft = null;
 let hvGpuInst = null;
 const hvServer = () => (hvGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HOLLAVOICE, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (HOLLA voice)' }) }));
 const hvSpeak = () => hollaVoice({
@@ -4819,6 +4820,11 @@ if (req.method === 'POST' && p === '/api/experts') {
           if (!r.ok || d.ok === false) throw new Error(d.error || `HTTP ${r.status}`);
           return d;
         } }));
+      /* Kizzy hands a prompt to the cluster's gold node (from her floating panel or by voice). Kept in memory only. */
+      if (p === '/api/kv/draft') {
+        if (req.method === 'POST') { const b = await body(req); const text = String(b.prompt || '').trim().slice(0, 6000); if (!text) return json(res, 400, { ok: false, error: 'no prompt' }); kvDraft = { prompt: text, at: Date.now(), from: String(b.from || 'Kizzy').slice(0, 40) }; return json(res, 200, { ok: true, at: kvDraft.at }); }
+        return json(res, 200, { ok: true, draft: kvDraft });
+      }
       if (req.method === 'GET' && p === '/api/kv/session') return json(res, 200, { ok: true, items: K.recent() });
       if (req.method === 'GET' && p === '/api/kv/learn') return json(res, 200, { ok: true, stages: STAGES, ...K.stats() });
       /* Renders started anywhere (studio, voice, canvas) so the cluster can follow them. */
