@@ -4825,6 +4825,15 @@ if (req.method === 'POST' && p === '/api/experts') {
         if (req.method === 'POST') { const b = await body(req); const text = String(b.prompt || '').trim().slice(0, 6000); if (!text) return json(res, 400, { ok: false, error: 'no prompt' }); kvDraft = { prompt: text, at: Date.now(), from: String(b.from || 'Kizzy').slice(0, 40) }; return json(res, 200, { ok: true, at: kvDraft.at }); }
         return json(res, 200, { ok: true, draft: kvDraft });
       }
+      /* Snapshots from inside a Highclere render (beryl-vanity/highclere/app.py), read through our tunnel only. */
+      if (req.method === 'GET' && p === '/api/kv/previews') {
+        const own = highclereGpuInst?.target();
+        if (!own) return json(res, 200, { ok: true, preview: null });
+        try {
+          const r = await fetch(`${own.url.replace(/\/$/, '')}/gradio_api/file=/root/kizzy-out/preview/latest.json`, { signal: AbortSignal.timeout(8000) });
+          return json(res, 200, { ok: true, preview: r.ok ? await r.json() : null });
+        } catch { return json(res, 200, { ok: true, preview: null }); }
+      }
       if (req.method === 'GET' && p === '/api/kv/session') return json(res, 200, { ok: true, items: K.recent() });
       if (req.method === 'GET' && p === '/api/kv/learn') return json(res, 200, { ok: true, stages: STAGES, ...K.stats() });
       /* Renders started anywhere (studio, voice, canvas) so the cluster can follow them. */

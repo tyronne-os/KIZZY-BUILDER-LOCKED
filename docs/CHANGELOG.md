@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:00 CST: v1.0.17
+4 files changed, 94 insertions(+), 4 deletions(-)
+- changed `beryl-vanity/highclere/app.py`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/server.mjs`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 12:58 CST: v1.0.16
 6 files changed, 109 insertions(+), 12 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

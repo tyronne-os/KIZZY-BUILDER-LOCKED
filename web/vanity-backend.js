@@ -63,7 +63,9 @@
                 h('div', { className: 'kvRing' }), h('div', { style: { fontSize: 54, fontWeight: 300, color: '#f6d77a', lineHeight: 1 } }, '+')),
               h('div', { className: 'kvMono', style: { fontSize: 12, letterSpacing: '.16em', color: '#f6d77a' } }, running ? 'RUNNING' : 'TEXT / IMAGE'))
             : [
-              video
+              !video && info?.snap
+                ? h('img', { key: 'n', src: info.snap, alt: info.snapLabel || '', style: { ...media, filter: 'none', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } })
+              : video
                 ? h('video', { key: 'v', src: video, muted: true, loop: true, autoPlay: true, playsInline: true, controls: big, style: { ...media, inset: 0, width: '100%', height: '100%', objectFit: big ? 'contain' : 'cover' } })
                 : intake
                   ? h('img', { key: 'i', src: intake, alt: '', style: { ...media, inset: 0, width: '100%', height: '100%', objectFit: big ? 'contain' : 'cover' } })
@@ -75,7 +77,7 @@
                   : info.settings ? [info.settings.location, info.settings.time_of_day, info.settings.light?.fill_ratio && `fill ${info.settings.light.fill_ratio}`, info.settings.lens_mm && `${info.settings.lens_mm} mm`, info.settings.t_stop, info.settings.light?.white_balance_k && `${info.settings.light.white_balance_k} K`, ...(info.settings.conflicts || []).slice(0, 1).map((c) => `⚠ ${String(c).slice(0, 60)}`)].filter(Boolean).map((t, i) => h('span', { key: i, className: 'kvMono', style: { fontSize: 10, padding: '2px 6px', borderRadius: 99, color: String(t).startsWith('⚠') ? '#2a1a02' : '#f4ecff', background: String(t).startsWith('⚠') ? '#f6d77a' : 'rgba(201,165,255,.25)' } }, t))
                     : h('div', { style: { fontSize: 11, lineHeight: 1.35, color: '#efe6ff' } }, String(info.prompt).slice(0, 260))) : null,
               h('div', { key: 'b', className: 'kvMono', style: { position: 'absolute', left: 8, bottom: 18, fontSize: 11, color: '#eafff3', background: 'rgba(0,0,0,.6)', padding: '3px 8px', borderRadius: 99 } },
-                info?.running ? 'RUNNING' : info ? '✓ DONE' : stage >= st ? 'IDLE' : 'QUEUED'),
+                info?.running ? (info.snapLabel ? `● ${info.snapLabel.toUpperCase()}` : 'RUNNING') : info ? '✓ DONE' : stage >= st ? 'IDLE' : 'QUEUED'),
               h('div', { key: 'p', style: { position: 'absolute', left: 8, right: 8, bottom: 8, height: 4, background: 'rgba(255,255,255,.25)', borderRadius: 9 } },
                 h('div', { style: { height: '100%', width: info?.running ? `${info.percent || 55}%` : info && reached ? '100%' : 0, transition: 'width 1s', background: info && !info.running ? '#34d399' : '#c9a5ff', borderRadius: 9 } })),
             ]),
@@ -144,6 +146,22 @@
     const [fromKizzy, setFromKizzy] = useState(null);
     const [mic, setMic] = useState(null);
     const seenDraft = useRef(Date.now());
+    const runStarted = useRef(0);
+    /* While Highclere renders, its server posts snapshots (reference, 480p pass, 1080p, last frame) and the step. */
+    useEffect(() => {
+      if (!running) return undefined;
+      const t = setInterval(async () => {
+        try {
+          const p = (await (await fetch('/api/kv/previews')).json()).preview;
+          if (!p || p.at * 1000 < runStarted.current || !p.shots) return;
+          const last = p.shots[p.shots.length - 1];
+          setInfo((i) => (i['Kizzy Highclere'] && !i['Kizzy Highclere'].running ? i : { ...i, 'Kizzy Highclere': { ...(i['Kizzy Highclere'] || {}), running: true,
+            snap: last ? `data:image/jpeg;base64,${last.jpg}` : i['Kizzy Highclere']?.snap, snapLabel: last?.label, shots: p.shots.length,
+            percent: Math.round((Math.min(p.step || 0, p.steps || 10) / (p.steps || 10)) * 80 + (p.shots.length > 2 ? 15 : 0)), say: p.phase } }));
+        } catch {}
+      }, 3000);
+      return () => clearInterval(t);
+    }, [running]);
     /* Kizzy can hand over a prompt she wrote in conversation (her floating panel, or "send that to the cluster"). */
     useEffect(() => {
       const t = setInterval(async () => {
@@ -265,7 +283,7 @@
       if (!prompt.trim()) { setOpen(true); return; }
       if (image && !consent) { setOpen(true); setLine('BACKEND · TICK THE BOX UNDER THE PICTURE'); return; }
       const confirm = true; // Highclere only; it runs only on the server Hi Bebe already rented
-      setOpen(false); setInfo({}); setLog([]); setElapsed(0); setFocus(null); setTab('now'); setStage(0); setRunning(true); setLine('BACKEND · PIPELINE RUNNING');
+      setOpen(false); setInfo({}); setLog([]); setElapsed(0); setFocus(null); setTab('now'); setStage(0); runStarted.current = Date.now(); setRunning(true); setLine('BACKEND · PIPELINE RUNNING');
       abort.current = new AbortController();
       try {
         const r = await fetch('/api/kv/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, image, tier: 'top', confirm, own: true, consent, privateRun }), signal: abort.current.signal });

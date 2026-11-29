@@ -1,6 +1,10 @@
 """Kizzy Highclere on our own GPU: Kandinsky 6 Pro (10 steps) + VSR 2.0 (2 steps) -> 1080p with 44 kHz audio.
 Same model revisions and settings as flagship_job.py, served on 127.0.0.1 only. Public MIT weights: no token."""
+import base64
 import gc
+import io
+import json
+import os
 import random
 import re
 import subprocess
@@ -43,6 +47,45 @@ def to_pil(frames):
     return list(frames)
 
 
+PREVIEW = "/root/kizzy-out/preview/latest.json"
+
+
+class Previews:
+    """Health-check snapshots for the Vanity cluster: small JPEGs and the denoising step, in one JSON file
+    the laptop reads through the tunnel. A failure here never stops a render."""
+
+    def __init__(self):
+        self.data = {"id": f"{int(time.time() * 1000)}", "at": time.time(), "step": 0, "steps": 10, "phase": "starting", "shots": []}
+        self.write()
+
+    def write(self):
+        try:
+            os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
+            tmp = PREVIEW + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump({**self.data, "at": time.time()}, f)
+            os.replace(tmp, PREVIEW)
+        except Exception as e:  # never stop the render
+            print("preview write failed:", e)
+
+    def shot(self, label, img):
+        try:
+            img = img.convert("RGB")
+            img.thumbnail((640, 640))
+            buf = io.BytesIO()
+            img.save(buf, "JPEG", quality=78)
+            self.data["shots"].append({"label": label, "jpg": base64.b64encode(buf.getvalue()).decode()})
+            self.write()
+        except Exception as e:
+            print("preview shot failed:", e)
+
+    def phase(self, text, step=None):
+        self.data["phase"] = text
+        if step is not None:
+            self.data["step"] = step
+        self.write()
+
+
 def generate(prompt, image, ratio, seed):
     """Prompts go to the model word for word."""
     prompt = CONTROL.sub("", str(prompt or "")).strip()[:4000]
@@ -53,11 +96,24 @@ def generate(prompt, image, ratio, seed):
     seed = int(seed) if seed is not None and int(seed) >= 0 else random.randrange(2**31 - 1)
     kwargs = dict(prompt=prompt, height=height, width=width, num_frames=121, num_inference_steps=10,
                   guidance_scale=1.0, generator=torch.Generator("cuda").manual_seed(seed))
+    view = Previews()
     if image:
         kwargs["image"] = ImageOps.exif_transpose(Image.open(image)).convert("RGB")
+        view.shot("Reference", kwargs["image"])
     start = time.time()
-    out = pro(**kwargs)
+
+    def on_step(pipe, step, timestep, callback_kwargs):
+        view.phase(f"Denoising step {step + 1} of 10", step + 1)
+        return callback_kwargs
+
+    view.phase("Denoising", 0)
+    try:
+        out = pro(**kwargs, callback_on_step_end=on_step)
+    except TypeError:  # this pipeline version has no step callback: render without step counts
+        out = pro(**kwargs)
     frames = to_pil(out.frames[0])
+    view.shot("Base pass, 480p", frames[len(frames) // 2])
+    view.phase("Upscaling to 1080p", 10)
     audio = out.audio[0][None] if getattr(out, "audio", None) is not None else None
     rate = pro.audio_sample_rate
     del out
@@ -65,6 +121,8 @@ def generate(prompt, image, ratio, seed):
     torch.cuda.empty_cache()
     frames = to_pil(sr(video=frames, resolution_scale=2.25, num_inference_steps=2, generator=torch.Generator("cuda").manual_seed(seed)).frames[0])
     torch.cuda.empty_cache()
+    view.shot("Upscaled, 1080p", frames[len(frames) // 2])
+    view.phase("Encoding the clip")
     raw = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False).name
     if audio is not None:
         encode_video(frames, fps=24, output_path=raw, audio=audio, audio_sample_rate=rate)
@@ -74,6 +132,8 @@ def generate(prompt, image, ratio, seed):
     final = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False, dir="/root/kizzy-out").name
     subprocess.run([FFMPEG, "-y", "-i", raw, "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},noise=alls=4:allf=t,format=yuv420p",
                     "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", final], check=True)
+    view.shot("Last frame", frames[-1])
+    view.phase("Done")
     return final, seed, round(time.time() - start, 1)
 
 

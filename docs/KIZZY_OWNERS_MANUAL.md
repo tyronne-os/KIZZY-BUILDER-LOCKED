@@ -883,3 +883,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 - Gold node opens a large overlay: type, paste (text or picture) or speak (🎙, written down by her ears on this computer).
 - Kizzy hands a prompt to the gold node: the **→ Cluster** button on her replies, or say "send that to the cluster". Restart Kizzy to load the server part.
 - Nodes show what they decided: Realism Spec settings and warnings, Director prompt, Jev lights per item.
+
+## 2026-11-29 13:00 CST: Highclere snapshots in the cluster
+- During a Highclere render the node shows real snapshots: Reference, Base pass 480p, Upscaled 1080p, Last frame, with the denoising step. Written by `beryl-vanity/highclere/app.py` to `/root/kizzy-out/preview/latest.json`, read through the tunnel (`/api/kv/previews`). Takes effect on the next new Highclere server; not yet tested on a GPU.
