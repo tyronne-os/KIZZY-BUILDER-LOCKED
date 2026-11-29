@@ -886,3 +886,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 13:00 CST: Highclere snapshots in the cluster
 - During a Highclere render the node shows real snapshots: Reference, Base pass 480p, Upscaled 1080p, Last frame, with the denoising step. Written by `beryl-vanity/highclere/app.py` to `/root/kizzy-out/preview/latest.json`, read through the tunnel (`/api/kv/previews`). Takes effect on the next new Highclere server; not yet tested on a GPU.
+
+## 2026-11-29 13:17 CST: Save decides what is kept
+- A render appears on the screen (front and back mirror). **★ Save** (studio actions, or on the cluster's Render node) puts it in the right-hand session panel, the cluster's session gallery and the **Portfolio** (the grid below). Unsaved renders stay on disk: Portfolio, Type, "Unsaved renders". Older work stays in the Portfolio. Restart Kizzy to apply.

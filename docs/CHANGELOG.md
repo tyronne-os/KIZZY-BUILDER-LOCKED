@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:17 CST: v1.0.21
+6 files changed, 49 insertions(+), 8 deletions(-)
+- changed `.gitignore`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/server.mjs`
+- changed `web/studio-ui.js`
+- changed `web/studio.html`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:11 CST: v1.0.20
 1 file changed, 2 insertions(+), 2 deletions(-)
 - changed `web/vanity-backend.js`

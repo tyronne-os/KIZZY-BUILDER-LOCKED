@@ -147,6 +147,14 @@
     const [fromKizzy, setFromKizzy] = useState(null);
     const [mic, setMic] = useState(null);
     const seenDraft = useRef(Date.now());
+    const [savedName, setSavedName] = useState('');
+    async function keep(name) {
+      try {
+        const d = await (await fetch('/api/beryl/gallery/keep', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) })).json();
+        if (!d.ok) throw new Error(d.error);
+        setSavedName(name); setLine('BACKEND · SAVED TO SESSION AND PORTFOLIO'); load(); front({ kept: name });
+      } catch (e) { setLine(`BACKEND · NOT SAVED: ${e.message}`.toUpperCase()); }
+    }
     const runStarted = useRef(0);
     /* While Highclere renders, its server posts snapshots (reference, 480p pass, 1080p, last frame) and the step. */
     useEffect(() => {
@@ -335,6 +343,8 @@
           onDrop: d[0] === 'Ingestion' ? (e) => { e.preventDefault(); const item = gallery.find((g) => g.file === e.dataTransfer.getData('text/plain')); if (item) reseed(item); } : undefined },
           h(Node, { d, stage, info: info[d[0]], running, intake: image, onOpen: () => setOpen(true) }))),
         h('div', { onClick: () => { setFocus('Render'); setTab('now'); } }, h(Node, { d: RENDER, stage, info: info.Render, big: true, running, intake: image })),
+        /^\/api\/diffusion\/view\//.test(info.Render?.frameUrl || '') ? (() => { const name = decodeURIComponent(info.Render.frameUrl.split('/').pop()); const done = savedName === name;
+          return h('button', { onClick: () => keep(name), style: { position: 'absolute', left: RX + RS - 260, top: BY + RS - 110, zIndex: 9, cursor: 'pointer', border: 0, padding: '18px 34px', borderRadius: 14, fontSize: 30, fontWeight: 800, color: done ? '#06210f' : '#2a1a02', background: done ? '#34d399' : 'linear-gradient(100deg,#b8860b,#f6d77a 40%,#fff6cf 60%,#d4a017)', boxShadow: '0 8px 30px rgba(0,0,0,.5)' } }, done ? '✓ Saved' : '★ Save'); })() : null,
         h('div', { style: { position: 'absolute', left: 50, right: 60, bottom: 8, height: 66, display: 'flex', gap: 10, alignItems: 'center', overflowX: 'auto' } },
           h('div', { className: 'kvMono', style: { fontSize: 13, color: '#d9c8ff', whiteSpace: 'nowrap' } }, `SESSION GALLERY · ${gallery.length}`),
           gallery.map((g) => h('button', { key: g.file, className: 'kvThumb', title: `${g.prompt} (drag onto the gold node to continue it)`, onClick: () => setPicked(g), draggable: true, onDragStart: (e) => e.dataTransfer.setData('text/plain', g.file) },

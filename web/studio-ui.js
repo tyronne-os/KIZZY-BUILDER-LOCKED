@@ -13,9 +13,14 @@
     const act = (text, fn, cls = '') => { const b = el('button', { textContent: text, className: cls }); b.onclick = guard('#note', fn); return b; };
     const video = isVideo(name);
     let info = {};
-    try { info = (await api(`/api/beryl/gallery?q=${encodeURIComponent(name)}`)).items.find((i) => i.name === name) || {}; } catch {}
+    try { info = (await api(`/api/beryl/gallery?all=1&q=${encodeURIComponent(name)}`)).items.find((i) => i.name === name) || {}; } catch {}
     if (shown !== name) return;
     $('#stageActions').replaceChildren(
+      act(info.kept ? '✓ Saved' : '★ Save', async () => {
+        await api('/api/beryl/gallery/keep', 'POST', { name });
+        drawStrip(); await drawGallery().catch(() => {}); describe(name);
+        say('#note', 'Saved: in this session’s panel and in your portfolio.');
+      }, info.kept ? '' : 'go'),
       act(video ? '⤳ Continue from last frame' : 'Use As Reference', async () => {
         if (video) setRef(await lastFrame(name));
         else { const i = await loadImage(viewUrl(name)); setRef(toDataUrl(i, i.naturalWidth, i.naturalHeight)); }

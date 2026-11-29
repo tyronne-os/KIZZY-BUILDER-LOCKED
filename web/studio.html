@@ -230,14 +230,14 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <label class="hall" title="Select every item"><input type="checkbox" id="hAll"> all</label>
     </div>
     <div class="strip" id="strip"></div>
-    <div class="empty small" id="histEmpty">Pictures and videos you make this session show here.</div>
+    <div class="empty small" id="histEmpty">What you save this session shows here. Press ★ Save on a render.</div>
   </aside>
 </div>
 
 <!-- ═════════ bottom dock ═════════ -->
 <section class="dock" id="dock">
   <div class="dtabs" role="tablist">
-    <button role="tab" data-dock="gallery" class="on">Gallery</button>
+    <button role="tab" data-dock="gallery" class="on">Portfolio</button>
     <button role="tab" data-dock="engines">Engines</button>
     <span class="dspacer"></span>
     <button class="iconbtn" id="dockToggle" title="Collapse the dock" aria-label="Collapse the dock">⇓</button>
@@ -247,7 +247,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <div class="pills">
         <input id="gSearch" class="grow" type="search" placeholder="Search prompts, names, engine, project…" aria-label="Search gallery">
         <label>Project <select id="gProject"><option value="">All</option></select></label>
-        <label>Type <select id="gType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option></select></label>
+        <label>Type <select id="gType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option><option value="unsaved">Unsaved renders</option></select></label>
         <button id="gPrev">←</button><span id="gPage" class="note" role="status"></span><button id="gNext">→</button>
       </div>
       <div class="ggrid" id="gGrid"></div>

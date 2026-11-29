@@ -2026,6 +2026,13 @@ try {
 /* Gallery index: what each render was made from, so it can be searched. Backed up to the vault, kept out of git. */
 const MEDIA_FILE = path.join(DATA, 'media-index.json');
 function readMedia() { try { return JSON.parse(fs.readFileSync(MEDIA_FILE, 'utf8')); } catch { return {}; } }
+/* TJ, 2026-11-29: a render becomes part of the session panel and the portfolio only when TJ saves it. Everything
+   made before this rule stays in the portfolio. Nothing is ever deleted by it. */
+function keepSince() {
+  const f = path.join(DATA, 'keep-since');
+  try { return Number(fs.readFileSync(f, 'utf8')) || 0; }
+  catch { const now = Date.now(); fs.writeFileSync(f, String(now), { mode: 0o600 }); return now; }
+}
 function recordMedia(name, meta) {
   try {
     const all = readMedia();
@@ -3082,6 +3089,17 @@ const server = http.createServer(async (req, res) => {
       try { await promisify(execFile)('gio', ['open', out], { timeout: 15000 }); } catch { opened = false; }
       return json(res, 200, { ok: true, count: list.length, folder: '~/Downloads/Beryl Share', opened });
     }
+    if (p === '/api/beryl/gallery/keep' && req.method === 'POST') {
+      const b = await body(req);
+      const name = String(b.name || '');
+      if (!/^[\w][\w.-]{0,200}\.(mp4|webm|png|jpe?g|webp)$/i.test(name) || !fs.existsSync(path.join(ROOT, 'diffusion', 'outputs', name))) return json(res, 400, { ok: false, error: 'not a gallery file' });
+      keepSince();
+      const media = readMedia();
+      media[name] = { ...(media[name] || {}) };
+      if (b.keep === false) delete media[name].kept; else media[name].kept ||= Date.now();
+      await fsp.writeFile(MEDIA_FILE, JSON.stringify(media));
+      return json(res, 200, { ok: true, kept: media[name].kept || 0 });
+    }
     if (p === '/api/beryl/gallery' && req.method === 'GET') {
       const dir = path.join(ROOT, 'diffusion', 'outputs');
       const index = readMedia();
@@ -3090,6 +3108,8 @@ const server = http.createServer(async (req, res) => {
       const type = url.searchParams.get('type') || '';
       const project = url.searchParams.get('project') || '';
       const thisSession = url.searchParams.get('since') === 'session';
+      const since = keepSince();
+      const all = url.searchParams.get('all') === '1';
       const names = new Map((chatStore.projects || []).map((x) => [x.id, x.name]));
       const mine = new Set(studio[project]?.assets || []);
       let items = [];
@@ -3098,12 +3118,14 @@ const server = http.createServer(async (req, res) => {
         if (!e.isFile() || e.name.startsWith('_') || (!video && !/\.(png|jpe?g|webp)$/i.test(e.name))) continue;
         if ((type === 'video' && !video) || (type === 'image' && video)) continue;
         const m = index[e.name] || {};
+        const made = fs.statSync(path.join(dir, e.name)).mtimeMs;
+        const inPortfolio = !!m.kept || made < since;
+        if (!all && (thisSession ? !(m.kept >= SESSION) : type === 'unsaved' ? inPortfolio : !inPortfolio)) continue;
         if (project && m.project !== project && !mine.has(e.name)) continue;
         const text = `${e.name} ${m.title || ''} ${(m.tags || []).join(' ')} ${m.note || ''} ${m.prompt || ''} ${m.engine || ''} ${names.get(m.project) || ''}`.toLowerCase();
         if (q && !q.split(/\s+/).every((w) => text.includes(w))) continue;
-        const mtime = fs.statSync(path.join(dir, e.name)).mtimeMs;
-        if (thisSession && mtime < SESSION) continue;
-        items.push({ name: e.name, video, prompt: m.prompt || '', engine: m.engine || '', mtime,
+        const mtime = made;
+        items.push({ kept: m.kept || 0, name: e.name, video, prompt: m.prompt || '', engine: m.engine || '', mtime,
           title: m.title || '', tags: m.tags || [], note: m.note || '', project: m.project || '' });
       }
       items.sort((a, b) => b.mtime - a.mtime);
@@ -4834,7 +4856,7 @@ if (req.method === 'POST' && p === '/api/experts') {
           return json(res, 200, { ok: true, preview: r.ok ? await r.json() : null });
         } catch { return json(res, 200, { ok: true, preview: null }); }
       }
-      if (req.method === 'GET' && p === '/api/kv/session') return json(res, 200, { ok: true, items: K.recent() });
+      if (req.method === 'GET' && p === '/api/kv/session') { const media = readMedia(); return json(res, 200, { ok: true, items: K.recent().filter((r) => media[r.file]?.kept >= SESSION) }); }
       if (req.method === 'GET' && p === '/api/kv/learn') return json(res, 200, { ok: true, stages: STAGES, ...K.stats() });
       /* Renders started anywhere (studio, voice, canvas) so the cluster can follow them. */
       if (req.method === 'GET' && p === '/api/kv/live') {
