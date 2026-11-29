@@ -1009,3 +1009,7 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 17:17 CST: key asked once
 - tools/kizzy-go.sh tries the saved Vultr Inference key first and asks only if none works.
+
+## 2026-11-29 17:28 CST: Relay button and Clear TJ
+- ⇄ Relay (bottom right): reset time, optional swap time, Start relay. 5 minutes before reset she asks: Tag in Claude or Keep DeepSeek. Next tasks can be sent to DeepSeek from the same popup.
+- ✕ Clear TJ: deletes TJ mode messages from the screen and saved chats (not memories). Restart to load both. Not tried live.

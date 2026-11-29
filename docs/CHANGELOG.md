@@ -2,6 +2,19 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 17:30 CST: v1.0.40
+10 files changed, 249 insertions(+)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `server/relayswap.mjs`
+- changed `server/server.mjs`
+- added `tools/tests/relayswap.test.mjs`
+- changed `web/index.html`
+- added `web/kizzy-relay.js`
+- changed `web/livevoice.js`
+- changed `web/studio.html`
+- added `web/tj-clear.js`
+- changed `web/vanity-backend.html`
+
 ## 2026-11-29 17:17 CST: v1.0.39
 2 files changed, 26 insertions(+), 13 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

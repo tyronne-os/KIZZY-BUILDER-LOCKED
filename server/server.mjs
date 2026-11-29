@@ -22,6 +22,7 @@ import { rhythm as kizzyRhythm } from './rhythm.mjs';
 import { throatRelay } from './throat-relay.mjs';
 import { lead as kizzyLead } from './lead.mjs';
 import { magpie } from './magpie.mjs';
+import { relaySwap } from './relayswap.mjs';
 import { holla } from './holla.mjs';
 import { hollaVoice, SPEAKERS, allowed } from './hollavoice.mjs';
 import { layers as mindLayers, compose, waker, publicSelf } from './mind.mjs';
@@ -4355,6 +4356,22 @@ if (req.method === 'POST' && p === '/api/experts') {
       return json(res, 200, { ok: true, chat: { ...chatSummary(chat), messages: [] } });
     }
 
+    /* ✕ Clear TJ (web/tj-clear.js): only TJ mode lines go; the rest of each chat stays. */
+    if (req.method === 'POST' && p === '/api/chats/clear-tj') {
+      let removed = 0;
+      for (const c of chatStore.chats) {
+        const kept = (c.messages || []).filter((x) => x.lane !== 'tj' && !/^♥ TJ mode\./.test(x.content || ''));
+        const gone = (c.messages || []).length - kept.length;
+        if (!gone) continue;
+        removed += gone;
+        c.messages = kept;
+        if (c.title !== 'New chat') c.title = 'Chat';
+      }
+      if (removed) saveChatStore();
+      builderAudit({ action: 'chat.clear-tj', removed });
+      return json(res, 200, { ok: true, removed });
+    }
+
     let m;
     if ((m = p.match(/^\/api\/chats\/([^/]+)$/))) {
       const chat = chatStore.chats.find((c) => c.id === m[1]);
@@ -4960,6 +4977,14 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
+    /* Rate relay set from Kizzy's page (server/relayswap.mjs). It can start a coding run, so her own page only. */
+    if (p === '/api/relay-swap') {
+      try {
+        if (req.method === 'GET') return json(res, 200, await rateRelay.status());
+        if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin || '')) return json(res, 403, { ok: false, error: 'only from Kizzy herself' });
+        return json(res, 200, await rateRelay.act(await body(req)));
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
     /* Turn Kizzy off completely: the same script as the desktop Bye Bebe, run apart from this process. */
     if (p === '/api/off' && req.method === 'POST') {
       const from = req.headers.origin || '';
@@ -5433,6 +5458,9 @@ server.on('error', (e) => {
 server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 server.requestTimeout = 0; // SSE streams can run for minutes
+
+const rateRelay = relaySwap({ dataDir: DATA, root: ROOT });
+setInterval(() => rateRelay.tick().catch((e) => console.warn(`[relay] ${e.message}`)), 15000).unref();
 
 server.listen(PORT, HOST, () => {
   if (PORT === 8099) { setInterval(wakeHer, 5000); throatRelay({ target: () => kizzyLive().target(), onActivity: () => kizzyLive().touch() }); kizzyLive().reconcile(); (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY })).reconcile(); (loftGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: LOFT })).reconcile(); (highclereGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HIGHCLERE })).reconcile(); tjServer().reconcile(); hvServer().reconcile(); rhythmApi(); fetch('http://127.0.0.1:8097/health').catch(() => ensureEars()); }

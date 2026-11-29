@@ -3,6 +3,7 @@
   const L = { ws: null, stream: null, ctx: null, node: null, play: null, at: 0, sources: [], past: {}, starting: false };
   /* One history per mode, so words said in TJ mode never travel with a call to a hosted server. */
   const past = (mode) => (L.past[mode] ||= []);
+  window.addEventListener('kizzy-clear-tj', () => { L.past.tj = []; });
   const $id = (x) => document.getElementById(x);
   const j = async (url, body) => {
     const r = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
