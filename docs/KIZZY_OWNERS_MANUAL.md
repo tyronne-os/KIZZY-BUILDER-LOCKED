@@ -892,3 +892,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 13:30 CST: gold Render node
 - Click the gold **Render** node for prompt, voice, picture, ten realism presets (`web/kv-looks.js`), manual look settings and shot settings (length, shape, seed, long-clip style). Jev Governance sits in the center in crimson. Restart Kizzy to apply.
+
+## 2026-11-29 13:40 CST: lens bay
+- `web/kv-lenses.json`: seven lenses (Cooke S4 FF/i, Cooke Panchro 65/i, ARRI Signature Prime, ARRI/ZEISS Master Prime, Cooke Anamorphic/i, Hasselblad XCD 80, medium-format 110) with what each is for and whether a maker page confirms it. The Realism Spec picks one and says why; TJ can pick in the panel. The intake node is now **1st AC · Lens Bay**. Not tested on renders.

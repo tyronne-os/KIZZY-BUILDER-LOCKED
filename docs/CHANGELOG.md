@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:40 CST: v1.0.24
+6 files changed, 188 insertions(+), 19 deletions(-)
+- changed `beryl-vanity/director/STANDARD.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/director.mjs`
+- changed `server/kvpipeline.mjs`
+- added `web/kv-lenses.json`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:30 CST: v1.0.23
 6 files changed, 113 insertions(+), 26 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

@@ -42,3 +42,6 @@ Wan 2.2 (Château) and Kandinsky 6.0 Lite (Loft). The Director applies the stand
 A diffusion model never renders identically twice. SD = 0 is enforced as: every prompt follows the five blocks and the
 invariants (checked before rendering), and every finished frame is reviewed against the same list (pass or fail per item).
 Camera and lens names steer the model's look; they do not reproduce the physics of those cameras.
+
+## Lens library
+`web/kv-lenses.json` (2026-11-29 CST): each lens, what it is for, the words that carry its look, and whether a maker's page confirms it. The Director picks the lens by the shot's purpose and says why. TJ's choice overrides.

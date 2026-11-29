@@ -58,9 +58,9 @@ const cos = (a, b) => { let d = 0, x = 0, y = 0; for (let i = 0; i < a.length; i
 /* Looks and manual settings from the cluster: only these fields, short text. */
 export function cleanLook(x) {
   const out = {};
-  for (const k of ['location', 'time_of_day', 'key', 'fill_ratio', 'rim', 'white_balance_k', 'lens_mm', 't_stop', 'grade', 'skin', 'texture']) {
+  for (const k of ['lens', 'location', 'time_of_day', 'key', 'fill_ratio', 'rim', 'white_balance_k', 'lens_mm', 't_stop', 'grade', 'skin', 'texture']) {
     const v = x?.[k];
-    if (v !== undefined && v !== '' && v !== null) out[k] = String(v).replace(/[\u0000-\u001f]/g, ' ').slice(0, 160);
+    if (v !== undefined && v !== '' && v !== null) out[k] = String(v).replace(/[\u0000-\u001f]/g, ' ').slice(0, k === 'lens' ? 300 : 160);
   }
   return out;
 }
@@ -69,7 +69,7 @@ export function withLook(settings, look) {
   const { key, fill_ratio, rim, white_balance_k, ...rest } = look;
   return { ...base, ...rest, light: { ...(base.light || {}), ...Object.fromEntries(Object.entries({ key, fill_ratio, rim, white_balance_k }).filter(([, v]) => v !== undefined)) } };
 }
-export const lookWords = (l) => [l.location, l.time_of_day, l.key, l.fill_ratio && `${l.fill_ratio} fill`, l.lens_mm && `${l.lens_mm} mm`, l.t_stop, l.white_balance_k && `${l.white_balance_k} K`, l.grade, l.skin, l.texture].filter(Boolean).join(', ');
+export const lookWords = (l) => [l.lens, l.location, l.time_of_day, l.key, l.fill_ratio && `${l.fill_ratio} fill`, l.lens_mm && `${l.lens_mm} mm`, l.t_stop, l.white_balance_k && `${l.white_balance_k} K`, l.grade, l.skin, l.texture].filter(Boolean).join(', ');
 const SIZES = { '16:9': [1024, 576], '9:16': [576, 1024], '1:1': [768, 768] };
 
 const json = (raw) => { const t = String(raw).split(/<\/think>/).pop(); try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; } };

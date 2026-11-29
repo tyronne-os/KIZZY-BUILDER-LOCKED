@@ -22,6 +22,12 @@ export function parseJson(text) {
 
 export function director({ root, fetchImpl = fetch } = {}) {
   const standard = () => fs.readFileSync(path.join(root, 'beryl-vanity', 'director', 'STANDARD.md'), 'utf8');
+  const lensText = () => {
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lenses.json'), 'utf8'));
+      return `Choose the lens by what the shot needs. Library:\n${d.lenses.map((l) => `- ${l.name} (${l.use}): ${l.words}`).join('\n')}\nFocal lengths: ${Object.entries(d.focal_guide).map(([k, v]) => `${k} mm ${v}`).join('; ')}.`;
+    } catch { return ''; }
+  };
   const keys = () => {
     const d = read();
     return {
@@ -64,10 +70,13 @@ export function director({ root, fetchImpl = fetch } = {}) {
   async function spec(request, image) {
     const k = keys();
     const text = `Choose the photographic settings for this shot under the standard below. Read clues from the words and, if given, the reference picture: indoor or outdoor, time of day and sun height, existing light direction, skin tone and undertone, hair, wardrobe fabric, setting. Reply with JSON only:
-{"location":"indoor|outdoor","time_of_day":"","light":{"key":"","fill_ratio":"3:1","rim":"","diffusion":"","white_balance_k":5600},"camera":"","lens_mm":65,"t_stop":"T2.0","shutter":"180-degree","grade":"","skin":"","texture":"","clues":["what you read from the picture or words"],"conflicts":["anything in the request that breaks the standard, and the fix"]}
+{"location":"indoor|outdoor","time_of_day":"","light":{"key":"","fill_ratio":"3:1","rim":"","diffusion":"","white_balance_k":5600},"camera":"","lens":"name from the library","lens_why":"one line: why this lens for this shot","lens_mm":65,"t_stop":"T2.0","shutter":"180-degree","grade":"","skin":"","texture":"","clues":["what you read from the picture or words"],"conflicts":["anything in the request that breaks the standard, and the fix"]}
 
 STANDARD:
 ${standard()}
+
+LENSES:
+${lensText()}
 
 REQUEST:
 ${String(request).slice(0, 4000)}`;

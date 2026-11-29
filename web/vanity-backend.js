@@ -14,7 +14,7 @@
     ['Text Encoder', 'Embedding & retrieval', 0, 0, 1, 'F', '50% 30%', 'scale(1.25) rotate(-3deg)'],
     ['Orchestrator', 'Handoff to Highclere', 1, 0, 3, 'F', '50% 55%', 'scale(1.15) rotate(-1deg)'],
     ['Realism Spec', 'Settings from prompt & reference', 2, 0, 2, 'F', '50% 45%', 'scale(1.05)'],
-    ['Ingestion', 'Text / image intake', 0, 1, 0],
+    ['Ingestion', 'Keeps the lens kit · takes your shot', 0, 1, 0],
     ['Jev Governance', 'Eight checks before the GPU', 1, 1, 3, 'F', '60% 40%', 'scale(1.6) rotate(4deg)'],
     ['Director', 'DP & Senior DI Colorist', 2, 1, 2, 'C', '50% 22%', 'scale(1.8) rotate(-2deg)'],
     ['Safety Gate', 'Prompt screen', 0, 2, 1, 'F', '35% 45%', 'scale(1.4) rotate(2deg) scaleX(-1)'],
@@ -43,7 +43,7 @@
     }));
   }
 
-  function Node({ d, stage, info, big, onOpen, running, intake }) {
+  function Node({ d, stage, info, big, onOpen, running, intake, lensName }) {
     const [name, desc, , , st, face, bgpos, tf] = d;
     const p = pos[name], isIn = name === 'Ingestion', gold = name === 'Render', crimson = name === 'Jev Governance';
     const reached = stage >= st && !(info && info.running);
@@ -56,14 +56,14 @@
     return h('div', { style: { position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.w, cursor: isIn || gold ? 'pointer' : 'default' }, onClick: isIn || (gold && !video) ? onOpen : undefined, role: isIn || gold ? 'button' : undefined, tabIndex: isIn || gold ? 0 : undefined, onKeyDown: isIn || gold ? (e) => { if (e.key === 'Enter') onOpen(); } : undefined, title: info?.say || desc },
       h('div', { className: gold || crimson ? 'kvGoldAnim' : '', style: { boxSizing: 'border-box', width: '100%', height: '100%', padding: big ? 14 : 10, borderRadius: big ? 26 : 14, display: 'flex', flexDirection: 'column', background: gold ? GOLD : crimson ? CRIMSON : CHROME, backgroundSize: gold || crimson ? '220% 100%' : 'auto', border: `1px solid ${gold ? '#fff3b0' : crimson ? '#ffb0be' : '#fff'}`, boxShadow: shadow } },
         h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 4px 6px', color: crimson ? '#fff' : '#2a2a30', textShadow: crimson ? '0 1px 3px rgba(0,0,0,.6)' : 'none' } },
-          h('div', { style: { fontSize: big ? 26 : 16, fontWeight: 700, letterSpacing: '.02em', whiteSpace: 'nowrap' } }, name),
+          h('div', { style: { fontSize: big ? 26 : 16, fontWeight: 700, letterSpacing: '.02em', whiteSpace: 'nowrap' } }, LABEL[name] || name),
           h('div', { className: 'kvMono', style: { fontSize: 11, whiteSpace: 'nowrap' } }, stat)),
         h('div', { style: { position: 'relative', flex: 1, borderRadius: big ? 16 : 8, overflow: 'hidden', background: '#12061f', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.6)' } },
           isIn && !intake || empty
             ? h('div', { style: { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: gold ? 30 : 12, background: 'radial-gradient(circle at 50% 40%,#3a2208,#0d0618 75%)', transform: 'none' } },
               h('div', { style: { position: 'relative', zoom: gold ? 2.6 : 1, width: 74, height: 74, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
-                h('div', { className: 'kvRing' }), h('div', { style: { fontSize: 54, fontWeight: 300, color: '#f6d77a', lineHeight: 1 } }, '+')),
-              h('div', { className: 'kvMono', style: { fontSize: gold ? 34 : 12, letterSpacing: '.16em', color: '#f6d77a' } }, running ? 'RUNNING' : gold ? 'PROMPT · VOICE · PICTURE · LOOK' : 'TEXT / IMAGE'))
+                h('div', { className: 'kvRing' }), h('div', { style: { fontSize: gold ? 54 : 40, fontWeight: 300, color: '#f6d77a', lineHeight: 1 } }, gold ? '+' : '◎')),
+              h('div', { className: 'kvMono', style: { fontSize: gold ? 34 : 12, letterSpacing: '.16em', color: '#f6d77a', textAlign: 'center', padding: '0 8px' } }, running ? 'RUNNING' : gold ? 'PROMPT · VOICE · PICTURE · LOOK' : `LENS · ${(lensName || 'AUTO').toUpperCase()}`))
             : [
               !video && info?.snap
                 ? h('img', { key: 'n', src: info.snap, alt: info.snapLabel || '', style: { ...media, filter: 'none', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } })
@@ -76,7 +76,7 @@
               /* Health check: each node shows what it really decided, over the developing picture. */
               info?.settings || info?.verdict || info?.prompt ? h('div', { key: 'x', style: { position: 'absolute', left: 6, right: 6, top: 6, bottom: 34, overflow: 'hidden', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, padding: 6, borderRadius: 8, background: 'rgba(8,3,18,.72)', backdropFilter: 'blur(2px)' } },
                 info.verdict?.items ? Object.entries(info.verdict.items).map(([k, v]) => h('span', { key: k, className: 'kvMono', title: v.note, style: { fontSize: 10, padding: '2px 6px', borderRadius: 99, color: '#0d0618', background: v.pass ? '#34d399' : '#f87171' } }, k.replace('_', ' ')))
-                  : info.settings ? [info.settings.location, info.settings.time_of_day, info.settings.light?.fill_ratio && `fill ${info.settings.light.fill_ratio}`, info.settings.lens_mm && `${info.settings.lens_mm} mm`, info.settings.t_stop, info.settings.light?.white_balance_k && `${info.settings.light.white_balance_k} K`, ...(info.settings.conflicts || []).slice(0, 1).map((c) => `⚠ ${String(c).slice(0, 60)}`)].filter(Boolean).map((t, i) => h('span', { key: i, className: 'kvMono', style: { fontSize: 10, padding: '2px 6px', borderRadius: 99, color: String(t).startsWith('⚠') ? '#2a1a02' : '#f4ecff', background: String(t).startsWith('⚠') ? '#f6d77a' : 'rgba(201,165,255,.25)' } }, t))
+                  : info.settings ? [info.settings.location, info.settings.time_of_day, info.settings.light?.fill_ratio && `fill ${info.settings.light.fill_ratio}`, info.settings.lens && String(info.settings.lens).slice(0, 28), info.settings.lens_mm && `${info.settings.lens_mm} mm`, info.settings.t_stop, info.settings.light?.white_balance_k && `${info.settings.light.white_balance_k} K`, ...(info.settings.conflicts || []).slice(0, 1).map((c) => `⚠ ${String(c).slice(0, 60)}`)].filter(Boolean).map((t, i) => h('span', { key: i, className: 'kvMono', style: { fontSize: 10, padding: '2px 6px', borderRadius: 99, color: String(t).startsWith('⚠') ? '#2a1a02' : '#f4ecff', background: String(t).startsWith('⚠') ? '#f6d77a' : 'rgba(201,165,255,.25)' } }, t))
                     : h('div', { style: { fontSize: 11, lineHeight: 1.35, color: '#efe6ff' } }, String(info.prompt).slice(0, 260))) : null,
               h('div', { key: 'b', className: 'kvMono', style: { position: 'absolute', left: 8, bottom: 18, fontSize: 11, color: '#eafff3', background: 'rgba(0,0,0,.6)', padding: '3px 8px', borderRadius: 99 } },
                 info?.running ? (info.snapLabel ? `● ${info.snapLabel.toUpperCase()}` : 'RUNNING') : info ? '✓ DONE' : stage >= st ? 'IDLE' : 'QUEUED'),
@@ -86,10 +86,12 @@
         h('div', { style: { fontSize: 12, color: crimson ? '#fff' : '#3b3b44', padding: '6px 4px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, info?.say || desc)));
   }
 
+  /* On a film crew the 1st Assistant Camera maintains the camera and lenses: the intake node is that role now. */
+  const LABEL = { Ingestion: '1st AC · Lens Bay' };
   const MANUAL = {
     key: ['Light', ['book light through unbleached muslin', 'oversized octabox at 45 degrees', 'overhead silk with bounce', 'window light', 'open shade', 'warm practicals']],
     fill_ratio: ['Fill ratio', ['2:1', '3:1', '4:1']],
-    lens_mm: ['Lens (mm)', ['50', '65', '85', '110']],
+    lens_mm: ['Focal length (mm)', ['35', '50', '65', '85', '110']],
     t_stop: ['T-stop', ['T2.0', 'T2.2', 'T2.8']],
     white_balance_k: ['White balance (K)', ['2700', '3200', '4300', '5000', '5600', '6500']],
     time_of_day: ['Time of day', ['morning', 'midday overcast', 'late afternoon', 'golden hour', 'blue hour', 'night']],
@@ -119,7 +121,7 @@
       tab === 'now' ? h(React.Fragment, null,
         h('div', { style: { display: 'flex', gap: 10 } }, SEQUENCE.map((n) => {
           const i = stepInfo(n), state = !i ? 'wait' : i.running ? 'run' : 'ok';
-          return h('div', { key: n, className: `kvStep ${state}` }, h('b', null, `${state === 'ok' ? '✓' : state === 'run' ? '▶' : '○'} ${n}`), h('span', null, i ? (i.running ? (i.say || 'working').replace('Rendering · ', '') : secs(i.ms)) : 'waiting'));
+          return h('div', { key: n, className: `kvStep ${state}` }, h('b', null, `${state === 'ok' ? '✓' : state === 'run' ? '▶' : '○'} ${LABEL[n] || n}`), h('span', null, i ? (i.running ? (i.say || 'working').replace('Rendering · ', '') : secs(i.ms)) : 'waiting'));
         })),
         h('div', { className: 'kvExplain' },
           h('div', null, h('b', null, `${current}: `), stage?.what || ''),
@@ -163,8 +165,11 @@
     const [savedName, setSavedName] = useState('');
     const [shot, setShot] = useState({ seconds: 5, ratio: '16:9', mode: 'chain', seed: -1 });
     const [preset, setPreset] = useState('');
+    const [lens, setLens] = useState('');
+    const [library, setLibrary] = useState(null);
+    useEffect(() => { if (typeof fetch === 'function') fetch('/kv-lenses.json').then((r) => r.json()).then(setLibrary).catch(() => {}); }, []);
     const [manual, setManual] = useState({});
-    const chooseLook = () => { const p = ((typeof window !== 'undefined' && window.KV_LOOKS) || []).find((l) => l.id === preset); const m = Object.fromEntries(Object.entries(manual).filter(([, v]) => v)); const { id, name, note, ...base } = p || {}; return { ...base, ...m }; };
+    const chooseLook = () => { const p = ((typeof window !== 'undefined' && window.KV_LOOKS) || []).find((l) => l.id === preset); const m = Object.fromEntries(Object.entries(manual).filter(([, v]) => v)); const { id, name, note, ...base } = p || {}; const l = library?.lenses.find((x) => x.id === lens); return { ...base, ...(l ? { lens: l.words, lens_mm: l.mm, t_stop: l.stop } : {}), ...m }; };
     async function keep(name) {
       try {
         const d = await (await fetch('/api/beryl/gallery/keep', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) })).json();
@@ -358,7 +363,7 @@
         DEFS.map((d) => h('div', { key: d[0], onClick: d[0] === 'Ingestion' ? undefined : () => { setFocus(d[0]); setTab('now'); },
           onDragOver: d[0] === 'Ingestion' ? (e) => e.preventDefault() : undefined,
           onDrop: d[0] === 'Ingestion' ? (e) => { e.preventDefault(); const item = gallery.find((g) => g.file === e.dataTransfer.getData('text/plain')); if (item) reseed(item); } : undefined },
-          h(Node, { d, stage, info: info[d[0]], running, intake: image, onOpen: () => setOpen(true) }))),
+          h(Node, { d, stage, info: info[d[0]], running, intake: d[0] === 'Ingestion' ? null : image, lensName: library?.lenses.find((x) => x.id === lens)?.name, onOpen: () => { setOpen(true); setTimeout(() => document.getElementById('kvLensBay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 750); } }))),
         h('div', { onClick: () => { setFocus('Render'); setTab('now'); } }, h(Node, { d: RENDER, stage, info: info.Render, big: true, running, intake: image, onOpen: () => setOpen(true) })),
         /^\/api\/diffusion\/view\//.test(info.Render?.frameUrl || '') ? (() => { const name = decodeURIComponent(info.Render.frameUrl.split('/').pop()); const done = savedName === name;
           return h('button', { onClick: () => keep(name), style: { position: 'absolute', left: RX + RS - 260, top: BY + RS - 110, zIndex: 9, cursor: 'pointer', border: 0, padding: '18px 34px', borderRadius: 14, fontSize: 30, fontWeight: 800, color: done ? '#06210f' : '#2a1a02', background: done ? '#34d399' : 'linear-gradient(100deg,#b8860b,#f6d77a 40%,#fff6cf 60%,#d4a017)', boxShadow: '0 8px 30px rgba(0,0,0,.5)' } }, done ? '✓ Saved' : '★ Save'); })() : null,
@@ -373,18 +378,18 @@
             h('div', null, picked.prompt),
             picked.note ? h('div', { style: { color: '#b9a8dd', fontSize: 14 } }, picked.note) : null)) : null,
         h('div', { style: { position: 'absolute', inset: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(5,2,12,.78)', backdropFilter: 'blur(6px)', transition: 'clip-path .7s cubic-bezier(.2,.8,.2,1), visibility .7s', clipPath: `circle(${open ? 2200 : 0}px at ${ix}px ${iy}px)`, pointerEvents: open ? 'auto' : 'none', visibility: open ? 'visible' : 'hidden' } },
-          h('div', { style: { width: 2300, borderRadius: 30, padding: 16, background: 'linear-gradient(100deg,#8a6410,#f6d77a 20%,#fff6cf 38%,#d4a017 56%,#8a6410 74%,#f9e08f)', boxShadow: '0 0 90px rgba(255,200,70,.4),0 30px 80px rgba(0,0,0,.7)' } },
-            h('div', { style: { borderRadius: 20, background: '#0d0618', padding: 40, display: 'flex', flexDirection: 'column', gap: 18 } },
+          h('div', { style: { width: 2330, height: H - 50, boxSizing: 'border-box', borderRadius: 30, padding: 16, background: 'linear-gradient(100deg,#8a6410,#f6d77a 20%,#fff6cf 38%,#d4a017 56%,#8a6410 74%,#f9e08f)', boxShadow: '0 0 90px rgba(255,200,70,.4),0 30px 80px rgba(0,0,0,.7)' } },
+            h('div', { onWheel: (e) => e.stopPropagation(), style: { height: '100%', boxSizing: 'border-box', overflowY: 'auto', borderRadius: 20, background: '#0d0618', padding: 40, display: 'flex', flexDirection: 'column', gap: 24 } },
               h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
                 h('div', { style: { fontSize: 38, fontWeight: 800, color: '#f6d77a', letterSpacing: '.06em' } }, 'HIGHCLERE · NEW SHOT'),
                 fromKizzy ? h('div', { className: 'kvMono', style: { fontSize: 18, color: '#2a1a02', background: '#f6d77a', borderRadius: 99, padding: '6px 16px' } }, `FROM ${fromKizzy.toUpperCase()}`) : null,
                 h('button', { onClick: () => { setOpen(false); setFromKizzy(null); }, 'aria-label': 'Close', style: { cursor: 'pointer', fontSize: 52, color: '#d9c8ff', background: 'none', border: 0 } }, '×')),
               h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 360px', gap: 24 } },
                 h('div', { style: { position: 'relative' } },
-                  h('textarea', { ref: box, placeholder: 'Type, paste or speak the shot. Paste a picture too. Enter starts, Shift+Enter is a new line.', value: prompt, onPaste: paste, onChange: (e) => { setPrompt(e.target.value); setFromKizzy(null); front({ prompt: e.target.value }); }, onKeyDown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); start(); } }, style: { width: '100%', boxSizing: 'border-box', height: 220, resize: 'none', borderRadius: 16, border: '1px solid rgba(246,215,122,.4)', background: '#160b2a', color: '#fff', padding: 22, font: "26px/1.45 'Geist',system-ui,sans-serif" } }),
+                  h('textarea', { ref: box, placeholder: 'Type, paste or speak the shot. Paste a picture too. Enter starts, Shift+Enter is a new line.', value: prompt, onPaste: paste, onChange: (e) => { setPrompt(e.target.value); setFromKizzy(null); front({ prompt: e.target.value }); }, onKeyDown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); start(); } }, style: { width: '100%', boxSizing: 'border-box', height: 280, minHeight: 280, resize: 'none', borderRadius: 16, border: '1px solid rgba(246,215,122,.4)', background: '#160b2a', color: '#fff', padding: 22, font: "26px/1.45 'Geist',system-ui,sans-serif" } }),
                   h('button', { onClick: talk, title: mic ? 'Finish' : 'Speak the prompt', style: { position: 'absolute', right: 18, bottom: 18, width: 84, height: 84, borderRadius: '50%', border: 0, cursor: 'pointer', fontSize: 38, color: mic ? '#fff' : '#2a1a02', background: mic ? '#e0453a' : 'linear-gradient(135deg,#f6d77a,#d4a017)', boxShadow: mic ? '0 0 0 10px rgba(224,69,58,.25)' : '0 6px 20px rgba(0,0,0,.5)' } }, mic ? '■' : '🎙'),
                   h('div', { className: 'kvMono', style: { position: 'absolute', left: 20, bottom: 14, fontSize: 16, color: '#8f7cb8' } }, `${prompt.length} characters`)),
-                h('label', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: 220, borderRadius: 16, border: '2px dashed rgba(246,215,122,.6)', color: '#d9c8ff', cursor: 'pointer', fontSize: 22, textAlign: 'center', overflow: 'hidden', background: image ? `#000 url(${image}) center/cover` : 'transparent' } },
+                h('label', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: 280, borderRadius: 16, border: '2px dashed rgba(246,215,122,.6)', color: '#d9c8ff', cursor: 'pointer', fontSize: 22, textAlign: 'center', overflow: 'hidden', background: image ? `#000 url(${image}) center/cover` : 'transparent' } },
                   image ? h('span', { style: { background: 'rgba(0,0,0,.6)', padding: '6px 12px', borderRadius: 99, fontSize: 16 } }, 'Change picture') : 'Drop, paste or choose a reference picture (optional)',
                   h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onChange: pick, style: { display: 'none' } }))),
               h('div', { style: { display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 28 } },
@@ -392,7 +397,11 @@
                   h('div', { className: 'kvSecTitle' }, 'REALISM PRESETS'),
                   h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10 } },
                     ((typeof window !== 'undefined' && window.KV_LOOKS) || []).map((l) => h('button', { key: l.id, type: 'button', className: `kvLook${preset === l.id ? ' on' : ''}`, onClick: () => setPreset(preset === l.id ? '' : l.id), title: lookTip(l) }, h('b', null, l.name), h('span', null, l.note)))),
-                  h('div', { className: 'kvSecTitle', style: { marginTop: 18 } }, 'MANUAL (overrides the preset)'),
+                  h('div', { id: 'kvLensBay', className: 'kvSecTitle', style: { marginTop: 26 } }, 'LENS BAY · 1st AC (Auto lets the Director choose by the shot)'),
+                  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 } },
+                    h('button', { type: 'button', className: `kvLook${lens === '' ? ' on' : ''}`, onClick: () => setLens('') }, h('b', null, 'Auto'), h('span', null, 'Director decides and says why')),
+                    (library?.lenses || []).map((l) => h('button', { key: l.id, type: 'button', className: `kvLook${lens === l.id ? ' on' : ''}`, onClick: () => setLens(l.id), title: `${l.words}\n\nBasis: ${l.confirmed}` }, h('b', null, l.name), h('span', null, `${l.note} · ${l.mm} mm ${l.stop}`)))),
+                  h('div', { className: 'kvSecTitle', style: { marginTop: 26 } }, 'MANUAL (overrides the preset and lens)'),
                   h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 } },
                     Object.entries(MANUAL).map(([k, [label, options]]) => h('label', { key: k, className: 'kvField' }, label,
                       h('select', { value: manual[k] || '', onChange: (e) => setManual({ ...manual, [k]: e.target.value }) }, h('option', { value: '' }, 'Auto'), options.map((o) => h('option', { key: o, value: o }, o))))))),
