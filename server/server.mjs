@@ -5205,6 +5205,8 @@ server.on('upgrade', (req, socket, head) => {
     liveWss.handleUpgrade(req, socket, head, (ws) => (hfOff ? tjCall(ws, {
       hostedOk: true,
       brain: nvidiaCallBrain,
+      /* Task mode has its own voice (TJ, 2026-11-29). TJ's call below never gets this. */
+      speak: async (words, expert) => (expert === 'task' && settings.taskVoice !== 'local' ? magpie(words, { voice: settings.taskVoice }) : null),
       allowed,
       heard: liveHeard,
       wake: { ears: ensureEars, voice: ensureVoice },

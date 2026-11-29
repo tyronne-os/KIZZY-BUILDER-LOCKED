@@ -3,7 +3,7 @@
 import * as byo from './providers.mjs';
 
 const URL_ = 'https://877104f7-e885-42b9-8de8-f6e4c6303969.invocation.api.nvcf.nvidia.com/v1/audio/synthesize';
-export const MAGPIE_DEFAULT = 'Magpie-Multilingual.EN-US.Mia';
+export const MAGPIE_DEFAULT = 'Magpie-Multilingual.EN-US.Aria';
 
 /* Sentence-sized pieces keep each request short. */
 export function pieces(text, max = 350) {

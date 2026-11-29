@@ -997,3 +997,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 - Fixed 10 review findings: no-lens render sends five inputs; own-server runs retrieve and score; Director failure is reported; a Jev rejection stops the render unless "Render even if Jev says no"; Stop cancels further shots; free-text T-stop/mm; snapshot no longer erased by heartbeats; drag onto Render; Private run label; temp clips removed.
 - Tests pass. Not tried on a Highclere server or by hand in the browser. Restart Kizzy to load.
 - Anthropic engineering plugin 1.2.0 installed (knowledge-work-plugins).
+
+## 2026-11-29 17:09 CST: Task mode voice
+- Task mode live calls now speak with NVIDIA Magpie (settings.taskVoice, default Aria, chosen by TJ), same as Task chat; the laptop voice is the fallback. TJ mode voice unchanged. Restart to load. TJ picked Aria.

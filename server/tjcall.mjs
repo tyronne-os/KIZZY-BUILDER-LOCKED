@@ -97,7 +97,7 @@ export function listener({ onStart, onEnd, playing }) {
 }
 
 /* brain(): { baseUrl, model, system, maxTokens, keep }. allowed(): the house refusal rule (server/hollavoice.mjs). */
-export function tjCall(client, { hostedOk = false, brain, allowed, heard = () => {}, touch = () => {}, wake = {}, ears = EARS, voice = VOICE, fetchImpl = fetch, waitMs = 90000 }) {
+export function tjCall(client, { hostedOk = false, brain, allowed, heard = () => {}, touch = () => {}, wake = {}, speak = null, ears = EARS, voice = VOICE, fetchImpl = fetch, waitMs = 90000 }) {
   let mind = null, history = [], reply = null, listen = null, utterance = 0, starting = false;
   let playUntil = 0, sent = [];
   const closed = new AbortController();
@@ -147,7 +147,9 @@ export function tjCall(client, { hostedOk = false, brain, allowed, heard = () =>
     body: JSON.stringify({ model: mind.model, messages, temperature: 0.8, ...(mind.headers ? {} : { reasoning_effort: 'none', frequency_penalty: 0.7, presence_penalty: 0.4, repeat_penalty: 1.18 }), ...extra }),
   });
 
+  let expert = '';
   async function begin(msg) {
+    expert = String(msg.expert || '');
     await healthy(ears, 'her ears', wake.ears);
     await healthy(voice, 'her voice', wake.voice);
     mind = brain();
@@ -200,9 +202,13 @@ export function tjCall(client, { hostedOk = false, brain, allowed, heard = () =>
         if (mine.signal.aborted) return;
         const refusal = allowed({ text: `${text}\n${words}`, kind: 'preset' });
         if (refusal) { mine.abort(); return send({ type: 'error', message: refusal }); }
-        const r = await fetchImpl(`${voice}/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: words }), signal: signal(60000, mine.signal) });
-        if (!r.ok) throw new Error(`her voice answered ${r.status}`);
-        const audio = Buffer.from(await r.arrayBuffer());
+        /* Task mode may speak with its own voice; if that fails, or in any other mode, the laptop voice speaks. */
+        let audio = speak ? await speak(words, expert).catch((e) => { console.warn(`[call voice] ${e.message}`); return null; }) : null;
+        if (!audio) {
+          const r = await fetchImpl(`${voice}/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: words }), signal: signal(60000, mine.signal) });
+          if (!r.ok) throw new Error(`her voice answered ${r.status}`);
+          audio = Buffer.from(await r.arrayBuffer());
+        }
         if (mine.signal.aborted) return;
         const at = Math.max(Date.now(), playUntil);
         playUntil = at + seconds(audio) * 1000;
