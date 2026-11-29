@@ -1,79 +1,787 @@
 # Kizzy owner's manual: how Kizzy keeps the show going
 
-Kizzy reads this file, the top of `beryl-vanity/HANDOFF.md`, her own log and Git before every build task.
+**Kizzy Framework** (web app plus agentic engineering setup) · Owner: TJ · Revision: 2026-11-29 06:46 CST
+Kizzy reads the first 160 lines of this file, the first 70 lines of `beryl-vanity/HANDOFF.md`, her log and Git before every build task.
 
-## Latest (2026-11-28 12:50 CST)
-- Every entry you add to the handoff, docs or logs starts with the date and Central time.
-- New today: HOLLA from TJ's design, the 2N-NUT MEDIA node, TJ's Studio Krewe, Krewe missions, Kizzy Diffusion's estate
-  bar with THE LAB, and one Bye Bebe that turns everything off. Details below.
+## How to use this manual
 
-## Pages
+- **Builders:** read "Builder briefing" below, then jump from the Index. The newest state is in the handoff under "Pick up here".
+- Sections are numbered `chapter.section.subsection`. Most say what the thing is, when to use it, the steps, the result, the cost and what to do when it fails.
+- **Not yet tested** means the code exists but no run on the real thing is recorded. "Tested with a fake" means a unit test or pretend server only.
+- Prices are those recorded in the code and documents on the dates shown. Check the provider before spending.
+- Commands run from `~/KIZZY-BUILDER-LOCKED` unless said otherwise.
+
+## Builder briefing
+
+- **Server:** `node server/server.mjs`, http://127.0.0.1:8099, log `logs/kizzy.log`. Start `./start.sh`. Easiest cold start: `bash tools/kizzy-go.sh`.
+- **Code:** pages in `web/` (plain HTML, CSS, JS; React in `web/vendor`), server modules in `server/`, tools in `tools/`, tests in `tools/tests/*.test.mjs` (run each with `node`). Code graph in `graphify-out/` (`graphify query "..."`).
+- **Video studio:** Kizzy Vanity, shown as Kizzy Diffusion (`web/studio.*`). Estates: Kizzy Loft, Kizzy Château, Kizzy Highclere (`beryl-vanity/`).
+- **Words:** *Deployment* means Kizzy and the Krewe finish TJ's task on TJ's computer; it does not mean publishing to the web. *The lab* is this computer.
+- **Rules:** never use or market the two-letter abbreviation for artificial intelligence; never use the browser's built-in text-to-speech; Podman, not Docker; short reports that say what was checked and what was not; ask, do not add policies or checks nobody asked for.
+- **Every entry** in the handoff, docs or logs starts with date and Central time: `TZ=America/Chicago date '+%Y-%m-%d %H:%M %Z'`.
+- **Needs TJ:** publishing, renting or destroying servers, keys and passwords, restarting the Kizzy server. Write the exact command instead. TJ's order is enough for `git push` and deleting inside the project.
+- **Private:** keys, `data/`, memory, chats and voices are never read into a hosted brain.
+- **Money:** rented servers bill until destroyed. Stop everything: `node tools/bye.mjs`.
+- **After the work:** log to `docs/KIZZY_LEAD_LOG.md`; when behaviour changes, update this manual or the handoff.
+- **"Carry on"** means: read the handoff and the log, take the first open item that needs no approval, do it, check it.
+
+## Index
+
+- **[1. Introduction and ground rules](#1-introduction-and-ground-rules)**: what Kizzy is and who may do what
+  - [1.1 What Kizzy is](#11-what-kizzy-is): the product in one paragraph
+  - [1.2 Words used here](#12-words-used-here): deployment, lab, estate, Hi Bebe
+  - [1.3 Who does what](#13-who-does-what): Claude Code, Kizzy and the Krewe
+  - [1.4 Rules for the work](#14-rules-for-the-work): standing rules TJ has set
+  - [1.5 What needs TJ](#15-what-needs-tj): actions that wait for approval
+  - [1.6 Private data](#16-private-data): what never leaves this computer
+  - [1.7 Look and reach rules for new screens](#17-look-and-reach-rules-for-new-screens): colour scheme and section registry
+- **[2. Starting, stopping and looking after the workspace](#2-starting-stopping-and-looking-after-the-workspace)**: from cold to running, and back
+  - [2.1 Kizzy Go (the one command from cold to talking)](#21-kizzy-go-the-one-command-from-cold-to-talking): test, ask two questions, start
+  - [2.2 start.sh](#22-startsh): full local stack with integrity gate
+  - [2.3 Hi Baby](#23-hi-baby): light start: chat model, voice, app
+  - [2.4 Desktop Hi Bebe and Bye Bebe](#24-desktop-hi-bebe-and-bye-bebe): rent her server; shut everything down
+  - [2.5 Providers and keys](#25-providers-and-keys): connect accounts without exposing keys
+  - [2.6 Health checks, logs and tests](#26-health-checks-logs-and-tests): where to look when something is wrong
+  - [2.7 Backups and mirrors](#27-backups-and-mirrors): GitHub, Hugging Face, vault, snapshots
+- **[3. Pages and the home screen](#3-pages-and-the-home-screen)**: every screen and how to reach it
+  - [3.1 Page list](#31-page-list): addresses of all pages
+  - [3.2 The home composer](#32-the-home-composer): chat box, creation settings, references
+  - [3.3 Preview area: Directors View, Browser, Files, Builder](#33-preview-area-directors-view-browser-files-builder): the work side of the home screen
+  - [3.4 Chats and projects](#34-chats-and-projects): saved conversations and project pages
+  - [3.5 Her panel follows TJ](#35-her-panel-follows-tj): same conversation on every page
+  - [3.6 Utilities, usage meter and invoices](#36-utilities-usage-meter-and-invoices): what is on, what it has cost
+  - [3.7 Going places by voice](#37-going-places-by-voice): spoken navigation
+- **[4. Talking to Kizzy: modes, voice and eyes](#4-talking-to-kizzy-modes-voice-and-eyes)**: TASK and TJ modes and everything spoken
+  - [4.1 TASK mode and TJ mode](#41-task-mode-and-tj-mode): which brain answers
+  - [4.2 Her GPU server for TJ mode](#42-her-gpu-server-for-tj-mode): Gemma on our own A16
+  - [4.3 The sirens](#43-the-sirens): what the lights mean
+  - [4.4 Rhythm: the schedule](#44-rhythm-the-schedule): automatic mode by the clock, render queue
+  - [4.5 Her voice](#45-her-voice): Magpie for tasks, local voice otherwise
+  - [4.6 Floating Kizzy and spoken commands](#46-floating-kizzy-and-spoken-commands): dictation and hands-free words
+  - [4.7 TJ mode live call (our own machines)](#47-tj-mode-live-call-our-own-machines): talk over her, no rented server needed
+  - [4.8 Kizzy Live on hosted or rented GPUs](#48-kizzy-live-on-hosted-or-rented-gpus): the other call routes
+  - [4.9 Her eyes](#49-her-eyes): screenshot her own app and read it
+  - [4.10 Master prompts](#410-master-prompts): your own templates with swappable parts
+- **[5. Her mind and company](#5-her-mind-and-company)**: memory, personality and operations knowledge
+  - [5.1 Neocortex](#51-neocortex): trees of memory and privacy levels
+  - [5.2 Instant Injection](#52-instant-injection): the model changes, Kizzy does not
+  - [5.3 2N-NUT MEDIA company node](#53-2n-nut-media-company-node): company tree, private
+  - [5.4 Operations memory](#54-operations-memory): which manuals she can search
+- **[6. Getting the best results from the three diffusion estates](#6-getting-the-best-results-from-the-three-diffusion-estates)**: Loft, Château and Highclere: choose, set up, write, pay, stop
+  - [6.1 What the estates are](#61-what-the-estates-are): engines, servers and state
+  - [6.2 Which one to choose](#62-which-one-to-choose): decision table
+  - [6.3 Costs](#63-costs): hosted and own-server prices
+  - [6.4 Rendering on your own server, step by step](#64-rendering-on-your-own-server-step-by-step): estate bar from Hi Bebe to Enter
+  - [6.5 The Lab and the gold node](#65-the-lab-and-the-gold-node): node cluster front and back mirror
+  - [6.6 The left Render button and the hosted routes](#66-the-left-render-button-and-the-hosted-routes): free Spaces and paid jobs
+  - [6.7 Settings that matter](#67-settings-that-matter): what each control does, per estate
+  - [6.8 Prompt craft](#68-prompt-craft): how to write shots that work ([6.8.1 The shape of every shot](#681-the-shape-of-every-shot) · [6.8.2 Loft](#682-loft) · [6.8.3 Château](#683-château) · [6.8.4 Highclere](#684-highclere) · [6.8.5 Films longer than 5 seconds](#685-films-longer-than-5-seconds) · [6.8.6 Testing a change](#686-testing-a-change))
+  - [6.9 The master picture](#69-the-master-picture): reference images decide the result
+  - [6.10 Render time](#610-render-time): measured numbers only
+  - [6.11 Stopping servers so billing ends](#611-stopping-servers-so-billing-ends): destroy, confirm, check
+  - [6.12 Voice and terminal control](#612-voice-and-terminal-control): spoken studio commands
+  - [6.13 Troubleshooting the estates](#613-troubleshooting-the-estates): symptom and remedy
+- **[7. Rented servers and money](#7-rented-servers-and-money)**: every server type and every way to stop
+  - [7.1 Money rules](#71-money-rules): confirm, one server, destroy
+  - [7.2 Server types](#72-server-types): what each rents and when it ends
+  - [7.3 Bye Bebe](#73-bye-bebe): one word destroys everything
+  - [7.4 GPU strategist and audit](#74-gpu-strategist-and-audit): quotes, budget, waste check
+  - [7.5 Factory (self-hosting)](#75-factory-self-hosting): relay and claw servers
+  - [7.6 KIZZY STEALTH](#76-kizzy-stealth): leave nothing on a rented server
+  - [7.7 Storyville vault](#77-storyville-vault): approve before publish
+- **[8. HOLLA KIZZY voice studio](#8-holla-kizzy-voice-studio)**: audiobooks, narration, commercials
+  - [8.1 What HOLLA is](#81-what-holla-is): pages and parts
+  - [8.2 Making her speak new words](#82-making-her-speak-new-words): Qwen3-TTS on our own A16
+  - [8.3 Sound desk and mixing room](#83-sound-desk-and-mixing-room): effects, presets, export
+  - [8.4 Voices and permissions](#84-voices-and-permissions): consent boxes and erotic clearance
+  - [8.5 Import, booth and transplant](#85-import-booth-and-transplant): bring in a voice, give it a mind
+- **[9. Teams and agents](#9-teams-and-agents)**: builders, crews and who can touch what
+  - [9.1 Kizzy Lead](#91-kizzy-lead): the builder in this folder
+  - [9.2 Builder crew and Pilot](#92-builder-crew-and-pilot): build apps in ~/Projects
+  - [9.3 Team planner](#93-team-planner): plan then go
+  - [9.4 The Krewe](#94-the-krewe): sealed OpenClaw container
+  - [9.5 Krewe missions](#95-krewe-missions): one goal, orders until done
+  - [9.6 Computer use](#96-computer-use): say it, she does it on screen
+  - [9.7 TJ's Studio Krewe](#97-tjs-studio-krewe): TJ's own writing and planning team
+  - [9.8 Staff](#98-staff): specialists that learn approved lessons
+  - [9.9 Audit trail](#99-audit-trail): who was asked to do what
+- **[10. Engineering tools](#10-engineering-tools)**: relay, spec, graph, versioning and standard
+  - [10.1 kizzy-relay](#101-kizzy-relay): keep building on other model routes
+  - [10.2 Automatic takeover](#102-automatic-takeover): starts by itself at a Claude limit
+  - [10.3 kizzy-spec](#103-kizzy-spec): spec first, then build task by task
+  - [10.4 The NVIDIA connector](#104-the-nvidia-connector): look up hosted NVIDIA models and NGC
+  - [10.5 graphify code graph](#105-graphify-code-graph): ask the codebase questions
+  - [10.6 Plugin advisor](#106-plugin-advisor): suggests an installed skill
+  - [10.7 kizzy-version](#107-kizzy-version): automatic version commits
+  - [10.8 kizzy-docs](#108-kizzy-docs): change notes and Neocortex sync
+  - [10.9 kizzy-standard](#109-kizzy-standard): report against the engineering standard
+- **[11. Models in use](#11-models-in-use)**: which model does which job and where
+  - [11.1 Model table](#111-model-table): job, model, place
+  - [11.2 Hosted model facts to remember](#112-hosted-model-facts-to-remember): retirements and limits
+- **[12. Troubleshooting](#12-troubleshooting)**: common failures across the workspace
+  - [12.1 Symptom table](#121-symptom-table): first things to try
+- **[13. Open items and not yet tested](#13-open-items-and-not-yet-tested)**: what is left
+  - [13.1 Open items](#131-open-items): the work queue
+  - [13.2 Not yet tested](#132-not-yet-tested): built but unproven
+- **[Appendix A. Change record](#appendix-a-change-record)**: dated entries kept as written
+  - [A.1 2026-11-29 06:46 CST: manual reorganised](#a1-2026-11-29-0646-cst-manual-reorganised): this revision
+  - [A.2 2026-11-29 06:17 CST: Kizzy Go](#a2-2026-11-29-0617-cst-kizzy-go): as written
+  - [A.3 2026-11-29 06:10 CST: DeepSeek moves to Vultr Inference](#a3-2026-11-29-0610-cst-deepseek-moves-to-vultr-inference): as written
+  - [A.4 2026-11-29 06:10 CST: TJ mode live call](#a4-2026-11-29-0610-cst-tj-mode-live-call): as written
+  - [A.5 2026-11-29 06:03 CST: kizzy-spec, team change](#a5-2026-11-29-0603-cst-kizzy-spec-team-change): as written
+  - [A.6 2026-11-29 05:50 CST: automatic takeover, DeepSeek first](#a6-2026-11-29-0550-cst-automatic-takeover-deepseek-first): as written, partly superseded
+  - [A.7 2026-11-29 05:40 CST: Kizzy Relay and NVIDIA connector](#a7-2026-11-29-0540-cst-kizzy-relay-and-nvidia-connector): as written
+  - [A.8 2026-11-28 12:58 CST: Master prompts](#a8-2026-11-28-1258-cst-master-prompts): as written
+  - [A.9 2026-11-28 12:50 CST: Latest at that time](#a9-2026-11-28-1250-cst-latest-at-that-time): as written
+- **[Appendix B. Related documents](#appendix-b-related-documents)**: where else to read
+  - [B.1 Document list](#b1-document-list): other files
+
+## 1. Introduction and ground rules
+
+### 1.1 What Kizzy is
+
+Kizzy is a private workspace that runs on TJ's laptop: a chat and voice companion, a builder that works in this project folder, a video studio, a voice studio (HOLLA), teams of agents, and tools that rent graphics servers for short sessions and destroy them again. The web app listens only on this computer. Hosted services are used for specific jobs, listed in chapter 11.
+
+The laptop (measured 2026-11-27) has 8 processor threads, about 6 to 7 GB of memory and no CUDA graphics card. It can run one small model at a time. Anything that makes video needs a hosted service or a rented server.
+
+### 1.2 Words used here
+
+| Word | Meaning |
+|---|---|
+| Deployment | Kizzy and the Krewe take TJ's orders and finish the task on TJ's computer. It does not mean publishing to the web. Hosting apps or models on Vultr is a later project. |
+| The lab | This computer. The Krewe leaves it only to reach GitHub, Hugging Face and NVIDIA. (THE LAB in Vanity is a screen, see 6.5.) |
+| Estate | One of the three video tiers: Loft, Château, Highclere. |
+| Hi Bebe / Bye Bebe | Rent a server and wake her / destroy every rented server. Several buttons carry these words; see 7.3. |
+| TASK / TJ mode | Work mode on hosted NVIDIA-class models / private mode on our own machines only. |
+| Hosted | Runs on someone else's computers. Our own means this laptop, or a server we rent reached through a private tunnel. |
+
+Older internal names remain in code and folders: Beryl Vanity is Kizzy Vanity; floor, mid, top and lite, standard, flagship are Loft, Château, Highclere; "storyville" is the tag of the live-voice server.
+
+### 1.3 Who does what
+
+| Who | Does |
+|---|---|
+| Claude Code in the terminal | Most of the model logistics: models, GPUs, Vultr, Hugging Face, NVIDIA. |
+| Kizzy | Builds in the IDE, and picks the work up from the handoff when Claude Code is out. |
+| Kizzy Relay | Carries a build task on TJ's other model routes when Claude hits its limit (10.1, 10.2). |
+| Krewe | Sealed helper crew under Kizzy's orders (9.4). |
+| TJ | Decides. Confirms spending, publishing, keys and restarts. |
+
+### 1.4 Rules for the work
+
+1. Never use or market the two-letter abbreviation for artificial intelligence in the product or its documents.
+2. Never use the browser's built-in text-to-speech.
+3. Podman, not Docker.
+4. Short reports. Say what was checked and what was not.
+5. Every handoff, document and log entry starts with the date and Central time.
+6. Helper models only hand off. They never choose the video model or rewrite the prompt.
+7. Computer use and chat models stay on NVIDIA. Rented graphics cards are for voice, video and TJ's own models. No LoRA training on rented cards.
+8. Deleting means deleting everywhere: commit deletions and keep the mirrors in step (2.7).
+9. Do not add policies, checks or checklists TJ did not ask for. Ask first.
+
+### 1.5 What needs TJ
+
+Kizzy builds, tests, fixes and commits on her own authority. TJ's own words in the order allow `git push` and deleting inside the project ("push it", "delete that folder"). Publishing, renting or destroying servers, keys and passwords, and restarting the Kizzy server stay with TJ: she writes the exact command instead of running it. `server/lead.mjs` enforces this with a command filter; a blocked command is reported as `NOT RUN`.
+
+### 1.6 Private data
+
+Keys, `data/`, memory, chats and voices are never read into Kizzy's hosted brain, and are excluded from Git by `.gitignore`. Provider keys live in `~/.config/kizzy/providers.json` and the git-ignored `data/settings.json`. TJ-mode words are never sent along with a Task request.
+
+### 1.7 Look and reach rules for new screens
+
+Every page uses the Vanity dark purple scheme: link `/style.css` and use its variables. Every new section is added to `SECTIONS` in `web/kizzy-agent.js` so Kizzy and her team can open it by name. Add `web/kizzy-follow.js` to any new page so her panel follows TJ.
+
+## 2. Starting, stopping and looking after the workspace
+
+### 2.1 Kizzy Go (the one command from cold to talking)
+
+**What:** `tools/kizzy-go.sh` checks the computer, runs four quick tests (tjcall, tjlock, relay, spec), asks for the Vultr Inference key and call speed (Enter skips each), restarts Kizzy and opens the page. No `sudo`: running it as root is refused.
+
+```bash
+bash tools/kizzy-go.sh            # run it
+bash tools/kizzy-go.sh --check    # look only: changes and starts nothing
+```
+
+**Expected:** "Kizzy is up at http://127.0.0.1:8099". Then choose TJ, press Hi Bebe in the Kizzy Live panel (free) and allow the microphone.
+**Cost:** nothing to start. Saving a key sends one small test request to DeepSeek.
+**If it fails:** a failed test stops the script and names the test. "An older Kizzy is still running": click Bye Bebe or restart the computer, then run again. Log: `logs/kizzy.log`. **Not yet tested** from a cold boot in any record.
+
+### 2.2 start.sh
+
+`./start.sh` runs the model integrity check, starts the LocalAI engine (:8080), the Kokoro voice service (:8096) and the app (:8099), then takes a snapshot backup. `./start.sh status` shows what is up; `./start.sh stop` stops what it started.
+**If the integrity check fails** the engine is not started and the failing model file is moved to `~/.local/state/kizzy/quarantine`. A warning "no verified model in models/" means local chat may fail until a model is pinned (open, not investigated).
+
+### 2.3 Hi Baby
+
+`./hi-baby.sh` starts the app (without Kaggle auto-start), Ollama and the local voice, restores `phi-4-mini-heretic` if missing, and opens the browser. It reports if GitHub or Hugging Face need signing in. `./hi-baby.sh stop` turns off voice and app.
+
+### 2.4 Desktop Hi Bebe and Bye Bebe
+
+`./hi-bebe.sh` keeps the computer awake, switches to TJ mode, **rents the A16 server ($0.47 an hour, 2 hours at most; this spends money without a further question)** and greets in her own voice. Wait for the green light, about 5 minutes.
+`./bye-bebe.sh` destroys every rented server, stops a running Kaggle session, checks Vultr, turns off the app, voice and local models and lets the computer sleep. `BEBE_DRY_RUN=1 ./bye-bebe.sh` only says what it would do. A warning window containing "STILL" or "Could not" means check the provider console.
+If `logs/ears-off` exists, Hi Bebe opens with the microphone off; remove the file to talk again.
+
+### 2.5 Providers and keys
+
+Add keys on the Providers screen, or from a terminal with the app running: `./add-key.sh nvidia-enterprise` (also `nvidia-nim`, `runway`, `huggingface`, `opencode-go`, `opencode-zen`, `anthropic`, `vultr`, `vultr-inference`). The key is typed hidden and checked before saving. **Vultr Inference** (hosted models, console.vultr.com, Serverless, Inference) and **Vultr GPU** (account API key; allow this computer's address there) are different keys. Live voice on a server also needs a read-only Hugging Face token: `tools/set-voice-key.sh` saves it in `~/.config/kizzy/hf-readonly`.
+
+### 2.6 Health checks, logs and tests
+
+```bash
+./start.sh status
+node tools/tests/<name>.test.mjs                  # one test
+for t in tools/tests/*.test.mjs; do node "$t" || echo "FAILED $t"; done
+node tools/stealth-check.mjs                      # read only
+./mic-test.sh                                     # 5 s recording, loudness verdict, then deleted
+```
+
+Logs: `logs/kizzy.log`, `voice.log`, `localai.log`, `mission.log`, `backup.log`, `integrity.log`; relay: `~/.local/state/kizzy-relay/resume.log`. On 2026-11-29 06:38 CST the 29 test files then present all passed; that run does not cover tools added after it.
+
+### 2.7 Backups and mirrors
+
+- `origin` (GitHub, private) is the main mirror. `./sync-mirrors.sh` pushes `main` and uploads to a Hugging Face Space; the handoff records that the Space this points to was deleted, so treat that half as broken. `docs/REPO_MIRROR.md` has the intent.
+- `tools/vault_backup.py` copies renders, `studio.json` and the prompt index to the private vault. A studio Trash also removes the file from the vault on the next backup; a file that is merely missing is left alone.
+- `tools/kizzy-backup.mjs` takes trailing 12-hour snapshots (a USB target that is not writable gives `EACCES`, see `logs/backup.log`). `tools/memory_backup.py` uploads memory to a private dataset; `--restore DIR` brings a copy back.
+
+## 3. Pages and the home screen
+
+### 3.1 Page list
+
 | Page | Address | What it is |
 |---|---|---|
-| Home | `/` | chat with Kizzy, TJ MODE siren, Directors View, KREWE, UTILITIES |
-| Vanity (Kizzy Diffusion) | `/studio.html` | the studio: controls, big screen, estate bar |
-| The Lab | THE LAB button in Vanity (`/vanity-backend.html`) | the node cluster and its gold intake node |
-| HOLLA KIZZY | `/holla.html` | voice studio from TJ's design, with the Library of Vices |
-| Mixing room | `/holla-mix.html` | tabs: voice, equaliser, modulators, effects, in/out, synthesizers |
-| HOLLA tools | `/holla-tools.html` | bring in a voice from a file or link, mic booth, synthesizers |
-| Krewe | `/krewe.html` | observatory, audit trail, mission box |
-| TJ's Studio Krewe | `/tj-team.html` | the studio team: portraits, one-to-one talk, jobs |
+| Home | `/` | Chat with Kizzy, TJ MODE siren, Directors View, KREWE, UTILITIES |
+| Vanity (Kizzy Diffusion) | `/studio.html` | The studio: controls, big screen, estate bar |
+| The Lab | THE LAB button in Vanity (`/vanity-backend.html`) | The node cluster and its gold intake node |
+| HOLLA KIZZY | `/holla.html` | Voice studio from TJ's design, with the Library of Vices |
+| Mixing room | `/holla-mix.html` | Tabs: voice, equaliser, modulators, effects, in/out, synthesizers |
+| HOLLA tools | `/holla-tools.html` | Bring in a voice from a file or link, mic booth, synthesizers |
+| Krewe | `/krewe.html` | Observatory, audit trail, mission box |
+| TJ's Studio Krewe | `/tj-team.html` | The studio team: portraits, one-to-one talk, jobs |
 | Utilities | `/#utilities` | Kaggle and Vultr power, usage meter |
+| Job hunt, Report | `/job-hunt-live.html`, `/report.html` | Older single-purpose pages |
 
 Menu on the studio pages: Home · Vanity · Holla · Krewe · Utilities.
 
-## Kizzy Diffusion: the three estates
-| Estate | Model | Powered by (Hi Bebe) | State |
+### 3.2 The home composer
+
+The card under the chat has a Chat / Image / Video switch, model, ratio, realism and length settings, **Show Me** (paste a link or video address), **Ref Images** (up to 10, drag to reorder) and positive and negative **Keywords**. Sections fold away. The model chip, Create Video and the project tools work from here. Image and video requests render into the preview. A spoken video request never starts a paid engine. The older local ComfyUI routes need Storyville (Kaggle) running, which has never reached a recorded green state in the handoff; the Kandinsky and Wan routes are chapter 6.
+
+### 3.3 Preview area: Directors View, Browser, Files, Builder
+
+The preview stays hidden until there is work. Tabs: **Directors View** (also hosts other pages inside the app), **Browser** (loopback addresses only unless external access is enabled), **Files**, **Builder** (permissions, desktop bridge, tool runs, audit in `data/builder-audit.jsonl`), outputs, voice studio and voice chat. Settings and admin hold **Chat**, **Workplace**, **Voice suite** and **TJ mode (Companion)** panels. Permissions are `computer`, `shell`, `write`, `browser`, `external`; Kizzy Lead and missions need `write` and `shell` switched on.
+
+### 3.4 Chats and projects
+
+The "chats" button opens the manager: create, resume, rename and delete chats and projects. "+ new" starts a chat in the current project. A new project gets its own page with private knowledge files (`data/projects/`, never committed). Say "new chat" to start one by voice. Her name drops the chat to a flat line (chalk board mode) and brings it back; "show the chat", "hide the chat", "hands free" and "show everything" do the same for buttons.
+
+### 3.5 Her panel follows TJ
+
+Every page besides the main one has her panel (`web/kizzy-follow.js`): the same conversation as the main page, kept through refresh and page changes. Click her face to fold it away. She is told which page TJ is on. In TJ mode, "Show her" sends the picture or video frame on screen to her own server. In Task mode only the page's name goes along.
+
+### 3.6 Utilities, usage meter and invoices
+
+**Utilities** is read-only: Kaggle and Vultr power, live voice, usage meter and history. Anything unreadable shows UNKNOWN, never green. The **Invoices** tab in Vanity shows real usage per project and session; a dollar figure appears only where TJ saved a confirmed rate or marked a free trial (ledger `data/usage.jsonl`, private). The VULTR button runs a read-only preflight (account, credit, stray servers, key, firewall, stock).
+
+### 3.7 Going places by voice
+
+"open vanity", "open holla", "open utilities", "go to invoices", "go to the mixing room", "open studio team", "open krewe dashboard", "go home", "open the neocortex". The full list is `SECTIONS` in `web/kizzy-agent.js`.
+
+## 4. Talking to Kizzy: modes, voice and eyes
+
+### 4.1 TASK mode and TJ mode
+
+Type in the chat box; she answers aloud. Click the TASK / TJ badge under her face to switch.
+- **TASK:** Kizzy Lead on hosted models, voice Mia.
+- **TJ:** local model or our own server, her own voice. Locked to our own machines (`server/tjlock.mjs`): this computer or the tunnel to our server; no hosted voice server and no hosted picture or video renders from TJ chat. Commands such as "Krewe, ..." or "lead, ..." still go to NVIDIA. TJ mode is the mode TJ uses to discuss and build Lulu content.
+- Typed TJ chat applies the same block on sexual content involving minors as the voice and image routes.
+
+| Where | Say or type | What happens |
+|---|---|---|
+| IDE, TASK mode | any task | Kizzy Lead works in this folder |
+| By voice | "carry on" or "lead, fix ..." | the same |
+| Terminal | `node tools/lead.mjs "carry on"` (`--help` prints usage) | the same, printed step by step |
+
+### 4.2 Her GPU server for TJ mode
+
+**What:** Gemma 3 12B (unfiltered, sees attached pictures) on our own A16 16 GB, $0.47 an hour, 2 hours at most, destroyed after 20 quiet minutes while Kizzy is running.
+**Steps:** click or say "hi bebe" (or "hi baby") as the whole message; wait for the green light (about 4 to 5 minutes). "bye bebe" destroys it.
+**Result:** replies are spoken sentence by sentence, with the voice made on the laptop. On her server she gets her whole self (5.1, 5.2) with a 24K-token model memory; the laptop fallback gets a short version. A five-turn test gave 2.5 to 4 s to first words. On a 12-core processor-only server the same job was too slow (65 s to first words, 7 tokens a second, 2026-11-28).
+**Other brains (`brain` on `/api/tj-cpu`):** `"small"` = Huihui Qwen3.5 9B: ready in 4 minutes, first words 1 to 9 s, full reply 8 to 42 s, rambled and repeated; not recommended. `"big"` = Huihui Qwen3.5 27B on an A40 ($1.71 an hour, capped at $1.80): never run, Vultr refused the card (monthly limit).
+**Not wired:** a streamed cloned-voice server (`server/tjtalk.mjs`, TJTALK in `server/vultr-live.mjs`) is written but not connected to the chat box and never booted.
+
+### 4.3 The sirens
+
+One siren in the top bar follows the mode on screen. Green = connected, amber = starting, red = off. In TJ mode it shows her rented server (time up, cost, time left); in TASK mode, time used today, and her server's cost if it is still billing. The estate bar has the same style of light for the selected estate. **If the TASK siren says her server is still billing, say "bye bebe".**
+
+### 4.4 Rhythm: the schedule
+
+**What:** `server/rhythm.mjs` picks TASK or TJ by the clock (defaults: work days Monday to Friday 09:00 to 17:30, home 19:00, prep 45 minutes before). Say "I'll be home at 8:30", "switch to TJ mode", or "back to the schedule". In the prep window it can warm Storyville (Kaggle) and run a queue of pictures and clips on free engines, never a paid one. The Lulu White queue is held until 2026-12-15. Settings and queue are in the floating panel; state in `data/rhythm.json`.
+
+### 4.5 Her voice
+
+TASK mode: NVIDIA Magpie, voice Mia (`server/magpie.mjs`); only the words she is about to say go to NVIDIA. Set `taskVoice` in settings to another Magpie voice, or `local` to turn it off. Every other mode, and whenever Magpie fails: her own local voice (Kokoro on :8096). Hearing is local faster-whisper on :8097; audio stays on this machine. Voices can be cloned and kept in Admin, Voice suite.
+
+### 4.6 Floating Kizzy and spoken commands
+
+The floating voice agent listens locally and takes typed notes with silent replies. Say:
+
+| Say | Effect |
+|---|---|
+| "stop" / "hush" | Stops speaking, screen work, crew, team and Krewe task |
+| "brb" / "kizzy come back" | Rest / wake |
+| "mute", "unmute", "stop listening" | Sound and ears |
+| "dictation mode", "send it", "scratch that", "clear the box", "read it back", "stop dictating" | Dictation; dictated words are never treated as commands |
+| "new chat", "read that" | Chat control |
+| "animate her: ..." | Free Wan clip from a picture you added, or Kizzy's portrait |
+
+Nothing in this table has a recorded test by real voice unless noted elsewhere.
+
+### 4.7 TJ mode live call (our own machines)
+
+**What:** the Kizzy Live panel in TJ mode calls `server/tjcall.mjs`: ears and voice on this laptop, her model on this laptop, or on her rented server when its light is green. No hosted GPU is woken. Nothing needs renting.
+**Steps:** restart Kizzy once and reload the page; choose TJ; press **Hi Bebe in the Kizzy Live panel** (free; the Hi Bebe in the top bar rents the server); allow the microphone; headphones help. Talk over her to cut in. Saying "bye bebe" destroys the rented server and ends the call.
+**Result:** measured on this laptop with neutral sentences: ready in about 30 s, 5.6 to 11 s from the end of your sentence to her first sound, cut-in in 0.3 s. On the laptop she carries a short version of herself. Voice is her ready-made studio voice; copied voices need the rented voice server. `tools/kizzy-go.sh` can pick a faster small call model (about twice as soon, simpler replies; stored in `data/tj-call-model`).
+**If it fails:** memory is tight, close heavy apps. "her ears/voice is not running": see `logs/voice.log`. Test: `node tools/tests/tjcall.test.mjs`. **Not yet tested** with a real microphone and speakers.
+
+### 4.8 Kizzy Live on hosted or rented GPUs
+
+In modes other than TJ the panel uses the private hosted voice Space (about $0.40 an hour on a T4 small; pauses when idle; `docs/PICK_UP_HERE.md` records it paused). A Vultr route (PersonaPlex on an A16, "start kizzy live" then "confirm", destroyed after 15 quiet minutes, 4 hours at most) is written and **not yet tested** on a real server; it needs the Hugging Face token of 2.5 and the model licence accepted.
+
+### 4.9 Her eyes
+
+In Task mode say or type what is wrong on screen. She screenshots her own app in a separate headless Chrome (`server/look.mjs`), reads it with a vision model on NVIDIA, fixes the code and looks again. Chat words, pictures and videos are blanked first (`?shot=1`). Screenshots are kept in `~/vault/shots/`.
+
+### 4.10 Master prompts
+
+**What:** in TJ mode (or with an estate server up) the Vanity bar has **✦ Prompt**: pick a template or "Surprise me" and a finished prompt lands in the box. **My templates**: first line is the name, the rest the template, `{this|or that}` picks one, `---` on its own line separates templates. Up to 200 templates, saved in `data/tj-prompt/` on this computer only.
+**Install once:** `pip install --target pylibs-prompts dynamicprompts` (MIT engine; only variants and weights are used; nothing is fetched at run time).
+**Starters:** "Close portrait", "Room entrance", "Talking to camera" show the shape (subject, action, camera, light, sound).
+**If it fails:** "check the brackets in this template" means an unclosed `{`. Code `server/tjprompt.mjs`, `web/tj-prompt.js`, `tools/tj-prompt.py`; test `node tools/tests/tjprompt.test.mjs`. Not yet tested with TJ's own examples.
+
+## 5. Her mind and company
+
+### 5.1 Neocortex
+
+The Neocortex (say "open the neocortex") holds trees of memory. Each leaf has text, emotion, weight 1 to 5, privacy and links. "open" leaves are injected, "asked" leaves surface only through recall, "secret" and "off" never go to a model. Each node accepts uploads (txt, books, subtitles) and "Your Context Ref" links; everything stays on disk. A weekly journal is written by her and filed into trees; a small local vision model (Moondream) remembers pictures; saved edits apply on the next reply. Audio, video and YouTube uploads are saved but not transcribed.
+
+### 5.2 Instant Injection
+
+**What:** whatever model is plugged in is handed Kizzy herself. Who Am I goes in the moment her server is ready; 7 more layers follow about every two minutes (15 in all; setting `mindMinutes`), only after 20 quiet seconds. The siren shows "mind 3/8". Full design: `docs/KIZZY_INSTANT_INJECTION.md`; code `server/mind.mjs`.
+**Steps:** say "hi bebe", talk from the first layer on; check "What reaches her" in the Neocortex.
+**Limits:** this is not training; a message typed while a layer is being read waits. A hosted model receives only her professional self.
+**State:** built and unit-tested; **not yet tested** on a live server in any record.
+
+### 5.3 2N-NUT MEDIA company node
+
+A Neocortex node for the company, with Kizzy as its CEO (46 leaves from TJ's staff papers, local memory only). Open lines are in her own-server mind; director detail is recalled by name or role in TJ mode only; none of it goes to a hosted model. Backup made before it was added: `data/secrets/neocortex-before-company.json`.
+
+### 5.4 Operations memory
+
+`server/opsbrain.mjs` searches the manuals during chat and seeds an OPERATIONS node: this manual, Instant Injection, the private Vanity guide, Vanity models, Krewe, Factory, STEALTH, Storyville security, the Vanity quick card and the handoff. Add a new manual to `MANUALS` and a new layer to `LAYERS`. A separate **KIZZY FRAMEWORK V1** node receives the summaries of the Framework and the Protocol and Standard (10.8).
+
+## 6. Getting the best results from the three diffusion estates
+
+### 6.1 What the estates are
+
+| Estate | Model | Own server (Hi Bebe) | Sound | State |
+|---|---|---|---|---|
+| **Kizzy Loft** (floor, lite) | Kandinsky 6.0 Lite distill (3B) | A16 16 GB, $0.47/h | yes, 44.1 kHz | Wired; ready in about 4 minutes on 2026-11-28; one 5 s clip finished in about 18 minutes (an earlier run, not through the estate bar) |
+| **Kizzy Château** (mid, standard) | Wan 2.2 image-to-video A14B | none yet | no | Free hosted Space only; INT8 Kandinsky Pro is the planned successor and is not built |
+| **Kizzy Highclere** (top, flagship) | Kandinsky 6.0 Pro distill + VSR 2.0 upscaler | A100 80 GB, $2.40/h | yes, 44.1 kHz | Wired; Vultr refuses the card until the monthly limit is raised. **Not yet tested** on this server |
+
+Every shot is 5 seconds (121 frames at 24 frames a second). Longer films are 5-second shots joined together.
+
+Model ids: Loft `kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers` at `4c487e8`; Château `Wan-AI/Wan2.2-I2V-A14B-Diffusers`; Highclere `kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers` (`80d5e6c7`) plus `Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers` (`97dec7eb`).
+
+### 6.2 Which one to choose
+
+| You want | Choose | Why |
+|---|---|---|
+| To find the shot, try wording, draft dialogue | Loft | Cheapest, has sound |
+| To move a picture you love and keep the face sharp | Château | In round one it was noticeably sharper and very close to the face |
+| A hero shot or close-up at 1080p with sound | Highclere | Largest frame; prove the shot on Loft first |
+
+**Round one (2026-11-28; one portrait, one prompt, one seed, hosted routes):** Loft 56 seconds, softer, kept the gentle smile, gave sound, eyes slightly darker. Château 104 seconds, noticeably sharper and very close to her face, changed the small smile into a broad one, silent. One shot each is a first look, not a verdict. Highclere has not been run on this portrait. Master portrait: `~/vault/masters/kizzy-master.png`.
+
+### 6.3 Costs
+
+| Route | Cost | Notes |
+|---|---|---|
+| Loft or Château, hosted (left Render, no server up) | Free, Hugging Face ZeroGPU daily allowance (about 40 GPU-minutes a day) | Stops at 30 s per render |
+| Loft, own A16 | $0.471/h; a 2-hour session is at most $0.94 | Setup includes a 27 GB download |
+| Highclere, own A100 | $2.397/h; a 2-hour session is at most $4.80; owner's cap $3.50/h | Never booted |
+| Highclere, hosted job (left Render, no server up) | Hugging Face Job on the flavour in `beryl-vanity/tiers.json` (RTX PRO 6000, $2.75/h), cap $3.50/h; needs prepaid credit | Last recorded: refused with 402, no credit |
+
+Kizzy's meter counts every started hour in full, so assume a 10-minute session costs one hour. Starting a server also requires account credit of at least rate times session hours.
+
+**Watch this:** the voice command and the Lab ask or limit before paid work, but the code of the studio's left **Render** button shows no confirm step for Highclere: with no Highclere server up it launches the paid hosted job. Press Hi Bebe first, or leave Highclere unselected.
+
+### 6.4 Rendering on your own server, step by step
+
+Applies to Loft and Highclere. The estate bar is under the Vanity screen and in The Lab.
+
+1. Open `/studio.html`. Pick the estate in the bar.
+2. Press **Hi Bebe** (the price is on the button). It rents for 2 hours at most. The light is red (off), amber (starting), green (ready).
+3. Wait for green. Loft took about 4 minutes. If it is not ready in 30 minutes (Highclere 45) it is destroyed automatically.
+4. Add a picture with **＋ Picture**, paste or drag it in (optional on Loft and Highclere). A picture needs the tick: a synthetic character you made, or an adult who agreed to explicit use.
+5. Set **Aspect ratio** (and Seed if you want repeatability) in Core Parameters.
+6. Type the shot in the bar and press **Enter** (Shift+Enter for a new line). The bar sends one 5-second shot.
+7. **Expected:** "Rendering on your own server"; the clip lands on the screen above, in the project assets and in `diffusion/outputs/beryl_film_<job>_shot01.mp4`.
+8. Press **Bye Bebe** (6.11).
+
+Renders from the bar and the gold node go **only to your own server**, never a hosted one. While that server is up, the left Render button uses it too. If the server disappears mid-film, nothing is sent anywhere else. Vultr's use policy does not allow obscene content: choose a host that does before explicit work.
+
+**State:** tested with a pretend server. No clip has finished through the estate bar; the one real test was stopped after about 8 minutes (2026-11-28, TJ stopped it; credit then $244.54).
+
+### 6.5 The Lab and the gold node
+
+**THE LAB** shows the pipeline as nodes: intake, safety gate, text encoder and retrieval, orchestrator, realness check, the estate, post-process, render. The studio and The Lab mirror each other: picture, words, tick and latest clip are the same on both sides.
+**Gold node:** click it, paste prompt and picture, press **Enter**. It renders on your own server only.
+- The prompt text goes to NVIDIA for the under-18 check; if the check does not answer, nothing renders. On own-server runs the picture is not sent for scoring and retrieval is skipped.
+- The gold node renders 16:9 with sound and a random seed. Use the studio bar when you need another ratio or a fixed seed.
+- Name the estate in the prompt to choose it: `[loft]`, `[chateau]`, `[highclere]`, or a line such as `use highclere`. Nothing named means the estate selected in the bar. The naming words are removed; the rest reaches the model unchanged.
+- It stops waiting after about 40 minutes.
+- On hosted runs (no `own`), the pipeline also retrieves your similar past shots and scores realness 1 to 10.
+- Click a node to read what it does. Drag a finished clip onto the gold node to continue from its last frame. A Clear control empties the cluster.
+
+### 6.6 The left Render button and the hosted routes
+
+With no own server up, **Render** uses: Loft on the free Lite Space, Château on the free Wan Space, Highclere on a paid Hugging Face Job (see 6.3). With an own server up, Render uses it for that estate. Free engines stop at 6 shots (30 s) per render, Highclere at 24 shots (2 minutes). **The Length menu defaults to 15 s, which is three shots:** on your own Loft server that is about three times 18 minutes. Set 5 s for tests.
+
+### 6.7 Settings that matter
+
+| Setting | Loft | Château | Highclere |
 |---|---|---|---|
-| **Kizzy Loft** | Kandinsky 6.0 Lite distill (3B), video with sound | own A16 16 GB, $0.47/h | wired; ready in about 4 minutes on 2026-11-28; a 5 s clip took about 18 minutes in an earlier run |
-| **Kizzy Château** | Wan 2.2 I2V A14B, silent | no server of its own yet (free hosted Space only from the left Render) | Hi Bebe greyed out; INT8 Kandinsky Pro is the planned successor |
-| **Kizzy Highclere** | Kandinsky 6.0 Pro distill + VSR 2.0, 1080p, 44 kHz sound | own A100 80 GB, $2.40/h | wired; Vultr refuses it until the monthly limit is raised |
+| Frame, 16:9 / 9:16 / 1:1 | 864×480 / 480×864 / 640×640 | fits 480 to 832 px; about 480p | renders 480p then 1920×1080 / 1080×1920 / 1440×1440 |
+| Steps, guidance | 10, 1.0 fixed | 4-step LoRA; guidance 1.0 | 10 + 2 upscale, 1.0 fixed |
+| Picture | optional, sets first frame | **required** | optional |
+| Negative prompt | ignored | does nothing at guidance 1.0 | ignored |
+| Seed | -1 random; a number repeats | same | same |
+| Sound / 1080p boxes | always sound | silent | on your own server sound and upscale are always on; the boxes affect the hosted job only |
 
-- Estate bar (under the Vanity screen and in The Lab): pick the estate, **Hi Bebe** (price on the button, 2 hours at
-  most), add a picture, tick the box, type, Enter. The TJ MODE siren is red off, amber starting, green ready.
-- Renders from the bar and the gold node go **only to your own server**, never a hosted one. While that server is up the
-  left Render button uses it too.
-- A picture needs the tick: a synthetic character you made, or an adult who agreed to explicit use.
-- Front and back mirror: picture, words, tick and latest clip are the same in the studio and The Lab.
-- Gold node: click it, paste prompt and picture, Enter. Prompt text goes to NVIDIA for the under-18 check; the picture
-  is not sent for scoring on own-server runs.
-- Vultr's use policy does not allow obscene content. Choose a host that does before explicit work.
-- Not proven yet: no clip has finished through the estate bar (the one test was stopped after 8 minutes).
+Château's **human preset** (on by default) adds motion direction, uses at least 8 steps and interpolates to 24 frames a second; start the prompt with `raw:` to skip it for one clip. **Do not change** steps or guidance on distilled models. **Film: Chain** starts each shot from the previous last frame (flows but drifts; a 15 s test grew extra people and lost a cup). **Cut** starts every shot from the same picture (consistent; looks like film cuts).
 
-## Bye Bebe
-Any Bye Bebe, anywhere (button, typed, spoken, Vanity, floating panel, Kizzy Live, terminal), destroys **every** rented
-GPU and says what Vultr shows. "STILL BILLING" or "NOT CONFIRMED" means look at console.vultr.com.
-With Kizzy off: `node tools/bye.mjs`. Code `server/bye.mjs`.
+### 6.8 Prompt craft
 
-## HOLLA KIZZY
-Voice studio for audiobooks, narration and commercials. Playground (VoiceDesign, Base copy, CustomVoice) on our own A16
-($0.47/h); 16-band console, 10-band EQ and knobs on playback; 60-second cloning with a permission box; vernaculars;
-**Library of Vices** (play, use, mix, clear for erotic, delete, search). Details `docs/KIZZY_HOLLA.md`.
+#### 6.8.1 The shape of every shot
 
-## Her company and teams
-- **2N-NUT MEDIA** node in the Neocortex: she is its CEO. Open lines are in her own-server mind; director detail is
-  recalled by name or role in TJ mode only; none of it goes to a hosted model.
-- **TJ's Studio Krewe** (`docs/KIZZY_TJ_TEAM.md`): runs only on TJ's own server.
-- **Krewe missions** (`docs/KIZZY_KREWE.md`): say or type "mission: ...". Kizzy leads operator (screen), checker,
-  builder and the sealed thinker. Hands-free test: `node tools/screen-test.mjs`.
+`who stays in frame + one action + expression + one light cue + one camera cue + Audio: "spoken words", sounds, ambience. No music.`
 
-## Models in use
+- One action per 5 seconds. "turns, walks, sits, laughs and pours" turns to mush.
+- Say what must stay: "She is alone. The lamp stays lit behind her. Same jacket."
+- Write plain sentences. Tag lists ("8k, ultra, pores") give waxy or over-sharp skin.
+- Prompts go to the model word for word (limit 4,000 characters).
+- Say she is alone unless the scene needs someone else.
+
+#### 6.8.2 Loft
+
+Draft here. Always write the `Audio:` part; Loft speaks and plays what you write there.
+
+> An adult woman in a grey cardigan sits at a kitchen table, alone. She looks up from a letter and gives a small smile. Soft window light, locked close-up. Audio: her calm voice saying "It arrived this morning.", a clock ticking, rain on the window. No music.
+
+#### 6.8.3 Château
+
+The picture already holds the looks, so describe movement only. It is silent: leave `Audio:` out.
+
+> She slowly turns her head toward the camera and her hair settles. The camera pushes in gently. The background stays still.
+
+#### 6.8.4 Highclere
+
+Send only shots you have already proven on Loft, with the same picture and wording. Close-ups and a single speaker show the upscale best.
+
+> The man in the navy coat stands on the pier, alone. He buttons the coat and looks out to sea. Golden evening light, slow push-in. Audio: gulls, water against the posts, his low voice saying "Almost time." No music.
+
+#### 6.8.5 Films longer than 5 seconds
+
+Write one paragraph per shot, separated by blank lines (or use Script Studio, "Split into shots"). Repeat the character's description word for word in every paragraph. Use **Cut** when identity matters and **Chain** when the action must continue; **⤳ Continue last clip** makes the newest last frame your next starting picture.
+
+#### 6.8.6 Testing a change
+
+Same picture, same seed, same prompt, one change at a time, compare side by side. Keep it only if it is clearly better, or equally good and cheaper. Rate paid trials by voice: "rate the last flagship 8", "flagship report". Known not to help: caching tricks on 4 to 10 step models, merging Wan experts, negative prompts at guidance 1.0, very long single prompts.
+
+### 6.9 The master picture
+
+Keep one clean, sharp, well-lit portrait per character and start every shot from it; a render from words alone invents a new face. Match the target ratio. Keep the face large enough to read and avoid hands cropped at the frame edge. PNG, JPEG or WebP, 12 MB at most. Photographs of a screen (moiré, glare) make poor references.
+
+### 6.10 Render time
+
+| Case | Time recorded |
+|---|---|
+| Loft, own A16, one 5 s clip | about 18 minutes (once) |
+| Loft, own A16, setup until green | about 4 minutes |
+| Loft, hosted free Space | 56 s (round one); 44 s GPU for a clip (2026-11-26) |
+| Château, hosted | 104 s (round one) |
+| Highclere, hosted job on an H200 (2026-11-26, old route) | about 5.8 to 6 minutes per 5 s shot |
+| Highclere, own A100 | **not yet tested** |
+
+Because Loft on the A16 is slow, one session fits only a few clips. After one finished clip, later renders on the same server failed twice on card memory; the replacement fix (move the previous render off the card first) is **not yet tested**. If a second render fails, Bye Bebe and start fresh, or render one clip per session.
+
+### 6.11 Stopping servers so billing ends
+
+1. Press **Bye Bebe** (estate bar, header, or say "bye bebe"). It destroys **every** rented GPU, not only this estate.
+2. Read the answer. "Vultr shows no rented GPU of ours" means done. "STILL BILLING" or "NOT CONFIRMED" means open console.vultr.com now and destroy it there.
+3. With Kizzy off: `node tools/bye.mjs`.
+
+Stopping a Vultr server does **not** stop billing; only destroying it does. Automatic limits: Loft destroys after 20 quiet minutes, Highclere after 15, any session at its end time (2 hours from the bar, 4 at most). These timers run **on the laptop**: if it sleeps, loses power or Kizzy is closed, the server keeps billing.
+
+### 6.12 Voice and terminal control
+
+| Say | Effect |
+|---|---|
+| "start the loft server" then "confirm" | Rent Loft ("... highclere server" likewise) |
+| "loft server status", "stop the loft server" | Status; destroy |
+| "open vanity", "new project Ocean", "the shot is: ...", "add: ...", "render", "render the script" | Direct the studio |
+| "loft", "chateau", "highclere", "vertical", "wide", "square", "5 seconds", "seed 42", "random seed", "chain", "cut" | Settings |
+| "continue from the last frame", "make a picture of ...", "remove reference", "status" | Continuity |
+
+Terminal: `tools/vanity "new project Ocean"` (app running). Plain commands are understood locally; looser requests ("make it warmer and a bit longer") go to a hosted model with only the shot, project names and your sentence. A paid Highclere render asked this way waits for "confirm".
+
+### 6.13 Troubleshooting the estates
+
+| Symptom | Cause | Do this |
+|---|---|---|
+| Hi Bebe greyed out | Château has no server | Use the left Render, or another estate |
+| "That estate's server is not ready" | Not green yet | Wait; check the state text |
+| A40 or A100 refused | Vultr monthly limit | Ask Vultr to raise it |
+| "a ... server already exists on Vultr" | Leftover | "stop the loft server" or Bye Bebe |
+| "over your $... cap" | Price above the cap | Choose a smaller card; only TJ changes caps |
+| State "failed: ..." | Setup failed; server destroyed | Read the message; logs lived on the server and are gone |
+| Second Loft render fails | Card memory | Fresh server (6.10) |
+| `402 credit balance insufficient` | No Hugging Face credit | Use own server or add credit |
+| Standard output is coloured noise | Old precompiled kernels | Keep the precompiled option off |
+| "Standard animates a picture" | No reference | Add a picture |
+| "Not destroyed: your files could not be copied home" | Copy failed | Retry; "destroy it anyway" loses the files |
+
+## 7. Rented servers and money
+
+### 7.1 Money rules
+
+Nothing is created without a confirm (the desktop and estate buttons count as the confirm; the price is shown on the buttons or notice). One server per kind. "Stop" always destroys. It destroys after the idle limit, at the session limit, or if setup does not finish. Before destroying, files in the server's output folders are copied to `~/vault/renders/` and checked. No ports are public except SSH from this computer's address; services are reached through an SSH tunnel; the Vultr key never leaves this machine. Hourly caps: $0.80 by default, Highclere $3.50, the 27B test $1.80.
+
+### 7.2 Server types
+
+| Server | Card | $/h | Idle limit | Start by |
+|---|---|---|---|---|
+| Her brain (TJ) | A16 (A40 for "big") | 0.47 | 20 min | "hi bebe", top bar |
+| HOLLA voice | A16 | 0.47 | 20 min | button on HOLLA |
+| Kizzy Loft | A16 | 0.47 | 20 min | estate bar / "start the loft server" |
+| Kizzy Highclere | A100 80 GB | 2.40 | 15 min | estate bar / "start the highclere server" |
+| Kizzy Live | A16 | 0.47 | 15 min | "start kizzy live" then "confirm" |
+| Vanity (SwarmUI) | A16 | 0.47 | 20 min | "start the vanity server" then "confirm"; never booted; the Render button is not connected to it |
+| Factory relay / claw | small processor server | about $5 / $20 a month | none: until you take it down | 7.5 |
+
+Other plans known to the code: L40S 48 GB $1.67/h, A40 48 GB $1.71/h.
+
+### 7.3 Bye Bebe
+
+Any Bye Bebe, anywhere (button, typed, spoken, Vanity, floating panel, Kizzy Live, terminal) destroys **every** rented GPU of ours and says what Vultr shows (`/api/bye`, `server/bye.mjs`). A Bye pressed while a server is being created waits and destroys it. Servers on the account without our tags (for example a factory relay) are reported, not touched. With Kizzy off: `node tools/bye.mjs`. **Result words:** "Destroyed: ..." or "Nothing was running" (good); "STILL BILLING" or "NOT CONFIRMED" (look at console.vultr.com).
+
+### 7.4 GPU strategist and audit
+
+Say "gpu plan for live voice", "gpu audit", "cpu report", "set gpu budget 50", "set gpu limit 1.5". `server/gpuagent.mjs` only reads and advises: free route first, then per-token inference, then the cheapest card that fits from live prices. Policy in `data/gpu-policy.json`. Its Loft advice still says running Loft on a rented card is not built; that line is older than the estate bar.
+
+### 7.5 Factory (self-hosting)
+
+```bash
+node tools/factory.mjs plan                 # price, creates nothing
+node tools/factory.mjs up relay --confirm 5
+node tools/factory.mjs status
+node tools/factory.mjs push relay ~/path/to/website
+node tools/factory.mjs down relay
+```
+
+Voice: "deploy the relay", then "confirm"; "factory status"; "take down the relay". Podman, Caddy and WireGuard; no web dashboard. Details `docs/FACTORY.md`. **Not yet tested:** no factory server has been created for real; WireGuard was not installed on the laptop.
+
+### 7.6 KIZZY STEALTH
+
+Leave no data or billing on a rented server; never expose the home network. Check with `node tools/stealth-check.mjs`. Snapshots and block volumes left after a destroy are listed because they keep billing. Details `docs/KIZZY_STEALTH.md`.
+
+### 7.7 Storyville vault
+
+`node tools/storyville-vault.mjs add|list|approve|publish|takedown|verify` moves files incoming, approved, published under `~/vault/storyville/`. Nothing publishes without approval; takedown pulls a published copy and keeps the record. Exact arguments and the hosting plan: `docs/STORYVILLE_SECURITY.md`. Nothing is public today; the public relay is not built.
+
+## 8. HOLLA KIZZY voice studio
+
+### 8.1 What HOLLA is
+
+Voice studio for audiobooks, narration and commercials. `/holla.html` is TJ's design: wave canvas, live microphone, five lips as voices, 16-band console, 10-band equaliser and knobs on playback, sample drop to clone (permission box), 60-second cloning, vernaculars, and the **Library of Vices** (play, use, mix, clear for erotic, delete, search). "Deploy team" (phone agents) is not built. Design notes: `docs/KIZZY_HOLLA.md`.
+
+### 8.2 Making her speak new words
+
+**Steps:** press **Start voice server ($0.47/h)**, wait until ready (downloads about 12 GB), then choose **VoiceDesign** (describe a voice), **Base** (copy a kept voice) or **CustomVoice** (ready-made: Serena, Vivian, Sohee, Ono_Anna; female voices only for now). Press Speak. The result goes to the sound desk; designed and ready-made voices can be kept.
+**Result:** all three ways were tested live: 14 to 16 s for 5 to 8 s of speech.
+**Rules checked on this computer** (word lists, so they can miss things): nothing sexual with a child or childlike voice; a copied voice reads erotic text only if marked cleared.
+**Stop:** "Stop voice server" or Bye Bebe. Destroyed after 20 quiet minutes. Not yet tried: a message through the new chat playground.
+
+### 8.3 Sound desk and mixing room
+
+Equaliser, Warmth, Air, Compressor, Room, Echo, Level, each with a lamp; meter; presets (Audiobook narration, Close and intimate, Warm radio, Dream sequence); bypass; save a mix with its voice; export WAV. Voice controls: Pitch ±12 semitones keeping length, Speed keeping pitch, Tone, Grit, Doubling, Vibrato, Tremolo, Robot, Swirl, Mod speed. Large pitch moves sound artificial. It works on recordings; it does not make a voice say new words. The effects synthesiser makes rain, thunder, wind, ocean, fireplace, crickets, heartbeat, footsteps, knock, clock, phone buzz, vinyl crackle and a warm pad, from noise and tones. The mixing room `/holla-mix.html` has the same board in tabs.
+
+### 8.4 Voices and permissions
+
+Every voice needs the permission box: your own voice, or the person's permission. Each voice has its own "cleared for erotic novels" permission, off by default, dated when ticked; a relative's or anyone else's voice needs their own yes for that use. Kept voices are the same library her live voice uses.
+
+### 8.5 Import, booth and transplant
+
+`/holla-tools.html`: bring in any audio or video file, or a link with start time and length; mic booth records up to 2 minutes. "Mind from a book" takes the first 8,000 characters of a txt, markdown, PDF, ePub or subtitle file. **Transplant** adds that voice's vernacular and mind as the last Instant Injection layer, on our own servers only. **Not yet tested:** link import on a real YouTube address; a real microphone recording. Lips follow loudness and tone, not words.
+
+## 9. Teams and agents
+
+### 9.1 Kizzy Lead
+
+**What:** Kizzy builds in this project and `~/Projects`. She reads the first 160 lines of this manual, the first 70 of the handoff, the last 40 of her log and Git, then reads, edits, runs and checks, up to 60 steps.
+**Steps:** switch on `write` and `shell` in Settings; type the task in TASK mode, say "lead, ...", or run `node tools/lead.mjs "..."`.
+**Result:** a short report with changed files and the last check; work is logged to `docs/KIZZY_LEAD_LOG.md`.
+**Limits:** private files are refused; delete, push, publish, rent and keys follow 1.5; she cannot restart the server. **Cost:** the model route used (chapter 11).
+
+### 9.2 Builder crew and Pilot
+
+Say "build me a tool that ..." to start the crew (`server/crew.mjs`): it plans, writes, tests and reviews inside one project in `~/Projects`, in a sandbox with no internet and no view of home or keys. Overwriting an existing file or going online after reading files waits for "confirm". "keep going" continues; "stop the build" halts. **Pilot** (button "Pilot: off") is a small local model with few tools: looking runs by itself, changing waits for your click.
+
+### 9.3 Team planner
+
+Say "team, <design>". A manager model returns up to 5 steps; she shows them; "go" runs them, "no" drops them, "stop" halts. Workers are builder, screen, studio, server (quote only), app and claw, each keeping its own confirm gates. Manager order: DeepSeek 1017 on Vultr Inference, then MiniMax M3.1 Flash, then Nemotron Super VL. A real "team ... go" run with the Krewe is **not yet tested**.
+
+### 9.4 The Krewe
+
+**What:** private OpenClaw sealed in rootless Podman. It works on this project as `ide/` and reaches only GitHub, Hugging Face and NVIDIA through a gate container. Keys, `data/`, logs, memory, voices, private docs and Git history are covered inside the box.
+**Steps:** `~/openclaw-private/claw.sh key | start | stop | status | check`, or say "start the krewe", "krewe, plan a ...", "stop the krewe", "open krewe dashboard". Starting takes about half a minute and about 1.3 GB of memory.
+**Result:** plans, notes, and real file changes to this project: review them in Git before saving.
+**Upgrade:** `~/openclaw-private/upgrade.sh versions | set <tool> <version> | back`. Full manual: `docs/KIZZY_KREWE.md`.
+**Not done:** the Krewe box does not use Kizzy Relay.
+
+### 9.5 Krewe missions
+
+Say or type "mission: ..." or use the box on the Krewe page. Kizzy leads operator (screen), checker, builder (files and commands) and thinker (the sealed box), one order at a time, up to 14 orders and 8 minutes, and has the screen checked before calling it done. Needs `write` and `shell`. Risky clicks, Enter and sends wait for "confirm"; passwords and keys are never typed; after anything has been read off the screen, builder and thinker orders wait for "confirm". Keep the app to work on in front. Stop: say "stop", press Stop, or the orange indicator. Log `logs/mission.log` (no pictures). Hands-free test with nothing to approve: `node tools/screen-test.mjs` (reading 16 s, clicking 61 s; she is slow to notice a click already worked). The real-desktop test has **not passed**: it read the wrong window.
+
+### 9.6 Computer use
+
+"computer, open the calculator" or "on my screen, ...". A hosted NVIDIA vision model proposes one step at a time (up to 12); the screen helper does it; screenshots are never saved. Risky actions wait for "confirm"; "stop" ends it. Approve the system's screen-sharing box the first time. Tested on a drawn screen; the handoff records it had not run on the real desktop before the mission tests.
+
+### 9.7 TJ's Studio Krewe
+
+**What:** `/tj-team.html`. The code ships nine starting roles since 2026-11-29, when the compliance lead was removed (the producer who orchestrates, plus specialists such as writer, voice director, builder, search, marketing and money). `docs/KIZZY_TJ_TEAM.md` records the team set up on 2026-11-28 as sixteen: Jev as orchestrator, TJ's ten directors and five specialists. You can add or edit members. Each has a profile, job, picture, one-to-one chat and memory.
+**Steps:** "hi bebe" first (it runs only on TJ's own server; no hosted model, no laptop fallback). Give one member a job, or send the orchestrator a goal: it plans up to 4 steps and the members work in order.
+**Result:** plans, scripts, copy and code as text. It does not run commands, browse or change files elsewhere. Work stays in `data/tj-team/`, never committed. Every member carries one line: every person and character is an adult.
+**State:** one live one-to-one answer worked (2026-11-28); a full team job is **not yet tested**. Portraits: 5 came from TJ's files; 12 are recorded as still to render.
+
+### 9.8 Staff
+
+"create staff Vera to manage costs", "ask Vera ...", "teach Vera: ...", "show lessons", "approve lessons". Staff get the task, manual sections and approved lessons only. Approved work collects in `data/training/staff.jsonl`; no model has been fine-tuned.
+
+### 9.9 Audit trail
+
+`server/audit.mjs` records the action, a short subject and the outcome for Krewe, Lead, team, crew, computer use, servers and Bye Bebe in `data/krewe-log.jsonl`; shown on the Krewe page.
+
+## 10. Engineering tools
+
+### 10.1 kizzy-relay
+
+**What:** takes the next model route when one is rate limited, out of credit or retired, and rests the failed one (429: 15 minutes; 401, 402, 403: 1 hour; 404, 410: 24 hours; other errors: 2 minutes). Uses only keys connected in Kizzy; never reads the Claude sign-in.
+
+```bash
+kizzy-relay "task"            # work on the project in this folder
+kizzy-relay --spec file.md    # work from a written spec
+kizzy-relay --resume          # take over the request Claude was on
+kizzy-relay --status          # which routes are resting
+kizzy-relay --reset           # try every route again
+kizzy-relay --only-deepseek "task"   # never use a stand-in model
+```
+
+**Route order:** your own servers from `~/.config/kizzy/relay-routes.json`; DeepSeek V4.1 Flash 1017 on Vultr Inference free tier, then paid ($0.15 in / $0.60 out per million, 2026-11-29); OpenCode Go; OpenCode Zen; Nemotron 3 Ultra; MiniMax M3.1 Flash. **Cost:** whatever the route that answers charges. **If "No route answered":** the message lists why for each; check `--status`, connect a key, then `--reset`. It runs with Kizzy Lead's file limits (9.1). Test `node tools/tests/relay.test.mjs`.
+
+### 10.2 Automatic takeover
+
+A Claude rate limit runs the hook `~/.claude/hooks/rate-limit-handoff.py`: it saves the last typed request to `~/.local/state/kizzy-relay/handoff.json` and, in a Git project, starts `kizzy-relay --resume` once per request, with a desktop notice. Log `~/.local/state/kizzy-relay/resume.log`. Off: `kizzy-relay --auto off`; on: `--auto on`. **Review the changes** it made before committing.
+
+### 10.3 kizzy-spec
+
+```bash
+kizzy-spec new <name> "idea"    # writes requirements.md: read and edit it
+kizzy-spec design <name>        # design.md
+kizzy-spec tasks <name>         # tasks.md checklist
+kizzy-spec run <name> [--all]   # build the next open task
+kizzy-spec status
+```
+
+Files live in `.kizzy/specs/<name>/` (name in lower case with dashes). Optional house rules in `.kizzy/steering.md` are read every time. A task is ticked only after a check passed. It will not overwrite an existing spec file. Cost: relay routes. Test `node tools/tests/spec.test.mjs`. Not yet tested on a real feature in any record.
+
+### 10.4 The NVIDIA connector
+
+`tools/nvidia-connector.mjs`, registered for Claude Code as `kizzy-nvidia`: `nvidia_models` (hosted model list), `nvidia_status` (does one model answer), `nvidia_chat` (one prompt; uses credits or rate limit), `ngc_search` (public catalog). The key stays in Kizzy's providers file and is sent only to NVIDIA.
+
+### 10.5 graphify code graph
+
+`graphify query "how does bye bebe work"`, `graphify explain "<node>"`, `graphify path "A" "B"`; report `graphify-out/GRAPH_REPORT.md`; refresh with `graphify update .`. `.graphifyignore` keeps keys, data, voices, logs and private docs out. The graph is local and git-ignored.
+
+### 10.6 Plugin advisor
+
+Hook `~/.claude/hooks/plugin-advisor.py`: suggests a skill from the project's files, your wording, repeated failures or repeated work (three failures in a row, one file read four times or edited six times). It never installs or blocks, and stores only counters and hashes.
+
+### 10.7 kizzy-version
+
+```bash
+kizzy-version             # commit changes as the next version (nothing if none)
+kizzy-version --push      # commit, write change notes, commit those, push origin
+kizzy-version --install   # automatic here: after each Claude turn, notes on push and pull
+```
+
+Each version raises `VERSION` and adds an entry to `docs/CHANGELOG.md`. It commits **everything Git is allowed to track**. A line that looks like a key, a key or private file name, or a file over 20 MB stops the commit and names it; add it to `.gitignore` or fix it. It does nothing during a merge or rebase. Being built in parallel on 2026-11-29; `--install` is not yet applied to this repository at the time of writing. Test `node tools/tests/version.test.mjs`.
+
+### 10.8 kizzy-docs
+
+Runs after an update (installed hooks, or `kizzy-docs`): refreshes the code graph, writes change notes for new commits to the **end** of `beryl-vanity/HANDOFF.md` and of this manual, and copies the "Node summary" sections of `docs/KIZZY_FRAMEWORK_V1.md` and `docs/KIZZY_PROTOCOL_AND_STANDARD.md` into the Neocortex (`tools/kizzy-neocortex.mjs`). The writer is a relay route that receives commit text and diff only (keys redacted, `data` excluded). If no route answers, a plain commit list is written. Because notes are appended at the end, move them into the right chapter and refresh "Pick up here" from time to time. Hook log: `.git/kizzy-docs.log`. **Not yet tested** with a live route.
+
+### 10.9 kizzy-standard
+
+`kizzy-standard [folder]` prints "meets" or "MISSING" for: under Git; owner's manual with an index; handoff with lessons; VERSION and change log; tests; no key or private file tracked. It reports only. The wider standard, which this tool checks in part, is `docs/KIZZY_PROTOCOL_AND_STANDARD.md`.
+
+## 11. Models in use
+
+### 11.1 Model table
+
 | Job | Model | Where |
 |---|---|---|
 | TJ mode brain (usual) | Gemma 3 12B abliterated Q4 | own A16 |
 | TJ mode, tried | Huihui Qwen3.5 9B (`brain: "small"`): rambled and repeated; not recommended | own A16 |
 | TJ mode, waiting | Huihui Qwen3.5 27B (`brain: "big"`): never run, Vultr limit | own A40 |
-| TJ laptop fallback | phi-4-mini-heretic | this computer |
-| Task builder (Kizzy Lead) | DeepSeek V4.1 Flash, then Nemotron 3 Ultra, MiniMax M3.1 Flash, Nemotron 3.5 Super VL | OpenCode Go, NVIDIA |
+| TJ laptop fallback | phi-4-mini-heretic (optional faster call model dolphin3) | this computer |
+| Task builder (Kizzy Lead) | DeepSeek V4.1 Flash 1017 free tier, then DeepSeek V4.1 Flash, Nemotron 3 Ultra, MiniMax M3.1 Flash, Nemotron 3.5 Super VL | Vultr Inference, OpenCode Go, NVIDIA |
+| Crew, team, staff, Vanity writing | DeepSeek 1017 first, then NVIDIA models | Vultr Inference, NVIDIA |
 | Mission leader | Nemotron 3 Ultra, MiniMax M3.1 Flash, Nemotron 3.5 Super VL | NVIDIA |
 | Screen operator, checker, eyes | Nemotron 3 Nano Omni 30B, Nemotron 3.5 Super VL | NVIDIA |
 | Cluster safety gate, retrieval | Nemotron 3 Nano Omni, Nemotron 3.5 Embed 1B | NVIDIA |
 | Task voice | NVIDIA Magpie, voice Mia | NVIDIA |
 | Local voice and hearing | Kokoro, faster-whisper | this computer |
 | HOLLA speech | Qwen3-TTS 12Hz 1.7B VoiceDesign, Base, CustomVoice (Apache 2.0) | own A16 |
-| Video | Kandinsky 6.0 Lite and Pro, VSR 2.0, Wan 2.2 I2V A14B | see estates |
+| Video | Kandinsky 6.0 Lite and Pro, VSR 2.0, Wan 2.2 I2V A14B | see 6 |
 
-## Open items
+### 11.2 Hosted model facts to remember
+
+NVIDIA's hosted list showed no DeepSeek model when checked on 2026-11-29 06:38 CST. DeepSeek building work therefore goes through Vultr Inference or OpenCode, and needs the matching key; without it those entries are skipped and the NVIDIA models answer. Chat modes are unchanged. Restart Kizzy for model changes to load.
+
+## 12. Troubleshooting
+
+### 12.1 Symptom table
+
+| Symptom | Do this |
+|---|---|
+| App will not open | `./start.sh status`; read `logs/kizzy.log` |
+| New button or mode does nothing | Restart Kizzy (TJ) and reload the page |
+| "Turn on the write and shell permission" | Settings, permissions, then ask again |
+| "Kizzy is already working on a task" | Stop it or wait |
+| Voice silent | `logs/voice.log`; `./mic-test.sh`; headset in headset mode (built-in mic not recognised by Linux) |
+| TJ call slow | Close heavy apps; faster call model via Kizzy Go; rent her server |
+| Builder says no brain answered | `kizzy-relay --status`; check keys; `--reset` |
+| Old full-screen voice chat ignores messages | Known fault; use the Kizzy Live panel |
+| Server may still be billing | `node tools/bye.mjs`, then console.vultr.com |
+
+More history, with causes: the handoff chapter "Error loops, debugging and lessons learned".
+
+## 13. Open items and not yet tested
+
+### 13.1 Open items
+
 1. Prove one finished clip through the estate bar (Loft).
 2. Vultr monthly limit (A40, A100); a host whose policy allows adult work.
 3. Build Château's own server.
@@ -81,85 +789,75 @@ Voice studio for audiobooks, narration and commercials. Playground (VoiceDesign,
 5. Screen mission on the real desktop (it read the wrong window; the hidden-browser test passes).
 6. Voice agent (live talking Kizzy) still to be finished.
 
-## What the words mean here
-- **Deployment** = Kizzy and the Krewe take TJ's orders and finish the task on TJ's computer. It does not mean publishing to the web.
-- **The lab** = this computer. The Krewe leaves it only to reach GitHub, Hugging Face and NVIDIA.
-- Hosting apps or models on Vultr is a later project, not now.
+### 13.2 Not yet tested
 
-## How TJ calls her
-| Where | Say or type | What happens |
-|---|---|---|
-| IDE, TASK mode | any task | Kizzy Lead works in this folder |
-| By voice | "carry on" or "lead, fix …" | the same |
-| Terminal | `node tools/lead.mjs "carry on"` | the same, printed step by step |
+Instant Injection live; TJ call with a real microphone; a clip through the estate bar; Highclere on its own server; Château own server (not built); Kizzy Live on Vultr; Vanity SwarmUI server; factory servers; team "go" with the Krewe; full Studio Krewe job; HOLLA link import and real-mic recording; kizzy-spec on a real feature; kizzy-docs with a live route; Kizzy Go from a cold boot.
 
-"Carry on" means: read the handoff and the log, take the first open item that needs no approval, do it, check it.
+## Appendix A. Change record
 
-## Who does what
-- **Claude Code in the terminal**: most of the model logistics (models, GPUs, Vultr, Hugging Face, NVIDIA).
-- **Kizzy**: building in the IDE, and picking the work up from the handoff when Claude Code is out.
+Entries below are kept as written at the time. Where a later entry or a chapter above differs, the later one rules. In particular the Hugging Face DeepSeek route (05:50) was replaced by Vultr Inference (06:10), and the `--use-hf-login` switch no longer exists.
 
-## Typing to her
-- Type in the chat box; she answers aloud. Click the TASK / TJ badge under her face to switch.
-- Task: Kizzy Lead on NVIDIA, voice Mia. TJ: local model and her own voice, on this computer only.
-- Words from TJ mode are never sent along with a Task request.
-- **Siren** (top bar): one, following the mode on screen. Green = connected, amber = starting, red = off.
-  In TJ MODE it shows her rented GPU server (time up, cost, time left); in TASK MODE, time used today, and her server's
-  cost if it is still billing.
-- Typing or saying just "hi bebe" / "bye bebe" (or "baby") makes or destroys her server too.
-- TJ's model on her GPU server (A16 16 GB, $0.47/h): Gemma 3 12B, unfiltered, sees attached pictures. On the 12-core
-  CPU it was too slow (65 s to first words, 7 tokens/s, 2026-11-28). TJ replies are
-  spoken sentence by sentence (voice made on the laptop). TJ mode is where TJ discusses and builds Lulu content.
-- On her GPU server she gets her whole self (Neocortex Consciousness, backstory, self-identity, categories) with a
-  20K-token memory; the laptop fallback gets the short version.
-- Instant Injection (`docs/KIZZY_INSTANT_INJECTION.md`): Who Am I at once, the rest of her over 15 minutes.
-- A GPU version with streamed cloned voice is written (`server/tjtalk.mjs`, TJTALK in `server/vultr-live.mjs`) but not
-  wired to the chat box and never booted.
-- **Hi Bebe** (desktop button, or beside the light) = TJ mode: rents the A16 GPU server ($0.47/h, 2 hours at most,
-  destroyed after 20 quiet minutes while Kizzy is running), greets in her own voice. **Bye Bebe** destroys every rented server.
-- TJ mode is the mode TJ uses to build Lulu content.
-- TJ mode is locked to our own machines (`server/tjlock.mjs`): this computer or that tunnel, no hosted voice server,
-  no hosted picture or video renders from TJ chat. Commands such as "Krewe, ..." or "lead, ..." still go to NVIDIA.
-- `logs/ears-off` present: Hi Bebe opens with the microphone off. Remove it to talk again.
+### A.1 2026-11-29 06:46 CST: manual reorganised
 
-## She follows TJ
-- Every page besides the main one has her panel (`web/kizzy-follow.js`): same conversation as the main page, kept
-  through refresh and page changes. Click her face to fold it away. Add the script to any new page.
-- She is told which page TJ is on. In TJ mode, "Show her" sends the picture or video frame on screen to her own server.
-  In Task mode only the page's name goes along.
+Manual rebuilt with a numbered index, an estates chapter and chapters for features that had no entry here. Checked against the code and documents; nothing was started, rented or restarted.
 
-## Her voice
-- TASK mode: NVIDIA Magpie (hosted, `server/magpie.mjs`), voice Mia (TJ picked it); the words she is about to say go to NVIDIA.
-  Set `taskVoice` in settings to another Magpie voice, or to `local` to turn it off.
-- Every other mode, and whenever Magpie fails: her own local voice.
+### A.2 2026-11-29 06:17 CST: Kizzy Go
 
-## Her eyes
-- In Task mode say or type what is wrong on screen. She screenshots her own app in a separate headless Chrome
-  (`server/look.mjs`), reads it with a vision model on NVIDIA, fixes the code and looks again.
-- Chat words, pictures and videos are blanked first (`?shot=1`). Screenshots are kept in `~/vault/shots/`.
+- `bash tools/kizzy-go.sh` tests, asks for the Vultr Inference key and call speed, then starts Kizzy (`--check` only looks). No sudo.
+- Typed TJ chat now has the same minors block as voice and images.
 
-## What needs TJ
-Kizzy builds, tests, fixes and commits on her own authority. TJ's order is enough for `git push` and for deleting
-inside the project ("push it", "delete that folder"). Publishing, renting or destroying servers, keys and passwords,
-and restarting the Kizzy server stay with TJ: she writes the exact command instead of running it.
+### A.3 2026-11-29 06:10 CST: DeepSeek moves to Vultr Inference
 
-## Private
-Keys, `data/`, memory, chats and voices are never read into her hosted brain.
+- Hugging Face is out of the relay and builders (TJ is leaving HF Pro). DeepSeek V4.1 Flash 1017 comes from Vultr Inference: the free tier first, then paid ($0.15 in / $0.60 out per million) in the relay only. Needs a Vultr Inference key in Providers.
 
-## The IDE in one screen
-- Server: `node server/server.mjs` on http://127.0.0.1:8099, log in `logs/kizzy.log`. Start: `./start.sh`.
-- Pages: `web/` (plain HTML, CSS, JS; React in `web/vendor`). Server modules: `server/`. Tools and tests: `tools/`, `tools/tests/`.
-- Video studio: Kizzy Vanity (`web/studio.*`). Tiers: Kizzy Loft, Kizzy Château, Kizzy Highclere (`beryl-vanity/`).
-- Krewe: `~/openclaw-private/claw.sh start | stop | status | check`. Manual: `docs/KIZZY_KREWE.md`. It works on this project as `ide/` and reaches only GitHub, Hugging Face and NVIDIA.
-- Kizzy Lead's brains, in order: DeepSeek V4.1 Flash (OpenCode Go plan), Nemotron 3 Ultra, MiniMax M3.1, Nemotron Super (`server/lead.mjs`).
-- Rented GPUs: `server/vultr-live.mjs`. Rented servers bill until destroyed.
-- Brains: chat models are on NVIDIA; DeepSeek for code goes through OpenCode Go.
+### A.4 2026-11-29 06:10 CST: TJ mode live call
 
-## Rules for the work
-- Never use or market the word "AI" in the product or its docs.
-- Never use the browser's built-in text-to-speech.
-- Podman, not Docker.
-- Short reports. Say what was checked and what was not.
+- The Kizzy Live panel in TJ mode (Hi Bebe) now calls our own machines (`server/tjcall.mjs`): ears and voice on this laptop; her model on this laptop, or on her rented server when its light is green. No hosted GPU is woken for TJ.
+- Talk over her to cut in. Nothing needs renting. Restart Kizzy and reload the page to get it.
+- The Hi Bebe in the Kizzy Live panel is the free one; the Hi Bebe in the top bar rents the server. Saying "bye bebe" in a call destroys the rented server and ends the call.
+- Measured on this laptop (neutral sentences): ready in about 30 s, 5.6 to 11 s from the end of your sentence to her first sound, cut-in in 0.3 s. Not yet tried with a real microphone and speakers.
+- On the laptop she carries a short version of herself so she can answer in time. Memory is tight: close heavy apps.
+- Voice on the laptop is her ready-made studio voice; copied voices need the rented voice server.
+- Check: `node tools/tests/tjcall.test.mjs`.
 
-## After the work
-Kizzy appends what she did to `docs/KIZZY_LEAD_LOG.md`. When behaviour changes, update this manual or the handoff.
+### A.5 2026-11-29 06:03 CST: kizzy-spec, team change
+
+- Spec-first building: `kizzy-spec new|design|tasks|run <name>`; files in `.kizzy/specs/`. Optional house rules for builds: `.kizzy/steering.md`.
+- TJ's Studio Krewe: compliance lead and house rules removed (backup `data/tj-team/team.json.bak-20261129`).
+
+### A.6 2026-11-29 05:50 CST: automatic takeover, DeepSeek first
+
+- A Claude rate limit now starts `kizzy-relay --resume` by itself in Git projects; log `~/.local/state/kizzy-relay/resume.log`. Off: `kizzy-relay --auto off`.
+- DeepSeek V4.1 Flash 1017 (Hugging Face) is first for lead, crew, team, staff and Vanity writing; skipped until Hugging Face is connected (`kizzy-relay --use-hf-login on`, billed per use). Computer use, screen reading and the render gate stay on NVIDIA. Chat modes are unchanged. Restart Kizzy to load.
+
+### A.7 2026-11-29 05:40 CST: Kizzy Relay and NVIDIA connector
+
+- When Claude hits its limit: `kizzy-relay --resume`. Any task: `kizzy-relay "task"` or `kizzy-relay --spec file.md`. Routes: `kizzy-relay --status`.
+- DeepSeek routes are tried first; NVIDIA Nemotron and MiniMax stand in. `--only-deepseek` turns stand-ins off.
+- Connector `kizzy-nvidia` (`tools/nvidia-connector.mjs`): hosted NVIDIA models, key check, NGC catalog search.
+- Not done yet: the Krewe box itself does not use the relay. Check: `node tools/tests/relay.test.mjs`.
+
+### A.8 2026-11-28 12:58 CST: Master prompts
+
+In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a template or "Surprise me" and a finished prompt lands in the box. **My templates**: first line is the name, the rest the template, `{this|or that}` picks one, `---` between templates. Saved in `data/tj-prompt/` on this computer only. Engine: dynamicprompts (MIT) in `pylibs-prompts` (`pip install --target pylibs-prompts dynamicprompts`). Code `server/tjprompt.mjs`.
+
+### A.9 2026-11-28 12:50 CST: Latest at that time
+
+- Every entry you add to the handoff, docs or logs starts with the date and Central time.
+- New today: HOLLA from TJ's design, the 2N-NUT MEDIA node, TJ's Studio Krewe, Krewe missions, Kizzy Diffusion's estate bar with THE LAB, and one Bye Bebe that turns everything off. Details below.
+- Estates at that time: Loft wired, Château no server, Highclere refused by the monthly limit. Not proven: no clip had finished through the estate bar (the one test was stopped after 8 minutes).
+- Brains for Kizzy Lead at that time, in order: DeepSeek V4.1 Flash (OpenCode Go plan), Nemotron 3 Ultra, MiniMax M3.1, Nemotron Super (`server/lead.mjs`). Chat models are on NVIDIA; DeepSeek for code goes through OpenCode Go.
+- On her GPU server she was recorded as getting her whole self (Neocortex Consciousness, backstory, self-identity, categories) with a 20K-token memory; the server setup in code now gives the model 24K.
+
+## Appendix B. Related documents
+
+### B.1 Document list
+
+| File | What |
+|---|---|
+| `beryl-vanity/HANDOFF.md` | Current state, history, lessons |
+| `docs/KIZZY_FRAMEWORK_V1.md`, `docs/KIZZY_PROTOCOL_AND_STANDARD.md` | Framework and engineering standard for all properties |
+| `docs/KIZZY_VANITY_MODELS.md`, `beryl-vanity/tiers.json`, `beryl-vanity/KIZZY_QUICKCARD.md` | Estate reference |
+| `docs/KIZZY_KREWE.md`, `KIZZY_TJ_TEAM.md`, `KIZZY_HOLLA.md`, `KIZZY_INSTANT_INJECTION.md` | Feature manuals |
+| `docs/FACTORY.md`, `KIZZY_STEALTH.md`, `STORYVILLE_SECURITY.md`, `VULTR_STORYVILLE_PLAN.md`, `KIZZY_GPU_STRATEGY.md` | Servers and publishing |
+| `docs/KIZZY_LEAD_LOG.md`, `docs/TODO.md`, `docs/PICK_UP_HERE.md` | Logs and queues |

@@ -10,8 +10,8 @@ import { manual } from './opsbrain.mjs';
 const BRAINS = ['minimaxai/minimax-m3.1-flash', 'nvidia/nemotron-3.5-super-vl-120b-a12b'];
 async function hosted(messages) {
   let last;
-  for (const model of BRAINS) {
-    try { return await byo.complete('nvidia-enterprise', model, messages, { signal: AbortSignal.timeout(90000), maxTokens: 2500, temperature: 0.3 }); }
+  for (const [id, model] of [byo.DEEPSEEK, ...BRAINS.map((m) => ['nvidia-enterprise', m])]) {
+    try { return await byo.complete(id, model, messages, { signal: AbortSignal.timeout(90000), maxTokens: 2500, temperature: 0.3 }); }
     catch (e) { last = e; }
   }
   throw last;

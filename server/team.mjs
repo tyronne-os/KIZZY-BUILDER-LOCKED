@@ -14,7 +14,7 @@ export const WORKERS = {
   claw: 'Kizzy Krewe, the private sealed builder crew: thinking, writing, research notes and planning; it cannot see the laptop, its files or screen',
 };
 const MANAGERS = [
-  ['huggingface', 'HuggingFaceTB/SmolLM3-3B'],
+  byo.DEEPSEEK,
   ['nvidia-enterprise', 'minimaxai/minimax-m3.1-flash'],
   ['nvidia-enterprise', 'nvidia/nemotron-3.5-super-vl-120b-a12b'],
 ];

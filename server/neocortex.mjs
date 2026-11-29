@@ -31,6 +31,7 @@ export const TREES = [
   { key: 'operations', label: 'OPERATIONS · WHAT I RUN', icon: '🛠', region: 'Cerebellum — practised skill', purpose: 'The layers she is responsible for and how to run each one: Vanity, Vultr, the factory, security, her team.', privacy: 'open' },
   { key: 'deployment', label: 'GPU STRATEGIST · COST & WASTE', icon: '💸', region: 'Prefrontal cortex — restraint and planning', purpose: 'Renting GPUs wisely: the cheapest route that does the job, a budget, and nothing left billing.', privacy: 'open' },
   { key: 'company', label: '2N-NUT MEDIA', icon: '🏢', region: 'The company I run as CEO', purpose: 'My company: what it does, my directors and how each of them works. Open leaves are always with me on our own server; the rest come when TJ mentions them. It never goes to a hosted model.', privacy: 'asked' },
+  { key: 'framework', label: 'KIZZY FRAMEWORK V1', icon: '🧱', region: 'The standard every property is built on', purpose: 'The instructions, features and tools every website and app of ours is built with, and the regulatory agent KIZZY PROTOCOL & STANDARD.', privacy: 'asked' },
   { key: 'secrets', label: 'SECRETS', icon: '🔒', region: 'Private self', purpose: 'Things she keeps to herself. Secret leaves shape her; she never reveals them.', privacy: 'secret' },
 ];
 

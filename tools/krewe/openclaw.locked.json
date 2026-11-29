@@ -45,7 +45,11 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
+        "primary": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "fallbacks": [
+          "nvidia/minimaxai/minimax-m3.1-flash",
+          "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+        ]
       },
       "workspace": "/home/node/work"
     }

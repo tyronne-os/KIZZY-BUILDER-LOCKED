@@ -12,6 +12,7 @@ import * as byo from './providers.mjs';
 import { look } from './look.mjs';
 
 export const BRAINS = [
+  byo.DEEPSEEK, // TJ's pick, 2026-11-29; skipped until Vultr Inference is connected
   ['opencode-go', 'deepseek-v4.1-flash'], // TJ's choice for code; skipped while its plan is out
   ['nvidia-enterprise', 'nvidia/nemotron-3-ultra-550b-a55b'], // strongest that answered fast on 2026-11-28
   ['nvidia-enterprise', 'minimaxai/minimax-m3.1-flash'],

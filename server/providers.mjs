@@ -19,6 +19,8 @@ export const PROVIDERS = {
   'opencode-zen': { label: 'OpenCode Zen', aliases: 'opencode zen console pay as you go', models: 'https://opencode.ai/inference/v1/models', chat: 'https://opencode.ai/inference/openai/v1/chat/completions', hint: 'Key from your OpenCode console', editable: false, skip: /^(claude|gpt|gemini|grok|muse|qwen3\.8-flash|qwen3\.6-plus|qwen3\.5-plus)/i },
   /* media: makes video and pictures, so it adds no chat models; the key is proved by reading the credit balance. */
   runway: { label: 'Runway', aliases: 'runway runwayml runway dev video veo', media: true, balance: 'https://api.dev.runwayml.com/v1/organization', hint: 'API key from dev.runwayml.com', editable: false },
+  /* Vultr's hosted models. Its key is separate from the account key below. */
+  'vultr-inference': { label: 'Vultr Inference', aliases: 'vultr serverless inference deepseek', models: 'https://api.vultrinference.com/v1/models', chat: 'https://api.vultrinference.com/v1/chat/completions', hint: 'Key from console.vultr.com, Serverless, Inference', editable: false },
   /* GPU rental: no chat models. The key only reads the account here; nothing is ever created or charged. */
   vultr: { label: 'Vultr GPU', aliases: 'vultr cloud gpu storyville server', media: true, money: true, balance: 'https://api.vultr.com/v2/account', hint: 'API key from console.vultr.com, Account, API. Allow this computer’s IP there', editable: false },
   anthropic: { label: 'Claude (Anthropic API)', aliases: 'claude anthropic opus sonnet haiku', hint: 'API key from platform.claude.com. Billed per use, separate from Claude Pro', editable: false },
@@ -71,6 +73,8 @@ function note(d, id, event) { d._log = [...(d._log || []), { at: new Date().toIS
 
 /* For server code only. Never put the result in a response or a log. */
 export const keyOf = (id) => load()[id]?.key || '';
+/* TJ's pick for building work: DeepSeek 1017 on Vultr's no-charge tier. Callers fall through when it is not connected. */
+export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
 
 export const history = () => (load()._log || []).slice().reverse();
 

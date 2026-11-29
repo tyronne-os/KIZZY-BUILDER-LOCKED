@@ -94,8 +94,7 @@ Rules for every model:
 - **Kubernetes** (Vultr offers managed v1.35-1.37) for serving with autoscaling to zero when idle.
 - **Separate environments:** dev, staging, production; separate accounts for Beryl Labs and 2nd-Nut.
 - **Observability:** logs, cost per request, latency, eval dashboards.
-- **Compliance start:** SOC 2 Type 1 readiness; data-processing agreements; a written Responsible Scaling
-  style policy ("Beryl Safety Policy").
+- **Compliance start:** SOC 2 Type 1 readiness; data-processing agreements.
 - **Neocortex multi-tenant:** per-user encryption, consent, export and delete. Required before any
   outside user's memories are stored.
 

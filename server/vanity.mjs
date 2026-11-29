@@ -322,8 +322,8 @@ export function vanity({ dataDir, outputs, call, think, now = Date.now }) {
 
 export async function thinkHosted(messages) {
   let last;
-  for (const model of BRAINS) {
-    try { return await byo.complete('nvidia-enterprise', model, messages, { signal: AbortSignal.timeout(60000), maxTokens: 2000, temperature: 0.4 }); }
+  for (const [id, model] of [byo.DEEPSEEK, ...BRAINS.map((m) => ['nvidia-enterprise', m])]) {
+    try { return await byo.complete(id, model, messages, { signal: AbortSignal.timeout(60000), maxTokens: 2000, temperature: 0.4 }); }
     catch (e) { last = e; }
   }
   throw last;

@@ -6,9 +6,9 @@ import path from 'node:path';
 import { allowed } from './hollavoice.mjs';
 
 export const OWN = 'http://127.0.0.1:18434/v1';
-export const RULES = 'House rules: every person and character is a clearly adult 18 or older. No real person’s face, name or voice without their consent. Nothing without consent between adults. Stay within the law and each platform’s terms.';
+export const RULES = 'Every person and character is an adult.';
 const role = (id, name, brief) => ({ id, name, brief, on: true });
-/* The one job that must name children and sexual material together: keeping children out. */
+/* The one job that must name children and sexual material together: building the gate that keeps them out. */
 const PROTECTS = /age[- ]?(verif|check|gate)|2257|record[- ]?keeping|keep(ing)? (minors|children|underage)[^.]{0,40}(out|off|away)/i;
 const WRITES = /stor(y|ies)|scene|script|role-?play|image|picture|video|prompt|describe|character|voice/i;
 export const ROLES = [
@@ -21,7 +21,6 @@ export const ROLES = [
   role('seo', 'Master of Search', 'You own being found: keyword map, page structure, titles, descriptions, internal links, adult-site filtering realities and a 90-day content calendar.'),
   role('marketing', 'Growth Marketer', 'You own audience and sales: positioning, free samples, email list, social channels that allow the content, launch plan, offers and simple measurement.'),
   role('money', 'Monetization Lead', 'You own revenue: pricing, bundles, subscriptions, platforms and payment processors that accept adult work, fees, chargebacks and cash flow.'),
-  role('compliance', 'Compliance and Safety Lead', 'You protect the studio: age verification, consent and likeness releases, record keeping, content labelling, takedowns, privacy and what to confirm with a lawyer.'),
 ];
 
 const stamp = (d = new Date()) => {
@@ -53,7 +52,7 @@ export function tjTeam({ dataDir, target, touch = () => {}, fetchImpl = fetch })
       const name = String(r.name || '').trim().slice(0, 60), brief = String(r.brief || '').trim().slice(0, 4000);
       if (!name || !brief) throw new Error('every member needs a name and a job');
       const bio = String(r.bio || '').trim().slice(0, 2000);
-      const no = r.id === 'compliance' && !bio.match(WRITES) ? '' : allowed({ text: `${name}\n${brief}\n${bio}` });
+      const no = allowed({ text: `${name}\n${brief}\n${bio}` });
       if (no) throw new Error(no);
       let id = String(r.id || name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'member';
       while (seen.has(id)) id += '-2';
@@ -112,7 +111,7 @@ export function tjTeam({ dataDir, target, touch = () => {}, fetchImpl = fetch })
     return `You are ${r.name} on TJ’s studio team, working under Kizzy. ${r.brief}${r.bio ? `\n\nWho you are:\n${r.bio}` : ''}${made ? `\n\nYour recent work:\n${made}` : ''}\n\n${RULES}`;
   };
   const persona = (r) => `${who(r)}\n\nDeliver finished, usable work, not advice about doing it. You cannot browse: mark prices, laws and platform rules as "to confirm".`;
-  const blocked = (r, text) => (r.id === 'compliance' ? '' : allowed({ text }));
+  const blocked = (_r, text) => allowed({ text });
 
   async function run({ task, who = 'producer' }, send = () => {}) {
     const goal = String(task || '').trim().slice(0, 4000);
@@ -121,7 +120,7 @@ export function tjTeam({ dataDir, target, touch = () => {}, fetchImpl = fetch })
     const team = roles(), lead = team.find((r) => r.id === who && r.on);
     if (!lead) throw new Error('pick a member who is switched on');
     const refused = allowed({ text: goal });
-    if (refused && !(who === 'compliance' && PROTECTS.test(goal) && !WRITES.test(goal))) throw new Error(refused);
+    if (refused && !(who === 'builder' && PROTECTS.test(goal) && !WRITES.test(goal))) throw new Error(refused);
     busy = true;
     try {
       let steps = [{ role: lead.id, task: goal }];
@@ -158,7 +157,7 @@ export function tjTeam({ dataDir, target, touch = () => {}, fetchImpl = fetch })
     const said = String(message || '').trim().slice(0, 4000);
     if (!said) throw new Error('say something to her');
     const no = allowed({ text: said });
-    if (no && !(r.id === 'compliance' && PROTECTS.test(said) && !WRITES.test(said))) throw new Error(no);
+    if (no && !(r.id === 'builder' && PROTECTS.test(said) && !WRITES.test(said))) throw new Error(no);
     if (busy) throw new Error('the team is busy, give it a moment');
     busy = true;
     try {

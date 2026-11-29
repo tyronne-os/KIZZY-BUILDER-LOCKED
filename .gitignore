@@ -88,3 +88,14 @@ data/vultr-*.json
 
 # TJ's Studio Krewe: the team and its work stay on this computer
 data/tj-team/
+
+# TJ's prompt templates stay local; the library is reinstalled with pip
+data/tj-prompt/
+pylibs-prompts/
+
+# code knowledge graph, rebuilt locally by graphify
+graphify-out/
+
+# private copies and local choices
+data/*.bak*
+data/tj-call-model

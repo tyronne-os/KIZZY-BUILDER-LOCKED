@@ -47,6 +47,7 @@ const clawApi = claw();
 const clawApiRef = () => clawApi;
 import { vultrLive, needOf, VANITY, LOFT, HIGHCLERE, TJCPU, TJBIG, TJSMALL, TJTALK_PORT, HOLLAVOICE } from './vultr-live.mjs';
 import { talkBridge } from './tjtalk.mjs';
+import { tjCall, callSystem } from './tjcall.mjs';
 let tjCpuInst = null;
 let hvGpuInst = null;
 const hvServer = () => (hvGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HOLLAVOICE, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (HOLLA voice)' }) }));
@@ -88,6 +89,7 @@ let loftGpuInst = null;
 import * as computerAgent from './computer.mjs';
 import { mission } from './mission.mjs';
 import { byeAll } from './bye.mjs';
+import { tjPrompt } from './tjprompt.mjs';
 import { sourceStore, NODES as NC_NODES } from './ingest.mjs';
 import * as journal from './journal.mjs';
 import { localMemory, usesLocalMemory, localSkills, exampleTurns, captureMemory, liteSystem, persona, recentTurns, personaRecall, moments } from './local-memory.mjs';
@@ -1701,7 +1703,7 @@ async function withRecall(messages, expert) {
   const found = personaRecall(PERSONA_KB, expert, last.content);
   /* A memory is only handed to her when it fits what he just said. */
   const felt = ['kizzy', 'task', 'tj'].includes(expert)
-    ? moments(path.join(DATA, 'neocortex.json'), last.content, { seen: messages.map((m) => m.content), latest: 0 }) : '';
+    ? moments(path.join(DATA, 'neocortex.json'), last.content, { seen: messages.map((m) => m.content), latest: 0, own: expert === 'tj' }) : '';
   const store = sourceStore(DATA, ROOT);
   const studied = ['task', 'tj'].includes(expert) ? await store.search(last.content).catch(() => '') : ''; // TJ too: her industry knowledge (stays on our machines)
   const becoming = ['kizzy', 'tj'].includes(expert) ? store.absorbed() : '';
@@ -1926,8 +1928,8 @@ async function runAgent(req, res, messages, opts) {
   }
   const lite = opts.cfg?.provider === 'local' && usesLocalMemory(opts.expert, `local/${opts.model}`);
   if (lite) {
-    const saved = captureMemory(path.join(DATA, 'neocortex.json'), lastUserAgent);
-    if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
+    const saved = captureMemory(path.join(DATA, 'neocortex.json'), lastUserAgent, { own: opts.expert === 'tj' });
+    if (saved && opts.expert !== 'tj') { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
     opts = { ...opts, maxTokens: opts.expert === 'task' ? 220 : 170, temperature: opts.expert === 'task' ? 0.45 : 0.8 };
     messages = [...exampleTurns(path.join(ROOT, 'skills'), opts.expert).slice(0, 8), ...await withRecall(recentTurns(messages), opts.expert)];
   }
@@ -2116,6 +2118,16 @@ function ensureEars() {
   try {
     const out = fs.openSync(path.join(ROOT, 'logs', 'stt.log'), 'a');
     spawn('python3', [path.join(ROOT, 'server', 'stt.py')], { cwd: ROOT, detached: true, stdio: ['ignore', out, out] }).unref();
+  } catch {}
+}
+
+let voiceStarting = 0;
+function ensureVoice() {
+  if (Date.now() - voiceStarting < 60000) return;
+  voiceStarting = Date.now();
+  try {
+    const out = fs.openSync(path.join(ROOT, 'logs', 'voice.log'), 'a');
+    spawn('python3', [path.join(ROOT, 'server', 'voice.py')], { cwd: ROOT, detached: true, stdio: ['ignore', out, out] }).unref();
   } catch {}
 }
 
@@ -4405,6 +4417,17 @@ if (req.method === 'POST' && p === '/api/experts') {
       const b = await body(req);
       req.kizzyBody = b;
       lockTJ(b, settings.expert); // TJ mode never reaches a hosted model
+      if (b.expert === 'tj') {
+        /* The same block on sexual content involving minors that her voice and image routes use. */
+        const said = [...(b.messages || [])].reverse().find((m) => m.role === 'user')?.content;
+        const no = allowed({ text: String(said || ''), kind: 'preset' });
+        if (no) {
+          const sse = p === '/api/chat';
+          res.writeHead(200, { 'content-type': sse ? 'text/event-stream; charset=utf-8' : 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
+          for (const o of [{ type: 'delta', text: no }, { type: 'end' }]) res.write(sse ? `data: ${JSON.stringify(o)}\n\n` : `${JSON.stringify(o)}\n`);
+          return res.end();
+        }
+      }
       if (byo.isProviderModel(b.model)) {
         const sse = p === '/api/chat';
         res.writeHead(200, { 'content-type': sse ? 'text/event-stream; charset=utf-8' : 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
@@ -4556,8 +4579,8 @@ if (req.method === 'POST' && p === '/api/experts') {
         let turns = b.messages || [];
         if (usesLocalMemory(b.expert, b.model)) {
           const said = [...turns].reverse().find((m) => m.role === 'user')?.content;
-          const saved = captureMemory(path.join(DATA, 'neocortex.json'), said);
-          if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
+          const saved = captureMemory(path.join(DATA, 'neocortex.json'), said, { own: b.expert === 'tj' });
+          if (saved && b.expert !== 'tj') { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
           chatOpts.temperature = b.expert === 'task' ? 0.45 : 0.8;
           chatOpts.maxTokens = b.expert === 'task' ? 220 : 170;
           /* On her own GPU server she may speak at length, hears more of the recent talk, and gets fewer set examples. */
@@ -4858,6 +4881,18 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
+    /* TJ's master prompt generator: templates and filling stay on this computer (server/tjprompt.mjs). */
+    if (p === '/api/tj-prompt' || p.startsWith('/api/tj-prompt/')) {
+      try {
+        const P = tjPrompt({ dataDir: DATA, root: ROOT });
+        if (req.method === 'GET' && p === '/api/tj-prompt') return json(res, 200, { ok: true, templates: P.list() });
+        if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
+        const b = await body(req, 2 * 1024 * 1024);
+        if (p === '/api/tj-prompt/generate') return json(res, 200, { ok: true, ...(await P.generate(String(b.name || ''))) });
+        if (p === '/api/tj-prompt/save') return json(res, 200, { ok: true, templates: P.save(b.templates) });
+        return json(res, 404, { ok: false, error: 'not found' });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
     /* One Bye Bebe: every rented server, whatever screen asked (server/bye.mjs). */
     if (p === '/api/bye') {
       const guards = [
@@ -5043,7 +5078,7 @@ function liveStart(msg, voice, own = false) {
     .filter((m) => ['user', 'assistant'].includes(m.role)).slice(-12)
     .filter((m) => !/how can i (assist|help) you/i.test(String(m.content)))
     .map((m) => ({ role: m.role, content: String(m.content).slice(0, 1000) }));
-  const felt = moments(path.join(DATA, 'neocortex.json'), '', { seen: history.map((m) => m.content) });
+  const felt = moments(path.join(DATA, 'neocortex.json'), '', { seen: history.map((m) => m.content), own: expert === 'tj' });
   if (felt) system += `\n\nHOW HE HAS BEEN LATELY (remember, do not recite):\n${felt}`;
   if (expert !== 'task') {
     const lastHeard = [...history].reverse().find((m) => m.role === 'user')?.content || '';
@@ -5057,9 +5092,23 @@ function liveStart(msg, voice, own = false) {
   if (expert !== 'task') { try { system += `\n\n${fs.readFileSync(path.join(ROOT, 'skills', 'persona', 'voice.md'), 'utf8').trim()}`; } catch {} }
   return { system, history: [...exampleTurns(path.join(ROOT, 'skills'), expert), ...history] };
 }
+/* TJ's own calls pass own: what he says there stays out of every other mode. */
+const tjHeard = (text) => { captureMemory(path.join(DATA, 'neocortex.json'), text, { own: true }); };
 function liveHeard(text) {
   const saved = captureMemory(path.join(DATA, 'neocortex.json'), text);
   if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
+}
+
+/* TJ's live call answers from the same places as typed TJ chat: our server when it is ready, else this computer. */
+function tjCallBrain() {
+  const st = tjCpuInst?.status();
+  if (st?.up && !st.ready) throw new Error(`her server is still getting ready (${st.phase}). Wait for the green light.`);
+  const cfg = tjRoute();
+  if (tjCpuInst?.target()) return { ...cfg, system: `${tjMind().system()}\n\nThis is a live voice call. Everything you write is spoken aloud.`, maxTokens: 300, keep: 16 };
+  /* Laptop calls may use a faster local model, picked by tools/kizzy-go.sh. */
+  let model = cfg.model;
+  try { model = fs.readFileSync(path.join(DATA, 'tj-call-model'), 'utf8').trim() || cfg.model; } catch {}
+  return { ...cfg, model, system: callSystem(path.join(DATA, 'neocortex.json'), path.join(ROOT, 'skills')), maxTokens: 100, keep: 12 };
 }
 
 server.on('upgrade', (req, socket, head) => {
@@ -5074,6 +5123,18 @@ server.on('upgrade', (req, socket, head) => {
     liveWss.handleUpgrade(req, socket, head, (ws) => live.bridge(ws, liveStart, liveHeard));
     return;
   }
+  if (url.pathname === '/api/voice/tj-live') {
+    /* TJ mode's live call: ears, mind and voice all on our own machines (server/tjcall.mjs). */
+    if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin)) return socket.destroy();
+    liveWss.handleUpgrade(req, socket, head, (ws) => tjCall(ws, {
+      brain: tjCallBrain,
+      allowed,
+      heard: tjHeard,
+      touch: () => { tjTalkedAt = Date.now(); tjCpuInst?.touch(); },
+      wake: { ears: ensureEars, voice: ensureVoice },
+    }));
+    return;
+  }
   if (url.pathname === '/api/tj/talk') {
     /* Typed TJ conversation with our own talker server, through the tunnel only. */
     if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin)) return socket.destroy();
@@ -5086,7 +5147,7 @@ server.on('upgrade', (req, socket, head) => {
         const voice = d.voices.find((x) => x.id === d.active) || d.voices[0];
         return voice ? { ref: (await fsp.readFile(live.audioPath(voice.id))).toString('base64'), temperature: voice.temperature } : null;
       },
-      heard: liveHeard,
+      heard: tjHeard,
       touch: () => tjCpuInst?.touch(),
     }));
     return;
