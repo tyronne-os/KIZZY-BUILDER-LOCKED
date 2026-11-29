@@ -5,7 +5,7 @@
   const h = React.createElement;
   const { useState, useEffect, useRef } = React;
   const A = '/assets/kv/';
-  const N = 346, G = 50, BX = 50, BY = 400, RS = 1170, RX = BX + 3 * N + 2 * G + 50, W = RX + RS + 50, H = BY + RS + 60; // TJ, 2026-11-29: Render +33%, then each node +33%
+  const N = 346, G = 50, BX = 50, BY = 480, RS = 1170, RX = BX + 3 * N + 2 * G + 50, W = RX + RS + 50, H = BY + RS + 60; // TJ, 2026-11-29: Render +33%, then each node +33%
   const GOLD = 'linear-gradient(100deg,#7a5a12 0%,#f6d77a 18%,#fffbe6 32%,#d4a017 48%,#8a6410 62%,#f9e08f 78%,#fff6cf 88%,#b8860b 100%)';
   const CHROME = 'linear-gradient(100deg,#9a9aa3 0%,#f4f4f7 18%,#c3c3ca 38%,#fafafc 55%,#a8a8b0 78%,#e6e6ea 100%)';
   /* name, description, column, row, stage, frame, position, transform */
@@ -98,7 +98,7 @@
     const current = focus || SEQUENCE.map((n) => (n === 'Render' ? ['Kizzy Loft', 'Kizzy Château', 'Kizzy Highclere'].find((m) => info[m]) || 'Render' : n)).filter((n) => info[n]).pop() || 'Ingestion';
     const stage = learn?.stages?.[current];
     const tabs = [['now', 'Launch sequence'], ['log', 'Live log'], ['learned', 'What we have learned']];
-    return h('div', { className: 'kvPanel', style: { position: 'absolute', left: BX, top: 184, width: W - 2 * BX, height: 190, zIndex: 7 } },
+    return h('div', { className: 'kvPanel', style: { position: 'absolute', left: BX, top: 184, width: (W - 2 * BX) / 1.5, height: 270 / 1.5, transform: 'scale(1.5)', transformOrigin: '0 0', boxSizing: 'border-box', zIndex: 7 } },
       h('div', { style: { display: 'flex', gap: 8, alignItems: 'center' } },
         tabs.map(([k, label]) => h('button', { key: k, className: `kvTab${tab === k ? ' on' : ''}`, onClick: () => setTab(k) }, label)),
         h('span', { className: 'kvMono', style: { marginLeft: 'auto', color: '#f6d77a', fontSize: 14 } }, running ? `${secs(elapsed)} · ${pct}%` : pct === 100 ? `complete in ${secs(elapsed)}` : 'ready')),

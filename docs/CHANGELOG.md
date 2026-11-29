@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:11 CST: v1.0.20
+1 file changed, 2 insertions(+), 2 deletions(-)
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:07 CST: v1.0.19
 1 file changed, 2 insertions(+), 2 deletions(-)
 - changed `web/vanity-backend.js`
