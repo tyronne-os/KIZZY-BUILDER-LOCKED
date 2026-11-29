@@ -12,7 +12,7 @@ export function standard(root) {
   const tracked = (() => { try { return git(root, 'ls-files').split('\n'); } catch { return null; } })();
   const manual = read('docs/KIZZY_OWNERS_MANUAL.md') || read('docs/OWNERS_MANUAL.md') || read('README.md');
   const handoff = read('beryl-vanity/HANDOFF.md') || read('docs/HANDOFF.md') || read('HANDOFF.md');
-  const keyed = tracked && (() => { try { return git(root, 'grep', '-lIE', KEY_RE.source.replace(/\\b/g, '')).split('\n').filter((f) => !f.includes('test')); } catch { return []; } })();
+  const keyed = tracked && (() => { try { return git(root, 'grep', '-lIP', KEY_RE.source).split('\n').filter((f) => !f.includes('test')); } catch { return []; } })();
   return [
     ['under Git', !!tracked],
     ["owner's manual with an index", /^#{1,3} .*(index|contents)/im.test(manual)],

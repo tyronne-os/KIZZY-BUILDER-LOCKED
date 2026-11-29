@@ -676,3 +676,7 @@ Before anything public and adult-oriented (get legal advice; this is not it):
 6. Port the new design and gallery to the Hugging Face Space
 7. Quality suite (fixed prompts, lip-sync score, blind comparisons)
 8. Merge the branch into `main`
+
+## 2026-11-29 06:54 CST: versioning switched on
+- Every Claude turn is saved as a version (`VERSION`, `docs/CHANGELOG.md`). `kizzy-version --push` writes the notes and pushes to origin.
+- Open: the Krewe box does not start (old gateway ownership record in its state volume; same failure with the earlier settings). Snapshot backup fails: no access to `/media/kizzy-memory`.
