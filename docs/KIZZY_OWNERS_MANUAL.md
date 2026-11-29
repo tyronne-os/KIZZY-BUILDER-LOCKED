@@ -864,3 +864,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 07:12 CST: Hugging Face off
 - Nothing in Kizzy reaches Hugging Face (`server/nohf.mjs`); the hf push remote is disabled. Task and Kizzy voice calls use local ears and voice with an NVIDIA mind (`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`); TJ mode unchanged, on this computer. Hosted video (Lite Space, Highclere job) is stopped too. Allow again: create `~/.config/kizzy/hf-on` and restart. Restart Kizzy to apply.
+
+## 2026-11-29 08:24 CST: vLLM primer
+- `docs/KIZZY_VLLM_PRIMER.md`: the science, commands, and what vLLM-Omni means for Loft, Chateau and Highclere. Nothing installed or run.

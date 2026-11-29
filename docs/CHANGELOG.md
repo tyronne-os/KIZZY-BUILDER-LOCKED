@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 08:24 CST: v1.0.6
+2 files changed, 137 insertions(+)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `docs/KIZZY_VLLM_PRIMER.md`
+
 ## 2026-11-29 08:07 CST: v1.0.5
 1 file changed, 11 insertions(+), 16 deletions(-)
 - changed `docs/KIZZY_STEALTH_PLAN.md`
