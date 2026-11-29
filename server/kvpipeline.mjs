@@ -9,6 +9,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import * as byo from './providers.mjs';
 import { sections } from './opsbrain.mjs';
+import { director as makeDirector } from './director.mjs';
 
 const sh = promisify(execFile);
 export const BRAIN = 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning';
@@ -18,9 +19,9 @@ export const STAGES = {
   'Safety Gate': { what: 'A model checks only for sexual content involving anyone under 18.', learn: 'If the gate does not answer, nothing renders.' },
   'Text Encoder': { what: 'Turns your prompt into a vector and finds your most similar past shots and guide notes (the RAG).', learn: 'The matches show what you have already tried. Reuse the wording of high-realness shots.' },
   'Orchestrator': { what: 'Hands your shot to the model you named. It does not choose or rewrite.', learn: 'Nothing named means the free Floor.' },
-  'JEV Inspector': { what: 'Scores how human the reference picture looks, 1 to 10.', learn: 'The reference sets face, wardrobe and set. A weak reference limits every frame after it.' },
-  'Kizzy Loft': { what: 'Lite distill: text or picture to 5 seconds with sound, free.', learn: 'Draft here. One action per 5 seconds, and end with "Audio:".' },
-  'Kizzy Château': { what: 'Wan 2.2 animates your picture, free and silent.', learn: 'Describe movement, not looks: the picture already holds the looks.' },
+  'Realism Spec': { what: 'Its only job: choose light, lens, shutter, grade and texture from your words and clues in the reference picture.', learn: 'A reference with clear light direction gives the most exact settings.' },
+  'Director': { what: 'DeepSeek, as DP and Senior DI Colorist, writes the five-block prompt from the Realism Spec.', learn: 'Give the story; the Director adds the cinematography.' },
+  'Jev Governance': { what: 'Jev checks the prompt against the standard, eight items, before any GPU time is spent.', learn: 'A failed item is sent back to the Director up to twice.' },
   'Kizzy Highclere': { what: 'Kandinsky Pro with upscaling on a paid GPU job.', learn: 'Send only shots you have already proven on Floor.' },
   'Post-Process': { what: 'Takes the last frame and scores its realness.', learn: 'A clean, still last frame continues well; a blurred hand does not.' },
   'Render': { what: 'The finished clip, saved to your session.', learn: 'Drag a finished clip onto the gold node to continue from it.' },
@@ -56,7 +57,7 @@ export function modelIn(prompt) {
 const cos = (a, b) => { let d = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return d / (Math.sqrt(x * y) || 1); };
 const json = (raw) => { const t = String(raw).split(/<\/think>/).pop(); try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; } };
 
-export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, ask = nvidiaAsk, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)) }) {
+export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, ask = nvidiaAsk, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), director = makeDirector({ root }) }) {
   const cacheFile = path.join(dataDir, 'vanity-rag.json');
   const logFile = path.join(dataDir, 'vanity-runs.jsonl');
   const runs = () => { try { return fs.readFileSync(logFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
@@ -94,7 +95,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     return out && Number(out.score) >= 1 ? { score: Math.min(10, Number(out.score)), why: String(out.why || '').slice(0, 200) } : null;
   }
 
-  async function run({ prompt, image, tier, confirm, own, consent }, emit, signal) {
+  async function run({ prompt, image, tier, confirm, own, consent, privateRun = false }, emit, signal) {
     const began = Date.now();
     let mark = Date.now();
     const step = (stage, node, extra = {}) => { const ms = Date.now() - mark; mark = Date.now(); emit({ stage, node, ms, elapsed: Date.now() - began, ...extra }); };
@@ -114,21 +115,36 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     try { if (own) throw new Error('private run'); found = await search(text); step(1, 'Text Encoder', { say: found.length ? `Retrieved ${found.length} related notes` : 'Nothing related yet', retrieved: found.map((f) => ({ meta: f.meta, text: f.text.slice(0, 140) })) }); }
     catch (e) { step(1, 'Text Encoder', { say: `Retrieval skipped: ${e.message}` }); }
 
-    /* Handoff only: the model named in the prompt (or picked in the box) renders. Nothing named means the free Floor. */
-    const chosen = named.tier || (TIERS[tier] ? tier : 'floor');
-    if (chosen === 'mid' && !image) throw new Error('Mid (Wan) animates a picture: add one, or name another model.');
-    if (chosen === 'top' && confirm !== true && own !== true) throw new Error('Top is a paid job: confirm it to run.');
-    const why = named.tier ? 'named in your prompt' : TIERS[tier] ? 'you picked it' : 'no model named, so the free one';
-    step(2, 'Orchestrator', { say: `Handoff to ${chosen}: ${why}`, tier: chosen }); stop();
-
-    if (image && !own) {
-      const r = await realness(image).catch(() => null);
-      step(3, 'JEV Inspector', { say: r ? `Reference realness ${r.score}/10` : 'Could not score the reference', score: r?.score });
-    } else step(3, 'JEV Inspector', { say: own && image ? 'Private run: your picture is not sent to anyone for scoring' : 'No reference to inspect' });
+    /* The cluster is Highclere only (TJ, 2026-11-29). Realism Spec -> Director -> Jev, then the paid render waits for confirm. */
+    let directed = text, verdict = null;
+    if (privateRun) {
+      step(2, 'Realism Spec', { say: 'Private run: settings not sent out' });
+      step(2, 'Director', { say: 'Private run: prompt used as written' });
+      step(3, 'Jev Governance', { say: 'Private run: not checked' });
+    } else {
+      emit({ stage: 2, node: 'Realism Spec', running: true });
+      const settings = await director.spec(text, image).catch((e) => ({ error: e.message }));
+      step(2, 'Realism Spec', settings.error ? { say: `No settings: ${settings.error}` }
+        : { say: `${settings.location}, ${settings.time_of_day}; key ${settings.light.key}; fill ${settings.light.fill_ratio}; ${settings.lens_mm} mm ${settings.t_stop}`, settings }); stop();
+      emit({ stage: 2, node: 'Director', running: true });
+      let fix = '';
+      for (let round = 0; round < 3; round++) {
+        directed = await director.compose(text, 'highclere', settings.error ? null : settings, fix).catch(() => directed);
+        step(2, 'Director', { say: round ? `Revision ${round}` : 'Five-block prompt written', prompt: directed }); stop();
+        verdict = await director.confirm(directed).catch((e) => ({ error: e.message }));
+        if (verdict.error || verdict.pass) break;
+        fix = verdict.fix;
+      }
+      step(3, 'Jev Governance', verdict.error ? { say: `Not checked: ${verdict.error}` }
+        : { say: verdict.pass ? 'CONFIRMED: meets the standard' : `NOT CONFIRMED after two revisions: ${verdict.fix}`, verdict }); stop();
+    }
+    const chosen = 'top';
+    if (confirm !== true && own !== true) throw new Error('Highclere is a paid render: confirm it to run.');
+    step(3, 'Orchestrator', { say: 'Handoff to Kizzy Highclere', tier: chosen, prompt: directed }); stop();
 
     const node = { floor: 'Kizzy Loft', mid: 'Kizzy Château', top: 'Kizzy Highclere' }[chosen];
     emit({ stage: 4, node, running: true, say: 'Rendering' });
-    const job = await call('POST', '/api/diffusion/long', { prompt: text, shots: [text], seconds: 5, engine: TIERS[chosen].engine, mode: 'cut', width: 1024, height: 576, audio: true, upscale: true, refImages: image ? [image] : [], own: own === true, consent: consent === true, project: 'default' });
+    const job = await call('POST', '/api/diffusion/long', { prompt: directed, shots: [directed], seconds: 5, engine: TIERS[chosen].engine, mode: 'cut', width: 1024, height: 576, audio: true, upscale: true, refImages: image ? [image] : [], own: own === true, consent: consent === true, project: 'default' });
     let state;
     /* A heartbeat while it renders: time so far against what this tier has really taken before. */
     const typical = stats().tiers[chosen]?.renderSeconds || null;
@@ -159,7 +175,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     finally { fs.rmSync(png, { force: true }); }
     step(5, 'Post-Process', { say: score ? `Realness ${score}/10: ${note}` : note, score, frameUrl: url });
 
-    const record = { at: Date.now(), file, prompt: text, tier: chosen, engine: TIERS[chosen].engine, score, note, seconds: Math.round((Date.now() - began) / 1000), renderSeconds };
+    const record = { at: Date.now(), file, prompt: directed, asked: text, verdict: verdict?.items ? { pass: verdict.pass, items: verdict.items } : null, tier: chosen, engine: TIERS[chosen].engine, score, note, seconds: Math.round((Date.now() - began) / 1000), renderSeconds };
     fs.appendFileSync(logFile, JSON.stringify(record) + '\n', { mode: 0o600 });
     step(6, 'Render', { say: 'Render complete', frameUrl: url, score, record });
     return record;

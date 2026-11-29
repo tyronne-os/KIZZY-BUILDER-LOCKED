@@ -11,17 +11,17 @@
   /* name, description, column, row, stage, frame, position, transform */
   const DEFS = [
     ['Text Encoder', 'Embedding & retrieval', 0, 0, 1, 'F', '50% 30%', 'scale(1.25) rotate(-3deg)'],
-    ['Orchestrator', 'Handoff to the named model', 1, 0, 2, 'F', '50% 55%', 'scale(1.15) rotate(-1deg)'],
-    ['Kizzy Loft', 'Lite distill 3B · free today', 2, 0, 4, 'F', '50% 45%', 'scale(1.05)'],
-    ['JEV Inspector', 'Realness & quality check', 0, 1, 3, 'F', '60% 40%', 'scale(1.6) rotate(4deg)'],
+    ['Orchestrator', 'Handoff to Highclere', 1, 0, 3, 'F', '50% 55%', 'scale(1.15) rotate(-1deg)'],
+    ['Realism Spec', 'Settings from prompt & reference', 2, 0, 2, 'F', '50% 45%', 'scale(1.05)'],
+    ['Jev Governance', 'Eight checks before the GPU', 0, 1, 3, 'F', '60% 40%', 'scale(1.6) rotate(4deg)'],
     ['Ingestion', 'Text / image intake', 1, 1, 0],
-    ['Kizzy Château', 'INT8 Pro next · Wan today', 2, 1, 4, 'C', '50% 22%', 'scale(1.8) rotate(-2deg)'],
+    ['Director', 'DP & Senior DI Colorist', 2, 1, 2, 'C', '50% 22%', 'scale(1.8) rotate(-2deg)'],
     ['Safety Gate', 'Prompt screen', 0, 2, 1, 'F', '35% 45%', 'scale(1.4) rotate(2deg) scaleX(-1)'],
     ['Post-Process', 'Last frame & realness score', 1, 2, 5, 'C', '48% 30%', 'scale(1.15) rotate(-1deg) scaleX(-1)'],
-    ['Kizzy Highclere', 'Pro distill · $2.75/h', 2, 2, 4, 'C', '50% 28%', 'scale(1.35) rotate(1.5deg)'],
+    ['Kizzy Highclere', 'Pro distill · own server', 2, 2, 4, 'C', '50% 28%', 'scale(1.35) rotate(1.5deg)'],
   ];
   const RENDER = ['Render', 'Final generation', 0, 0, 6, 'C', '50% 30%', 'none'];
-  const PAIRS = [['Ingestion', 'Text Encoder'], ['Safety Gate', 'Ingestion'], ['Text Encoder', 'Orchestrator'], ['Orchestrator', 'JEV Inspector'], ['JEV Inspector', 'Kizzy Loft'], ['JEV Inspector', 'Kizzy Château'], ['JEV Inspector', 'Kizzy Highclere'], ['Kizzy Loft', 'Render'], ['Kizzy Château', 'Render'], ['Kizzy Highclere', 'Render'], ['Kizzy Highclere', 'Post-Process'], ['Post-Process', 'Render']];
+  const PAIRS = [['Safety Gate', 'Ingestion'], ['Ingestion', 'Text Encoder'], ['Text Encoder', 'Realism Spec'], ['Realism Spec', 'Director'], ['Director', 'Jev Governance'], ['Jev Governance', 'Orchestrator'], ['Orchestrator', 'Kizzy Highclere'], ['Kizzy Highclere', 'Post-Process'], ['Kizzy Highclere', 'Render'], ['Post-Process', 'Render']];
   const pos = Object.fromEntries([...DEFS.map((d) => [d[0], { x: BX + d[2] * (N + G), y: BY + d[3] * (N + G), w: N }]), ['Render', { x: RX, y: BY, w: RS }]]);
   const centre = (k) => [pos[k].x + pos[k].w / 2, pos[k].y + pos[k].w / 2];
   const time = (ms) => (ms == null ? '—' : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
@@ -77,7 +77,7 @@
         h('div', { style: { fontSize: 12, color: '#3b3b44', padding: '6px 4px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, info?.say || desc)));
   }
 
-  const SEQUENCE = ['Ingestion', 'Safety Gate', 'Text Encoder', 'Orchestrator', 'JEV Inspector', 'Render', 'Post-Process'];
+  const SEQUENCE = ['Ingestion', 'Safety Gate', 'Text Encoder', 'Realism Spec', 'Director', 'Jev Governance', 'Orchestrator', 'Render', 'Post-Process'];
   const secs = (ms) => (ms == null ? '' : `${(ms / 1000).toFixed(1)} s`);
   /* The estate picked in the studio (same page origin). */
   const estate = () => { try { return localStorage.getItem('kv.estate'); } catch { return null; } };
@@ -124,7 +124,7 @@
     const [prompt, setPrompt] = useState('');
     const [image, setImage] = useState(null);
     const [file, setFile] = useState('');
-    const [tier, setTier] = useState('');
+    const [privateRun, setPrivateRun] = useState(false);
     const [gallery, setGallery] = useState([]);
     const [picked, setPicked] = useState(null);
     const abort = useRef(null);
@@ -221,12 +221,11 @@
       if (running) return;
       if (!prompt.trim()) { setOpen(true); return; }
       if (image && !consent) { setOpen(true); setLine('BACKEND · TICK THE BOX UNDER THE PICTURE'); return; }
-      const wantsTop = tier === 'top' || /(\[\s*((kizzy )?(highclere|blenheim)|top|flagship|kandinsky pro)\s*\]|(^|\n)\s*(use|model|engine|tier)\s*[:=]?\s+(the\s+)?((kizzy )?(highclere|blenheim)|top|flagship|kandinsky pro)\b)/i.test(prompt);
-      const confirm = wantsTop; // it can only run on the server Hi Bebe already rented
+      const confirm = true; // Highclere only; it runs only on the server Hi Bebe already rented
       setOpen(false); setInfo({}); setLog([]); setElapsed(0); setFocus(null); setTab('now'); setStage(0); setRunning(true); setLine('BACKEND · PIPELINE RUNNING');
       abort.current = new AbortController();
       try {
-        const r = await fetch('/api/kv/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, image, tier: tier || { loft: 'floor', chateau: 'mid', highclere: 'top' }[estate()] || '', confirm, own: true, consent }), signal: abort.current.signal });
+        const r = await fetch('/api/kv/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, image, tier: 'top', confirm, own: true, consent, privateRun }), signal: abort.current.signal });
         if (!r.ok) throw new Error((await r.json()).error);
         const reader = r.body.getReader(), dec = new TextDecoder();
         let buf = '';
@@ -295,9 +294,8 @@
               image ? h('label', { style: { color: '#d9c8ff', fontSize: 14, display: 'flex', gap: 10, alignItems: 'center' } },
                 h('input', { type: 'checkbox', checked: consent, onChange: (e) => { setConsent(e.target.checked); front({ ok: e.target.checked }); } }), 'This picture is a synthetic character I made, or an adult who agreed to explicit use.') : null,
               h('div', { style: { color: '#b9a8dd', fontSize: 13 } }, 'Renders only on your own estate server: press Hi Bebe in the studio first.'),
-              h('label', { style: { color: '#d9c8ff', fontSize: 14, display: 'flex', gap: 10, alignItems: 'center' } }, 'Tier',
-                h('select', { value: tier, onChange: (e) => setTier(e.target.value), style: { background: '#160b2a', color: '#fff', borderRadius: 8, padding: '6px 10px' } },
-                  h('option', { value: '' }, `My estate · ${{ chateau: 'Kizzy Château', highclere: 'Kizzy Highclere' }[estate()] || 'Kizzy Loft'}`), h('option', { value: 'floor' }, 'Kizzy Loft'), h('option', { value: 'mid' }, 'Kizzy Château'), h('option', { value: 'top' }, 'Kizzy Highclere'))),
+              h('label', { style: { color: '#d9c8ff', fontSize: 14, display: 'flex', gap: 10, alignItems: 'center' } },
+                h('input', { type: 'checkbox', checked: privateRun, onChange: (e) => setPrivateRun(e.target.checked) }), 'Private run: skip the Director and Jev (nothing sent out)'),
               h('button', { onClick: start, style: { cursor: 'pointer', border: 0, padding: 16, borderRadius: 12, fontWeight: 700, fontSize: 17, letterSpacing: '.14em', color: '#2a1a02', background: 'linear-gradient(100deg,#b8860b,#f6d77a 30%,#fff6cf 50%,#d4a017 75%,#b8860b)' } }, 'START DIFFUSION PIPELINE'))))));
   }
   ReactDOM.createRoot(document.getElementById('root')).render(h(App));

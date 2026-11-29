@@ -54,17 +54,35 @@ export function director({ root, fetchImpl = fetch } = {}) {
     const r = await fetchImpl(`${brain.base}/chat/completions`, {
       method: 'POST', signal: AbortSignal.timeout(180000),
       headers: { 'content-type': 'application/json', authorization: `Bearer ${brain.key}` },
-      body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0.2 }),
+      body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0.2, reasoning_effort: 'low' }),
     });
     if (!r.ok) throw new Error(`${brain === keys().jev ? 'JEV' : 'DeepSeek'} answered ${r.status}`);
     return (await r.json()).choices?.[0]?.message?.content || '';
   }
 
-  /* DeepSeek as DP + colorist: rewrite a request into the five-block prompt for the chosen estate. */
-  async function compose(request, estate = 'highclere') {
+  /* Realism Spec: its only job is choosing the settings, from the words and from clues in the reference picture. */
+  async function spec(request, image) {
+    const k = keys();
+    const text = `Choose the photographic settings for this shot under the standard below. Read clues from the words and, if given, the reference picture: indoor or outdoor, time of day and sun height, existing light direction, skin tone and undertone, hair, wardrobe fabric, setting. Reply with JSON only:
+{"location":"indoor|outdoor","time_of_day":"","light":{"key":"","fill_ratio":"3:1","rim":"","diffusion":"","white_balance_k":5600},"camera":"","lens_mm":65,"t_stop":"T2.0","shutter":"180-degree","grade":"","skin":"","texture":"","clues":["what you read from the picture or words"],"conflicts":["anything in the request that breaks the standard, and the fix"]}
+
+STANDARD:
+${standard()}
+
+REQUEST:
+${String(request).slice(0, 4000)}`;
+    const ref = /^data:image\/(png|jpe?g|webp);base64,/.test(image || '');
+    const raw = await ask(k.deepseek, [{ role: 'user', content: ref ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] : text }], 6000);
+    const out = parseJson(raw);
+    if (!out?.light) throw new Error('Realism Spec did not return settings');
+    return out;
+  }
+
+  /* DeepSeek as DP + colorist: rewrite a request into the five-block prompt, built on the Realism Spec's settings. */
+  async function compose(request, estate = 'highclere', settings = null, fix = '') {
     const k = keys();
     const out = await ask(k.deepseek, [
-      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Vanity, estate ${estate}. Apply this standard exactly:\n\n${standard()}\n\nReply with the finished prompt only: one paragraph, five blocks in order, under 180 words, no headings. Keep the subject, action and setting TJ gave; add only what the standard requires.` },
+      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Vanity, estate ${estate}. Apply this standard exactly:\n\n${standard()}\n\nReply with the finished prompt only: one paragraph, five blocks in order, under 180 words, no headings. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
       { role: 'user', content: String(request).slice(0, 4000) },
     ]);
     return out.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
@@ -105,5 +123,5 @@ export function director({ root, fetchImpl = fetch } = {}) {
     return { pass: !failed.length, items, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : '' };
   }
 
-  return { status, setKeys, compose, confirm };
+  return { status, setKeys, spec, compose, confirm };
 }

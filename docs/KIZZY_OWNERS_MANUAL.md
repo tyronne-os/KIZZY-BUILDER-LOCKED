@@ -874,3 +874,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 
 ## 2026-11-29 11:38 CST: Kizzy Director
 - Vanity composer: type `direct` and Enter to add keys (DeepSeek on Vultr, JEV address/model/key); press **Direct** to rewrite a shot to `beryl-vanity/director/STANDARD.md` and have JEV confirm it. Code `server/director.mjs`, test `tools/tests/director.test.mjs`. Restart Kizzy to load.
+
+## 2026-11-29 12:23 CST: Vanity backend is Highclere only
+- Cluster: Ingestion, Safety Gate, Text Encoder, **Realism Spec** (settings from words and reference), **Director** (five-block prompt), **Jev Governance** (eight checks, up to two revisions), Orchestrator, Highclere, Post-Process, Render. Loft and Chateau removed from the cluster. "Private run" skips Director and Jev. Restart Kizzy to load.
