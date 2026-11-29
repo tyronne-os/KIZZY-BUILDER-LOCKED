@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 17:15 CST: v1.0.38
+1 file changed, 3 insertions(+)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+
 ## 2026-11-29 17:14 CST: v1.0.37
 4 files changed, 56 insertions(+), 11 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`
