@@ -2,6 +2,16 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 11:38 CST: v1.0.11
+7 files changed, 226 insertions(+)
+- added `beryl-vanity/director/STANDARD.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `server/director.mjs`
+- changed `server/server.mjs`
+- added `tools/tests/director.test.mjs`
+- added `web/director.js`
+- changed `web/studio.html`
+
 ## 2026-11-29 09:31 CST: v1.0.10
 2 files changed, 34 insertions(+), 1 deletion(-)
 - changed `beryl-vanity/chateau/KIZZY_CHATEAU_INSTRUCT.md`

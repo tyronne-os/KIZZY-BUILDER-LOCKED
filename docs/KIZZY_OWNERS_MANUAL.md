@@ -871,3 +871,6 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 ## 2026-11-29 08:50 CST: Loft changes and session savers
 - Loft square size is 512x512; `enhance:` turns on prompt expansion. Untested on a GPU. See `docs/KIZZY_LOFT_QUALITY.md`.
 - Claude sessions here query the graphify graph first and get "Pick up here" back after compaction.
+
+## 2026-11-29 11:38 CST: Kizzy Director
+- Vanity composer: type `direct` and Enter to add keys (DeepSeek on Vultr, JEV address/model/key); press **Direct** to rewrite a shot to `beryl-vanity/director/STANDARD.md` and have JEV confirm it. Code `server/director.mjs`, test `tools/tests/director.test.mjs`. Restart Kizzy to load.

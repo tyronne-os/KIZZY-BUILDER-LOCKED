@@ -49,6 +49,7 @@ const clawApiRef = () => clawApi;
 import { vultrLive, needOf, VANITY, LOFT, HIGHCLERE, TJCPU, TJBIG, TJSMALL, TJTALK_PORT, HOLLAVOICE } from './vultr-live.mjs';
 import { talkBridge } from './tjtalk.mjs';
 import { tjCall, callSystem } from './tjcall.mjs';
+import { director } from './director.mjs';
 let tjCpuInst = null;
 let hvGpuInst = null;
 const hvServer = () => (hvGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HOLLAVOICE, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (HOLLA voice)' }) }));
@@ -4695,6 +4696,19 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (req.method === 'POST' && p === '/api/usage/rate') {
       try { const b = await body(req); return json(res, 200, { ok: true, rates: ledger.setRate(String(b.service || '').slice(0, 60), b) }); }
       catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
+    /* Kizzy Director: DP + DI colorist (DeepSeek) and governance (JEV). server/director.mjs */
+    if (p.startsWith('/api/director/')) {
+      try {
+        const D = director({ root: ROOT });
+        if (req.method === 'GET' && p === '/api/director/status') return json(res, 200, { ok: true, ...D.status() });
+        if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
+        const b = await body(req);
+        if (p === '/api/director/keys') return json(res, 200, { ok: true, ...D.setKeys(b) });
+        if (p === '/api/director/compose') return json(res, 200, { ok: true, prompt: await D.compose(b.request, b.estate) });
+        if (p === '/api/director/confirm') return json(res, 200, { ok: true, ...(await D.confirm(b.prompt, b.frame)) });
+        return json(res, 404, { ok: false, error: 'not found' });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
     if (p.startsWith('/api/vanity')) {
       const V = vanityApi();
