@@ -1,0 +1,47 @@
+{
+  "_about": "Kizzy Chateau custom configuration for Wan 2.2 I2V A14B. Draft 2026-11-29 CST: not rendered or measured yet. Every 'experimental' item must win a blind five-clip test before it becomes default.",
+  "model": {
+    "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+    "license": "Apache-2.0",
+    "experts": "high-noise transformer for early steps, low-noise transformer for late steps (built into the model)"
+  },
+  "render": {
+    "width": 832,
+    "height": 480,
+    "num_frames": 81,
+    "fps": 16,
+    "interpolate_to_fps": 24,
+    "num_inference_steps": 40,
+    "guidance_scale": 3.5,
+    "guidance_scale_2": 3.5,
+    "seed_policy": "fixed seed per shot so changes are comparable"
+  },
+  "kizzy_layers": {
+    "shot_instruct": "always on: rewrite every request into the Chateau shot structure (see KIZZY_CHATEAU_INSTRUCT.md)",
+    "reference_still_check": "always on: refuse stills under 832 px wide or blurred; the first frame decides the whole clip",
+    "seed_search": {
+      "state": "experimental",
+      "what": "render 3 short low-step previews with different seeds, keep the best, render it in full",
+      "evidence": "test-time search improves video diffusion output (CachedSearch, arXiv 2607.23159)"
+    },
+    "self_refining_sampler": {
+      "state": "experimental",
+      "what": "training-free sampler; authors report >70% human preference for motion on Wan 2.2",
+      "source": "arXiv 2601.18577 (January 2026, outside the 90-day window)"
+    },
+    "keyframe_physics": {
+      "state": "experimental",
+      "what": "plan keyframes for physically plausible motion, then condition Wan 2.2 on them, no training",
+      "source": "K2V, arXiv 2611.17324 (in the 90-day window; Physics-IQ Verified 55.0 on 14B)"
+    },
+    "low_pass_reference": {
+      "state": "experimental",
+      "what": "soften the reference still early in sampling so the clip moves more instead of freezing",
+      "source": "Adaptive Low-Pass Guidance, arXiv 2506.08456 (older; not tested on Wan 2.2 in the paper)"
+    }
+  },
+  "not_used": {
+    "identity_reward_training": "IPRO (CVPR 2026) needs training: out of budget",
+    "GGUF": "smaller files, but Kizzy does not run a GGUF video runtime"
+  }
+}
