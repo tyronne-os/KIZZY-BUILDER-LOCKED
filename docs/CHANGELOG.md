@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 11:48 CST: v1.0.14
+1 file changed, 59 insertions(+)
+- added `docs/KIZZY_DIRECTOR_NODE_PLAN.md`
+
 ## 2026-11-29 11:42 CST: v1.0.13
 3 files changed, 41 insertions(+), 25 deletions(-)
 - changed `server/director.mjs`
