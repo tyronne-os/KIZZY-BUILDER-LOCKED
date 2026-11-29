@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 09:31 CST: v1.0.10
+2 files changed, 34 insertions(+), 1 deletion(-)
+- changed `beryl-vanity/chateau/KIZZY_CHATEAU_INSTRUCT.md`
+- changed `beryl-vanity/chateau/kizzy-chateau.json`
+
 ## 2026-11-29 09:24 CST: v1.0.9
 2 files changed, 70 insertions(+)
 - added `beryl-vanity/chateau/KIZZY_CHATEAU_INSTRUCT.md`

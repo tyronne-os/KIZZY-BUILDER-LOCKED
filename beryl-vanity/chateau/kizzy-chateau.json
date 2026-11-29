@@ -43,5 +43,26 @@
   "not_used": {
     "identity_reward_training": "IPRO (CVPR 2026) needs training: out of budget",
     "GGUF": "smaller files, but Kizzy does not run a GGUF video runtime"
+  },
+  "realism": {
+    "_about": "Photorealism and avoiding the uncanny valley, no training. Added 2026-11-29 CST; untested on Kizzy.",
+    "stg_guidance": {
+      "state": "experimental",
+      "what": "Spatiotemporal Skip Guidance: skips chosen layers to make a weaker copy of the model and steers away from it; sharper detail, less blur, motion kept",
+      "source": "CVPR 2025, arXiv 2411.18664; code github.com/junhahyung/STGuidance (has a Wan 2.1 version, Diffusers community pipeline)",
+      "port_needed": "Wan 2.2 has two experts; layer choice must be re-tested",
+      "cost": "one extra model pass per step, about 1.5x render time"
+    },
+    "early_temporal_guidance": {
+      "state": "experimental",
+      "what": "stops clips freezing into a still, a main cause of the waxy uncanny look",
+      "source": "Frozen by the Mean, arXiv 2611.28762 (November 2026, in the 90-day window); code not yet checked"
+    },
+    "realism_prompt_layer": "always on: the realism rules in KIZZY_CHATEAU_INSTRUCT.md",
+    "realism_negative": "waxy skin, plastic skin, airbrushed, porcelain face, dead eyes, unblinking stare, symmetrical face, oversaturated, CGI, 3D render, doll, uncanny",
+    "finish": {
+      "film_grain": "light grain after render, hides the too-clean digital look",
+      "fps": "interpolate 16 to 24, never higher: 60 fps looks synthetic"
+    }
   }
 }
