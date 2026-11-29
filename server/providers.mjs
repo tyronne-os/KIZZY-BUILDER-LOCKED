@@ -166,7 +166,7 @@ async function fetchModels(id, key, base) {
 /* Some providers show their model list to anyone, so ask for a one-word reply: a bad key is refused there. */
 async function proveKey(id, key, base, models) {
   /* Try well-known chat models first; many listed models are not chat models, or are not on every account. */
-  const known = ['meta/llama-3.1-8b-instruct', 'meta/llama-3.3-70b-instruct', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'google/gemma-3-12b-it'].filter((m) => models.includes(m));
+  const known = ['deepseek-v4.1-flash-1017:free', 'deepseek-v4.1-flash-1017', 'meta/llama-3.1-8b-instruct', 'meta/llama-3.3-70b-instruct', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'google/gemma-3-12b-it'].filter((m) => models.includes(m));
   const likely = models.filter((m) => /instruct|chat|nemotron|llama|qwen|gemma|mistral|deepseek|glm|kimi|flash|free/i.test(m) && !/embed|rerank|guard|reward|vision|parse|safety/i.test(m));
   const seen = [];
   for (const model of [...new Set([...known, ...likely, ...models])].slice(0, 12)) {

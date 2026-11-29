@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 07:20 CST: v1.0.3
+1 file changed, 1 insertion(+), 1 deletion(-)
+- changed `server/providers.mjs`
+
 ## 2026-11-29 07:13 CST: v1.0.2
 9 files changed, 93 insertions(+), 11 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`
