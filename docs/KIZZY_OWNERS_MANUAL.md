@@ -922,3 +922,6 @@ Restart with `bash tools/kizzy-go.sh` to load server changes. Highclere changes 
 
 ## 2026-11-29 16:37 CST: Kizzy repeating herself
 - Her own models now run with repetition penalties, and replies that mostly repeat earlier ones are left out of what she is shown. The green light reads "free · awake ... today": it is not a rented server. Restart to load.
+
+## 2026-11-29 16:42 CST: green light
+- Green now means a rented server only. Task mode shows an unlit light and "no server running"; the awake timer is gone.

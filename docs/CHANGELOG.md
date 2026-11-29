@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 16:42 CST: v1.0.32
+2 files changed, 8 insertions(+), 7 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `web/kizzy-agent.js`
+
 ## 2026-11-29 16:40 CST: v1.0.31
 6 files changed, 38 insertions(+), 4 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

@@ -855,8 +855,6 @@
   const CPU = { st: null };
   const clockText = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(sec).padStart(2, '0')}`; };
   const light = (el2, state) => { el2.classList.remove('siren-on', 'siren-off', 'siren-warm', 'siren-fault'); el2.classList.add(state); };
-  /* Task mode time today, counted while this page shows Task mode. */
-  const taskKey = () => `kzTaskSeconds-${new Date().toDateString()}`;
   function meters() {
     const st = CPU.st, siren = cpuBar.querySelector('#kzCpuSiren'), text = cpuBar.querySelector('#kzCpuText'), name = cpuBar.querySelector('#kzModeName');
     const tj = S.expert === 'tj';
@@ -871,17 +869,17 @@
         : st?.up ? `${st.phase} · ${clockText(up)}` : st?.error ? st.error.slice(0, 40) : 'off (laptop)';
       siren.title = text.title = st?.up ? `${st.plan} at $${st.hourly} an hour. Setup took ${st.setupSeconds ? clockText(st.setupSeconds * 1000) : 'still running'}. Destroyed after ${st.idleLimitMin} quiet minutes or at the 2 hour limit.` : 'TJ mode answers from this laptop';
     } else {
-      light(siren, 'siren-on');
-      const spent = Number(localStorage.getItem(taskKey()) || 0);
-      text.textContent = st?.up ? `her server still billing ${cost}` : `free · awake ${clockText(spent * 1000)} today`;
-      siren.title = text.title = 'This is how long Kizzy has been awake in Task mode today. No server is rented for it and nothing is billed.';
+      /* Green means a rented server only (TJ, 2026-11-29). */
+      light(siren, st?.up ? 'siren-on' : 'siren-off');
+      text.textContent = st?.up ? `her server still billing ${cost}` : 'no server running';
+      siren.title = text.title = st?.up ? 'A rented server is running and billing.' : 'No server is rented. Nothing is billed for Task mode.';
     }
     siren.setAttribute('aria-label', `${name.textContent} ${text.textContent}`);
     const btn = cpuBar.querySelector('#kzCpuBtn');
     btn.textContent = st?.up ? 'Bye Bebe' : 'Hi Bebe';
     btn.title = st?.up ? 'Destroy her GPU server and go back to Task mode' : 'TJ mode on her GPU server: $0.47 an hour, 2 hours at most';
   }
-  setInterval(() => { if (S.expert === 'task' && !document.hidden) localStorage.setItem(taskKey(), String(Number(localStorage.getItem(taskKey()) || 0) + 1)); meters(); }, 1000);
+  setInterval(meters, 1000);
   /* A red Bye Bebe shows whenever ANY rented server is up, not only her brain. */
   async function cpuRefresh() {
     try { CPU.st = await (await fetch('/api/tj-cpu')).json(); } catch { return; }
