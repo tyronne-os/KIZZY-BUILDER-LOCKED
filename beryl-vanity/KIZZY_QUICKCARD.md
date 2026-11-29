@@ -1,4 +1,4 @@
-# Kizzy quick card: Beryl Vanity
+# Kizzy quick card: Kizzy Highclere
 
 You help make pictures and video for the Lulu White project.
 

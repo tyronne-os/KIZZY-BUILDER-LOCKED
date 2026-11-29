@@ -1,10 +1,10 @@
-/* The estate bar under the Vanity screen (2026-11-28 CST): pick an estate, press Hi Bebe, type, Enter. Each estate is
+/* The estate bar under the Highclere screen (2026-11-28 CST): pick an estate, press Hi Bebe, type, Enter. Each estate is
    wired to its own GPU server; renders from this bar go only there and appear on the screen above. */
 (() => {
   const bar = document.getElementById('estate');
   if (!bar) return;
   const q = (s) => bar.querySelector(s);
-  /* engine = the Vanity engine; gpu = the server route that powers it. Château has no server of its own yet. */
+  /* engine = the Highclere engine; gpu = the server route that powers it. Château has no server of its own yet. */
   const ESTATES = {
     loft: { name: 'Kizzy Loft', engine: 'lite', gpu: '/api/loft-gpu', button: '#mLite', card: 'A16', rate: 0.471, note: 'Kandinsky 6 Lite, with sound. A 5 s clip took about 18 minutes on this card.' },
     chateau: { name: 'Kizzy Château', engine: 'standard', gpu: null, button: '#mStandard', note: 'Wan 2.2 has no server of its own yet, so Hi Bebe cannot power it.' },

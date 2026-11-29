@@ -52,7 +52,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     const log = $('.log');
     log.replaceChildren(...S.messages.slice(-30).filter((m) => (S.mode === 'tj' ? true : m.lane === 'task')).map((m) => {
       const d = document.createElement('div'); d.className = `m ${m.role}`; d.textContent = m.content;
-      if (m.role === 'assistant' && m.content.length > 40) { const b = document.createElement('button'); b.className = 'toKv'; b.textContent = '→ Cluster'; b.title = 'Put this in the Vanity cluster\'s gold node'; b.onclick = () => toCluster(m.content); d.append(b); }
+      if (m.role === 'assistant' && m.content.length > 40) { const b = document.createElement('button'); b.className = 'toKv'; b.textContent = '→ Cluster'; b.title = 'Put this in the Highclere cluster\'s gold node'; b.onclick = () => toCluster(m.content); d.append(b); }
       return d;
     }));
     log.scrollTop = log.scrollHeight;

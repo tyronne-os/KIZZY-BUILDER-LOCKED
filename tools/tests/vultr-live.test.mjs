@@ -80,11 +80,11 @@ phase = 'ready'; await v.start({ confirm: true }); await v.tick(); copyFails = t
 await v.stop('you asked', { force: true }); check('"destroy it anyway" destroys', instances.length === 0);
 v.close();
 
-// The Vanity server: its own tag, no token, same guards.
+// The Highclere server: its own tag, no token, same guards.
 const { VANITY, vanityInit } = await import('../../server/vultr-live.mjs');
 fs.rmSync(tokenFile, { force: true }); instances = []; copyFails = false; remoteFiles = ''; phase = 'ready';
 const vg = vultrLive({ vaultDir: path.join(base, 'vault2'), dataDir: base, root, fetchImpl, keyOf: () => 'fake', exec, spawnImpl, sshDir, tokenFile, tickMs: 600000, myIp: async () => '198.51.100.7', kind: VANITY });
-check('Vanity server needs a confirm', /confirm/.test(await refused(() => vg.start({ plan: 'l40s' }))));
+check('Highclere server needs a confirm', /confirm/.test(await refused(() => vg.start({ plan: 'l40s' }))));
 check('nothing over $0.80 an hour', /cap/.test(await refused(() => vg.start({ confirm: true, plan: 'l40s' }))));
 await vg.start({ confirm: true, plan: 'a16' });
 check('smallest card, tagged on its own', instances[0].sent.plan === 'vcg-a16-6c-60g-16vram' && instances[0].sent.tags[0] === 'beryl-gpu');

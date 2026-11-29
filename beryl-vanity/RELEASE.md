@@ -1,4 +1,4 @@
-# Beryl Vanity v1.0.0: release and certification record
+# Kizzy Highclere v1.0.0: release and certification record
 
 **Certified:** 2026-11-26 (US) / 2026-11-27 (UTC)
 **Git tag:** `beryl-vanity-v1.0.0` (repo `tyronne-os/KIZZY-BUILDER-LOCKED`, private)

@@ -14,7 +14,7 @@
 #   "pillow==13.0.0",
 # ]
 # ///
-"""Beryl Vanity FLAGSHIP render: Kandinsky 6.0 Pro (distilled, 10 steps) + VSR 2.0 (2 steps) -> 1080p with 44 kHz audio.
+"""Kizzy Highclere FLAGSHIP render: Kandinsky 6.0 Pro (distilled, 10 steps) + VSR 2.0 (2 steps) -> 1080p with 44 kHz audio.
 
 Runs as a Hugging Face Job (default flavor h200). Reads the optional reference image from the vault
 dataset and writes outputs/<id>.mp4, .png (last frame) and .json (timings) back to it.

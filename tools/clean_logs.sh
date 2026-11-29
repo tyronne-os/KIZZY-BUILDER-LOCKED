@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kizzy Builder — reclaim disk space from runaway logs.
+# Kizzy Harness — reclaim disk space from runaway logs.
 # RUN WITH: sudo bash tools/clean_logs.sh
 set -e
 

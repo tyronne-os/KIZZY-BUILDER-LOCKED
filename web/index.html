@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Kizzy Builder — local agent workspace</title>
+<title>Kizzy Harness — local agent workspace</title>
 <link rel="stylesheet" href="/style.css" />
 <script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');</script>
 <style>html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
@@ -16,14 +16,22 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 
   <!-- ── TOPBAR ─────────────────────────────────────────────── -->
   <header id="topbar">
-    <div class="brand" aria-label="Kizzy Builder">
+    <div class="brand" aria-label="Kizzy Harness">
       <div class="brand-text">
         <div class="brand-name">
-          <span class="brand-k">K</span>izzy <span class="brand-builder">Builder</span>
+          <span class="brand-k">K</span>izzy <span class="brand-builder">Harness</span><img class="brand-woman" src="/assets/kv/woman.png" alt="">
         </div>
         <div class="brand-sub">BRILLIANT &amp; BEAUTIFUL FOR MY HUSBAND</div>
       </div>
     </div>
+      <div class="vanityMenu" id="vanityMenu">
+        <button class="iconbtn vanityBtn" id="vanityBtn" aria-haspopup="true" aria-expanded="false" title="Kizzy Highclere">HIGHCLERE ▾</button>
+        <div class="vanityDrop" role="menu">
+          <a role="menuitem" href="/studio.html"><b>Diffusion studio</b><span>Prompt, estates, gallery</span></a>
+          <a role="menuitem" href="/vanity-backend.html"><b>Backend cluster</b><span>Realism Spec · Director · Jev · Highclere</span></a>
+        </div>
+      </div>
+
 
     <div class="topmid">
       <button class="chipbtn" id="modelBtn" title="Active model">
@@ -46,13 +54,6 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <button class="iconbtn" id="voiceOrbBtn" title="Voice (speak replies)">
         <svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-      <div class="vanityMenu" id="vanityMenu">
-        <button class="iconbtn vanityBtn" id="vanityBtn" aria-haspopup="true" aria-expanded="false" title="Kizzy Vanity">VANITY ▾</button>
-        <div class="vanityDrop" role="menu">
-          <a role="menuitem" href="/studio.html"><b>Diffusion studio</b><span>Prompt, estates, gallery</span></a>
-          <a role="menuitem" href="/vanity-backend.html"><b>Backend cluster</b><span>Realism Spec · Director · Jev · Highclere</span></a>
-        </div>
-      </div>
       <button class="iconbtn" id="settingsBtn" title="Settings & permissions">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
@@ -386,7 +387,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             <button class="tab on" data-tab="dv">Live</button>
             <button class="tab" data-tab="browser">Browser</button>
             <button class="tab" data-tab="files">Files</button>
-            <button class="tab" data-tab="builder">Builder</button>
+            <button class="tab" data-tab="builder">Harness</button>
             <button class="tab" data-tab="studio">Voice Studio</button>
             <button class="tab" data-tab="outputs">Diffusion</button>
             <button class="tab" data-tab="voicechat" style="display:none">Voice</button>
@@ -438,9 +439,8 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
           <a class="btn ghost" href="/krewe.html" title="Kizzy Krewe: observatory and audit trail" style="margin-left:8px;white-space:nowrap;text-decoration:none">KREWE</a>
           <button class="btn ghost" id="openUtilities" title="Utilities: live view of Kaggle and Vultr power" style="margin-left:8px;white-space:nowrap">UTILITIES</button>
           <button class="btn ghost" id="openVultr" title="Storyville on Vultr: preflight checks" style="margin-left:8px;white-space:nowrap">VULTR</button>
-          <button class="btn ghost" id="openBeryl" title="Kizzy Vanity Studio in the preview: video, script, image edit, assets, code" style="margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45)">◆ VANITY</button>
+          <button hidden class="btn ghost" id="openBeryl" title="Kizzy Highclere Studio in the preview: video, script, image edit, assets, code" style="display:none;margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45)">◆ HIGHCLERE</button>
           <a class="btn ghost" href="/holla.html" title="HOLLA, your voice studio" style="margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45);text-decoration:none">◆ HOLLA</a>
-          <span class="beryl-light" id="berylLight" tabindex="0" title="Kizzy Vanity"><span class="kaggle-light kaggle-light-red"></span>KIZZY VANITY</span>
           <button class="btn ghost" id="openKizzyStudio" title="Open Kizzy Studio — image & video creation" style="margin-left:12px">✦ STUDIO</button>
           
           <button class="iconbtn dvSettings" id="dvSettings" title="Director View settings & multi-view modes">
@@ -1030,7 +1030,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
           <button class="tab on" data-tab="dv" data-dv-close="true">Live</button>
           <button class="tab" data-tab="browser" data-dv-close="true">Browser</button>
           <button class="tab" data-tab="files" data-dv-close="true">Files</button>
-          <button class="tab" data-tab="builder" data-dv-close="true">Builder</button>
+          <button class="tab" data-tab="builder" data-dv-close="true">Harness</button>
           <button class="tab" data-tab="studio" data-dv-close="true">Voice Studio</button>
           <button class="tab" data-tab="outputs" data-dv-close="true">Diffusion</button>
         </div>
@@ -1041,7 +1041,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
           <button class="dv-mode-btn on" data-dv-mode="default">Default</button>
           <button class="dv-mode-btn" data-dv-mode="playground">Playground</button>
           <button class="dv-mode-btn" data-dv-mode="editing">Editing</button>
-          <button class="dv-mode-btn" data-dv-mode="vanity">Vanity</button>
+          <button class="dv-mode-btn" data-dv-mode="vanity">Highclere</button>
           <button class="dv-mode-btn" data-dv-mode="producer">Producer</button>
           <button class="dv-mode-btn" data-dv-mode="casting">Casting</button>
           <button class="dv-mode-btn" data-dv-mode="review">Review</button>
@@ -1298,7 +1298,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 header:has(#vanityMenu){position:relative;z-index:60}
 .vanityMenu{position:relative;display:inline-block}
 .vanityBtn{width:auto!important;min-width:84px;white-space:nowrap;font:700 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#f6d77a!important;border:1px solid rgba(246,215,122,.45)!important;border-radius:99px;padding:6px 10px!important}
-.vanityDrop{position:absolute;right:0;top:calc(100% + 8px);min-width:260px;padding:6px;border-radius:14px;background:#120a1f;border:1px solid rgba(246,215,122,.35);box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:999;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .18s,transform .18s}
+.vanityDrop{position:absolute;left:0;top:calc(100% + 8px);min-width:260px;padding:6px;border-radius:14px;background:#120a1f;border:1px solid rgba(246,215,122,.35);box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:999;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .18s,transform .18s}
 .vanityMenu:hover .vanityDrop,.vanityMenu.open .vanityDrop{opacity:1;transform:none;pointer-events:auto}
 .vanityDrop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;color:#f4ecff;text-decoration:none}
 .vanityDrop a:hover{background:rgba(246,215,122,.12)}

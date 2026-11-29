@@ -1,4 +1,4 @@
-/* Beryl Vanity: a pro studio layout (parameters left, preview centre, history right, dock below). */
+/* Kizzy Highclere: a pro studio layout (parameters left, preview centre, history right, dock below). */
 :root{--bg:#0c0a11;--bg2:#110e17;--panel:#16121d;--panel2:#1d1826;--panel3:#251f30;--line:#28222f;--line2:#352d3f;
   --text:#ececec;--muted:#9a9a9a;--gold:#d6a84b;--gold2:#f0cf7a;--gold-line:rgba(214,168,75,.45);--ok:#57d39b;--accent:var(--gold);
   --top:46px;--dock:30vh}
@@ -276,7 +276,7 @@ body[data-view=backend] .params,body[data-view=backend] .history,body[data-view=
 body[data-view=backend] .center{padding:0;grid-column:2}
 #v-backend.view.on{flex:1}
 #backendFrame{flex:1;width:100%;border:0;background:#07030f}
-/* the shared menu: Home · Vanity · Holla · Utilities (2026-11-28 CST) */
+/* the shared menu: Home · Highclere · Holla · Utilities (2026-11-28 CST) */
 .sitelink{display:inline-block;text-decoration:none;border:1px solid var(--gold-line);border-radius:8px;margin-left:-8px}.sitelink[aria-current]{background:var(--gold2);color:#15121b}
 /* the estate bar under the screen (2026-11-28 CST) */
 .estate{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-top:1px solid var(--gold-line);background:#0f0c16}
@@ -312,7 +312,7 @@ body[data-view=backend] .center{padding:0;grid-column:2}
 .eok{display:flex;gap:8px;font-size:12px;color:var(--muted)}
 .estate .note.bad{color:var(--danger)}
 body[data-view]:not([data-view="create"]):not([data-view="backend"]) .estate{display:none}
-/* Vanity (the diffusion canvas) gets the whole width, with the estate bar under it (2026-11-28 CST) */
+/* Highclere (the diffusion canvas) gets the whole width, with the estate bar under it (2026-11-28 CST) */
 body[data-view="backend"] .params,body[data-view="backend"] .history,body[data-view="backend"] .showParams,body[data-view="backend"] .showHist,body[data-view="backend"] .ctitle{display:none!important}
 body[data-view="backend"] .work{grid-template-columns:minmax(0,1fr)!important}
 body[data-view="backend"] .center{grid-column:1/-1}

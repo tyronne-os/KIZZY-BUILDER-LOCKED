@@ -9,6 +9,6 @@ tags:
   - not-for-all-audiences
 ---
 
-Private image backend for Kizzy Builder: FLUX.1-schnell on ZeroGPU.
+Private image backend for Kizzy Harness: FLUX.1-schnell on ZeroGPU.
 Needs a Space secret `HF_TOKEN` (read access) because the model is gated.
 Keep this Space private. Only fictional adults, or real people who have consented.

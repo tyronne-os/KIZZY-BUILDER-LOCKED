@@ -38,7 +38,7 @@ Revision 2026-11-29 06:46 CST. This is the standard the regulatory agent **KIZZY
 - **[3. Applying it](#3-applying-it)**: new and existing properties
   - [3.1 A new property](#31-a-new-property): meet it from the start
   - [3.2 An existing property](#32-an-existing-property): close gaps in order
-  - [3.3 Kizzy Builder today](#33-kizzy-builder-today): state at writing
+  - [3.3 Kizzy Harness today](#33-kizzy-builder-today): state at writing
 
 ## 1. How the standard works
 
@@ -153,6 +153,6 @@ Follow chapter 6 of the Framework, then run `kizzy-standard`.
 
 Order: 2.7 secrets, 2.8 server costs, 2.1 Git, 2.3 handoff, 2.2 manual, 2.5 tests, 2.4 version, then 2.9 and 2.6 for new work.
 
-### 3.3 Kizzy Builder today
+### 3.3 Kizzy Harness today
 
 2026-11-29 06:46 CST: manual and handoff rewritten to this standard; the 29 test files present at 06:38 passed; `VERSION` and `docs/CHANGELOG.md` did not exist yet (kizzy-version had not run here); `.kizzy/specs` did not exist. Server cost controls exist in code; several server types have never been booted. Running `node tools/kizzy-standard.mjs .` at 06:45 CST showed two MISSING lines: VERSION and change log, and tracked key or private file. The second is a false match: `kizzy-standard` reports a tracked key for `docs/VOICE_UPGRADE_PLAN.md` line 16: it is a web address that happens to contain `sk-` inside a word, not a key (the tool drops the word-boundary mark when it searches).

@@ -62,7 +62,7 @@ PREVIEW = "/root/kizzy-out/preview/latest.json"
 
 
 class Previews:
-    """Health-check snapshots for the Vanity cluster: small JPEGs and the denoising step, in one JSON file
+    """Health-check snapshots for the Highclere cluster: small JPEGs and the denoising step, in one JSON file
     the laptop reads through the tunnel. A failure here never stops a render."""
 
     def __init__(self):

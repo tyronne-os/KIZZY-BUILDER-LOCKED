@@ -157,7 +157,7 @@
     $('#sample').value = '';
   }
 
-  /* ── the library of voices: a grid, like Vanity's gallery ── */
+  /* ── the library of voices: a grid, like Highclere's gallery ── */
   let sounding = '';
   const current = () => $('#msgs').dataset.voice || S.voices[0]?.id;
   async function hear(v) {

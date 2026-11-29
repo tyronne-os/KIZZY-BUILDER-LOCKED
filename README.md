@@ -1,10 +1,10 @@
 ---
-title: Kizzy Builder (private)
+title: Kizzy Harness (private)
 tags:
   - not-for-all-audiences
 ---
 
-Private source mirror of Kizzy Builder. Keep this repository private.
+Private source mirror of Kizzy Harness. Keep this repository private.
 
 ## Credits
 Kizzy Highclere stands on open work by others. Thank you.

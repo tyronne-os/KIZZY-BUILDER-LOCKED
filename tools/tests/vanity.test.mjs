@@ -1,4 +1,4 @@
-// Vanity director against a fake studio: no network, no renders, nothing real touched.
+// Highclere director against a fake studio: no network, no renders, nothing real touched.
 import fs from 'node:fs';
 import path from 'node:path';
 import { vanity } from '../../server/vanity.mjs';

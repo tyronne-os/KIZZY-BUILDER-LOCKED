@@ -26,7 +26,7 @@ live stock in a region; Vultr's rules on adult content (their policy page refuse
 ## 2. Wiring
 
 ```
-Kizzy Builder (this laptop)
+Kizzy Harness (this laptop)
   |-- Vultr API (key in ~/.config/kizzy/providers.json, never sent to the browser)
   |      create / status / DESTROY
   |-- SSH tunnel:  127.0.0.1:18434 -> server 127.0.0.1:11434 (chat)

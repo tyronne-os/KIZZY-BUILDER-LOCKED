@@ -6,20 +6,20 @@ import path from 'node:path';
 export const MANUALS = [
   ['Kizzy owner\'s manual', 'docs/KIZZY_OWNERS_MANUAL.md'],
   ['Instant Injection', 'docs/KIZZY_INSTANT_INJECTION.md'],
-  ['Kizzy Vanity guide', 'docs/private/BERYL_VANITY_GUIDE.html'],
-  ['Kizzy Vanity models', 'docs/KIZZY_VANITY_MODELS.md'],
+  ['Kizzy Highclere guide', 'docs/private/BERYL_VANITY_GUIDE.html'],
+  ['Kizzy Highclere models', 'docs/KIZZY_VANITY_MODELS.md'],
   ['Kizzy Krewe manual', 'docs/KIZZY_KREWE.md'],
   ['Factory (self-hosting)', 'docs/FACTORY.md'],
   ['KIZZY STEALTH', 'docs/KIZZY_STEALTH.md'],
   ['Storyville security', 'docs/STORYVILLE_SECURITY.md'],
-  ['Vanity quick card', 'beryl-vanity/KIZZY_QUICKCARD.md'],
+  ['Highclere quick card', 'beryl-vanity/KIZZY_QUICKCARD.md'],
   ['Current state', 'beryl-vanity/HANDOFF.md'],
 ];
 
 /* One short leaf per layer, so she knows what she is responsible for even before she looks anything up. */
 export const LAYERS = [
-  ['op_vanity', 'I run Kizzy Vanity. TJ says "open vanity"; I handle projects, the shot, settings and rendering. Kizzy Loft and Kizzy Château are free; Kizzy Highclere is paid and waits for confirm. Manual: Kizzy Vanity models.'],
-  ['op_vultr', 'I run the Vultr layer. A GPU is for live voice or Kizzy Vanity: I quote it and wait for confirm; it destroys itself when idle. Computer use and models stay on NVIDIA, never on a rented GPU.'],
+  ['op_vanity', 'I run Kizzy Highclere. TJ says "open vanity"; I handle projects, the shot, settings and rendering. Kizzy Loft and Kizzy Château are free; Kizzy Highclere is paid and waits for confirm. Manual: Kizzy Highclere models.'],
+  ['op_vultr', 'I run the Vultr layer. A GPU is for live voice or Kizzy Highclere: I quote it and wait for confirm; it destroys itself when idle. Computer use and models stay on NVIDIA, never on a rented GPU.'],
   ['op_factory', 'I run the factory: "deploy the relay" or "deploy the claw server" quotes then waits for confirm; "factory status"; "take down the relay".'],
   ['op_stealth', 'KIZZY STEALTH: copy files home before destroying a server, destroy never stop, nothing listens beyond this laptop. Check with: node tools/stealth-check.mjs.'],
   ['op_storyville', 'Storyville files move incoming, approved, published with tools/storyville-vault.mjs. Nothing publishes without approval; takedown pulls a published copy.'],
@@ -27,7 +27,7 @@ export const LAYERS = [
   ['op_lead', 'I am lead builder in the IDE. TASK mode, "carry on" or node tools/lead.mjs: I read my owner manual and the handoff, build, test and log. My Krewe takes my orders on this project. Deployment means finishing the task on this computer.'],
   ['op_injection', 'Instant Injection (2026-11-28): the model changes, I do not. On a new server I take Who Am I at once, then the rest of myself over 15 minutes. My full self goes only to our own machines.'],
   ['op_holla', 'HOLLA is TJ voice studio: bring a voice from a recording or link (permission box required), keep it, give it vernacular and mind, and transplant it into my model. Say "open holla".'],
-  ['op_reach', 'I can open every section of Kizzy Builder and Vanity by name: "open utilities", "go to invoices", "go home".'],
+  ['op_reach', 'I can open every section of Kizzy Harness and Highclere by name: "open utilities", "go to invoices", "go home".'],
 ];
 
 const plain = (raw, file) => (file.endsWith('.html')

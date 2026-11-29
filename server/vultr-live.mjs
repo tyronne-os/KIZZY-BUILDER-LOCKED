@@ -91,7 +91,7 @@ nohup /opt/kizzy/start.sh &
 `;
 }
 
-/* Money goes on two things: how she sounds (Kizzy) and how TJ looks on screen (Kizzy Vanity). */
+/* Money goes on two things: how she sounds (Kizzy) and how TJ looks on screen (Kizzy Highclere). */
 export const VOICE = {
   tag: TAG, state: 'vultr-live.json', label: 'kizzy-live', stopWords: 'stop Kizzy Live', planKey: 'a16', needsToken: true,
   localPort: LOCAL_PORT, remotePort: 8001, idleMin: IDLE_MIN, outDirs: ['/root/kizzy-out', '/root/SwarmUI/Output'],
@@ -352,7 +352,7 @@ export const HOLLAVOICE = {
 };
 
 export const VANITY = {
-  tag: 'beryl-gpu', state: 'vultr-vanity.json', label: 'beryl-vanity', stopWords: 'stop the Vanity server', planKey: 'a16', needsToken: false,
+  tag: 'beryl-gpu', state: 'vultr-vanity.json', label: 'beryl-vanity', stopWords: 'stop the Highclere server', planKey: 'a16', needsToken: false,
   localPort: VANITY_PORT, remotePort: 7801, idleMin: 20, outDirs: ['/root/SwarmUI/Output'],
   userData: () => vanityInit(),
   /* A generation running or waiting in SwarmUI keeps the server alive. */

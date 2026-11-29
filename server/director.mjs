@@ -1,4 +1,4 @@
-/* Kizzy Director (2026-11-29 CST): DP and Senior DI Colorist for Kizzy Vanity, starting with Highclere.
+/* Kizzy Director (2026-11-29 CST): DP and Senior DI Colorist for Kizzy Highclere, starting with Highclere.
    Two brains, two keys:
    - DeepSeek V4.1 Flash 1017 (Vultr Inference) writes the five-block prompt and reviews frames (it can see images).
    - Jev (TypeSafe System One), the governance check: it confirms or rejects against STANDARD.md.
@@ -56,7 +56,7 @@ export function director({ root, fetchImpl = fetch } = {}) {
   }
 
   async function ask(brain, messages, maxTokens = 3000) {
-    if (!brain.key) throw new Error('key missing: type "direct" in the Vanity prompt box to add it');
+    if (!brain.key) throw new Error('key missing: type "direct" in the Highclere prompt box to add it');
     const r = await fetchImpl(`${brain.base}/chat/completions`, {
       method: 'POST', signal: AbortSignal.timeout(180000),
       headers: { 'content-type': 'application/json', authorization: `Bearer ${brain.key}` },
@@ -91,7 +91,7 @@ ${String(request).slice(0, 4000)}`;
   async function compose(request, estate = 'highclere', settings = null, fix = '') {
     const k = keys();
     const out = await ask(k.deepseek, [
-      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Vanity, estate ${estate}. Apply this standard exactly:\n\n${standard()}\n\nReply with the finished prompt only: one paragraph, five blocks in order, under 180 words, no headings. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
+      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly:\n\n${standard()}\n\nReply with the finished prompt only: one paragraph, five blocks in order, under 180 words, no headings. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
       { role: 'user', content: String(request).slice(0, 4000) },
     ]);
     return out.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
@@ -111,7 +111,7 @@ ${String(request).slice(0, 4000)}`;
   };
   async function confirm(prompt, frame) {
     const k = keys();
-    if (!k.jev.key) throw new Error('Jev key missing: type "direct" in the Vanity prompt box to add it');
+    if (!k.jev.key) throw new Error('Jev key missing: type "direct" in the Highclere prompt box to add it');
     const id = 'frame-7f3c';
     const image = /^data:image\/(png|jpe?g);base64,/.exec(frame || '');
     const body = {

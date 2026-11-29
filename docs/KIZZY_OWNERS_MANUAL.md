@@ -15,7 +15,7 @@ Kizzy reads the first 160 lines of this file, the first 70 lines of `beryl-vanit
 
 - **Server:** `node server/server.mjs`, http://127.0.0.1:8099, log `logs/kizzy.log`. Start `./start.sh`. Easiest cold start: `bash tools/kizzy-go.sh`.
 - **Code:** pages in `web/` (plain HTML, CSS, JS; React in `web/vendor`), server modules in `server/`, tools in `tools/`, tests in `tools/tests/*.test.mjs` (run each with `node`). Code graph in `graphify-out/` (`graphify query "..."`).
-- **Video studio:** Kizzy Vanity, shown as Kizzy Diffusion (`web/studio.*`). Estates: Kizzy Loft, Kizzy Château, Kizzy Highclere (`beryl-vanity/`).
+- **Video studio:** Kizzy Highclere, shown as Kizzy Diffusion (`web/studio.*`). Estates: Kizzy Loft, Kizzy Château, Kizzy Highclere (`beryl-vanity/`).
 - **Words:** *Deployment* means Kizzy and the Krewe finish TJ's task on TJ's computer; it does not mean publishing to the web. *The lab* is this computer.
 - **Rules:** never use or market the two-letter abbreviation for artificial intelligence; never use the browser's built-in text-to-speech; Podman, not Docker; short reports that say what was checked and what was not; ask, do not add policies or checks nobody asked for.
 - **Every entry** in the handoff, docs or logs starts with date and Central time: `TZ=America/Chicago date '+%Y-%m-%d %H:%M %Z'`.
@@ -149,13 +149,13 @@ The laptop (measured 2026-11-27) has 8 processor threads, about 6 to 7 GB of mem
 | Word | Meaning |
 |---|---|
 | Deployment | Kizzy and the Krewe take TJ's orders and finish the task on TJ's computer. It does not mean publishing to the web. Hosting apps or models on Vultr is a later project. |
-| The lab | This computer. The Krewe leaves it only to reach GitHub, Hugging Face and NVIDIA. (THE LAB in Vanity is a screen, see 6.5.) |
+| The lab | This computer. The Krewe leaves it only to reach GitHub, Hugging Face and NVIDIA. (THE LAB in Highclere is a screen, see 6.5.) |
 | Estate | One of the three video tiers: Loft, Château, Highclere. |
 | Hi Bebe / Bye Bebe | Rent a server and wake her / destroy every rented server. Several buttons carry these words; see 7.3. |
 | TASK / TJ mode | Work mode on hosted NVIDIA-class models / private mode on our own machines only. |
 | Hosted | Runs on someone else's computers. Our own means this laptop, or a server we rent reached through a private tunnel. |
 
-Older internal names remain in code and folders: Beryl Vanity is Kizzy Vanity; floor, mid, top and lite, standard, flagship are Loft, Château, Highclere; "storyville" is the tag of the live-voice server.
+Older internal names remain in code and folders: Kizzy Highclere is Kizzy Highclere; floor, mid, top and lite, standard, flagship are Loft, Château, Highclere; "storyville" is the tag of the live-voice server.
 
 ### 1.3 Who does what
 
@@ -189,7 +189,7 @@ Keys, `data/`, memory, chats and voices are never read into Kizzy's hosted brain
 
 ### 1.7 Look and reach rules for new screens
 
-Every page uses the Vanity dark purple scheme: link `/style.css` and use its variables. Every new section is added to `SECTIONS` in `web/kizzy-agent.js` so Kizzy and her team can open it by name. Add `web/kizzy-follow.js` to any new page so her panel follows TJ.
+Every page uses the Highclere dark purple scheme: link `/style.css` and use its variables. Every new section is added to `SECTIONS` in `web/kizzy-agent.js` so Kizzy and her team can open it by name. Add `web/kizzy-follow.js` to any new page so her panel follows TJ.
 
 ## 2. Starting, stopping and looking after the workspace
 
@@ -250,8 +250,8 @@ Logs: `logs/kizzy.log`, `voice.log`, `localai.log`, `mission.log`, `backup.log`,
 | Page | Address | What it is |
 |---|---|---|
 | Home | `/` | Chat with Kizzy, TJ MODE siren, Directors View, KREWE, UTILITIES |
-| Vanity (Kizzy Diffusion) | `/studio.html` | The studio: controls, big screen, estate bar |
-| The Lab | THE LAB button in Vanity (`/vanity-backend.html`) | The node cluster and its gold intake node |
+| Highclere (Kizzy Diffusion) | `/studio.html` | The studio: controls, big screen, estate bar |
+| The Lab | THE LAB button in Highclere (`/vanity-backend.html`) | The node cluster and its gold intake node |
 | HOLLA KIZZY | `/holla.html` | Voice studio from TJ's design, with the Library of Vices |
 | Mixing room | `/holla-mix.html` | Tabs: voice, equaliser, modulators, effects, in/out, synthesizers |
 | HOLLA tools | `/holla-tools.html` | Bring in a voice from a file or link, mic booth, synthesizers |
@@ -260,7 +260,7 @@ Logs: `logs/kizzy.log`, `voice.log`, `localai.log`, `mission.log`, `backup.log`,
 | Utilities | `/#utilities` | Kaggle and Vultr power, usage meter |
 | Job hunt, Report | `/job-hunt-live.html`, `/report.html` | Older single-purpose pages |
 
-Menu on the studio pages: Home · Vanity · Holla · Krewe · Utilities.
+Menu on the studio pages: Home · Highclere · Holla · Krewe · Utilities.
 
 ### 3.2 The home composer
 
@@ -280,7 +280,7 @@ Every page besides the main one has her panel (`web/kizzy-follow.js`): the same 
 
 ### 3.6 Utilities, usage meter and invoices
 
-**Utilities** is read-only: Kaggle and Vultr power, live voice, usage meter and history. Anything unreadable shows UNKNOWN, never green. The **Invoices** tab in Vanity shows real usage per project and session; a dollar figure appears only where TJ saved a confirmed rate or marked a free trial (ledger `data/usage.jsonl`, private). The VULTR button runs a read-only preflight (account, credit, stray servers, key, firewall, stock).
+**Utilities** is read-only: Kaggle and Vultr power, live voice, usage meter and history. Anything unreadable shows UNKNOWN, never green. The **Invoices** tab in Highclere shows real usage per project and session; a dollar figure appears only where TJ saved a confirmed rate or marked a free trial (ledger `data/usage.jsonl`, private). The VULTR button runs a read-only preflight (account, credit, stray servers, key, firewall, stock).
 
 ### 3.7 Going places by voice
 
@@ -353,7 +353,7 @@ In Task mode say or type what is wrong on screen. She screenshots her own app in
 
 ### 4.10 Master prompts
 
-**What:** in TJ mode (or with an estate server up) the Vanity bar has **✦ Prompt**: pick a template or "Surprise me" and a finished prompt lands in the box. **My templates**: first line is the name, the rest the template, `{this|or that}` picks one, `---` on its own line separates templates. Up to 200 templates, saved in `data/tj-prompt/` on this computer only.
+**What:** in TJ mode (or with an estate server up) the Highclere bar has **✦ Prompt**: pick a template or "Surprise me" and a finished prompt lands in the box. **My templates**: first line is the name, the rest the template, `{this|or that}` picks one, `---` on its own line separates templates. Up to 200 templates, saved in `data/tj-prompt/` on this computer only.
 **Install once:** `pip install --target pylibs-prompts dynamicprompts` (MIT engine; only variants and weights are used; nothing is fetched at run time).
 **Starters:** "Close portrait", "Room entrance", "Talking to camera" show the shape (subject, action, camera, light, sound).
 **If it fails:** "check the brackets in this template" means an unclosed `{`. Code `server/tjprompt.mjs`, `web/tj-prompt.js`, `tools/tj-prompt.py`; test `node tools/tests/tjprompt.test.mjs`. Not yet tested with TJ's own examples.
@@ -377,7 +377,7 @@ A Neocortex node for the company, with Kizzy as its CEO (46 leaves from TJ's sta
 
 ### 5.4 Operations memory
 
-`server/opsbrain.mjs` searches the manuals during chat and seeds an OPERATIONS node: this manual, Instant Injection, the private Vanity guide, Vanity models, Krewe, Factory, STEALTH, Storyville security, the Vanity quick card and the handoff. Add a new manual to `MANUALS` and a new layer to `LAYERS`. A separate **KIZZY FRAMEWORK V1** node receives the summaries of the Framework and the Protocol and Standard (10.8).
+`server/opsbrain.mjs` searches the manuals during chat and seeds an OPERATIONS node: this manual, Instant Injection, the private Highclere guide, Highclere models, Krewe, Factory, STEALTH, Storyville security, the Highclere quick card and the handoff. Add a new manual to `MANUALS` and a new layer to `LAYERS`. A separate **KIZZY FRAMEWORK V1** node receives the summaries of the Framework and the Protocol and Standard (10.8).
 
 ## 6. Getting the best results from the three diffusion estates
 
@@ -418,7 +418,7 @@ Kizzy's meter counts every started hour in full, so assume a 10-minute session c
 
 ### 6.4 Rendering on your own server, step by step
 
-Applies to Loft and Highclere. The estate bar is under the Vanity screen and in The Lab.
+Applies to Loft and Highclere. The estate bar is under the Highclere screen and in The Lab.
 
 1. Open `/studio.html`. Pick the estate in the bar.
 2. Press **Hi Bebe** (the price is on the button). It rents for 2 hours at most. The light is red (off), amber (starting), green (ready).
@@ -567,14 +567,14 @@ Nothing is created without a confirm (the desktop and estate buttons count as th
 | Kizzy Loft | A16 | 0.47 | 20 min | estate bar / "start the loft server" |
 | Kizzy Highclere | A100 80 GB | 2.40 | 15 min | estate bar / "start the highclere server" |
 | Kizzy Live | A16 | 0.47 | 15 min | "start kizzy live" then "confirm" |
-| Vanity (SwarmUI) | A16 | 0.47 | 20 min | "start the vanity server" then "confirm"; never booted; the Render button is not connected to it |
+| Highclere (SwarmUI) | A16 | 0.47 | 20 min | "start the vanity server" then "confirm"; never booted; the Render button is not connected to it |
 | Factory relay / claw | small processor server | about $5 / $20 a month | none: until you take it down | 7.5 |
 
 Other plans known to the code: L40S 48 GB $1.67/h, A40 48 GB $1.71/h.
 
 ### 7.3 Bye Bebe
 
-Any Bye Bebe, anywhere (button, typed, spoken, Vanity, floating panel, Kizzy Live, terminal) destroys **every** rented GPU of ours and says what Vultr shows (`/api/bye`, `server/bye.mjs`). A Bye pressed while a server is being created waits and destroys it. Servers on the account without our tags (for example a factory relay) are reported, not touched. With Kizzy off: `node tools/bye.mjs`. **Result words:** "Destroyed: ..." or "Nothing was running" (good); "STILL BILLING" or "NOT CONFIRMED" (look at console.vultr.com).
+Any Bye Bebe, anywhere (button, typed, spoken, Highclere, floating panel, Kizzy Live, terminal) destroys **every** rented GPU of ours and says what Vultr shows (`/api/bye`, `server/bye.mjs`). A Bye pressed while a server is being created waits and destroys it. Servers on the account without our tags (for example a factory relay) are reported, not touched. With Kizzy off: `node tools/bye.mjs`. **Result words:** "Destroyed: ..." or "Nothing was running" (good); "STILL BILLING" or "NOT CONFIRMED" (look at console.vultr.com).
 
 ### 7.4 GPU strategist and audit
 
@@ -747,7 +747,7 @@ Runs after an update (installed hooks, or `kizzy-docs`): refreshes the code grap
 | TJ mode, waiting | Huihui Qwen3.5 27B (`brain: "big"`): never run, Vultr limit | own A40 |
 | TJ laptop fallback | phi-4-mini-heretic (optional faster call model dolphin3) | this computer |
 | Task builder (Kizzy Lead) | DeepSeek V4.1 Flash 1017 free tier, then DeepSeek V4.1 Flash, Nemotron 3 Ultra, MiniMax M3.1 Flash, Nemotron 3.5 Super VL | Vultr Inference, OpenCode Go, NVIDIA |
-| Crew, team, staff, Vanity writing | DeepSeek 1017 first, then NVIDIA models | Vultr Inference, NVIDIA |
+| Crew, team, staff, Highclere writing | DeepSeek 1017 first, then NVIDIA models | Vultr Inference, NVIDIA |
 | Mission leader | Nemotron 3 Ultra, MiniMax M3.1 Flash, Nemotron 3.5 Super VL | NVIDIA |
 | Screen operator, checker, eyes | Nemotron 3 Nano Omni 30B, Nemotron 3.5 Super VL | NVIDIA |
 | Cluster safety gate, retrieval | Nemotron 3 Nano Omni, Nemotron 3.5 Embed 1B | NVIDIA |
@@ -791,7 +791,7 @@ More history, with causes: the handoff chapter "Error loops, debugging and lesso
 
 ### 13.2 Not yet tested
 
-Instant Injection live; TJ call with a real microphone; a clip through the estate bar; Highclere on its own server; Château own server (not built); Kizzy Live on Vultr; Vanity SwarmUI server; factory servers; team "go" with the Krewe; full Studio Krewe job; HOLLA link import and real-mic recording; kizzy-spec on a real feature; kizzy-docs with a live route; Kizzy Go from a cold boot.
+Instant Injection live; TJ call with a real microphone; a clip through the estate bar; Highclere on its own server; Château own server (not built); Kizzy Live on Vultr; Highclere SwarmUI server; factory servers; team "go" with the Krewe; full Studio Krewe job; HOLLA link import and real-mic recording; kizzy-spec on a real feature; kizzy-docs with a live route; Kizzy Go from a cold boot.
 
 ## Appendix A. Change record
 
@@ -828,7 +828,7 @@ Manual rebuilt with a numbered index, an estates chapter and chapters for featur
 ### A.6 2026-11-29 05:50 CST: automatic takeover, DeepSeek first
 
 - A Claude rate limit now starts `kizzy-relay --resume` by itself in Git projects; log `~/.local/state/kizzy-relay/resume.log`. Off: `kizzy-relay --auto off`.
-- DeepSeek V4.1 Flash 1017 (Hugging Face) is first for lead, crew, team, staff and Vanity writing; skipped until Hugging Face is connected (`kizzy-relay --use-hf-login on`, billed per use). Computer use, screen reading and the render gate stay on NVIDIA. Chat modes are unchanged. Restart Kizzy to load.
+- DeepSeek V4.1 Flash 1017 (Hugging Face) is first for lead, crew, team, staff and Highclere writing; skipped until Hugging Face is connected (`kizzy-relay --use-hf-login on`, billed per use). Computer use, screen reading and the render gate stay on NVIDIA. Chat modes are unchanged. Restart Kizzy to load.
 
 ### A.7 2026-11-29 05:40 CST: Kizzy Relay and NVIDIA connector
 
@@ -839,7 +839,7 @@ Manual rebuilt with a numbered index, an estates chapter and chapters for featur
 
 ### A.8 2026-11-28 12:58 CST: Master prompts
 
-In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a template or "Surprise me" and a finished prompt lands in the box. **My templates**: first line is the name, the rest the template, `{this|or that}` picks one, `---` between templates. Saved in `data/tj-prompt/` on this computer only. Engine: dynamicprompts (MIT) in `pylibs-prompts` (`pip install --target pylibs-prompts dynamicprompts`). Code `server/tjprompt.mjs`.
+In TJ mode (or with an estate lit) the Highclere bar has **✦ Prompt**: pick a template or "Surprise me" and a finished prompt lands in the box. **My templates**: first line is the name, the rest the template, `{this|or that}` picks one, `---` between templates. Saved in `data/tj-prompt/` on this computer only. Engine: dynamicprompts (MIT) in `pylibs-prompts` (`pip install --target pylibs-prompts dynamicprompts`). Code `server/tjprompt.mjs`.
 
 ### A.9 2026-11-28 12:50 CST: Latest at that time
 
@@ -873,13 +873,13 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 - Claude sessions here query the graphify graph first and get "Pick up here" back after compaction.
 
 ## 2026-11-29 11:38 CST: Kizzy Director
-- Vanity composer: type `direct` and Enter to add keys (DeepSeek on Vultr, JEV address/model/key); press **Direct** to rewrite a shot to `beryl-vanity/director/STANDARD.md` and have JEV confirm it. Code `server/director.mjs`, test `tools/tests/director.test.mjs`. Restart Kizzy to load.
+- Highclere composer: type `direct` and Enter to add keys (DeepSeek on Vultr, JEV address/model/key); press **Direct** to rewrite a shot to `beryl-vanity/director/STANDARD.md` and have JEV confirm it. Code `server/director.mjs`, test `tools/tests/director.test.mjs`. Restart Kizzy to load.
 
-## 2026-11-29 12:23 CST: Vanity backend is Highclere only
+## 2026-11-29 12:23 CST: Highclere backend is Highclere only
 - Cluster: Ingestion, Safety Gate, Text Encoder, **Realism Spec** (settings from words and reference), **Director** (five-block prompt), **Jev Governance** (eight checks, up to two revisions), Orchestrator, Highclere, Post-Process, Render. Loft and Chateau removed from the cluster. "Private run" skips Director and Jev. Restart Kizzy to load.
 
-## 2026-11-29 12:58 CST: Vanity menu, gold node, Kizzy handoff
-- Landing page: **VANITY ▾** menu opens the Diffusion studio or the Backend cluster.
+## 2026-11-29 12:58 CST: Highclere menu, gold node, Kizzy handoff
+- Landing page: **HIGHCLERE ▾** menu opens the Diffusion studio or the Backend cluster.
 - Gold node opens a large overlay: type, paste (text or picture) or speak (🎙, written down by her ears on this computer).
 - Kizzy hands a prompt to the gold node: the **→ Cluster** button on her replies, or say "send that to the cluster". Restart Kizzy to load the server part.
 - Nodes show what they decided: Realism Spec settings and warnings, Director prompt, Jev lights per item.
@@ -904,7 +904,7 @@ In TJ mode (or with an estate lit) the Vanity bar has **✦ Prompt**: pick a tem
 ## 2026-11-29 14:20 CST: today's features at a glance
 | Feature | How to use it |
 |---|---|
-| Vanity menu | Landing page, VANITY: studio or backend cluster |
+| Highclere menu | Landing page, HIGHCLERE: studio or backend cluster |
 | Gold Render panel | Click Render in the cluster: prompt, 🎙, picture, presets, lens bay, manual look, length |
 | Director | Studio: **Direct** button; cluster: runs by itself unless "Private run" |
 | Jev | Type `direct` in the studio prompt box to add its key |
@@ -1013,3 +1013,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 ## 2026-11-29 17:28 CST: Relay button and Clear TJ
 - ⇄ Relay (bottom right): reset time, optional swap time, Start relay. 5 minutes before reset she asks: Tag in Claude or Keep DeepSeek. Next tasks can be sent to DeepSeek from the same popup.
 - ✕ Clear TJ: deletes TJ mode messages from the screen and saved chats (not memories). Restart to load both. Not tried live.
+
+## 2026-11-29 17:36 CST: renamed to Highclere
+- "Vanity" is now "Highclere" on screen, in docs and in the Neocortex (backup data/neocortex.json.before-highclere). Green indicator and extra studio button removed; menu reads HIGHCLERE. File names, folders and web addresses still say vanity.

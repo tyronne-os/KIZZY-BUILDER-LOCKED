@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kizzy Builder — back up the permanent gallery to the USB privately.
+# Kizzy Harness — back up the permanent gallery to the USB privately.
 # Handles the encrypted "OPEN CODE VAULT" LUKS drive.
 # RUN WITH: sudo bash tools/backup_gallery_to_usb.sh
 set -e

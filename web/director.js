@@ -1,4 +1,4 @@
-/* Kizzy Director in the Vanity composer (2026-11-29 CST). Type "direct" alone to add keys; press Direct to
+/* Kizzy Director in the Highclere composer (2026-11-29 CST). Type "direct" alone to add keys; press Direct to
    rewrite the prompt to TJ's standard and have JEV confirm it. Keys go only to /api/director/keys. */
 (() => {
   const $ = (s) => document.querySelector(s);

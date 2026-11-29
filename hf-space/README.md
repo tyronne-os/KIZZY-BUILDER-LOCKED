@@ -9,5 +9,5 @@ tags:
   - not-for-all-audiences
 ---
 
-Private video backend for Kizzy Builder: Wan 2.2 TI2V-5B on ZeroGPU.
+Private video backend for Kizzy Harness: Wan 2.2 TI2V-5B on ZeroGPU.
 Keep this Space private. Only fictional adults, or real people who have consented.

@@ -261,7 +261,7 @@ export async function chat(model, history, emit, signal) {
   if (!last) throw new Error('nothing to send');
   const user = String(last.content);
   const messages = [...ownTurns(id, history.slice(0, history.lastIndexOf(last))), { role: 'user', content: user }];
-  const system = `You are a helpful, direct assistant inside Kizzy Builder, a local workspace. Help with coding, projects and questions. Today is ${new Date().toDateString()}.`;
+  const system = `You are a helpful, direct assistant inside Kizzy Harness, a local workspace. Help with coding, projects and questions. Today is ${new Date().toDateString()}.`;
   let reply = '';
   const out = (t) => { reply += t; emit({ type: 'delta', text: t }); };
 

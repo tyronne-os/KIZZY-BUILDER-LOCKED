@@ -1,4 +1,4 @@
-/* Kizzy Vanity Studio: runs inside Kizzy's preview pane and talks to the same local server. */
+/* Kizzy Highclere Studio: runs inside Kizzy's preview pane and talks to the same local server. */
 'use strict';
 const $ = (s) => document.querySelector(s);
 const S = { engine: 'lite', view: 'create', projectId: 'default', projects: [], studio: {}, ref: null, files: [], dir: '.', jobs: {} };

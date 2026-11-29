@@ -1,4 +1,4 @@
-# Beryl Vanity: full handoff
+# Kizzy Highclere: full handoff
 
 Written 2026-11-26 for whoever tunes Beryl next (a coding agent, Kizzy, or the owner).
 Private repo. Keep this document private. It contains no keys or tokens; never add any.
@@ -23,12 +23,12 @@ Read this section first, then the newest entries at the end of `docs/KIZZY_OWNER
 **Where things stand**
 - Branch `feat/beryl-studio-preview`, saved locally by kizzy-version (see `VERSION`, `docs/CHANGELOG.md`). **Not pushed to GitHub** (`kizzy-version --push` on TJ's word).
 - Building models: DeepSeek V4.1 Flash 1017 on Vultr Inference free tier (working), then OpenCode Go (until the month ends), then NVIDIA. `kizzy-relay --status`. Claude rate limit starts `kizzy-relay --resume` by itself in Git projects.
-- **Vanity backend is the current work:** Highclere only. Nodes: 1st AC Lens Bay, Safety Gate, Text Encoder, Realism Spec, Director, Jev Governance (center), Lens Mount, Highclere Core, Post-Process, gold Render (opens the shot panel: prompt, voice, picture, 10 presets, 7 lenses, manual look, length/shape/seed). Title "WELCOME TO KIZZY HIGHCLERE".
+- **Highclere backend is the current work:** Highclere only. Nodes: 1st AC Lens Bay, Safety Gate, Text Encoder, Realism Spec, Director, Jev Governance (center), Lens Mount, Highclere Core, Post-Process, gold Render (opens the shot panel: prompt, voice, picture, 10 presets, 7 lenses, manual look, length/shape/seed). Title "WELCOME TO KIZZY HIGHCLERE".
 - Director: `server/director.mjs`, rulebook `beryl-vanity/director/STANDARD.md`, lenses `web/kv-lenses.json`, benchmarks in `beryl-vanity/director/benchmarks/` (local only).
 - Optics engine `beryl-vanity/highclere/optics.py` (depth-true lens look) and snapshot previews are in the Highclere app: they apply on the **next new** Highclere server. Tested on a still with stand-in depth only.
 - Lens Mount `web/kv-mount.json`: optics built; TRELLIS.2 code in `third_party/trellis2` registered, **not wired** (`docs/TRELLIS2_KNOWLEDGE.md`).
 - Save rule: only ★ Saved renders go to the session panel, session gallery and Portfolio.
-- Landing page: VANITY menu (studio or backend). Kizzy can send a prompt to the cluster ("send that to the cluster" or → Cluster).
+- Landing page: HIGHCLERE menu (studio or backend). Kizzy can send a prompt to the cluster ("send that to the cluster" or → Cluster).
 - **Restart Kizzy** (`bash tools/kizzy-go.sh`) to load all server changes made since this morning. TJ does the restart.
 
 **Do next (first that needs no approval)**
@@ -69,7 +69,7 @@ Check everything: `for t in tools/tests/*.test.mjs; do node $t >/dev/null 2>&1 |
 ### L1. Hosted model retired (HTTP 410)
 - **Symptom:** DeepSeek V4.1 Flash calls on NVIDIA answer 410.
 - **Cause:** NVIDIA retired that hosted endpoint (16 Nov 2026, from the session brief; this handoff had already recorded the 410). DeepSeek 1017 is not hosted there either: NVIDIA's list showed no DeepSeek model on 2026-11-29 06:38 CST.
-- **Fix:** the Vanity router moved to Nemotron Nano Omni; building work uses DeepSeek 1017 on Vultr Inference, then OpenCode, then NVIDIA models. The relay rests a 404 or 410 route for 24 hours.
+- **Fix:** the Highclere router moved to Nemotron Nano Omni; building work uses DeepSeek 1017 on Vultr Inference, then OpenCode, then NVIDIA models. The relay rests a 404 or 410 route for 24 hours.
 - **Recognise and avoid:** 410 means gone, not busy: do not retry. Check `nvidia_models` before wiring a model id, and keep a fall-back list.
 
 ### L2. Out of credit or quota (402, 429)
@@ -88,7 +88,7 @@ Check everything: `for t in tools/tests/*.test.mjs; do node $t >/dev/null 2>&1 |
 ### L4. Mission test failed after a model-order change
 - **Symptom:** `tools/tests/mission.test.mjs` failed the check "the leader is on NVIDIA".
 - **Cause:** a hosted model was put ahead of NVIDIA in a list used for computer use.
-- **Fix:** mission leaders and screen models stay NVIDIA only; DeepSeek went first only for lead, crew, team, staff and Vanity writing.
+- **Fix:** mission leaders and screen models stay NVIDIA only; DeepSeek went first only for lead, crew, team, staff and Highclere writing.
 - **Recognise and avoid:** "use model X everywhere" never includes computer use, screen reading or the render gate. Run the mission test after touching any model list.
 
 ### L5. Agents adding policies and checks nobody asked for
@@ -166,16 +166,16 @@ Check everything: `for t in tools/tests/*.test.mjs; do node $t >/dev/null 2>&1 |
 **2026-11-28 12:50 CST · Saved to GitHub at TJ's request** (the "Not committed" notes below are now committed). Full picture: `docs/KIZZY_OWNERS_MANUAL.md`.
 Open: one finished estate clip, Vultr limit and adult-friendly host, Château server, 12 portraits, desktop screen mission, voice agent.
 
-**2026-11-28 12:32 CST · Bye Bebe audit:** every Bye (Home, typed/spoken, floating panel, Kizzy Live, Vanity, terminal) now destroys ALL rented GPUs (`/api/bye`, `server/bye.mjs`)
+**2026-11-28 12:32 CST · Bye Bebe audit:** every Bye (Home, typed/spoken, floating panel, Kizzy Live, Highclere, terminal) now destroys ALL rented GPUs (`/api/bye`, `server/bye.mjs`)
 and reports what Vultr shows. A Bye during creation waits and destroys. App off: `node tools/bye.mjs`. Tested in a hidden browser, real full Bye ran with nothing up. Not committed.
 
-**2026-11-28 12:26 CST · Vanity siren:** Home's TJ MODE siren (red off, amber starting, green ready) is in the estate bar.
+**2026-11-28 12:26 CST · Highclere siren:** Home's TJ MODE siren (red off, amber starting, green ready) is in the estate bar.
 TJ stopped the Loft test render at about 12:26 (server destroyed, credit $244.54): no real clip through the estate path yet.
 
-**2026-11-28 12:15 CST · Vanity opens on the diffusion canvas:** `/studio.html` shows the node cluster full width with the estate bar; Generate is the next tab.
+**2026-11-28 12:15 CST · Highclere opens on the diffusion canvas:** `/studio.html` shows the node cluster full width with the estate bar; Generate is the next tab.
 Real Loft test render started 12:14 CST (own server, self-destroys). Not committed.
 
-**2026-11-28 12:13 CST · Vanity estate bar + gold node:** Hi Bebe per estate under the screen, own-server-only renders, clear cluster, Enter in the gold node.
+**2026-11-28 12:13 CST · Highclere estate bar + gold node:** Hi Bebe per estate under the screen, own-server-only renders, clear cluster, Enter in the gold node.
 Fixed: the header Bye Bebe called a function that did not exist (never stopped her). Tested with a pretend server; no real render yet. Not committed.
 
 **2026-11-28 10:58 CST · Small brain test (Huihui Qwen3.5 9B on the A16, `brain: "small"`):** ready in 4 min; first words 1-9 s, full reply 8-42 s;
@@ -251,12 +251,12 @@ Rule from TJ: every new entry in the handoff, docs and logs carries date and Cen
 Branch `feat/beryl-studio-preview`. `main` is behind this branch.
 
 ### Where things stand
-- **Beryl Vanity studio** has a new layout (`web/studio.*`): prompt, Render and item actions on the left; the centre is only the viewer; right panel = everything made since Kizzy started; Gallery in the bottom dock.
+- **Kizzy Highclere studio** has a new layout (`web/studio.*`): prompt, Render and item actions on the left; the centre is only the viewer; right panel = everything made since Kizzy started; Gallery in the bottom dock.
 - **Full screen:** clicking any picture or video opens it full screen with zoom, pan and frame stepping (`web/fullview.js`).
 - **Right panel** (`web/history.js`): closed until a project's first render; Save, Move, Share (copies to `~/Downloads/Beryl Share`), Group (project, title, tags, description), Trash.
 - **Gallery trash** moves files to the computer's Trash. Copies already in the private vault stay there.
 - **Invoices tab** (`web/invoices.js`, `server/usage.mjs`): real usage only. A dollar figure appears only where the owner saved a confirmed rate or marked a free trial. Ledger `data/usage.jsonl` (git-ignored).
-- **No prices on Vanity buttons.** Flagship still waits for "confirm". Its backend is still being engineered by the owner.
+- **No prices on Highclere buttons.** Flagship still waits for "confirm". Its backend is still being engineered by the owner.
 - **Voice directing** (`server/vanity.mjs`, `tools/vanity "..."`): say "open vanity"; plain commands run locally; loose requests go to a hosted NVIDIA model with only the shot, project names and the sentence. No terminal panel in the UI (removed on request).
 - **Vultr** (`server/vultr-live.mjs`): picks the cheapest fit. Voice or private computer use = A16 16 GB; both = A16 32 GB. Quotes, waits for confirm, destroys when idle. Computer use otherwise runs free on NVIDIA.
 - **Lulu White is on hold until 2026-12-15** (render queue holds itself).
@@ -271,7 +271,7 @@ Destroying a Vultr server already removes it at the provider. Older copies remai
 
 ### Kizzy's team (added late 2026-11-27)
 - Say `team, <build design>`. A manager model (`server/team.mjs`) returns up to 5 steps; Kizzy shows them; `go` runs them, `no` drops them, `stop` halts.
-- Workers are the existing ones, so their confirm gates still apply: builder (crew), screen (computer use), studio (Vanity), server (Vultr quote only).
+- Workers are the existing ones, so their confirm gates still apply: builder (crew), screen (computer use), studio (Highclere), server (Vultr quote only).
 - Manager: `HuggingFaceTB/SmolLM3-3B` when a Hugging Face key is saved in Providers (not saved today, so it uses NVIDIA `minimax-m3.1-flash`). SmolLM3 is untested here.
 - Audit: model chip, Create Video, admin Save and Kizzy Studio's side tabs had no handler and are now wired. `server/browser-attach.mjs` is an unused stub nothing loads; delete or finish it.
 - Computer use: tests pass on a drawn screen and the desktop portal answers, but it has never run on the real desktop. First try: "computer, open the calculator" and approve the system box.
@@ -291,14 +291,14 @@ Destroying a Vultr server already removes it at the provider. Older copies remai
 ### Canvas, Krewe dashboard, audit (2026-11-28)
 - The backend canvas is a view inside the studio (Backend tab). Progress panel: launch sequence, live log, what we have learned. Click a node to learn it; drag a gallery clip onto the gold node to continue it; studio renders light the cluster.
 - `/krewe.html` (Utilities, "Kizzy Krewe"): status, deployments, audit trail (`server/audit.mjs`, data/krewe-log.jsonl).
-- Still open: Mid INT8 engine; Vanity SwarmUI server not connected to the Render button; first real Kizzy Live start (owner's last test); Krewe commands inside the container stay off until the owner says yes.
+- Still open: Mid INT8 engine; Highclere SwarmUI server not connected to the Render button; first real Kizzy Live start (owner's last test); Krewe commands inside the container stay off until the owner says yes.
 
 ### Tiers and cap (2026-11-28; overrides the older $0.80 Flagship notes)
-- `beryl-vanity/tiers.json`: Floor Lite distill ($0.30-0.50), Mid INT8 Pro ($0.80-1.50), Top Pro distill ($2.50-3.50). Cap for Kizzy Vanity renders: $3.50/h. Other GPUs (voice, Vanity SwarmUI server) keep the $0.80 cap.
+- `beryl-vanity/tiers.json`: Floor Lite distill ($0.30-0.50), Mid INT8 Pro ($0.80-1.50), Top Pro distill ($2.50-3.50). Cap for Kizzy Highclere renders: $3.50/h. Other GPUs (voice, Highclere SwarmUI server) keep the $0.80 cap.
 - Top runs on HF Jobs `rtx-pro-6000` ($2.75/h; HF Jobs lists no H100). Mid INT8 is not built (Wan renders it). `t8mars` repo not found.
 
-### Kizzy Vanity (renamed from Beryl Vanity) and its backend canvas
-- Product name is Kizzy Vanity; internal names, folders and tags keep the old word.
+### Kizzy Highclere (renamed from Kizzy Highclere) and its backend canvas
+- Product name is Kizzy Highclere; internal names, folders and tags keep the old word.
 - `/vanity-backend.html` (React, from the owner's design handoff) driven by `server/kvpipeline.mjs`: safety gate, retrieval (NVIDIA embeddings) over past shots and the guide, NVIDIA router, free tiers by default, realness score.
 - Owner's rule: helper models only hand off; they never choose or rewrite. The model is named in the prompt ("use flagship", "[wan]", "model: lite"). Quality here is worth paying for: these clips are the base layer for future live human avatars.
 - DeepSeek V4.1 Flash returns 410 on the owner's NVIDIA key, so the router is Nemotron Nano Omni.
@@ -314,14 +314,14 @@ Destroying a Vultr server already removes it at the provider. Older copies remai
 - Every run is logged (`server/flagtrials.mjs`). "rate the last flagship 8", "flagship report".
 
 ### GPU rules (latest, owner)
-- Hard cap $0.80 an hour (`CAP_HOURLY`). Always start on the smallest GPU that can try the job: today that is the A16 16 GB at $0.47 for both Kizzy's voice and Vanity.
-- The Vanity server runs SwarmUI (MIT), not the ComfyUI interface. SwarmUI uses ComfyUI as its engine underneath; its first run shows a setup page. Never booted for real.
+- Hard cap $0.80 an hour (`CAP_HOURLY`). Always start on the smallest GPU that can try the job: today that is the A16 16 GB at $0.47 for both Kizzy's voice and Highclere.
+- The Highclere server runs SwarmUI (MIT), not the ComfyUI interface. SwarmUI uses ComfyUI as its engine underneath; its first run shows a setup page. Never booted for real.
 - A Hugging Face token is needed only to download the gated PersonaPlex voice weights. Free Lite and Standard also use the owner's Hugging Face login.
 
 ### GPU spend: two things only (owner, late 2026-11-27)
-- Kizzy's live voice on the GPU while her skills are perfected (A16, $0.47/h), and Beryl Vanity on a GPU while the human-realness signature is worked out (L40S 48 GB, $1.67/h). Computer use and models stay on NVIDIA.
-- Vanity server: "start the vanity server" then "confirm"; "vanity server status"; "stop the vanity server". ComfyUI on 127.0.0.1:18188 through SSH; outputs copied to `~/vault/renders/` before destroy.
-- Not built: model weights and render workflows on that server, and sending Vanity's Render button to it. Never booted for real.
+- Kizzy's live voice on the GPU while her skills are perfected (A16, $0.47/h), and Kizzy Highclere on a GPU while the human-realness signature is worked out (L40S 48 GB, $1.67/h). Computer use and models stay on NVIDIA.
+- Highclere server: "start the vanity server" then "confirm"; "vanity server status"; "stop the vanity server". ComfyUI on 127.0.0.1:18188 through SSH; outputs copied to `~/vault/renders/` before destroy.
+- Not built: model weights and render workflows on that server, and sending Highclere's Render button to it. Never booted for real.
 - Measured voice turn without a GPU: about 3.5 s (hear 1.0, first sentence 0.25, speak 1.5, wait 0.75). A faster streaming loop is offered, not built.
 
 ### GPU Strategist (owner's rules)
@@ -335,7 +335,7 @@ Destroying a Vultr server already removes it at the provider. Older copies remai
 - No model has been fine-tuned; that file is the dataset for later.
 
 ### Look and reach (owner's rules)
-- Every page uses Vanity's dark purple variables (`web/style.css` :root). New pages link `/style.css`.
+- Every page uses Highclere's dark purple variables (`web/style.css` :root). New pages link `/style.css`.
 - Every section is registered in `SECTIONS` in `web/kizzy-agent.js`; the team has an `app` worker that opens them.
 - The first-run auto-open of Admin was removed.
 
@@ -358,7 +358,7 @@ Run `node tools/stealth-check.mjs`. Open items on 2026-11-27, owner to decide:
 2. Chats, memory and voice samples are tracked in Git and on GitHub.
 3. A Next.js server on port 3100 (BERYL NEOCORTEX/beryl-production) listens on all interfaces.
 4. Kizzy's `computer` permission is on for the chat path without per-action approval.
-The claw answered its first request on 2026-11-27. Vanity has a Home button.
+The claw answered its first request on 2026-11-27. Highclere has a Home button.
 
 ### The claw (OpenClaw, built 2026-11-27)
 - Rootless Podman (not Docker). Files in `~/openclaw-private/`, outside this repo: `claw.sh key|start|stop|status|check`, `openclaw.locked.json`, `build/Containerfile`, `source/` (reference only).
@@ -376,7 +376,7 @@ Keep every send, delete, spend and install behind a confirm.
 
 ### Not yet proven
 - No Vultr server has ever been booted by this code. Live voice also needs a read-only Hugging Face token in `~/.config/kizzy/hf-readonly` and the PersonaPlex license accepted.
-- Nothing has been tried by actual voice with the new Vanity or Vultr commands.
+- Nothing has been tried by actual voice with the new Highclere or Vultr commands.
 - No real render has been started through the director (tested against a fake studio). Flagship has never completed from this setup.
 - Share and Save in the right panel were not clicked. True full screen was tried only in the app's built-in browser.
 
@@ -417,7 +417,7 @@ node tools/tests/vultr-live.test.mjs  # server picker, limits, destroy (fake Vul
 
 ---
 
-## 1. What Beryl Vanity is
+## 1. What Kizzy Highclere is
 
 A private diffusion studio assembled from open models. **No training and no weight merging**: routing,
 configuration, finishing and a UI around proven models. It started as a design to merge Kandinsky 6 and Wan 2.2.
@@ -425,7 +425,7 @@ The review (`docs/REVIEW.md`) rejected merging (incompatible shapes; Wan's two e
 and replaced it with an engine router.
 
 ```
-Kizzy Builder IDE (this laptop, 127.0.0.1:8099)
+Kizzy Harness IDE (this laptop, 127.0.0.1:8099)
   composer / ◆ BERYL studio (web/studio.*) / gallery (web/gallery.js)
         │  server/server.mjs  (router, jobs, stitching, gallery, backup)
         ├── Lite      → Space AIBRUH/beryl-lite      (free ZeroGPU)  video + sound

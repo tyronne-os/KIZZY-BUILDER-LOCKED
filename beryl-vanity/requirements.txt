@@ -1,4 +1,4 @@
-# Beryl Vanity v1.0.0: every version pinned to what was tested on 2026-11-26 (Space runs Python 3.10).
+# Kizzy Highclere v1.0.0: every version pinned to what was tested on 2026-11-26 (Space runs Python 3.10).
 gradio @ https://gradio-pypi-previews.s3.amazonaws.com/b1fdb5e6632b02f6e56c11b2c0a40615d3894b3f/gradio-6.1.0-py3-none-any.whl#sha256=6589131971ea4f38e0c016105df659dd24a36a46ad3b44ebb660fc1215e2507a
 diffusers==0.41.0
 transformers==5.20.2

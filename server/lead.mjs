@@ -130,7 +130,7 @@ export async function briefing(root) {
   return [await head(MANUAL, 160), await head('beryl-vanity/HANDOFF.md', 70), await head(LOG, 40, true), `### git\n${git}`].filter(Boolean).join('\n\n');
 }
 
-const SYSTEM = (brief) => `You are Kizzy, lead builder in TJ's Kizzy Builder IDE, working on TJ's own computer. Your Krewe takes your orders.
+const SYSTEM = (brief) => `You are Kizzy, lead builder in TJ's Kizzy Harness IDE, working on TJ's own computer. Your Krewe takes your orders.
 Reply with exactly ONE JSON object per turn, nothing else:
 {"thought": "one short line", "tool": "<tool>", "args": {...}}
 Tools:

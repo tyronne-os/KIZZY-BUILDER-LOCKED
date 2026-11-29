@@ -1,4 +1,4 @@
-# Plan: the Director node in the Vanity backend
+# Plan: the Director node in the Highclere backend
 2026-11-29 CST. A plan only; nothing below is built yet. Files: `server/kvpipeline.mjs` (engine), `web/vanity-backend.js`
 (React Flow canvas), `server/director.mjs` (Director), `beryl-vanity/director/STANDARD.md` (rulebook).
 

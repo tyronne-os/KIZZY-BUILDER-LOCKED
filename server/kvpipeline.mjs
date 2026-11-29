@@ -1,4 +1,4 @@
-/* Kizzy Vanity backend: the pipeline behind the node canvas, with a small RAG over our own work.
+/* Kizzy Highclere backend: the pipeline behind the node canvas, with a small RAG over our own work.
    intake -> safety gate -> text encoder (embed + retrieve) -> orchestrator (pick tier) -> realness check of the
    reference -> render on an existing engine -> post (last frame, realness score) -> done.
    Everything on screen comes from a real step: real milliseconds, real models, real files.
@@ -97,7 +97,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     try { media = JSON.parse(fs.readFileSync(path.join(dataDir, 'media-index.json'), 'utf8')); } catch {}
     const scores = new Map(runs().filter((r) => r.file).map((r) => [r.file, r.score]));
     const shots = Object.entries(media).filter(([, m]) => m.prompt).slice(-200).map(([name, m]) => ({ id: `shot:${name}`, text: m.prompt, meta: `${m.engine || ''}${scores.get(name) ? `, realness ${scores.get(name)}/10` : ''}` }));
-    const guide = sections(root).filter((s) => /Vanity/.test(s.title) && /formula|continuity|prompt|realness|longer/i.test(s.head)).map((s, i) => ({ id: `guide:${i}`, text: s.text.slice(0, 800), meta: 'studio guide' }));
+    const guide = sections(root).filter((s) => /Highclere/.test(s.title) && /formula|continuity|prompt|realness|longer/i.test(s.head)).map((s, i) => ({ id: `guide:${i}`, text: s.text.slice(0, 800), meta: 'studio guide' }));
     return [...shots, ...guide];
   }
   async function search(query, k = 3) {

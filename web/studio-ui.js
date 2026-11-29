@@ -1,4 +1,4 @@
-/* Kizzy Vanity layout behaviour: preview actions and info chips, parameter filter, panels, dock, drag-and-drop.
+/* Kizzy Highclere layout behaviour: preview actions and info chips, parameter filter, panels, dock, drag-and-drop.
    Loads after studio.js and gallery.js and builds on their functions (stageShow, setRef, trashItem…). */
 'use strict';
 (() => {

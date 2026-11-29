@@ -31,7 +31,7 @@
           card('Krewe (sealed container)', d.krewe.up ? 'running' : 'stopped', d.krewe.up ? 'ok' : 'off', [d.krewe.keySaved ? 'model key saved' : 'no model key', 'REA and CLI-Anything installed; commands inside are still off', d.krewe.error]),
           card('Deployments (factory)', Array.isArray(d.servers) && d.servers.length ? `${d.servers.length} live` : 'none', Array.isArray(d.servers) && d.servers.length ? 'warm' : 'off',
             Array.isArray(d.servers) ? (d.servers.length ? d.servers.map((s) => `${s.name}: ${s.phase} ${s.ip} · $${s.monthly}/month`) : ['no servers deployed']) : [d.servers.error]),
-          gpu('Voice GPU (Kizzy Live)', d.voice), gpu('Vanity GPU (SwarmUI)', d.vanity),
+          gpu('Voice GPU (Kizzy Live)', d.voice), gpu('Render GPU (SwarmUI)', d.vanity),
           card('Activity', `${d.events.length} recorded`, failed ? 'warm' : 'ok', [`${failed} did not succeed`, ...areas.slice(0, 5).map((a) => `${a}: ${d.events.filter((e) => e.area === a).length}`)])),
         h('section', null,
           h('div', { className: 'top' }, h('h2', null, 'Audit trail'),

@@ -2084,7 +2084,7 @@ const ledger = usageLedger({ dataDir: DATA });
 byo.hooks.onCall = ({ label, model, usage: u }) => ledger.record({ service: `${label} (hosted models)`, provider: label, what: model,
   units: { calls: 1, tokens: Number(u?.total_tokens) || undefined } });
 const kizzyLive = () => (kizzyLiveInst ||= vultrLive({ dataDir: DATA, root: ROOT, onUsage: (e) => ledger.record(e) }));
-/* ── Kizzy directs Kizzy Vanity (server/vanity.mjs) ── */
+/* ── Kizzy directs Kizzy Highclere (server/vanity.mjs) ── */
 let vanityInst = null;
 const vanityApi = () => (vanityInst ||= vanity({
   dataDir: DATA, outputs: path.join(ROOT, 'diffusion', 'outputs'), think: thinkHosted,
@@ -2532,7 +2532,7 @@ const server = http.createServer(async (req, res) => {
         caps.note = caps.video ? 'Video models loaded' : `Only image checkpoint(s) present (${ckpts.join(', ')}). Video weights (clip_vision + SVD/LTX VAE) not yet baked into this kernel — see notebook update.`;
       }
       if (hfSpace) { caps.video = true; caps.note = 'Video: Wan 2.2 on Hugging Face ZeroGPU'; }
-      if (berylSpace) { caps.video = true; caps.note = 'Video: Kizzy Vanity (Flagship Kandinsky 6 Pro / Standard Wan 2.2 14B)'; }
+      if (berylSpace) { caps.video = true; caps.note = 'Video: Kizzy Highclere (Flagship Kandinsky 6 Pro / Standard Wan 2.2 14B)'; }
       return json(res, 200, caps);
     }
 
@@ -2541,7 +2541,7 @@ const server = http.createServer(async (req, res) => {
       const prompt = berylPrompt(b.prompt);
       if (!prompt) return json(res, 400, { ok: false, error: 'prompt required' });
       if (berylSpace) {
-        /* Kizzy Vanity: FLAGSHIP (Kandinsky 6 Pro, paid job) unless the caller turns it off and gives an image. */
+        /* Kizzy Highclere: FLAGSHIP (Kandinsky 6 Pro, paid job) unless the caller turns it off and gives an image. */
         try {
           const image = berylImage(hfRef(b.firstImage || b.refImages?.[0]));
           const engine = berylEngine(b);
@@ -4838,9 +4838,9 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 400, { ok: false, error: 'unknown factory action' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
-    /* The Kizzy Vanity GPU: same confirm, limits and files-come-home rules as Kizzy's. */
+    /* The Kizzy Highclere GPU: same confirm, limits and files-come-home rules as Kizzy's. */
     if (p === '/api/render-gpu') {
-      const G = (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Vanity)' }) }));
+      const G = (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Highclere)' }) }));
       try {
         if (req.method === 'GET') return json(res, 200, G.status());
         const b = await body(req);
@@ -4998,7 +4998,7 @@ if (req.method === 'POST' && p === '/api/experts') {
         { name: 'TJ brain', G: tjServer() }, { name: 'HOLLA voice', G: hvServer() }, { name: 'Kizzy Live', G: kizzyLive() },
         { name: 'Kizzy Loft', G: (loftGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: LOFT, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Loft)' }) })) },
         { name: 'Kizzy Highclere', G: (highclereGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HIGHCLERE, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Highclere)' }) })) },
-        { name: 'Vanity server', G: (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Vanity)' }) })) },
+        { name: 'Render server', G: (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Highclere)' }) })) },
       ];
       if (req.method === 'GET') return json(res, 200, { ok: true, up: guards.filter((g) => g.G.status().up).map((g) => g.name) });
       if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });

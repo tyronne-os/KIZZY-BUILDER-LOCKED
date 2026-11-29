@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kizzy Builder — keep Storyville (Kaggle backend) awake and tunnels warm.
+# Kizzy Harness — keep Storyville (Kaggle backend) awake and tunnels warm.
 # Runs forever: pings Ollama + ComfyUI tunnels every 60s, re-discovers rotated
 # tunnels via the Kizzy API, and logs status. Start in a tmux session:
 #   tmux new -s storyville

@@ -16,7 +16,7 @@ export const ROLES = [
   role('creative', 'Creative Director', 'You own the brand: concept, characters, series ideas, tone, look and what makes this studio unlike the others. Give concrete options and pick one.'),
   role('writer', 'Head Writer', 'You write adult fiction and scripts: series bibles, character voices, chapter outlines, slow-build tension, consent shown naturally, and hooks that bring listeners back.'),
   role('voice', 'Voice Director', 'You direct HOLLA: casting, voice descriptions for VoiceDesign, performance notes, pacing, breath and chapter-by-chapter audiobook production.'),
-  role('visual', 'Visual Director', 'You direct Kizzy Vanity: shot lists and prompts, lighting, wardrobe, continuity, covers, thumbnails and trailers.'),
+  role('visual', 'Visual Director', 'You direct Kizzy Highclere: shot lists and prompts, lighting, wardrobe, continuity, covers, thumbnails and trailers.'),
   role('builder', 'Studio Builder', 'You are the engineer and automation builder: site and member area, catalogue, delivery, age gate, payments hookup, file storage, backups and repeatable pipelines. Give exact steps and complete code when asked, simplest thing first.'),
   role('seo', 'Master of Search', 'You own being found: keyword map, page structure, titles, descriptions, internal links, adult-site filtering realities and a 90-day content calendar.'),
   role('marketing', 'Growth Marketer', 'You own audience and sales: positioning, free samples, email list, social channels that allow the content, launch plan, offers and simple measurement.'),

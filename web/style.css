@@ -1,4 +1,4 @@
-/* ── KIZZY BUILDER · redesign ───────────────────────────────── */
+/* ── KIZZY HARNESS · redesign ───────────────────────────────── */
 :root{
   --bg:#0c0a11; --bg2:#110e17; --bg3:#16121d;
   --panel:#16121d; --panel2:#1d1826; --panel3:#251f30;
@@ -53,6 +53,7 @@ body{
 }
 @media (prefers-reduced-motion:reduce){.brand-k::after{animation:none;opacity:0}}
 .brand-builder{color:var(--gold);font-style:italic;font-weight:600}
+.brand-woman{height:44px;width:auto;vertical-align:middle;margin-left:6px;filter:drop-shadow(0 0 10px rgba(255,200,70,.35))}
 .brand-sub{font-size:9px;letter-spacing:.24em;color:var(--dim);margin-top:2px;font-weight:600}
 .topmid{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .topright{display:flex;align-items:center;gap:6px}
@@ -1373,7 +1374,7 @@ body.kz-flat.stage-work .center-pane{flex:1 1 auto}
 #kzName:hover{border-color:#d6b06a;color:#d6b06a}
 body.kz-flat #kzName{display:block}
 
-/* Strip: Beryl Vanity flush left, Storyville flush right */
+/* Strip: Kizzy Highclere flush left, Storyville flush right */
 #stageStrip{justify-content:stretch}
 #stageStrip .center-actions{width:100%}
 #berylLight{order:-2;margin-right:auto}
@@ -1388,7 +1389,7 @@ body.kz-claude #storyville,body.kz-claude #storyvilleBtns{display:none!important
 #kzLive[data-state=ready] .kzDot{background:#22c55e;box-shadow:0 0 8px #22c55e}
 
 
-/* ── one color scheme with Beryl Vanity (2026-11-27): new pages must use these variables ── */
+/* ── one color scheme with Kizzy Highclere (2026-11-27): new pages must use these variables ── */
 #chatpane,body.kz-claude #chatpane{background:var(--bg2)}
 .utl{background:var(--bg)!important;color:var(--text)!important}
 .utl-card{background:var(--panel)!important;border-color:var(--line2)!important}

@@ -8,7 +8,7 @@ KIZZY FRAMEWORK V1 (2026-11-29 CST): every TJ website and app is built this way 
 - Servers: confirm price first, destroy (never just stop), idle and session limits, one command that destroys everything. Cheapest GPU by need.
 - Models: computer use and chat models on NVIDIA; rented GPUs for voice, video and own-server work; TJ mode only on our machines.
 - Private: keys, data, memory, chats, voices stay out of Git and hosted brains.
-- Interface: Vanity dark purple via /style.css, sections reachable by name, Kizzy panel on every page, no browser text-to-speech, Podman not Docker, never the two-letter abbreviation for artificial intelligence.
+- Interface: Highclere dark purple via /style.css, sections reachable by name, Kizzy panel on every page, no browser text-to-speech, Podman not Docker, never the two-letter abbreviation for artificial intelligence.
 - Needs TJ: publish, rent or destroy servers, keys, restarts.
 - Tools: kizzy-go, kizzy-relay, kizzy-spec, kizzy-version, kizzy-docs, kizzy-standard, graphify.
 
@@ -45,8 +45,8 @@ Revision 2026-11-29 06:46 CST. Owner: TJ. This is the framework that all of TJ's
   - [4.8 graphify](#48-graphify): code knowledge graph
   - [4.9 Plugin advisor and rate-limit hooks](#49-plugin-advisor-and-rate-limit-hooks): Claude Code hooks
   - [4.10 Server tools](#410-server-tools): factory, bye, stealth, vault
-- **[5. Capabilities a property can use](#5-capabilities-a-property-can-use)**: what Kizzy Builder already provides
-  - [5.1 Studio and Vanity](#51-studio-and-vanity): video estates and the node cluster
+- **[5. Capabilities a property can use](#5-capabilities-a-property-can-use)**: what Kizzy Harness already provides
+  - [5.1 Studio and Highclere](#51-studio-and-vanity): video estates and the node cluster
   - [5.2 HOLLA](#52-holla): voice studio
   - [5.3 TJ call](#53-tj-call): live call on our machines
   - [5.4 Krewe and teams](#54-krewe-and-teams): sealed crew, studio team, staff
@@ -69,7 +69,7 @@ Revision 2026-11-29 06:46 CST. Owner: TJ. This is the framework that all of TJ's
 
 ### 1.1 What falls under it
 
-Every website and app TJ builds from 2026-11-29 on. Existing parts of Kizzy Builder are the reference implementation. "Web property" means any site or app with its own folder and repository, or a major part of this one.
+Every website and app TJ builds from 2026-11-29 on. Existing parts of Kizzy Harness are the reference implementation. "Web property" means any site or app with its own folder and repository, or a major part of this one.
 
 ### 1.2 The layers
 
@@ -132,7 +132,7 @@ Every website and app TJ builds from 2026-11-29 on. Existing parts of Kizzy Buil
 
 ### 2.6 Interface
 
-- Every page uses the Vanity dark purple scheme: link `/style.css` and use its variables.
+- Every page uses the Highclere dark purple scheme: link `/style.css` and use its variables.
 - Every section has a name Kizzy can open (`SECTIONS` in `web/kizzy-agent.js`).
 - Every page carries Kizzy's panel (`web/kizzy-follow.js`).
 - Never use the browser's built-in text-to-speech.
@@ -173,7 +173,7 @@ Title block with revision stamp, how to use it, a short builder briefing, a numb
 
 ### 4.1 kizzy-go
 
-`bash tools/kizzy-go.sh` (`--check` looks only): checks, quick tests, optional Vultr Inference key and call speed, starts Kizzy. No sudo. Specific to Kizzy Builder.
+`bash tools/kizzy-go.sh` (`--check` looks only): checks, quick tests, optional Vultr Inference key and call speed, starts Kizzy. No sudo. Specific to Kizzy Harness.
 
 ### 4.2 kizzy-relay
 
@@ -213,9 +213,9 @@ Runs on push and pull once installed. Refreshes the graph, appends change notes 
 
 ## 5. Capabilities a property can use
 
-### 5.1 Studio and Vanity
+### 5.1 Studio and Highclere
 
-Kizzy Vanity (`/studio.html`) with the estates Loft, Château and Highclere and The Lab. Manual chapter 6. No clip has finished through the estate bar.
+Kizzy Highclere (`/studio.html`) with the estates Loft, Château and Highclere and The Lab. Manual chapter 6. No clip has finished through the estate bar.
 
 ### 5.2 HOLLA
 

@@ -1,4 +1,4 @@
-// Kizzy Vanity pipeline (Highclere only) with fake models, a fake Director and a fake renderer: nothing is generated or billed.
+// Kizzy Highclere pipeline (Highclere only) with fake models, a fake Director and a fake renderer: nothing is generated or billed.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
