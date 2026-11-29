@@ -14,6 +14,7 @@ Sources: [docs](https://docs.vllm.ai/en/stable/), [vllm.ai](https://vllm.ai/),
 6. [Training, merging, specialising](#6-training-merging-specialising)
 7. [Commands and SDK](#7-commands-and-sdk)
 8. [Study order](#8-study-order)
+9. [NVIDIA Model Optimizer](#9-nvidia-model-optimizer)
 
 ## 1. What vLLM is, and is not
 It is a **serving engine**: it takes a trained model and answers requests fast and efficiently, behind an
@@ -132,3 +133,20 @@ Set `--api-key` (or `VLLM_API_KEY`) on any server, and never expose port 8000 to
 1. Section 2 here. 2. The PagedAttention paper. 3. The quickstart page. 4. When renting is allowed again: one hour on one
 GPU, serve a small model, run the same request twice and watch prefix caching. 5. Then one Loft model in vLLM-Omni,
 timed against the current Loft pipeline.
+
+## 9. NVIDIA Model Optimizer
+2026-11-29 CST. [Repository](https://github.com/NVIDIA/Model-Optimizer), version 0.48.0 (2026-11-02), Apache-2.0,
+package `nvidia-modelopt`. It makes models smaller or faster before serving; it is not a server.
+
+| Technique | In plain words |
+|---|---|
+| Quantization (after training, or during) | Fewer bits per number |
+| Distillation | A smaller or fewer-step model learns from a big one |
+| Pruning and architecture search | Cut parts that matter little |
+| Speculative drafts | Train the small guesser |
+| Cache diffusion | Reuse work between denoising steps |
+
+For Kizzy: Wan 2.2 in FP8 is the proven video case. NVFP4 serving needs a Blackwell card (Highclere class, not A40 or
+L40S). One vLLM-Omni benchmark reports 53.3 GB peak for FP8 Wan 2.2 14B, 43.5 GB for NVFP4 and 39.5 GB mixed. Nothing
+was found for Kandinsky. Loft's 3B model is already small. Always compare clips side by side before keeping a
+compressed model.
