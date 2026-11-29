@@ -60,10 +60,10 @@
           h('div', { className: 'kvMono', style: { fontSize: 11, whiteSpace: 'nowrap' } }, stat)),
         h('div', { style: { position: 'relative', flex: 1, borderRadius: big ? 16 : 8, overflow: 'hidden', background: '#12061f', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.6)' } },
           isIn && !intake || empty
-            ? h('div', { style: { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: gold ? 30 : 12, background: 'radial-gradient(circle at 50% 40%,#3a2208,#0d0618 75%)', transform: 'none' } },
+            ? h('div', { style: { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: gold ? 30 : 12, background: gold ? 'radial-gradient(circle at 50% 40%,#3a2208,#0d0618 75%)' : 'transparent', transform: 'none' } },
               h('div', { style: { position: 'relative', zoom: gold ? 2.6 : 1, width: 74, height: 74, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
-                h('div', { className: 'kvRing' }), h('div', { style: { fontSize: gold ? 54 : 40, fontWeight: 300, color: '#f6d77a', lineHeight: 1 } }, gold ? '+' : '◎')),
-              h('div', { className: 'kvMono', style: { fontSize: gold ? 34 : 12, letterSpacing: '.16em', color: '#f6d77a', textAlign: 'center', padding: '0 8px' } }, running ? 'RUNNING' : gold ? 'PROMPT · VOICE · PICTURE · LOOK' : `LENS · ${(lensName || 'AUTO').toUpperCase()}`))
+                gold ? h('div', { className: 'kvRing' }) : null, h('div', { style: { fontSize: gold ? 54 : 40, fontWeight: 300, color: gold ? '#f6d77a' : '#c9a5ff', lineHeight: 1 } }, gold ? '+' : '◎')),
+              h('div', { className: 'kvMono', style: { fontSize: gold ? 34 : 12, letterSpacing: '.16em', color: gold ? '#f6d77a' : '#c9a5ff', textAlign: 'center', padding: '0 8px' } }, running ? 'RUNNING' : gold ? 'PROMPT · VOICE · PICTURE · LOOK' : `LENS · ${(lensName || 'AUTO').toUpperCase()}`))
             : [
               !video && info?.snap
                 ? h('img', { key: 'n', src: info.snap, alt: info.snapLabel || '', style: { ...media, filter: 'none', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } })
@@ -356,6 +356,7 @@
             h('div', { style: { height: 2, background: 'linear-gradient(90deg,#f6d77a,rgba(246,215,122,0))' } }),
             h('div', { className: 'kvMono', role: 'status', style: { display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: '#d9c8ff', whiteSpace: 'nowrap' } }, line, h('div', { className: 'kvDot' }))),
           h('img', { src: `${A}woman.png`, alt: '', style: { height: 150, width: 'auto', marginLeft: -6, filter: 'drop-shadow(0 0 14px rgba(255,200,70,.35)) drop-shadow(0 8px 12px rgba(0,0,0,.6))' } })),
+        h('h1', { className: 'kvTitle', style: { position: 'absolute', left: 760, width: W - 1060, top: 58, margin: 0, textAlign: 'center', pointerEvents: 'none', zIndex: 4 } }, 'WELCOME TO KIZZY HIGHCLERE'),
         h('div', { style: { position: 'absolute', right: 40, top: 30, display: 'flex', gap: 12, zIndex: 6 } },
           running ? h('button', { className: 'kvBtn', onClick: () => abort.current?.abort() }, 'Stop') : null,
           embed ? null : h('a', { className: 'kvBtn', href: '/studio.html' }, 'Studio'),
