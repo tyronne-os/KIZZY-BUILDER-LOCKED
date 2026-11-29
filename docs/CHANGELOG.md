@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 07:48 CST: v1.0.4
+3 files changed, 93 insertions(+), 2 deletions(-)
+- added `docs/KIZZY_STEALTH_PLAN.md`
+- changed `server/server.mjs`
+- changed `tools/kizzy-version.mjs`
+
 ## 2026-11-29 07:20 CST: v1.0.3
 1 file changed, 1 insertion(+), 1 deletion(-)
 - changed `server/providers.mjs`

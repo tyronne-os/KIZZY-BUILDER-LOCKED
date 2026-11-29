@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const KEY_RE = /nvapi-[A-Za-z0-9_-]{20,}|\bhf_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{24,}|\bgh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
+export const KEY_RE = /\boc_sk_[A-Za-z0-9_-]{16,}|nvapi-[A-Za-z0-9_-]{20,}|\bhf_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{24,}|\bgh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
 export const FILE_RE = /(^|\/)(\.env(\.[^/]*)?|(providers|settings)\.json[^/]*|neocortex[^/]*\.json[^/]*|id_(rsa|ed25519)|[^/]*\.(pem|key))$/;
 const MAX_BYTES = 20 * 1024 * 1024;
 

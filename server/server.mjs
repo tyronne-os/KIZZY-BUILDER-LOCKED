@@ -179,7 +179,7 @@ const DEFAULT_SETTINGS = {
     'opencode-go': {
       label: 'OpenCode Go (paid)',
       baseUrl: 'https://opencode.ai/inference/go/openai/v1',
-      apiKey: 'oc_sk_f2673aa9076a_Sb-KpK7Sp8g7rU4QIz_SGmf5CmI8wsEJ',
+      apiKey: '',
       model: 'deepseek-v4.1-flash',
     },
   },
