@@ -41,21 +41,16 @@ your laptop ==WireGuard (encrypted)==> gateway server ---- private network (VPC)
 | Storage | Model files, so they are not downloaded every time | from $6 a month |
 
 ### 3.2 Can it run an uncensored DeepSeek V4.1 Flash?
-The model has 552 billion parameters. Third parties publish uncensored ("abliterated") builds; nothing needs gutting by you.
-The largest GPU in stock for this account has 96 GB, far too small. The way in is a bare-metal machine with a lot of
-memory running a compressed build on the processor.
+Updated 2026-11-29 09:05 CST. Better than first written: only part of the model must sit in memory. Its large lookup
+tables (Engram) can stay on the local NVMe drive. Unsloth's figures: the smallest compressed build needs about 122 GB of
+memory plus 110 GB on disk; 4-bit needs about 305 GB of memory and 500 GB of disk in total.
 
-| In stock | Memory | Per hour | $250 credit buys | Fit |
-|---|---|---|---|---|
-| vbm-24c-256gb-amd | 256 GB | $0.99 | about 250 h | only the most compressed builds, tight |
-| vbm-24c-384gb-amd5 | 384 GB | $0.73 | about 340 h | best value |
-| vbm-32c-755gb-amd | 768 GB | $1.99 | about 125 h | room for better quality |
-
-**Expect it to be very slow** on a processor, likely a few words a second or less. This is an estimate, not a test.
-Model file sizes must be read from the file list before renting. Bare metal bills until destroyed.
-
-The fast alternative: a smaller uncensored model (about 30 billion parameters) on a 48 GB GPU at $1.67 an hour.
-Recommended: keep DeepSeek free on Vultr Inference for ordinary work, and use the Lab only for what must stay off shared services.
+- Machine: bare metal with local NVMe, 256 to 384 GB memory ($0.73 to $0.99 an hour when read on 2026-11-29).
+- Runtime: llama.cpp (a recent build; follow Unsloth's version notes, since a wrong build gives wrong output silently).
+- Not vLLM: its published recipes start at two to four data-centre GPUs.
+- Object Storage is only a parking place for the files. It cannot serve as working memory.
+- Speed without a GPU: **unmeasured**. No source gave a figure for reading long prompts, which decides reply delay.
+- Uncensored builds come from third parties; use model files only, never their scripts.
 
 ### 3.3 What the Lab does and does not protect
 - Does: no shared model service reads your prompts; the model server has no public ports; your own provider-side logs only.
@@ -77,8 +72,8 @@ Direction from TJ: new projects in Rust, no npm, no borrowed code, credit to cre
 - The plugins installed on 2026-11-29 are borrowed code. Keep or remove each deliberately.
 
 ## 5. TYRONNE-OS, Thursday 2026-12-03
-Truth first: an operating system written from nothing takes years. What can be started Thursday and used soon:
-a locked-down system on a proven Linux kernel, with your own programs in Rust on top.
+TJ, 2026-11-29: TYRONNE-OS is a fork of current Ubuntu, stripped to the bare minimum and very restrictive about access
+to files, ports and apps. Your own programs on top are in Rust.
 
 | Wish | How | Limit |
 |---|---|---|

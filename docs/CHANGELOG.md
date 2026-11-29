@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 08:07 CST: v1.0.5
+1 file changed, 11 insertions(+), 16 deletions(-)
+- changed `docs/KIZZY_STEALTH_PLAN.md`
+
 ## 2026-11-29 07:48 CST: v1.0.4
 3 files changed, 93 insertions(+), 2 deletions(-)
 - added `docs/KIZZY_STEALTH_PLAN.md`
