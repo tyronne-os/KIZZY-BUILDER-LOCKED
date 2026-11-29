@@ -925,3 +925,70 @@ Restart with `bash tools/kizzy-go.sh` to load server changes. Highclere changes 
 
 ## 2026-11-29 16:42 CST: green light
 - Green now means a rented server only. Task mode shows an unlit light and "no server running"; the awake timer is gone.
+
+## 2026-11-29 16:49 CST: change notes up to 528b7f2
+
+### Turning Kizzy off completely from a Bye Bebe button
+
+What it is: any button labelled "Bye Bebe" on the main page, the studio page or the vanity backend page now offers to shut Kizzy down entirely, not just stop the current call or rented server.
+
+Steps:
+1. Open the main page, the studio page, or the vanity backend page.
+2. Click a button whose label is exactly "Bye Bebe".
+3. Wait a moment. The button does its own job first, then a confirmation dialog appears: "Turn Kizzy off completely?" with the note that OK stops rented servers, the app, voice and local models, and Cancel leaves Kizzy on.
+4. Click OK to turn her off, or Cancel to leave her running.
+
+Expected result: on OK, a message appears saying "Kizzy is turning off. A notice appears when it is done. You can close this page." and a desktop notice follows when the shutdown finishes. On Cancel, nothing further happens. If the request fails, the message reads "Could not turn off: <reason>. Use the Bye Bebe icon on the desktop."
+
+### The server light and billing text
+
+What it is: the indicator in the Kizzy agent bar now shows green only when a rented server is actually running and billing.
+
+Steps: open the page that shows the agent bar and look at the light and the text beside it.
+
+Expected result: with a rented server up, the light is green and the text reads "her server still billing" followed by the cost. With no server up, the light is off and the text reads "no server running". Hovering shows either "A rented server is running and billing." or "No server is rented. Nothing is billed for Task mode." The running total of Task mode time for the day is no longer displayed or recorded.
+
+### `kizzy-back` — schedule the switch back to Claude
+
+What it is: a command that stops the relay and tells you to return to Claude at a time you choose.
+
+Steps, any one of:
+- Run `kizzy-back` with no argument. A dialog asks "When does it reset? Type it as Claude shows it, for example 4:30 pm". Type the time and confirm. With no display, it asks on the terminal instead.
+- Run `kizzy-back "4:30 pm"` to set the time directly.
+- Run `kizzy-back --now` to perform the switch-back immediately.
+
+Expected result: on success it prints "Set. At 4:30 PM the relay stops, your work is saved and you are told to return to Claude." At that time it stops the relay processes, runs the version command, and shows a critical notice titled "Back to Claude" reading "Claude's limit has reset. Kizzy's relay is stopped and the work is saved. Go back to your Claude chat and type: continue". If the time cannot be read it prints "I could not read that time: <input>" and exits with an error. If the timer cannot be set it prints "Could not set the timer." A time already in the past is treated as tomorrow.
+
+### `kizzy-relay --set-reset` — set the reset time through the relay
+
+What it is: a relay flag that hands the reset time to the waiter.
+
+Steps: run `kizzy-relay --set-reset "4:30 PM"`.
+
+Expected result: the waiter runs with that time. With no time given it prints `Use: kizzy-relay --set-reset "4:30 PM"` and exits with code 2.
+
+### The reset-time dialog and the "Claude is ready" notice
+
+What it is: a small window that confirms when Claude's limit resets, then waits and tells you when it is over.
+
+Steps:
+1. Run `node tools/wait-reset.mjs` to be asked, `node tools/wait-reset.mjs "4:30 PM"` to state the time, or `node tools/wait-reset.mjs --no-ask` to use the time detected from the last handoff.
+2. In the dialog, the detected time is pre-filled. Press OK to confirm it, or type a different time and press OK.
+
+Expected result: a notice "Switch-back scheduled" with the confirmed time, and the confirmed time saved. When the time arrives, a notice "Claude is ready" appears and a window opens titled "Claude is ready" with an "Open Claude" button. If the time cannot be read, a notice "Could not parse reset time" appears with the instruction to use `kizzy-relay --set-reset "4:30 PM"`. If the dialog is left alone for two minutes it closes and uses the pre-filled time.
+
+### Automatic handoff when Claude hits its limit
+
+What it is: when a turn ends on a rate limit, the last request you typed and the reset time are saved, and Kizzy's relay is started to carry on.
+
+Steps: nothing to do — it runs on its own when the limit is hit. To stop it starting automatically, create the file `~/.config/kizzy/relay-auto-off`.
+
+Expected result: a notice titled "Claude hit its limit" saying either "Rate limit resets at <time>. Kizzy took over." or "Rate limit hit (no reset time found). Kizzy took over.", followed by one of: "Kizzy took over. Log: <path>", "Already handed over once. See <path>", "Not a Git project, so nothing started. Run: kizzy-relay --resume", or "Keep going: kizzy-relay --resume" when automatic start is off. The same request is only handed over once.
+
+### Her replies no longer repeat
+
+What it is: repeated sentences are removed from what she is shown, and a reply that is mostly repetition is dropped.
+
+Steps: use her as normal. Nothing to configure.
+
+Expected result: she no longer echoes the same sentence back at you, and a reply made mostly of lines she has already said is not carried forward into the conversation.
