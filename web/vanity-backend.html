@@ -37,6 +37,17 @@ body{margin:0;background:#07030f;font-family:'Geist',system-ui,sans-serif}
 .kvCard{width:1100px;display:flex;flex-direction:column;gap:12px;background:#0d0618;border:1px solid rgba(246,215,122,.4);border-radius:20px;padding:24px;font-size:16px}
 button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px solid #f6d77a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Progress meter, large type (TJ, 2026-11-29: hard to read). Sizes are artboard pixels. */
+.kvPanel{padding:16px 22px;gap:12px;border-width:2px;border-radius:22px;overflow:hidden}
+.kvPanel .kvTab{font-size:28px;padding:5px 20px;border-width:2px;border-radius:12px}
+.kvPanel>div>.kvMono{font-size:28px!important}
+.kvPanel .kvBar{height:18px;flex:0 0 18px}
+.kvPanel .kvStep{padding:10px 12px;border-width:3px;border-radius:14px;font-size:25px;line-height:1.2;white-space:normal;min-height:112px;color:#b9a8dd}
+.kvPanel .kvStep b{font-size:27px;line-height:1.15;margin-bottom:4px}
+.kvPanel .kvStep.ok{color:#a7f3d0;background:rgba(52,211,153,.12)}
+.kvPanel .kvStep.run{color:#f6d77a;background:rgba(246,215,122,.14)}
+.kvPanel .kvExplain,.kvPanel .kvExplain .kvMono{font-size:26px;line-height:1.35}
+.kvPanel .kvScroll{font-size:24px;line-height:1.45}
 </style>
 </head>
 <body>

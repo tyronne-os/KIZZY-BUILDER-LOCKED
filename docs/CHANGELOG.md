@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:19 CST: v1.0.22
+2 files changed, 14 insertions(+), 3 deletions(-)
+- changed `web/vanity-backend.html`
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:17 CST: v1.0.21
 6 files changed, 49 insertions(+), 8 deletions(-)
 - changed `.gitignore`
