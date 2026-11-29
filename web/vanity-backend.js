@@ -5,7 +5,7 @@
   const h = React.createElement;
   const { useState, useEffect, useRef } = React;
   const A = '/assets/kv/';
-  const N = 260, G = 50, BX = 50, BY = 290, RX = 1060, RS = 3 * N + 2 * G;
+  const N = 346, G = 50, BX = 50, BY = 290, RS = 1170, RX = BX + 3 * N + 2 * G + 50, W = RX + RS + 50, H = BY + RS + 60; // TJ, 2026-11-29: Render +33%, then each node +33%
   const GOLD = 'linear-gradient(100deg,#7a5a12 0%,#f6d77a 18%,#fffbe6 32%,#d4a017 48%,#8a6410 62%,#f9e08f 78%,#fff6cf 88%,#b8860b 100%)';
   const CHROME = 'linear-gradient(100deg,#9a9aa3 0%,#f4f4f7 18%,#c3c3ca 38%,#fafafc 55%,#a8a8b0 78%,#e6e6ea 100%)';
   /* name, description, column, row, stage, frame, position, transform */
@@ -28,7 +28,7 @@
 
   function Edges({ status }) {
     const colors = ['#c9a5ff', '#a78bfa', '#e879f9', '#7dd3fc'];
-    return h('svg', { width: 2000, height: 1250, style: { position: 'absolute', inset: 0, pointerEvents: 'none' } }, PAIRS.map(([a, b], i) => {
+    return h('svg', { width: W, height: H, style: { position: 'absolute', inset: 0, pointerEvents: 'none' } }, PAIRS.map(([a, b], i) => {
       const [x1, y1] = centre(a), [x2, y2] = centre(b);
       const k = a === 'Post-Process' && b === 'Render' ? 0.15 : a === 'Kizzy Highclere' && b === 'Post-Process' ? 0.15 : 0.08;
       const d = `M${x1} ${y1} Q${(x1 + x2) / 2 - (y2 - y1) * k} ${(y1 + y2) / 2 + (x2 - x1) * k} ${x2} ${y2}`;
@@ -98,7 +98,7 @@
     const current = focus || SEQUENCE.map((n) => (n === 'Render' ? ['Kizzy Loft', 'Kizzy Château', 'Kizzy Highclere'].find((m) => info[m]) || 'Render' : n)).filter((n) => info[n]).pop() || 'Ingestion';
     const stage = learn?.stages?.[current];
     const tabs = [['now', 'Launch sequence'], ['log', 'Live log'], ['learned', 'What we have learned']];
-    return h('div', { className: 'kvPanel', style: { position: 'absolute', left: 840, top: 96, width: 1120, height: 180, zIndex: 7 } },
+    return h('div', { className: 'kvPanel', style: { position: 'absolute', left: W - 1170, top: 96, width: 1120, height: 180, zIndex: 7 } },
       h('div', { style: { display: 'flex', gap: 8, alignItems: 'center' } },
         tabs.map(([k, label]) => h('button', { key: k, className: `kvTab${tab === k ? ' on' : ''}`, onClick: () => setTab(k) }, label)),
         h('span', { className: 'kvMono', style: { marginLeft: 'auto', color: '#f6d77a', fontSize: 14 } }, running ? `${secs(elapsed)} · ${pct}%` : pct === 100 ? `complete in ${secs(elapsed)}` : 'ready')),
@@ -123,6 +123,7 @@
   function App() {
     const [scale, setScale] = useState(0.5);
     const [left, setLeft] = useState(0);
+    const [top, setTop] = useState(0);
     const [open, setOpen] = useState(false);
     const [stage, setStage] = useState(6);
     const [info, setInfo] = useState({});
@@ -269,7 +270,7 @@
 
     useEffect(() => {
       let raf;
-      const fit = () => { const w = innerWidth, ht = innerHeight; if (!w || !ht) { raf = requestAnimationFrame(fit); return; } const k = Math.max(0.1, Math.min(w / 2000, ht / 1250)); setScale(k); setLeft(Math.max(0, (w - 2000 * k) / 2)); };
+      const fit = () => { const w = innerWidth, ht = innerHeight; if (!w || !ht) { raf = requestAnimationFrame(fit); return; } const k = Math.max(0.1, Math.min(w / W, ht / H)); setScale(k); setLeft(Math.max(0, (w - W * k) / 2)); setTop(Math.max(0, (ht - H * k) / 2)); };
       fit(); addEventListener('resize', fit);
       const ro = new ResizeObserver(fit); ro.observe(document.documentElement);
       return () => { removeEventListener('resize', fit); ro.disconnect(); cancelAnimationFrame(raf); };
@@ -314,7 +315,7 @@
     const [ix, iy] = centre('Ingestion');
 
     return h('div', { style: { width: '100vw', height: '100vh', overflow: 'hidden', background: `#07030f url(${A}canvas.jpg) center/cover`, color: '#eee' } },
-      h('div', { style: { position: 'relative', width: 2000, height: 1250, transformOrigin: '0 0', transform: `scale(${scale})`, marginLeft: left } },
+      h('div', { style: { position: 'relative', width: W, height: H, transformOrigin: '0 0', transform: `scale(${scale})`, marginLeft: left, marginTop: top } },
         h('div', { style: { position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(190,150,255,.18) 1px,transparent 1px)', backgroundSize: '32px 32px' } }),
         h('div', { style: { position: 'absolute', left: 32, top: 14, display: 'flex', alignItems: 'center', gap: 12, zIndex: 5 } },
           h('div', { className: 'kvK' }, 'K'),

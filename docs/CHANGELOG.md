@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 13:03 CST: v1.0.18
+1 file changed, 6 insertions(+), 5 deletions(-)
+- changed `web/vanity-backend.js`
+
 ## 2026-11-29 13:00 CST: v1.0.17
 4 files changed, 94 insertions(+), 4 deletions(-)
 - changed `beryl-vanity/highclere/app.py`
