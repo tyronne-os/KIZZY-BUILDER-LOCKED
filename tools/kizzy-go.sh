@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kizzy Go: one command from cold to talking. Asks two questions (Enter skips each), then does the rest.
+# Kizzy Go: one command from cold to talking. Asks for the key only if none is saved or it stopped working.
 #   bash tools/kizzy-go.sh            run it
 #   bash tools/kizzy-go.sh --check    look only: change and start nothing
 # No sudo: running Kizzy as root would lock you out of your own files.
@@ -37,18 +37,28 @@ fi
 
 if [ -t 0 ]; then
   say "Vultr DeepSeek key"
-  echo "From console.vultr.com, Serverless, Inference. It will not show as you paste. Enter skips."
-  read -rsp 'Key: ' KEY; echo
-  if [ -n "$KEY" ]; then
-    if KIZZY_KEY="$KEY" node --input-type=module -e '
-      const byo = await import(process.cwd() + "/server/providers.mjs");
-      try {
-        await byo.connect("vultr-inference", process.env.KIZZY_KEY);
-        const out = await byo.complete(...byo.DEEPSEEK, [{ role: "user", content: "Reply with the word ready." }], { maxTokens: 400, signal: AbortSignal.timeout(90000) });
-        console.log("     DeepSeek answered:", out.trim().slice(0, 40) || "(empty)");
-      } catch (e) { console.log("     " + String(e.message).replaceAll(process.env.KIZZY_KEY, "[key]").slice(0, 200)); process.exit(1); }
-    '; then ok "DeepSeek is connected"; kizzy-relay --reset >/dev/null; else bad "DeepSeek did not answer. Kizzy still starts; show Claude the line above."; fi
-    unset KEY
+  # Asked only once: a saved key is tried first (TJ, 2026-11-29). Nothing here prints it.
+  if timeout 100 node --input-type=module -e '
+    const byo = await import(process.cwd() + "/server/providers.mjs");
+    if (!byo.keyOf("vultr-inference")) process.exit(2);
+    try { await byo.complete(...byo.DEEPSEEK, [{ role: "user", content: "Reply with the word ready." }], { maxTokens: 400, signal: AbortSignal.timeout(90000) }); }
+    catch { process.exit(1); }
+  ' >/dev/null 2>&1; then
+    ok "DeepSeek is connected with your saved key"
+  else
+    echo "No saved key worked. From console.vultr.com, Serverless, Inference. It will not show as you paste. Enter skips."
+    read -rsp 'Key: ' KEY; echo
+    if [ -n "$KEY" ]; then
+      if KIZZY_KEY="$KEY" node --input-type=module -e '
+        const byo = await import(process.cwd() + "/server/providers.mjs");
+        try {
+          await byo.connect("vultr-inference", process.env.KIZZY_KEY);
+          const out = await byo.complete(...byo.DEEPSEEK, [{ role: "user", content: "Reply with the word ready." }], { maxTokens: 400, signal: AbortSignal.timeout(90000) });
+          console.log("     DeepSeek answered:", out.trim().slice(0, 40) || "(empty)");
+        } catch (e) { console.log("     " + String(e.message).replaceAll(process.env.KIZZY_KEY, "[key]").slice(0, 200)); process.exit(1); }
+      '; then ok "DeepSeek is connected and the key is saved"; kizzy-relay --reset >/dev/null; else bad "DeepSeek did not answer. Kizzy still starts; show Claude the line above."; fi
+      unset KEY
+    fi
   fi
 
   say "Voice speed"

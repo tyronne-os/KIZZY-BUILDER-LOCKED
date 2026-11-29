@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 17:17 CST: v1.0.39
+2 files changed, 26 insertions(+), 13 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `tools/kizzy-go.sh`
+
 ## 2026-11-29 17:15 CST: v1.0.38
 1 file changed, 3 insertions(+)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

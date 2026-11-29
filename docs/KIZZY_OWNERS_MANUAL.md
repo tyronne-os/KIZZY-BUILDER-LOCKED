@@ -1006,3 +1006,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 17:15 CST: early swap
 - Type "swap 4:30 pm" (or "swap") in the Claude chat before the limit: a window confirms, kizzy-relay takes over, kizzy-back switches back. Hook: ~/.claude/hooks/kizzy-swap.py. Not yet tried live.
+
+## 2026-11-29 17:17 CST: key asked once
+- tools/kizzy-go.sh tries the saved Vultr Inference key first and asks only if none works.
