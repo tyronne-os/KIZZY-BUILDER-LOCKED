@@ -15,5 +15,5 @@
 <rect x="800" y="480" width="260" height="80" rx="12" fill="#3a2a08" stroke="#f6d77a"/><text x="820" y="514" fill="#f6d77a" font-weight="800">THE BAR</text><text x="820" y="538" fill="#ffe9a8">20 fixed cases · per lens · trend</text>
 </g>
 <g stroke="#f6d77a" stroke-width="2" fill="none"><path d="M280 125 H340"/><path d="M280 215 H310 V160 H340"/><path d="M600 325 H640 V240 H680"/><path d="M600 340 H640 V375 H680"/><path d="M880 375 H940"/><path d="M780 430 V520 H800"/><path d="M1050 430 V480"/><path d="M780 280 V320"/></g>
-<text x="40" y="625" fill="#8f82ad" font-size="14">Prose tells the story; braces keep every fact on its own line; DIRECTOR is what the frame is judged against.</text>
+<text x="40" y="625" fill="#8f82ad" font-size="14">Every section: prose, then its query. The queries feed DIRECTOR, which picks lens and method; DIRECTOR is the answer key.</text>
 </svg>

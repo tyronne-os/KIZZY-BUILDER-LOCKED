@@ -1049,3 +1049,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 19:48 CST: Kizzy Seven, lens runs, Jev graded
 - Prompts use KIZZY SEVEN (docs/KIZZY_SEVEN.md, map web/assets/kizzy-seven-map.svg). Director and writers at temperature 0. Jev adds director_fidelity (score) and lens_seen (choice) in the same call. THE BAR can run per lens with recipes in web/kv-lens-recipes.json (7 lenses). Rentals approved by TJ this evening. Restart to load.
+
+## 2026-11-29 20:08 CST: Kizzy Seven revised
+- Each section is prose then a query block (the diffusion spec). DIRECTOR picks lens and method (still, motion, 3D, 4D) from the other queries (chooseLens in server/seven.mjs). Restart to load.

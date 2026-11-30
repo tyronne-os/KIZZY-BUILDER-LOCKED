@@ -2,6 +2,17 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:08 CST: v1.0.46
+8 files changed, 147 insertions(+), 79 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `docs/KIZZY_SEVEN.md`
+- changed `server/director.mjs`
+- changed `server/mastergen.mjs`
+- changed `server/seven.mjs`
+- changed `server/thebar.mjs`
+- changed `tools/tests/seven.test.mjs`
+- changed `web/assets/kizzy-seven-map.svg`
+
 ## 2026-11-29 19:50 CST: v1.0.45
 13 files changed, 184 insertions(+), 25 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

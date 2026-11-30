@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as byo from './providers.mjs';
-import { sevenText, sevenGaps, sevenGuide } from './seven.mjs';
+import { sevenText, sevenGaps, sevenGuide, chooseLens } from './seven.mjs';
 
 const FILE = path.join(os.homedir(), '.config', 'kizzy', 'director.json');
 const DEEPSEEK = { base: 'https://api.vultrinference.com/v1', model: 'deepseek-v4.1-flash-1017:free' };
@@ -92,15 +92,21 @@ ${String(request).slice(0, 4000)}`;
   async function compose(request, estate = 'highclere', settings = null, fix = '') {
     const k = keys();
     const out = await ask(k.deepseek, [
-      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide()}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
+      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
       { role: 'user', content: String(request).slice(0, 4000) },
     ]);
     /* KIZZY SEVEN when the reply is the JSON; plain text (an older or failing model) passes through as it was. */
     const spec = parseJson(out);
-    if (spec?.WHO && spec?.DIRECTOR) { lastSpec = spec; lastGaps = sevenGaps(spec); return sevenText(spec); }
+    if (spec?.WHO && spec?.DIRECTOR) {
+      lastSpec = spec; lastGaps = sevenGaps(spec);
+      let recipes = {};
+      try { recipes = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lens-recipes.json'), 'utf8')).recipes; } catch {}
+      lastPick = chooseLens(spec, recipes);
+      return sevenText(spec);
+    }
     return out.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   }
-  let lastSpec = null, lastGaps = [];
+  let lastSpec = null, lastGaps = [], lastPick = null;
 
   /* Jev (TypeSafe System One, docs.typesafe.ai, checked 2026-11-29) as governance. It answers typed questions with
      probabilities, not text: one yes/no per standard item. It can see a rendered frame itself. */
@@ -147,5 +153,5 @@ ${String(request).slice(0, 4000)}`;
     return { pass: !failed.length && (fidelity == null || fidelity >= 70), items, fidelity, lensSeen, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : '' };
   }
 
-  return { status, setKeys, spec, compose, confirm, seven: () => ({ spec: lastSpec, gaps: lastGaps }) };
+  return { status, setKeys, spec, compose, confirm, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };
 }

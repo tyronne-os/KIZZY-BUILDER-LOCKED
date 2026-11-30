@@ -1,34 +1,60 @@
-/* KIZZY SEVEN (TJ's prompt format, 2026-11-29). Every Highclere prompt is seven sections in a fixed order. Prose
-   sections tell the story; brace sections are field lists, like a GraphQL query, so a lazy model cannot skim past a
-   detail: each fact is its own line. DIRECTOR is the answer key: Jev and THE BAR judge the frame against it.
-   OUTPUT carries the shape, including a 3D asset for Kizzy 3D (TRELLIS.2) later. */
+/* KIZZY SEVEN (TJ's prompt format, revised 2026-11-29). Seven sections in a fixed order. Each section is a line of
+   prose that tells the story, then ends with a GraphQL-style query: the diffusion spec for that section, one field
+   per line, so no detail can be skimmed. The queries connect: the fields of WHO, SETTING, REASON, FACTS and OUTPUT
+   are the inputs the Director uses to choose the lens and the method (still, motion, 3D/4D), and DIRECTOR's query is
+   the answer key the frame is judged against. */
 export const SECTIONS = [
-  ['WHO', 'prose', 'The subject: who or what, age and look, wardrobe or material, expression, the one action.'],
-  ['SETTING', 'prose', 'Where and when: place, set texture, foreground element, background separation, time of day, weather.'],
-  ['REASON', 'prose', 'Why this shot exists: the feeling, the story beat, what the viewer must notice first.'],
-  ['FACTS', 'fields', 'Hard details the model must not lose, one per line: subject_count, hands, eyes, hair, skin, fabric, props, text_on_screen, colours.'],
-  ['DIRECTOR', 'fields', 'The answer key: camera, lens, focal_mm, t_stop, focus, shutter, key, fill_ratio, rim, white_balance_k, grade, grain, movement.'],
-  ['OUTPUT', 'fields', 'ratio, seconds, fps, resolution, seed, audio, asset (2d | 3d_turntable for Kizzy 3D).'],
-  ['NEGATIVE', 'fields', 'What must not appear, one per line: plastic skin, extra fingers, warped text, oversharpening, HDR halos, and the shot-specific ones.'],
+  ['WHO', 'The subject and the one action.', ['subject', 'age', 'look', 'wardrobe', 'expression', 'action', 'shot_size', 'subject_count']],
+  ['SETTING', 'Where and when.', ['place', 'time_of_day', 'weather', 'foreground', 'background', 'light_available', 'subject_distance_m']],
+  ['REASON', 'Why the shot exists.', ['feeling', 'story_beat', 'first_look', 'emphasis']],
+  ['FACTS', 'Details the model must keep.', ['hands', 'eyes', 'hair', 'skin', 'fabric', 'props', 'text_on_screen', 'colours']],
+  ['DIRECTOR', 'The answer key, chosen from the queries above.', ['camera', 'lens', 'focal_mm', 't_stop', 'focus', 'shutter', 'key', 'fill_ratio', 'rim', 'white_balance_k', 'grade', 'grain', 'movement', 'method', 'why']],
+  ['OUTPUT', 'The shape of what comes back.', ['medium', 'ratio', 'seconds', 'fps', 'resolution', 'seed', 'audio']],
+  ['NEGATIVE', 'What must not appear.', ['skin', 'hands', 'face', 'light', 'text', 'other']],
 ];
-const clean = (v) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').replace(/[{}]/g, '').trim();
-/* spec: { WHO: 'text', ..., FACTS: {key: value}, ... } -> the text Highclere receives. */
+/* Which fields of the other sections the Director reads to choose lens and method. */
+export const DIRECTOR_INPUTS = ['WHO.shot_size', 'WHO.action', 'SETTING.subject_distance_m', 'SETTING.light_available', 'REASON.emphasis', 'REASON.feeling', 'OUTPUT.medium', 'OUTPUT.seconds'];
+export const MEDIA = ['still', 'motion', '3d_turntable', '4d'];
+
+const clean = (v) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').replace(/[{}"]/g, '').trim();
+/* A section may arrive as { text, query } (this format) or a plain object of fields (the first draft). */
+const partsOf = (v) => (v && typeof v === 'object' && ('query' in v || 'text' in v) ? { text: v.text, query: v.query || {} } : typeof v === 'object' && v ? { text: '', query: v } : { text: v, query: {} });
+
 export function sevenText(spec) {
-  return SECTIONS.map(([name, kind]) => {
-    const v = spec?.[name];
-    if (kind === 'prose') return `${name}: ${clean(v)}`;
-    const rows = Object.entries(v && typeof v === 'object' ? v : {}).filter(([, x]) => clean(x));
-    return `${name} {\n${rows.map(([k, x]) => `  ${clean(k)}: ${clean(x)}`).join('\n')}\n}`;
-  }).join('\n');
+  return SECTIONS.map(([name]) => {
+    const { text, query } = partsOf(spec?.[name]);
+    const rows = Object.entries(query || {}).filter(([, x]) => clean(x));
+    return `${name}: ${clean(text)}\nquery ${name} {\n${rows.map(([k, x]) => `  ${clean(k)}: "${clean(x)}"`).join('\n')}\n}`;
+  }).join('\n\n');
 }
-/* What is missing: empty prose, or required answer-key fields. */
+const field = (spec, path) => { const [s, f] = path.split('.'); return clean(partsOf(spec?.[s]).query?.[f]); };
 export function sevenGaps(spec) {
   const gaps = [];
-  for (const [name, kind] of SECTIONS) {
-    const v = spec?.[name];
-    if (kind === 'prose' ? !clean(v) : !v || !Object.keys(v).length) gaps.push(name);
-  }
-  for (const k of ['lens', 'focal_mm', 't_stop', 'key', 'fill_ratio', 'grade']) if (!clean(spec?.DIRECTOR?.[k])) gaps.push(`DIRECTOR.${k}`);
+  for (const [name] of SECTIONS) { const { text, query } = partsOf(spec?.[name]); if (name !== 'NEGATIVE' && !clean(text)) gaps.push(`${name}.text`); if (!Object.keys(query || {}).length) gaps.push(`${name}.query`); }
+  for (const k of ['lens', 'focal_mm', 't_stop', 'key', 'fill_ratio', 'grade', 'method']) if (!field(spec, `DIRECTOR.${k}`)) gaps.push(`DIRECTOR.${k}`);
+  if (!MEDIA.includes(field(spec, 'OUTPUT.medium'))) gaps.push('OUTPUT.medium');
   return gaps;
 }
-export const sevenGuide = () => `Write the prompt as KIZZY SEVEN JSON with exactly these keys in this order:\n${SECTIONS.map(([n, k, what]) => `- ${n} (${k === 'prose' ? 'one or two plain sentences' : 'object of short field: value pairs'}): ${what}`).join('\n')}\nDIRECTOR is the answer key the frame is judged against, so every value must be exact and physically consistent.`;
+
+/* The Director's choice, made from the other queries. Returns a recipe id and the method; a starting point the
+   Director may override with a reason. */
+export function chooseLens(spec, recipes = {}) {
+  const size = field(spec, 'WHO.shot_size').toLowerCase(), light = field(spec, 'SETTING.light_available').toLowerCase();
+  const dist = Number(field(spec, 'SETTING.subject_distance_m')) || 0, medium = field(spec, 'OUTPUT.medium') || 'still';
+  const feel = `${field(spec, 'REASON.feeling')} ${field(spec, 'REASON.emphasis')}`.toLowerCase();
+  let id = 'arri_signature';
+  if (/night|low|dark|neon|candle/.test(light)) id = 'master_prime';
+  else if (/wide|establish|landscape|epic/.test(`${size} ${feel}`) || dist > 4) id = 'anamorphic';
+  else if (/period|vintage|nostalg|memory/.test(feel)) id = 'cooke_panchro';
+  else if (/beauty|cover/.test(`${size} ${feel}`)) id = 'mf_110';
+  else if (/close|portrait|intimate|face/.test(`${size} ${feel}`) && medium === 'still') id = 'hasselblad_80';
+  else if (/close|portrait|intimate|face/.test(`${size} ${feel}`)) id = 'cooke_s4';
+  const method = medium === 'still' ? 'still: one decisive frame, no motion words' : medium === 'motion' ? 'motion: camera move and subject action across the seconds' : `${medium}: subject centred, even light, neutral background for reconstruction`;
+  return { id, method, recipe: recipes[id] || null };
+}
+
+export const sevenGuide = (pick = null) => `Write the prompt as KIZZY SEVEN JSON. Keys in this order: ${SECTIONS.map(([n]) => n).join(', ')}. Each key holds {"text": one or two plain sentences, "query": {field: value}}.
+Query fields per section:
+${SECTIONS.map(([n, what, f]) => `- ${n} (${what}): ${f.join(', ')}`).join('\n')}
+OUTPUT.medium is one of ${MEDIA.join(', ')}.
+DIRECTOR chooses lens and method from ${DIRECTOR_INPUTS.join(', ')}; DIRECTOR.why says which of those decided it. Every DIRECTOR value must be exact and physically consistent: it is the answer key the frame is judged against.${pick?.recipe ? `\nStart from this lens recipe unless the queries argue against it, and say so in DIRECTOR.why: ${JSON.stringify({ lens: pick.id, method: pick.method, ...pick.recipe })}` : ''}`;
