@@ -32,3 +32,11 @@ Prompt template: Kizzy Nine (PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, 
 `docs/RELAY_TASK_THEBAR.md`: take THE BAR from stand-ins to real DeepSeek and Jev tests.
 Version 1 features are closed; new features are version 2.
 Claude was due back at 11:00 PM CST on 2026-11-29 to check the work. Leave notes in the handoff.
+
+## GitHub (added 2026-11-29 21:00 CST)
+- Repository (private): https://github.com/tyronne-os/KIZZY-BUILDER-LOCKED
+- Working branch: `feat/beryl-studio-preview` (this folder). `main` is the PR base.
+- History of the working branch was rewritten on 2026-11-29 to remove two memory backups. Never merge, cherry-pick or
+  push commits from before that rewrite, and never force-push. `git fetch` first.
+- Reading is free (`git log`, `gh repo view`). Pushing needs TJ's word: `kizzy-version --push`.
+- Older history on other branches and tags still holds private data files; do not copy anything out of history.

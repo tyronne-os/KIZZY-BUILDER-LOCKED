@@ -2,6 +2,19 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:46 CST: v1.0.55
+10 files changed, 193 insertions(+), 13 deletions(-)
+- changed `AGENTS.md`
+- changed `docs/tests/bar-prompts.log`
+- changed `docs/tests/bar-smoke.err`
+- changed `docs/tests/bar-smoke.log`
+- added `docs/tests/prompts/i04.txt`
+- added `docs/tests/prompts/i05.txt`
+- changed `server/mastergen.mjs`
+- changed `server/providers.mjs`
+- changed `server/thebar.mjs`
+- changed `tools/tests/mastergen.test.mjs`
+
 ## 2026-11-29 20:45 CST: v1.0.54
 8 files changed, 242 insertions(+), 7 deletions(-)
 - changed `docs/tests/bar-prompts.log`

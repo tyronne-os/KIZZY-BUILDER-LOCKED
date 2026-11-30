@@ -1,0 +1,90 @@
+PRIMA_DONNA
+A single luxury automatic wristwatch — 18k rose-gold case, slate-grey sunburst dial, black alligator strap — is the star, shot as the hero of a full-page print advertisement where the product alone carries the page.
+query PRIMA_DONNA {
+  star: "one luxury automatic wristwatch, rose-gold case, slate-grey sunburst dial, black alligator strap"
+  purpose: "hero product image for a full-page luxury print ad"
+  count: "1"
+  human_presence: "none"
+}
+
+WHO
+Macro hero shot: the watch fills roughly three-fifths of the frame width, angled three-quarters toward camera with the crown at 4 o'clock reading to the right, dial fully legible and undistorted.
+query WHO {
+  shot_size: "macro product hero, watch spans ~60% of frame width"
+  angle: "three-quarter from 20 degrees above the dial plane, crown at 4 o'clock facing camera-right"
+  orientation: "dial plane tilted 35 degrees to camera"
+  focus: "entire watch and the water bead tack-sharp, focus-stacked"
+}
+
+SETTING
+A honed black slate slab, 20mm thick, sits in a dark studio void; the slate is soaked so a thin water film mirrors the case, and the background falls to near-black with no visible seam.
+query SETTING {
+  surface: "honed black slate slab, 20mm thick, wet with a thin continuous water film"
+  background: "seamless near-black studio void, soft gradient falloff, no horizon line"
+  subject_distance_m: "0.35"
+  light_available: "controlled studio strobe, no ambient"
+  props: "none"
+}
+
+REASON
+The image exists to prove material truth — the difference between polished and brushed rose gold, the depth under the sapphire, the weight of the slate — and the single water bead is the proof of finish.
+query REASON {
+  emphasis: "material truth and finish quality; the water bead as evidence of polish"
+  mood: "quiet, cold, expensive, still"
+  viewer_takeaway: "this object is machined to a tolerance you can see"
+}
+
+FACTS
+Case is 18k rose gold, 39mm, polished bezel with vertically brushed flanks and a signed crown; crystal is domed sapphire with inner anti-reflective coating; dial is slate-grey sunburst with applied rose-gold baton indices and dauphine hands; strap is black alligator with a rose-gold pin buckle. The bead is a single 6mm dome of clean water sitting dead centre on the crystal, holding a meniscus and one hard specular highlight.
+query FACTS {
+  case: "18k rose gold, 39mm, polished bezel, brushed flanks, signed crown"
+  crystal: "domed sapphire, inner AR coating, faint blue-green edge refraction"
+  dial: "slate-grey sunburst, applied rose-gold baton indices, dauphine hands, brand text present but illegible at this scale"
+  strap: "black alligator, semi-matte, rose-gold pin buckle"
+  water: "one 6mm water bead, dead centre of crystal, clean meniscus, single hard specular highlight"
+  scale_cue: "slate grain and bead curvature give true 39mm scale"
+}
+
+PHYSICS
+The watch occupies frame_box 0.20, 0.28, 0.80, 0.88; the water bead sits at centre 0.50, 0.44 with radius 0.035 of frame width. The wet slate returns a vertically compressed, softened reflection at roughly 40% strength directly beneath the case, the bead refracts an inverted magnified slice of the dial beneath it, and a tight contact shadow anchors the strap to the stone.
+query PHYSICS {
+  frame_box: "0.20, 0.28, 0.80, 0.88"
+  bead_centre: "0.50, 0.44"
+  bead_radius: "0.035"
+  reflection: "vertically compressed, softened, ~40% strength, directly below the case, broken slightly by the water film"
+  refraction: "bead shows an inverted, magnified slice of the dial and indices"
+  contact_shadow: "tight, dark, hugging the strap and caseback where they meet the slate"
+  water_film: "thin, uneven, beading at the slate's honed pores"
+}
+
+DIRECTOR
+100mm macro, still, focus-stacked at f/11 — chosen because WHO.shot_size is macro, SETTING.subject_distance_m is 0.35, SETTING.light_available is controlled studio and REASON.emphasis is material truth, all of which point to a locked-off still rather than motion. Lighting plan: large softbox key overhead-left at 45 degrees through a scrim, white card fill from the right at one quarter key, twin strip lights behind at plus and minus 60 degrees to trace the case flanks and strap edges, dark gradient background with zero spill, and one small hard spot aimed to ignite the water bead.
+query DIRECTOR {
+  lens: "100mm macro"
+  method: "still"
+  why: "macro shot size, 0.35m subject distance, controlled studio light and a material-truth emphasis all select a locked-off focus-stacked still"
+  key: "large softbox, overhead-left, 45 degrees, through a scrim"
+  fill: "white card, camera-right, one quarter of key"
+  rim: "two strip lights behind at plus and minus 60 degrees, tracing case flanks and strap edges"
+  background: "dark gradient, no spill, no visible source"
+  accent: "one small hard spot on the water bead for a single specular point"
+  focus_stack: "front of bezel to back of strap, 12 slices"
+}
+
+OUTPUT
+A single photoreal still, 4:5 vertical, 4096x5120, Display P3, neutral grade with warm highlights and cool shadows, upper third held dark and clean for headline type.
+query OUTPUT {
+  medium: "still image"
+  aspect_ratio: "4:5"
+  resolution: "4096x5120"
+  color: "Display P3, neutral grade, warm highlights, cool shadows"
+  type_space: "upper third dark and empty"
+  finish: "photoreal commercial retouch, no plastic sheen"
+}
+
+NEGATIVE
+No second watch, no extra droplets, no splash, no hands or people, no props, no dust or fingerprints, no HDR halos, no fake bokeh discs, no chrome that reads as plastic, no warped or doubled reflection, no watermark, no legible invented branding, no text overlay.
+query NEGATIVE {
+  exclude: "second watch, extra droplets, splash, hands, people, props, dust, fingerprints, HDR halo, fake bokeh, plastic-looking metal, warped reflection, watermark, legible invented branding, text overlay"
+  avoid_style: "CGI render, over-sharpened, teal-orange grade"
+}

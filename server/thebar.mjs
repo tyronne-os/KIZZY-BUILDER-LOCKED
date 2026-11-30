@@ -58,7 +58,7 @@ const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, 
 export const PROMPTS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'docs', 'tests', 'prompts');
 export const savedPrompt = (dir, id) => { try { const t = fs.readFileSync(path.join(dir, `${id}.txt`), 'utf8').trim(); return t || null; } catch { return null; } };
 
-export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 3000, temperature: t, signal: AbortSignal.timeout(180000) }) }) {
+export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 4000, temperature: t, reasoning: 'low', signal: AbortSignal.timeout(180000) }) }) {
   const sFile = path.join(dataDir, 'thebar-settings.json'), hFile = path.join(dataDir, 'thebar-runs.jsonl');
   const settings = () => { try { const saved = JSON.parse(fs.readFileSync(sFile, 'utf8')); return Object.fromEntries(Object.entries(SETTINGS).map(([g, v]) => [g, { ...v, ...(saved[g] || {}) }])); } catch { return structuredClone(SETTINGS); } };
   function save(next) {

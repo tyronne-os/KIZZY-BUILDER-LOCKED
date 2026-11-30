@@ -310,13 +310,13 @@ export async function chat(model, history, emit, signal) {
    The caller decides what goes in: work text only, never Kizzy's memory or persona. */
 /* The usage ledger listens here: one entry per hosted call, with the tokens the provider reported. */
 export const hooks = { onCall: null };
-export async function complete(id, model, messages, { signal, maxTokens = 4000, temperature = 0.2 } = {}) {
+export async function complete(id, model, messages, { signal, maxTokens = 4000, temperature = 0.2, reasoning = null } = {}) {
   const saved = load()[id];
   if (!saved?.key) throw new Error(`${PROVIDERS[id]?.label || id} is not connected`);
   const r = await fetch(endpoints(id, saved.base).chat, {
     method: 'POST', signal,
     headers: { ...headers(saved.key), 'content-type': 'application/json' },
-    body: JSON.stringify({ model, stream: false, max_tokens: maxTokens, temperature, messages }),
+    body: JSON.stringify({ model, stream: false, max_tokens: maxTokens, temperature, messages, ...(reasoning ? { reasoning_effort: reasoning } : {}) }),
   });
   if (!r.ok) throw new Error(`${PROVIDERS[id].label} answered ${r.status}: ${(await r.text().catch(() => '')).replaceAll(saved.key, '…').slice(0, 200)}`);
   const d = await r.json();

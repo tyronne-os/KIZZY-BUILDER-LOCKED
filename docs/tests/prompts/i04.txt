@@ -1,0 +1,76 @@
+PRIMA_DONNA
+A single matte stoneware coffee cup, 9 cm tall and 8 cm across the rim, is the hero; its purpose is to sell handmade honesty through one chipped rim and a glaze you can feel.
+query PRIMA_DONNA {
+  subject: "one matte stoneware coffee cup, 9 cm tall, 8 cm rim diameter"
+  purpose: "hero product still proving handmade material quality"
+  count: "1"
+}
+
+WHO
+Medium close-up product hero, cup turned three-quarters to camera with the chip on the front-left rim facing the lens, handle at right rear.
+query WHO {
+  shot_size: "medium close-up product hero"
+  subject_share_of_frame: "0.44 width"
+  orientation: "three-quarter, chip toward camera"
+}
+
+SETTING
+Oiled walnut tabletop with open grain running left to right, cup resting 0.45 m from the lens; low morning sun enters from camera-left through a window, with cool skylight fill from camera-right.
+query SETTING {
+  surface: "oiled walnut table, open grain, satin sheen"
+  subject_distance_m: 0.45
+  light_available: "low morning sun camera-left, cool skylight fill camera-right"
+  background: "walnut surface falling into soft shadow, no horizon line"
+}
+
+REASON
+Emphasis is material truth: matte glaze, exposed bisque at the chip and walnut pores must all read at a glance, so the light stays soft and directional rather than flat.
+query REASON {
+  emphasis: "material truth and the chipped rim"
+  mood: "quiet, warm, honest"
+}
+
+FACTS
+Glaze is satin-matte oatmeal with fine dark speckle; the chip is 6 mm wide, exposing chalky white bisque with a slightly rough, dusty edge; the interior shows a faint dried coffee tide line one-third down. Walnut is mid-brown with darker late-wood lines and a soft sheen, not glossy.
+query FACTS {
+  glaze: "satin-matte oatmeal, fine dark speckle"
+  chip: "6 mm wide, front-left rim, chalky white bisque, rough dusty edge"
+  interior: "faint dried coffee tide line one-third down"
+  table: "mid-brown walnut, darker late-wood lines, satin not glossy"
+}
+
+PHYSICS
+Cup occupies frame_box 0.18, 0.30, 0.62, 0.86; the contact shadow pools tight under the foot and stretches right and slightly toward camera as a soft 20 cm penumbra; the matte glaze carries a broad low-contrast sheen on the left shoulder, never a mirror highlight, and the walnut returns a faint vertical sheen streak beneath the cup.
+query PHYSICS {
+  frame_box: "0.18, 0.30, 0.62, 0.86"
+  contact_shadow: "tight under foot, soft 20 cm penumbra to camera-right"
+  key_direction: "camera-left, 25 degrees above table plane"
+  specular_behavior: "broad soft sheen on matte glaze, no mirror hotspot"
+  reflections: "faint vertical sheen streak in walnut under cup"
+}
+
+DIRECTOR
+Still life, 100 mm macro at f/8, 1/125 s, ISO 100, tripod, camera 15 degrees above the rim plane; focus locked on the chip with gentle falloff at the handle. Still was chosen because the subject is small, static and detail-led, and the light must be controlled frame by frame.
+query DIRECTOR {
+  method: "still"
+  lens: "100mm macro"
+  aperture: "f/8"
+  shutter: "1/125s"
+  iso: "100"
+  camera_height: "15 degrees above rim plane"
+  focus: "chip at front-left rim, falloff at handle"
+  why: "small static detail subject with controlled directional light"
+}
+
+OUTPUT
+3:2 landscape, 3000 x 2000 px, sRGB, cup left of centre with the right 35 percent of frame held as clean walnut shadow for headline type.
+query OUTPUT {
+  medium: "image"
+  aspect_ratio: "3:2"
+  resolution: "3000x2000"
+  color_space: "sRGB"
+  negative_space: "right 35 percent clean walnut shadow for type"
+}
+
+NEGATIVE
+No hands, no steam cloud, no second cup, no spoon, no glossy plastic sheen, no floating object, no hard specular hotspot, no HDR halo, no oversaturation, no text or watermark, no fake bokeh discs, no double shadows.
