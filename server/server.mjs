@@ -2344,7 +2344,10 @@ const server = http.createServer(async (req, res) => {
     /* Runs beryl-vanity/flagship_local.py: uploads the reference, starts the H200 job, waits, downloads the clip. */
     /* Flagship runs on the Top tier's card from beryl-vanity/tiers.json, within its cap; every run is logged. */
     const vanityTiers = () => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'beryl-vanity', 'tiers.json'), 'utf8')); } catch { return { capHourlyUsd: 0.8, tiers: {} }; } };
+    const lensProfileById = (id) => { try { const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')); return inv.lenses.find((l) => l.id === id)?.optics || null; } catch { return null; } };
     const berylFlagship = async (reqBody) => {
+      /* Resolve lens: a string ID looks up the optics profile from the canonical inventory. */
+      const lensProfile = typeof reqBody.lens === 'string' && reqBody.lens ? (lensProfileById(reqBody.lens) || {}) : (reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : {});
       /* Our own Highclere server wins while it is up; otherwise the Hugging Face job. */
       const own = highclereGpuInst?.target();
       if (own) {
@@ -2353,7 +2356,7 @@ const server = http.createServer(async (req, res) => {
         const hourly = highclereGpuInst.status().hourly;
         const beat = setInterval(() => highclereGpuInst.touch(), 60000);
         try {
-          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed, lens: reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : {} }); // Highclere declares five inputs
+          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed, lens: lensProfile }); // Highclere declares five inputs; lens optics come from kv-lens-inventory.json
           const minutes = (Date.now() - began) / 60000;
           const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'hc-'));
           const video = path.join(dir, 'clip.mp4'), last = path.join(dir, 'last.png');
@@ -5017,7 +5020,7 @@ if (req.method === 'POST' && p === '/api/experts') {
       const B = (theBarInst ||= theBar({ dataDir: DATA, writer: (b) => (masterGenInst ||= masterGen({ dataDir: DATA })).generate({ ...b, mode: 'task' }),
         jev: async (prompt) => { const D = director({ root: ROOT }); if (!D.status().jev) throw new Error('no Jev key'); return D.confirm(prompt); } }));
       try {
-        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), saved: BAR_SUITE.filter((c) => savedPrompt(PROMPTS_DIR, c.id)).map((c) => c.id), lenses: (() => { try { const l = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lenses.json'), 'utf8')).lenses; const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-recipes.json'), 'utf8')).recipes; return l.filter((x) => r[x.id]).map((x) => ({ id: x.id, name: x.name })); } catch { return []; } })(), last: B.history()[0] || null });
+        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), saved: BAR_SUITE.filter((c) => savedPrompt(PROMPTS_DIR, c.id)).map((c) => c.id), lenses: (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')).lenses.map((x) => ({ id: x.id, name: x.name, generation_type: x.generation_type })); } catch { return []; } })(), last: B.history()[0] || null });
         const b = await body(req);
         if (p === '/api/thebar/settings') return json(res, 200, { ok: true, settings: B.save(b.settings) });
         if (p === '/api/thebar/run') {

@@ -47,8 +47,8 @@ export function director({ root, fetchImpl = fetch, jevClient = null } = {}) {
   const standard = () => fs.readFileSync(path.join(root, 'beryl-vanity', 'director', 'STANDARD.md'), 'utf8');
   const lensText = () => {
     try {
-      const d = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lenses.json'), 'utf8'));
-      return `Choose the lens by what the shot needs. Library:\n${d.lenses.map((l) => `- ${l.name} (${l.use}): ${l.words}`).join('\n')}\nFocal lengths: ${Object.entries(d.focal_guide).map(([k, v]) => `${k} mm ${v}`).join('; ')}.`;
+      const inv = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lens-inventory.json'), 'utf8'));
+      return `Choose the lens by generation_type — it is a typed commitment, not an aesthetic preference. Lock the generation_type first, then all downstream fields resolve from it.\n\nLibrary (canonical: web/kv-lens-inventory.json):\n${inv.lenses.map((l) => `- ${l.name} [generation_type: ${l.generation_type}] (${l.use_when}): ${l.prompt_words.slice(0, 3).join('; ')}`).join('\n')}\n\ngeneration_types: ${inv.generation_types.join(', ')}.`;
     } catch { return ''; }
   };
   const keys = () => {
@@ -139,7 +139,7 @@ ${String(request).slice(0, 4000)}`;
     const k = keys();
     if (!k.jev.key && !jevClient) throw new Error('Jev key missing: type "direct" in the Highclere prompt box to add it');
     let lenses = [];
-    try { lenses = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lenses.json'), 'utf8')).lenses.slice(0, 10); } catch {}
+    try { lenses = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lens-inventory.json'), 'utf8')).lenses.slice(0, 10).map((l) => ({ id: l.id, name: l.name, words: l.prompt_words[0] || '' })); } catch {}
     const kind = starKind(prompt);
     const rules = rulesFor(kind);
     const image = /^data:image\/(png|jpe?g);base64,/.test(String(frame || ''));

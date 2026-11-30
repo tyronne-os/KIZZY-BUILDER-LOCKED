@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 00:41 CST: v1.0.66
+3 files changed, 276 insertions(+), 5 deletions(-)
+- changed `server/director.mjs`
+- changed `server/server.mjs`
+- added `web/kv-lens-inventory.json`
+
 ## 2026-11-30 00:10 CST: v1.0.65
 1 file changed, 10 insertions(+), 21 deletions(-)
 - changed `server/fable-weights.mjs`
