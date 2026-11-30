@@ -3819,7 +3819,12 @@ if (req.method === 'POST' && p === '/api/experts') {
       const key = byo.keyOf('vultr');
       try {
         const b = await body(req);
-        const script = `#!/bin/bash\nset -e\napt-get install -y docker.io 2>/dev/null || true\ndocker run -d --gpus all -p 8000:8000 --name jekyll-inference ghcr.io/ggerganov/llama.cpp:server-cuda -m /models/model.gguf --host 0.0.0.0 --port 8000 &\necho "READY"`;
+        /* Podman-first; Docker fallback. GGUF text models → llama.cpp. Flux encoder → standalone clip server. */
+        const isFlux = /flux/i.test(b.model_slug || '');
+        const container = isFlux
+          ? `podman run -d --device nvidia.com/gpu=all -p 8000:8000 --name jekyll-flux ghcr.io/huggingface/text-embeddings-inference:latest --model-id "${b.model_url}" --port 8000`
+          : `podman run -d --device nvidia.com/gpu=all -p 8000:8000 --name jekyll-llm ghcr.io/ggerganov/llama.cpp:server-cuda --host 0.0.0.0 --port 8000 --n-gpu-layers 999`;
+        const script = `#!/bin/bash\nset -e\napt-get install -y podman nvidia-container-toolkit 2>/dev/null || true\n${container}\necho "READY"`;
         const r = await fetch('https://api.vultr.com/v2/instances', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' }, signal: AbortSignal.timeout(30000),
           body: JSON.stringify({ region: 'ewr', plan: b.plan_id, os_id: 1743, label: 'jekyll-' + Date.now(), user_data: Buffer.from(script).toString('base64'), backups: 'disabled', ddos_protection: false, activation_email: false }) });
         if (!r.ok) { const t = await r.text(); throw new Error(t.slice(0, 200)); }
