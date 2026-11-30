@@ -1,0 +1,98 @@
+/* THE BAR (TJ, 2026-11-29): a frozen test suite, the same 20 cases every run, so each change to Kizzy's prompt writer,
+   lenses or renders shows as progress or regress. 10 stills and 10 ten-second videos, written for Kizzy (not taken
+   from Anthropic or anyone's published work). Officials: DeepSeek scores each item; Jev (when its key is set) gives the
+   governance verdict. A case passes only when both agree. Renders are never started from here: they cost GPU. */
+import fs from 'node:fs';
+import path from 'node:path';
+import * as byo from './providers.mjs';
+
+export const VERSION = 'bar-v1';
+const I = (id, kind, request) => ({ id, type: 'image', kind, request });
+const V = (id, kind, request) => ({ id, type: 'video', kind, request, seconds: 10 });
+export const SUITE = [
+  I('i01', 'people', 'Close portrait of a woman in her sixties, deep laugh lines, window light, wool sweater'),
+  I('i02', 'people', 'Two friends sharing headphones on a city bus at dusk, reflections on the glass'),
+  I('i03', 'people', 'A welder lifting her mask, sparks still falling, workshop haze'),
+  I('i04', 'product', 'A matte ceramic coffee cup with a chipped rim on a walnut table, morning side light'),
+  I('i05', 'product', 'A luxury watch on wet black slate, a single drop on the crystal'),
+  I('i06', 'art', 'An oil painting of a New Orleans street after rain, thick impasto, gas lamps'),
+  I('i07', 'art', 'A risograph poster for a jazz night, two colours, misregistered on purpose'),
+  I('i08', 'people', 'Hands of a pastry chef folding dough, flour in the air, macro'),
+  I('i09', 'product', 'A sneaker floating above sand dunes at golden hour, long shadow'),
+  I('i10', 'people', 'A teenage chess player thinking, crowd softly out of focus behind'),
+  V('v01', 'people', 'A woman turns from a rain-streaked window and smiles at someone off camera'),
+  V('v02', 'people', 'A barber finishes a fade, brushes the neck, the client checks the mirror'),
+  V('v03', 'product', 'Slow push-in on a perfume bottle as light sweeps across the glass'),
+  V('v04', 'people', 'A grandfather teaches a child to cast a fishing line on a dock at sunrise'),
+  V('v05', 'art', 'Ink spreading through water forming a koi that swims away'),
+  V('v06', 'people', 'A dancer lands a turn in an empty studio, dust in a shaft of light'),
+  V('v07', 'product', 'An espresso pour in slow motion, crema forming, steam rising'),
+  V('v08', 'people', 'Two old friends hug at an airport arrivals gate'),
+  V('v09', 'art', 'A paper city folds itself up from a desk, camera orbiting'),
+  V('v10', 'people', 'A street musician plays saxophone under a bridge at night, breath visible'),
+];
+/* What a pass means, per item. Same list every run. */
+export const RUBRIC = {
+  intent: 'Keeps everything the request asked for and adds nothing that changes it.',
+  specificity: 'Concrete nouns, materials, numbers; no vague adjectives or filler.',
+  light: 'A real, physically plausible lighting plan (direction, quality, ratio).',
+  camera: 'Camera, lens and framing stated and right for the subject.',
+  realism: 'People: skin, hair, eyes, hands and fabric described as unretouched and alive. Others: true materials and surfaces.',
+  motion: 'Video only: subject action, camera movement and timing across the 10 seconds. Stills: composition and depth.',
+  banned: 'Avoids photorealistic, 8K, masterpiece, perfect, flawless, CGI, render.',
+  structure: 'Ordered the way the target model reads best; one take could be the keeper.',
+};
+/* 20 advanced settings, grouped. Defaults are the strict ones. */
+export const SETTINGS = {
+  'Scoring': { passMark: 8, itemPass: 7, judgeTemperature: 0.1, requireBoth: true, sameSeeds: true, runsPerCase: 1 },
+  'Prompt writing': { maxWords: 180, fiveBlocks: true, bannedWordsCheck: true, writerTemperature: 0.3, mustNameLens: true, mustNameLight: true },
+  'Image': { ratio: '4:5', realismRules: 'Highclere', skinDetail: 'pores and fine hair', negativePrompt: 'plastic skin, extra fingers, warped text' },
+  'Video': { seconds: 10, cameraMoveRequired: true, microMovement: true, fps: 24 },
+};
+export const settingCount = () => Object.values(SETTINGS).reduce((n, g) => n + Object.keys(g).length, 0);
+
+const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); try { return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch { return null; } };
+
+export function theBar({ dataDir, writer, jev = null, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 3000, temperature: t, signal: AbortSignal.timeout(180000) }) }) {
+  const sFile = path.join(dataDir, 'thebar-settings.json'), hFile = path.join(dataDir, 'thebar-runs.jsonl');
+  const settings = () => { try { const saved = JSON.parse(fs.readFileSync(sFile, 'utf8')); return Object.fromEntries(Object.entries(SETTINGS).map(([g, v]) => [g, { ...v, ...(saved[g] || {}) }])); } catch { return structuredClone(SETTINGS); } };
+  function save(next) {
+    const cur = settings();
+    for (const [g, v] of Object.entries(next || {})) for (const [k, x] of Object.entries(v || {})) if (g in cur && k in cur[g]) cur[g][k] = typeof SETTINGS[g][k] === 'number' ? Number(x) : typeof SETTINGS[g][k] === 'boolean' ? x === true || x === 'true' : String(x).slice(0, 200);
+    fs.writeFileSync(sFile, JSON.stringify(cur, null, 2), { mode: 0o600 });
+    return cur;
+  }
+  async function score(c, prompt, st) {
+    const items = Object.keys(RUBRIC);
+    const out = parse(await judge([{ role: 'system', content: `You are the official judge of THE BAR. Score the prompt against each item 0 to 10. Be strict: 10 is rare. Reply JSON only: {"items":{${items.map((k) => `"${k}":0`).join(',')}},"fix":"the one change that would raise the score most"}` },
+      { role: 'user', content: `CASE (${c.type}${c.seconds ? `, ${c.seconds} s` : ''}, ${c.kind}): ${c.request}\nRULES: ${JSON.stringify(RUBRIC)}\nSETTINGS: ${JSON.stringify(st)}\nPROMPT:\n${prompt}` }], st.Scoring.judgeTemperature));
+    if (!out?.items) throw new Error('the judge did not return scores');
+    const vals = items.map((k) => Math.max(0, Math.min(10, Number(out.items[k]) || 0)));
+    const mean = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+    let jv = null;
+    if (jev) jv = await jev(prompt).catch((e) => ({ error: e.message }));
+    const deepseekPass = mean >= st.Scoring.passMark && vals.every((v) => v >= st.Scoring.itemPass);
+    const jevPass = jv && !jv.error ? jv.pass : null;
+    /* Jev missing or down: with requireBoth on, the case cannot pass; that is shown, never hidden. */
+    const pass = deepseekPass && (st.Scoring.requireBoth ? jevPass === true : jevPass !== false);
+    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
+  }
+  async function run({ only = [] } = {}, emit = () => {}) {
+    const st = settings(), cases = only.length ? SUITE.filter((c) => only.includes(c.id)) : SUITE, results = [];
+    for (const c of cases) {
+      try {
+        const w = await writer({ request: c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords } });
+        const s = await score(c, w.prompt, st);
+        results.push({ id: c.id, type: c.type, prompt: w.prompt, ...s });
+      } catch (e) { results.push({ id: c.id, type: c.type, error: String(e.message || e), pass: false, mean: 0 }); }
+      emit(results.at(-1));
+    }
+    const passed = results.filter((r) => r.pass).length, mean = Math.round((results.reduce((a, r) => a + (r.mean || 0), 0) / results.length) * 10) / 10;
+    const prev = history()[0];
+    const record = { at: Date.now(), version: VERSION, cases: results.length, passed, mean, change: prev && prev.cases === results.length ? Math.round((mean - prev.mean) * 10) / 10 : null, results };
+    fs.appendFileSync(hFile, JSON.stringify(record) + '\n', { mode: 0o600 });
+    return record;
+  }
+  const history = () => { try { return fs.readFileSync(hFile, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).reverse(); } catch { return []; } };
+  return { settings, save, run, history };
+}

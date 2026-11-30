@@ -21,7 +21,7 @@
 <div><h2>MASTER PROMPT</h2><div class="note" id="kzgMode"></div>
 <h3>WHAT SHOULD SHE MAKE</h3><textarea id="kzgReq" placeholder="An image, a video, an app, an agent… say it plainly."></textarea>
 <h3>PRESETS</h3><div class="cards" id="kzgCards"></div>
-<button type="button" class="go" data-a="go">WRITE THE PROMPT</button><div id="kzgSay" role="status"></div></div>
+<button type="button" class="go" data-a="go">WRITE THE PROMPT</button><button type="button" class="go" data-a="bar" style="margin-top:10px;background:linear-gradient(100deg,#7a5a12,#f6d77a,#fff6cf)">THE BAR</button><div id="kzgSay" role="status"></div></div>
 <div class="side"><h3>SETTINGS · KIZZY SETS THESE</h3><div class="grid">
 <label>Kind<select id="kzgKind"><option value="">Kizzy decides</option></select></label>
 <label>Target<select id="kzgTarget"><option value="">Kizzy decides</option></select></label>
@@ -61,7 +61,46 @@
     if (e.target.classList.contains('x')) pop.hidden = true;
     const c = e.target.closest('.card'); if (c) { preset = preset === c.dataset.p ? '' : c.dataset.p; box.querySelectorAll('.card').forEach((n) => n.classList.toggle('on', n.dataset.p === preset)); }
     if (e.target.dataset?.a === 'go') go();
+    if (e.target.dataset?.a === 'bar') { pop.hidden = true; window.kizzyBar?.(); }
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') pop.hidden = true; });
   place(); setInterval(place, 3000);
+
+  /* THE BAR: the same 20 cases every run, scored by DeepSeek and Jev. */
+  const bar = document.createElement('div');
+  bar.id = 'kzbPop'; bar.hidden = true; bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'THE BAR');
+  bar.style.cssText = 'position:fixed;inset:3vh 3vw;z-index:2147483001;overflow:auto;box-sizing:border-box;background:#0d0618;color:#eee;border:2px solid #f6d77a;border-radius:22px;padding:30px 36px;box-shadow:0 0 0 100vmax rgba(5,2,12,.8);font:16px/1.45 system-ui,sans-serif';
+  document.body.append(bar);
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let B = null;
+  function drawBar(live = []) {
+    const last = live.length ? null : B.last;
+    const rows = (live.length ? live : last?.results || []).map((r) => `<tr><td>${r.id}</td><td>${r.type}</td><td>${r.error ? esc(r.error) : r.mean}</td><td>${r.deepseekPass ? '✓' : '✗'}</td><td>${esc(r.jev)}</td><td style="color:${r.pass ? '#34d399' : '#f87171'}">${r.pass ? 'PASS' : 'FAIL'}</td><td>${esc(r.fix || '')}</td></tr>`).join('');
+    bar.innerHTML = `<button data-b="x" style="position:absolute;top:10px;right:18px;border:0;background:none;color:#f6d77a;font-size:38px;cursor:pointer">×</button>
+<h2 style="margin:0;color:#f6d77a;letter-spacing:.08em;font-size:30px">THE BAR · ${B.version}</h2>
+<div style="color:#b9a8dd">${B.suite.length} fixed cases (10 stills, 10 ten-second videos). Officials: DeepSeek scores, Jev confirms. Writes and scores prompts only: no render, no GPU.</div>
+<div style="margin:14px 0">${B.history.map((h) => `<span style="display:inline-block;margin:0 8px 6px 0;padding:4px 10px;border:1px solid #6a5390;border-radius:99px">${new Date(h.at).toLocaleString()} · ${h.passed}/${h.cases} pass · mean ${h.mean}${h.change != null ? ` (${h.change >= 0 ? '+' : ''}${h.change})` : ''}</span>`).join('') || 'No runs yet.'}</div>
+<button data-b="run" style="padding:12px 22px;border:0;border-radius:12px;background:#f6d77a;color:#2a1a02;font:800 16px system-ui;letter-spacing:.1em;cursor:pointer">RUN THE BAR</button> <span id="kzbSay" style="color:#ffb0be"></span>
+<table style="width:100%;margin-top:16px;border-collapse:collapse;font-size:14px"><tr style="color:#f6d77a;text-align:left"><th>Case</th><th>Type</th><th>Score</th><th>DeepSeek</th><th>Jev</th><th>Result</th><th>Fix</th></tr>${rows}</table>
+<h3 style="color:#f6d77a;margin-top:22px">ADVANCED SETTINGS</h3>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${Object.entries(B.settings).map(([g, v]) => `<div><b style="color:#c9a5ff">${g}</b>${Object.entries(v).map(([k, x]) => `<label style="display:flex;flex-direction:column;font-size:13px;margin-top:6px">${k}<input data-g="${g}" data-k="${k}" value="${esc(x)}" style="padding:6px;border-radius:8px;border:1px solid #6a5390;background:#160b2a;color:#fff"></label>`).join('')}</div>`).join('')}</div>
+<button data-b="save" style="margin-top:14px;padding:10px 18px;border:1px solid #f6d77a;border-radius:10px;background:none;color:#f6d77a;cursor:pointer">Save settings</button>
+<h3 style="color:#f6d77a;margin-top:22px">THE RULES</h3><div style="color:#b9a8dd;font-size:14px">${Object.entries(B.rubric).map(([k, v]) => `<b>${k}</b>: ${esc(v)}`).join('<br>')}</div>`;
+  }
+  async function loadBar() { B = await (await fetch('/api/thebar')).json(); if (!B.ok) throw new Error(B.error); drawBar(); }
+  window.kizzyBar = async () => { bar.hidden = false; try { await loadBar(); } catch (e) { bar.textContent = `Restart Kizzy to load THE BAR (${e.message})`; } };
+  bar.addEventListener('click', async (e) => {
+    const a = e.target.dataset?.b;
+    if (a === 'x') bar.hidden = true;
+    if (a === 'save') { const s = {}; bar.querySelectorAll('[data-g]').forEach((i) => { (s[i.dataset.g] ||= {})[i.dataset.k] = i.value; }); await fetch('/api/thebar/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: s }) }); await loadBar(); }
+    if (a === 'run') {
+      const live = []; bar.querySelector('#kzbSay').textContent = 'Running 20 cases: a few minutes…';
+      const r = await fetch('/api/thebar/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+      for (;;) { const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true }); const parts = buf.split('\n'); buf = parts.pop();
+        for (const p of parts.filter(Boolean)) { const o = JSON.parse(p); if (o.case) { live.push(o.case); drawBar(live); bar.querySelector('#kzbSay').textContent = `${live.length} of 20…`; } if (o.error) bar.querySelector('#kzbSay').textContent = o.error; } }
+      await loadBar();
+    }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') bar.hidden = true; });
 })();

@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 18:54 CST: v1.0.44
+5 files changed, 178 insertions(+), 2 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/server.mjs`
+- added `server/thebar.mjs`
+- added `tools/tests/thebar.test.mjs`
+- changed `web/kizzy-gen.js`
+
 ## 2026-11-29 18:36 CST: v1.0.43
 1 file changed, 1 insertion(+), 1 deletion(-)
 - changed `web/index.html`

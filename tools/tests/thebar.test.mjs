@@ -1,0 +1,18 @@
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { theBar, SUITE, settingCount } from '../../server/thebar.mjs';
+const check = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) process.exitCode = 1; };
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-'));
+let score = 9;
+const judge = async () => JSON.stringify({ items: { intent: score, specificity: score, light: score, camera: score, realism: score, motion: score, banned: score, structure: score }, fix: 'x' });
+const writer = async (b) => ({ prompt: `P:${b.request}` });
+check('the suite is fixed: 10 stills, 10 ten-second videos', SUITE.length === 20 && SUITE.filter((c) => c.type === 'video' && c.seconds === 10).length === 10);
+check('20 advanced settings', settingCount() === 20);
+const b = theBar({ dataDir: dir, writer, judge, jev: async () => ({ pass: true }) });
+const r1 = await b.run({ only: ['i01', 'v01'] });
+check('both officials agree: pass', r1.passed === 2);
+const noJev = theBar({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'bar2-')), writer, judge });
+check('with no Jev, nothing passes while both are required', (await noJev.run({ only: ['i01'] })).passed === 0);
+score = 6; const r3 = await b.run({ only: ['i01', 'v01'] });
+check('a low item fails and the drop is shown', r3.passed === 0 && r3.change < 0);
+b.save({ Scoring: { passMark: 5, itemPass: 5 } });
+check('settings are saved', b.settings().Scoring.passMark === 5);

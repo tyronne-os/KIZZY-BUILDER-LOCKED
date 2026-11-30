@@ -1043,3 +1043,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 18:28 CST: master prompt generator
 - ✦ Prompt in her bar on every page; "create an image of…" opens it. Task: DeepSeek, safe for work, kept in data/mastergen.jsonl. TJ: her own model, not kept. Presets plus advanced settings she fills. Restart to load.
+
+## 2026-11-29 18:53 CST: THE BAR
+- In the prompt generator: THE BAR, 20 fixed cases (10 stills, 10 ten-second videos) written for Kizzy, scored by DeepSeek with Jev as second official; pass needs both. 20 advanced settings. Scores prompts only, never renders. Restart to load.
