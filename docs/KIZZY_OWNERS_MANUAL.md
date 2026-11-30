@@ -1040,3 +1040,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 18:12 CST: older chats moved to TJ
 - TJ said the 7 older chats belong to TJ mode. They become TJ chats at the next restart (data/chats/move-to-tj.json); nothing deleted.
+
+## 2026-11-29 18:28 CST: master prompt generator
+- ✦ Prompt in her bar on every page; "create an image of…" opens it. Task: DeepSeek, safe for work, kept in data/mastergen.jsonl. TJ: her own model, not kept. Presets plus advanced settings she fills. Restart to load.

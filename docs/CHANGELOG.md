@@ -2,6 +2,17 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 18:30 CST: v1.0.41
+8 files changed, 163 insertions(+)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `server/mastergen.mjs`
+- changed `server/server.mjs`
+- added `tools/tests/mastergen.test.mjs`
+- changed `web/index.html`
+- changed `web/kizzy-agent.js`
+- changed `web/kizzy-follow.js`
+- added `web/kizzy-gen.js`
+
 ## 2026-11-29 17:30 CST: v1.0.40
 10 files changed, 249 insertions(+)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

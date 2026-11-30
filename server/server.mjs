@@ -23,6 +23,7 @@ import { throatRelay } from './throat-relay.mjs';
 import { lead as kizzyLead } from './lead.mjs';
 import { magpie } from './magpie.mjs';
 import { relaySwap } from './relayswap.mjs';
+import { masterGen, PRESETS as GEN_PRESETS, KINDS as GEN_KINDS, TARGETS as GEN_TARGETS } from './mastergen.mjs';
 import { holla } from './holla.mjs';
 import { hollaVoice, SPEAKERS, allowed } from './hollavoice.mjs';
 import { layers as mindLayers, compose, waker, publicSelf } from './mind.mjs';
@@ -4992,6 +4993,13 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
+    /* Master prompt generator (server/mastergen.mjs). */
+    if (p === '/api/mastergen') {
+      try {
+        if (req.method === 'GET') return json(res, 200, { ok: true, presets: GEN_PRESETS, kinds: Object.keys(GEN_KINDS), targets: Object.keys(GEN_TARGETS) });
+        return json(res, 200, { ok: true, result: await (masterGenInst ||= masterGen({ dataDir: DATA })).generate(await body(req)) });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
     /* Rate relay set from Kizzy's page (server/relayswap.mjs). It can start a coding run, so her own page only. */
     if (p === '/api/relay-swap') {
       try {
@@ -5474,6 +5482,7 @@ server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 server.requestTimeout = 0; // SSE streams can run for minutes
 
+let masterGenInst = null;
 const rateRelay = relaySwap({ dataDir: DATA, root: ROOT });
 setInterval(() => rateRelay.tick().catch((e) => console.warn(`[relay] ${e.message}`)), 15000).unref();
 

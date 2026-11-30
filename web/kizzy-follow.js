@@ -5,6 +5,7 @@
   if (window !== window.top || document.getElementById('kzCpu') || window.kizzyFollow) return;
   window.kizzyFollow = true;
   /* The Relay button goes wherever she goes. */
+  if (!window.kizzyGenOn) { const g = document.createElement('script'); g.src = '/kizzy-gen.js'; setTimeout(() => document.body.append(g), 0); }
   if (!window.kizzyRelayOn) { const s = document.createElement('script'); s.src = '/kizzy-relay.js'; setTimeout(() => document.body.append(s), 0); }
   const $ = (s) => box.querySelector(s);
   const json = { 'content-type': 'application/json' };
@@ -138,6 +139,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     if (S.busy || !words) return;
     const t = words.toLowerCase().replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim();
     if (/\b(send|put|give) (that|it|this|the prompt) (to|in|into|on) (the )?(cluster|backend|gold node|vanity)\b/.test(t)) { const last = [...S.messages].reverse().find((m) => m.role === 'assistant'); return last ? toCluster(last.content) : void ($('.state').textContent = 'Nothing from me to send yet'); }
+    if (/^(create|make|generate|draw|design|build|write)( me)?( an?| the)? (image|picture|photo|portrait|video|clip|scene|app|website|site|prompt|agent)\b/.test(t) && window.kizzyGenerate) return window.kizzyGenerate(words);
     if (/^(hi|hey|hello) (bebe|baby)$/.test(t) && !S.server?.up) return bebe(true);
     if (/^(bye )?bye (bebe|baby|babe|bibi)$/.test(t)) return bebe(false);
     await load();

@@ -1,0 +1,68 @@
+/* Kizzy's master prompt generator (TJ, 2026-11-29). One request in, one finished prompt out, written so the first
+   take is the keeper. Task mode: DeepSeek on Vultr, safe for work. TJ mode: TJ's own model on this computer.
+   Both: the house rule (nothing sexual involving a minor) is checked on the request and on the result. */
+import fs from 'node:fs';
+import path from 'node:path';
+import * as byo from './providers.mjs';
+import { allowed } from './hollavoice.mjs';
+
+export const KINDS = {
+  people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
+  art: 'Fine art and illustration. Name the medium, the surface, the tool marks, the palette by pigment, the composition and the art-historical lineage. Describe texture as a viewer would touch it.',
+  product: 'Product and commercial. Exact materials and finishes, scale cues, a lighting plan (key, fill, rim, background), the surface it sits on, reflections that make sense, one clear hero angle, room for type if asked.',
+  app: 'An application or site to be built by a top coding model (Fable). Write a build spec: purpose and user in one line, every screen and its states (empty, loading, error, filled), data model, behaviours and edge cases, visual system (type scale, spacing, colour tokens, motion), accessibility, and acceptance checks the result must pass. Decisions made, nothing left vague.',
+  llm: 'A prompt or agent for a language model (Fable). Role and goal, the context it is given, exact inputs and output format, the steps or principles to follow, what to do when unsure, worked examples of good output, and how success is judged. Plain direct language, no shouting.',
+};
+export const TARGETS = { image: 'a still image model', video: 'a video model (Kizzy Highclere: 5 s shots, camera and motion matter, sound if wanted)', fable: 'Fable, the top Claude model, building it in one pass' };
+export const PRESETS = [
+  { id: 'portrait', name: 'Editorial portrait', kind: 'people', target: 'image', settings: { lens: '85 mm T2.0', light: 'book light 45°, 3:1', ratio: '4:5' } },
+  { id: 'scene', name: 'Cinematic scene', kind: 'people', target: 'video', settings: { lens: '65 mm T2.2', light: 'motivated practicals', ratio: '16:9', seconds: 5 } },
+  { id: 'hero', name: 'Product hero', kind: 'product', target: 'image', settings: { light: 'softbox key, rim, gradient sweep', ratio: '1:1' } },
+  { id: 'fineart', name: 'Fine art', kind: 'art', target: 'image', settings: { ratio: '3:4' } },
+  { id: 'webapp', name: 'Web app build', kind: 'app', target: 'fable', settings: {} },
+  { id: 'agent', name: 'Agent / system prompt', kind: 'llm', target: 'fable', settings: {} },
+];
+
+const SYSTEM = (mode) => `You are Kizzy's master prompt writer. You write the single prompt another model will receive, held to the standard a lead engineer at Anthropic uses when prompting the top Claude model: clear goal first, full context, concrete specifics instead of adjectives, structure the reader can follow, explicit constraints, and a description of what a great result looks like. The aim is a first take that needs no retake.
+
+How you work:
+1. Decide the kind (${Object.keys(KINDS).join(', ')}) and the target (${Object.keys(TARGETS).join(', ')}) unless they are given. Then fill every setting the request leaves open with the strongest choice, and say in one line why.
+2. Write the prompt for that target. For image and video: one dense paragraph, ordered subject and action, setting and depth, light, camera and optics, finish; for video add camera movement and timing. For fable: a structured spec with short headed sections.
+3. Never pad. Every phrase must change the output. Keep everything TJ asked for; add only what raises the quality.
+${mode === 'task' ? '4. Task mode is safe for work: no nudity or sexual content. If the request asks for it, write the closest safe-for-work version and say so in "note".' : '4. TJ mode: adults only.'}
+
+Reply with JSON only: {"kind":"","target":"","settings":{},"why":"one line","prompt":"","note":""}`;
+
+const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); try { return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch { return null; } };
+
+async function ownModel(messages, dataDir) {
+  let model = 'phi-4-mini-heretic';
+  try { model = fs.readFileSync(path.join(dataDir, 'tj-call-model'), 'utf8').trim() || model; } catch {}
+  const r = await fetch('http://127.0.0.1:11434/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(240000),
+    body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 1800 }) });
+  if (!r.ok) throw new Error(`her own model answered ${r.status}`);
+  return (await r.json()).choices?.[0]?.message?.content || '';
+}
+
+export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 6000, temperature: 0.3, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
+  const file = path.join(dataDir, 'mastergen.jsonl');
+  async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {} }) {
+    const text = String(request || '').trim().slice(0, 4000);
+    if (!text) throw new Error('Tell her what to make first.');
+    const no = allowed({ text });
+    if (no) throw new Error(no);
+    const p = PRESETS.find((x) => x.id === preset);
+    const given = { kind: kind || p?.kind || '', target: target || p?.target || '', settings: { ...(p?.settings || {}), ...Object.fromEntries(Object.entries(settings || {}).filter(([, v]) => v !== '' && v != null)) } };
+    const user = `REQUEST: ${text}\nGIVEN (empty means you decide): ${JSON.stringify(given)}${given.kind ? `\nSTANDARD FOR THIS KIND: ${KINDS[given.kind] || ''}` : `\nSTANDARDS BY KIND: ${JSON.stringify(KINDS)}`}\nTARGETS: ${JSON.stringify(TARGETS)}`;
+    const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') }, { role: 'user', content: user }];
+    const out = parse(mode === 'tj' ? await own(messages) : await ask(messages));
+    if (!out?.prompt) throw new Error('The writer did not return a prompt. Try once more.');
+    const bad = allowed({ text: out.prompt });
+    if (bad) throw new Error(bad);
+    const record = { at: Date.now(), mode: mode === 'tj' ? 'tj' : 'task', request: text, ...out };
+    if (record.mode === 'task') fs.appendFileSync(file, JSON.stringify(record) + '\n', { mode: 0o600 }); // TJ prompts are not kept
+    return record;
+  }
+  const recent = () => { try { return fs.readFileSync(file, 'utf8').trim().split('\n').slice(-12).reverse().map((l) => JSON.parse(l)); } catch { return []; } };
+  return { generate, recent };
+}

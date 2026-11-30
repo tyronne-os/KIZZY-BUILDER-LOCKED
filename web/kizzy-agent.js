@@ -242,6 +242,8 @@
     }
     /* "bye bebe" destroys her GPU server if one is up, otherwise rests her; "hi bebe" makes one, or greets. */
     if (window.kizzyBebe?.(t)) return true;
+    /* "create an image of…", "make a video…", "write a prompt for…": she goes to her generator. */
+    if (/^(create|make|generate|draw|design|build|write)( me)?( an?| the)? (image|picture|photo|portrait|video|clip|scene|app|website|site|prompt|agent)\b/.test(t) && window.kizzyGenerate) { window.kizzyGenerate(text); await say('On it. Writing the prompt.'); return true; }
     if (/^(bye,? )?bye,? (bebe|baby|babe|bibi)$/.test(t)) { await say('Bye bebe.'); setTimeout(() => setRest(true), 2200); return true; }
     if (/^(hi|hey|hello),? (bebe|baby|babe|bibi)$/.test(t)) { await say("Hey bebe. I'm here."); return true; }
     if (/^(take|tap) a break$/.test(t)) { await say('Okay. Taking a break.'); setTimeout(() => setRest(true), 1800); return true; }
