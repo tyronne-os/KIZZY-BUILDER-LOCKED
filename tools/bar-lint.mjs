@@ -10,62 +10,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUITE } from '../server/thebar.mjs';
+import { SECTIONS, MEDIA, validateFields, requiredFor, parsePrompt } from '../server/nine-schema.mjs';
+export { parsePrompt };
 
-export const NINE = ['PRIMA_DONNA', 'WHO', 'SETTING', 'REASON', 'FACTS', 'PHYSICS', 'DIRECTOR', 'OUTPUT', 'NEGATIVE'];
+/* The section order and every requirement come from server/nine-schema.mjs, so the linter and the writer cannot disagree
+   about the format. A field marked required there is required here, with the same allowed values. */
+export const NINE = SECTIONS.map(([n]) => n);
 export const BANNED = ['photorealistic', '8k', 'hyper-detailed', 'masterpiece', 'perfect', 'flawless', 'cgi', 'render', 'beautiful'];
-const DIRECTOR_NEEDS = ['lens', 'focal_mm', 't_stop', 'key', 'fill_ratio', 'grade', 'method', 'why'];
-const PRIMA_NEEDS = ['star', 'kind', 'purpose'];
-
-/* Split a saved prompt into sections: { NAME: { text, fields } }. The text is the prose before its query block. */
-export function parsePrompt(t) {
-  const s = String(t || '');
-  const out = {};
-  const head = (n, from = 0) => { const m = s.slice(from).match(new RegExp(`^${n}:?(?=\\s|$)`, 'm')); return m ? from + m.index : -1; };
-  for (let i = 0; i < NINE.length; i++) {
-    const name = NINE[i];
-    const at = head(name);
-    if (at < 0) continue;
-    const next = NINE.slice(i + 1).map((n) => head(n, at + 1)).filter((x) => x >= 0);
-    const end = next.length ? Math.min(...next) : s.length;
-    const chunk = s.slice(at, end);
-    const q = chunk.search(new RegExp(`^query ${name}\\s*\\{`, 'm'));
-    const text = (q >= 0 ? chunk.slice(0, q) : chunk).replace(new RegExp(`^${name}:?`), '').trim();
-    const fields = {};
-    if (q >= 0) {
-      const close = chunk.indexOf('}', q);
-      const body = chunk.slice(chunk.indexOf('{', q) + 1, close >= 0 ? close : chunk.length);
-      for (const line of body.split('\n')) {
-        const m = line.match(/^\s*([a-zA-Z_][\w]*)\s*:\s*"?([^"\n]*)"?,?\s*$/);
-        if (m) fields[m[1]] = m[2].trim();
-      }
-    }
-    out[name] = { text, fields };
-  }
-  return out;
-}
+export { MEDIA, requiredFor };
 
 export function lintPrompt(text, c) {
   const spec = parsePrompt(text);
   const hard = [], soft = [];
   for (const n of NINE) if (!spec[n]) hard.push(`missing ${n}`);
-  if (!hard.some((x) => x.includes('DIRECTOR'))) {
-    for (const k of DIRECTOR_NEEDS) if (!spec.DIRECTOR.fields[k]) hard.push(`DIRECTOR.${k}`);
-    if (!['still', 'motion', '3d_turntable', '4d'].includes(spec.DIRECTOR.fields.method)) hard.push('DIRECTOR.method not a medium');
-  }
-  if (spec.PRIMA_DONNA) {
-    for (const k of PRIMA_NEEDS) if (!spec.PRIMA_DONNA.fields[k]) hard.push(`PRIMA_DONNA.${k}`);
-    if (!['person', 'people', 'place', 'thing'].includes(spec.PRIMA_DONNA.fields.kind)) hard.push('PRIMA_DONNA.kind');
-  }
+  const medium = spec.OUTPUT?.fields.medium || '';
   if (spec.OUTPUT) {
     const want = c.type === 'video' ? 'motion' : 'still';
-    if (spec.OUTPUT.fields.medium !== want) hard.push(`OUTPUT.medium ${spec.OUTPUT.fields.medium || 'empty'}, want ${want}`);
+    if (medium !== want) hard.push(`OUTPUT.medium ${medium || 'empty'}, want ${want}`);
     if (c.type === 'video' && String(spec.OUTPUT.fields.seconds) !== '10') hard.push(`OUTPUT.seconds ${spec.OUTPUT.fields.seconds || 'empty'}, want 10`);
   }
-  if (spec.PHYSICS) {
-    const medium = spec.OUTPUT?.fields.medium || '';
-    if (medium === 'still' && !/\d/.test(spec.PHYSICS.fields.frame_box || '')) hard.push('PHYSICS.frame_box');
-    if (medium && medium !== 'still') for (const k of ['from', 'to', 'path']) if (!spec.PHYSICS.fields[k]) hard.push(`PHYSICS.${k}`);
-  }
+  /* Typed checks from the schema: a missing required field, a value outside its list, a box that is not a box. */
+  const fields = Object.fromEntries(NINE.map((n) => [n, spec[n]?.fields || {}]));
+  for (const v of validateFields(fields, { medium })) (v.level === 'hard' ? hard : soft).push(`${v.path} ${v.problem}`);
   const prose = NINE.reduce((n, s) => n + (spec[s]?.text || '').split(/\s+/).filter(Boolean).length, 0);
   if (prose > 220) soft.push(`prose ${prose} words`);
   /* Banned words count everywhere, the NEGATIVE block included: the judge reads the whole prompt and marks them down

@@ -1,0 +1,82 @@
+PRIMA_DONNA: A welder in her mid-thirties lifts her mask at the moment the bead cools; sparks arc behind her into workshop haze. The shot holds the breath between effort and rest.
+query PRIMA_DONNA {
+  star: "welder, mid-thirties"
+  kind: "person"
+  purpose: "the half-second between bead and breath, mask lifting"
+  must_read_as: "an unposed documentary still, not a safety poster"
+  featured_by: "the lifted mask, falling sparks, and squinting eyes adjusting to unfiltered light"
+}
+
+WHO: A woman in her mid-thirties, work-worn leather gloves pushed back, eyes mid-squint; mask hinge at her cheek, her welding jacket open at the collar.
+query WHO {
+  subject: "welder lifting her mask after the bead"
+  age: "mid-thirties"
+  look: "work-worn leather gloves, welding jacket open at the collar"
+  expression: "mid-squint, eyes adjusting to unfiltered workshop light"
+  action: "right hand lifting the mask, left hand lowering the welding torch"
+  shot_size: "medium close-up"
+  subject_count: "1"
+}
+
+SETTING: A fabrication workshop at mid-morning, light admitted through one high clerestory window on camera left; steel dust and ozone haze in the mid-ground, cold steel shelving behind.
+query SETTING {
+  place: "fabrication workshop"
+  time_of_day: "mid-morning"
+  foreground: "glowing weld bead and falling sparks"
+  background: "steel dust haze, cold shelving, coiled cable"
+  light_available: "diffused single-source from high clerestory window camera-left"
+  subject_distance_m: "1.4"
+}
+
+REASON: Industrial labour and quiet pride; the frame catches relief without sentimentality. The eye lands on the mask hinge at her cheek, then resolves to her expression.
+query REASON {
+  feeling: "quiet pride after focused labour"
+  story_beat: "the half-second of relief between finishing the bead and assessing the work"
+  first_look: "the lifted mask and the arc of falling sparks"
+  emphasis: "the transition from effort to rest"
+}
+
+FACTS: Pores and sweat on her forehead, leather texture on gloves, denim weave of jacket; individual sparks mid-arc, cooling bead glow, fine steel dust suspended in the shaft of light.
+query FACTS {
+  hands: "right hand gripping the mask frame, left holding the torch low"
+  eyes: "mid-squint, slight moisture at the lid"
+  skin: "pores, faint perspiration on forehead and upper lip"
+  fabric: "welding jacket denim, leather glove grain"
+  props: "auto-darkening welding mask, MIG torch, cooling bead"
+  colours: "warm bead orange, clerestory cool blue-white, steel grey mid-tones"
+}
+
+PHYSICS: The welder occupies 0.10,0.08,0.88,0.94 at 1.4 m; the sparks arc from centre-right into the upper third; workshop haze provides depth separation between her and the shelving at 3 m.
+query PHYSICS {
+  frame_box: "0.10,0.08,0.88,0.94"
+  size_of_frame: "head and shoulders plus torch arm, filling 75% of frame"
+  depth_plane: "welder at 1.4 m, haze mid-ground, shelving at 3 m"
+  from: "0.0 s — single still frame"
+  to: "0.0 s — same frame"
+  path: "none; locked camera"
+}
+
+DIRECTOR: Arri Alexa 35 with Cooke S4 50 mm at T2.0, 180-degree shutter; diffused single key from camera-left at 45°, negative fill right at 3:1 ratio; warm-to-cool print-emulation grade with organic grain; method still.
+query DIRECTOR {
+  lens: "Cooke S4"
+  focal_mm: "50"
+  t_stop: "T2.0"
+  depth_of_field: "shallow; mask hinge sharp, bead glow soft behind, shelving fully diffused"
+  key: "diffused clerestory from camera-left at 45° elevation, 180-degree shutter"
+  fill_ratio: "3:1"
+  grade: "warm bead orange against cool blue-grey mid-tones, print-emulation grain, no clipping, no synthetic sharpening"
+  method: "still"
+  why: "Arri Alexa 35 with 50 mm S4 at T2.0 gives natural compression at 1.4 m; 3:1 preserves texture on the shadow side of her face"
+}
+
+OUTPUT: A single still frame, 16:9, medium close-up documentary portrait.
+query OUTPUT {
+  medium: "still"
+  ratio: "16:9"
+  seconds: "0"
+}
+
+NEGATIVE: Avoid studio backdrops, posed safety-gear photography, oversaturated spark trails, lens flare added in post, artificial smoke, or anything that removes the sense of a real fabrication environment.
+query NEGATIVE {
+  avoid: "staged safety posters, oversaturated sparks, artificial smoke, studio backdrops"
+}

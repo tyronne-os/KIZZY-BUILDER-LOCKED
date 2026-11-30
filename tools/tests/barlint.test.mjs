@@ -33,7 +33,7 @@ check('an OUTPUT.medium of image is a fault, not a synonym', lintPrompt(wrong, c
 const short = good('motion').replace('  seconds: "10"', '');
 check('a video without ten seconds is a fault', lintPrompt(short, cv).hard.some((x) => /OUTPUT.seconds/.test(x)));
 const noBox = good().replace('  frame_box: "0.2, 0.1, 0.8, 0.9"', '  depth_plane: "mid"');
-check('a still without a frame box is a fault', lintPrompt(noBox, c).hard.includes('PHYSICS.frame_box'));
+check('a still without a frame box is a fault', lintPrompt(noBox, c).hard.some((x) => x.startsWith('PHYSICS.frame_box')));
 const pad = good().replace('The welder is the star, and her pride is the purpose.', `${'word '.repeat(260)}end.`);
 check('padding shows as a soft fault with the word count', lintPrompt(pad, c).soft.some((x) => /prose 2\d\d words/.test(x)));
 const banned = good().replace('Cooke warmth.', 'A photorealistic render.');

@@ -1,8 +1,12 @@
-/* ✦ Prompt: Kizzy's master prompt generator (server/mastergen.mjs). Opens as a full landscape overlay; when the prompt
-   is written the overlay clears and the prompt lands in Kizzy's chat (event "kizzy-prompt"). */
+/* ✦ Prompt: Kizzy's master prompt generator (server/mastergen.mjs). Two ways in: say what she should make and DeepSeek
+   writes it, or fill the nine fields yourself and ASSEMBLE builds the exact prompt the linter and Jev will check.
+   THE BAR lives in the same overlay, with the saved prompts of all 20 cases.
+   Format: server/nine-schema.mjs, served as `schema` by GET /api/mastergen, so the form and the checker cannot disagree. */
 (() => {
   if (window.parent !== window || window.kizzyGenOn) return;
   window.kizzyGenOn = true;
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
   const box = document.createElement('div');
   box.innerHTML = `<style>
 #kzgPop{position:fixed;inset:3vh 3vw;z-index:2147483000;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;box-sizing:border-box;overflow:auto;background:#0d0618;color:#eee;border:2px solid #c9a5ff;border-radius:22px;padding:32px 36px;box-shadow:0 0 0 100vmax rgba(5,2,12,.78),0 30px 80px #000;font:17px/1.45 system-ui,sans-serif}
@@ -15,14 +19,41 @@
 #kzgPop .go{margin-top:18px;width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(100deg,#8b5cf6,#c9a5ff,#e9d5ff);color:#1a0b2e;font:800 20px system-ui;letter-spacing:.12em;cursor:pointer}
 #kzgPop .x{position:absolute;top:10px;right:18px;border:0;background:none;color:#c9a5ff;font-size:38px;cursor:pointer}
 #kzgPop .side{border-left:1px solid #3a2d52;padding-left:28px}#kzgPop .note{color:#b9a8dd;font-size:15px}#kzgSay{color:#ffb0be;margin-top:10px}
-#kzgBtn{border:1px solid #c9a5ff;border-radius:99px;background:#160b2a;color:#c9a5ff;padding:1px 8px;font:700 11px/1.6 system-ui,sans-serif;white-space:nowrap;cursor:pointer}</style>
+#kzgBtn{border:1px solid #c9a5ff;border-radius:99px;background:#160b2a;color:#c9a5ff;padding:1px 8px;font:700 11px/1.6 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#kzgPop .tabs{display:flex;gap:8px;margin:14px 0 6px}#kzgPop .tab{flex:1;padding:10px;border-radius:10px;border:1px solid #3a2d52;background:#160b2a;color:#b9a8dd;font:700 12px system-ui;letter-spacing:.12em;cursor:pointer}
+#kzgPop .tab.on{border-color:#c9a5ff;color:#c9a5ff;background:#2a1a45}
+#kzgPop fieldset.sec{border:1px solid #3a2d52;border-radius:14px;padding:10px 14px 14px;margin:0 0 10px}
+#kzgPop legend{color:#c9a5ff;font:700 13px system-ui;letter-spacing:.14em;padding:0 6px}
+#kzgPop .sec textarea{min-height:64px;font-size:15px;margin-bottom:8px}
+#kzgPop .sec label{font-size:12px}
+#kzgPop .sec .grid{gap:8px}
+#kzgPop pre{white-space:pre-wrap;background:#05020b;border:1px solid #3a2d52;border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,monospace;max-height:340px;overflow:auto}
+#kzgPop .row{display:flex;gap:10px}#kzgPop .row .go{margin-top:10px}
+</style>
 <button type="button" id="kzgBtn" title="Master prompt generator">✦ Prompt</button>
 <div id="kzgPop" hidden role="dialog" aria-label="Master prompt generator"><button type="button" class="x" aria-label="Close">×</button>
 <div><h2>MASTER PROMPT</h2><div class="note" id="kzgMode"></div>
+<div class="tabs"><button type="button" class="tab on" data-a="tab-write">FROM A REQUEST</button><button type="button" class="tab" data-a="tab-nine">NINE FIELDS</button></div>
+
+<div id="kzgWrite">
 <h3>WHAT SHOULD SHE MAKE</h3><textarea id="kzgReq" placeholder="An image, a video, an app, an agent… say it plainly."></textarea>
 <h3>PRESETS</h3><div class="cards" id="kzgCards"></div>
+<button type="button" class="go" data-a="go">WRITE THE PROMPT</button>
+</div>
+
+<div id="kzgNine" hidden>
+<div class="note">Every field the linter and Jev check, from the one format definition. Enums are lists; a required field is marked *. ASSEMBLE writes the prompt and names what is still missing.</div>
+<div id="kzgSections"></div>
+<div class="row"><button type="button" class="go" data-a="assemble">ASSEMBLE THE PROMPT</button><button type="button" class="go" data-a="clear" style="max-width:140px;background:none;border:1px solid #6a5390;color:#c9a5ff">CLEAR</button></div>
+<div id="kzgGaps" class="note"></div>
+<pre id="kzgPrev" hidden></pre>
+<button type="button" class="go" data-a="send-prompt" hidden>SEND TO CHAT</button>
+</div>
+
 <h3>SAVED PROMPTS · THE BAR</h3><div class="grid"><label>Item<select id="kzgSaved"><option value="">Pick an item</option></select></label><label>&nbsp;<button type="button" class="go" data-a="saved" style="margin:0;padding:12px;font-size:15px">USE THIS PROMPT</button></label></div>
-<button type="button" class="go" data-a="go">WRITE THE PROMPT</button><button type="button" class="go" data-a="bar" style="margin-top:10px;background:linear-gradient(100deg,#7a5a12,#f6d77a,#fff6cf)">THE BAR</button><div id="kzgSay" role="status"></div></div>
+<button type="button" class="go" data-a="fill" style="margin-top:10px;background:none;border:1px solid #6a5390;color:#c9a5ff;font-size:16px">LOAD IT INTO THE NINE FIELDS</button>
+<button type="button" class="go" data-a="bar" style="margin-top:10px;background:linear-gradient(100deg,#7a5a12,#f6d77a,#fff6cf)">THE BAR</button><div id="kzgSay" role="status"></div></div>
+
 <div class="side"><h3>SETTINGS · KIZZY SETS THESE</h3><div class="grid">
 <label>Kind<select id="kzgKind"><option value="">Kizzy decides</option></select></label>
 <label>Target<select id="kzgTarget"><option value="">Kizzy decides</option></select></label>
@@ -34,17 +65,104 @@
   document.body.appendChild(box);
   const $ = (id) => box.querySelector(`#${id}`), btn = $('kzgBtn'), pop = $('kzgPop');
   btn.remove();
-  let preset = '';
+  let preset = '', SCHEMA = null, built = '';
   const mode = () => (window.S?.expert === 'tj' || /TJ MODE/.test(document.querySelector('#kzf .state')?.textContent || '') ? 'tj' : 'task');
   function place() { const home = document.querySelector('#kzAgent .kzBar') || document.querySelector('#kzf .head'); if (home && btn.parentElement !== home) home.appendChild(btn); }
+
   fetch('/api/mastergen').then((r) => r.json()).then((d) => {
     for (const p of d.presets || []) { const c = document.createElement('button'); c.type = 'button'; c.className = 'card'; c.dataset.p = p.id; c.innerHTML = `<b></b><small></small>`; c.querySelector('b').textContent = p.name; c.querySelector('small').textContent = `${p.kind} · ${p.target}`; $('kzgCards').append(c); }
     for (const k of d.kinds || []) $('kzgKind').append(new Option(k, k));
     for (const t of d.targets || []) $('kzgTarget').append(new Option(t, t));
     for (const s of d.saved || []) if (s.saved) $('kzgSaved').append(new Option(`${s.id} · ${s.kind} · ${s.type}`, s.id));
     if (!$('kzgSaved').options.length) $('kzgSaved').append(new Option('No saved prompts yet', ''));
+    SCHEMA = d.schema || null;
+    if (SCHEMA) renderSections();
   }).catch(() => {});
-  const open = () => { pop.hidden = false; $('kzgMode').textContent = mode() === 'tj' ? 'TJ mode · written on this computer, not kept' : 'Task mode · safe for work'; $('kzgReq').focus(); };
+
+  /* ---- the nine fields, rendered from the served schema ---- */
+  function renderSections() {
+    const host = $('kzgSections');
+    host.innerHTML = '';
+    for (const s of SCHEMA.sections) {
+      const set = document.createElement('fieldset');
+      set.className = 'sec';
+      set.dataset.sec = s.name;
+      const legend = document.createElement('legend');
+      legend.textContent = s.name;
+      const what = document.createElement('div');
+      what.className = 'note';
+      what.textContent = s.what;
+      set.append(legend, what);
+      if (s.needsText) {
+        const ta = document.createElement('textarea');
+        ta.dataset.t = 'text';
+        ta.placeholder = 'one or two plain sentences';
+        set.append(ta);
+      }
+      const rows = document.createElement('div');
+      rows.className = 'grid';
+      for (const f of s.fields) {
+        const l = document.createElement('label');
+        const mark = f.need === 'always' ? ' *' : f.need === 'still' ? ' · still' : f.need === 'moving' ? ' · moving' : '';
+        l.textContent = f.name + mark;
+        let el;
+        if (f.values) { el = document.createElement('select'); el.append(new Option('', '')); for (const v of f.values) el.append(new Option(v, v)); }
+        else { el = document.createElement('input'); el.type = (f.type === 'int' || f.type === 'number') ? 'number' : 'text'; if (f.type === 'number') el.step = 'any'; el.placeholder = f.help; }
+        el.dataset.f = f.name;
+        el.title = f.help;
+        l.append(el);
+        rows.append(l);
+      }
+      set.append(rows);
+      host.append(set);
+    }
+  }
+  const collect = () => {
+    const out = {};
+    for (const set of $('kzgSections').querySelectorAll('.sec')) {
+      const query = {};
+      for (const el of set.querySelectorAll('[data-f]')) if (String(el.value || '').trim()) query[el.dataset.f] = el.value.trim();
+      out[set.dataset.sec] = { text: String(set.querySelector('[data-t="text"]')?.value || '').trim(), query };
+    }
+    return out;
+  };
+  const fillSections = (sections) => {
+    for (const [name, sec] of Object.entries(sections || {})) {
+      const set = $('kzgSections').querySelector(`[data-sec="${name}"]`);
+      if (!set) continue;
+      const ta = set.querySelector('[data-t="text"]');
+      if (ta) ta.value = sec.text || '';
+      for (const el of set.querySelectorAll('[data-f]')) el.value = sec.query?.[el.dataset.f] || '';
+    }
+  };
+  const tab = (which) => {
+    const nine = which === 'nine';
+    $('kzgWrite').hidden = nine;
+    $('kzgNine').hidden = !nine;
+    for (const t of box.querySelectorAll('.tab')) t.classList.toggle('on', t.dataset.a === `tab-${which}`);
+    if (nine) { $('kzgSay').textContent = SCHEMA ? '' : 'Restart Kizzy to load the nine fields.'; $('kzgReq').focus?.(); }
+  };
+
+  async function assemble() {
+    $('kzgSay').textContent = 'Assembling…';
+    try {
+      const r = await fetch('/api/mastergen/assemble', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sections: collect() }) });
+      const d = await r.json();
+      if (!d.ok && !d.prompt) throw new Error(d.error || 'Restart Kizzy to assemble.');
+      built = d.prompt;
+      $('kzgPrev').hidden = false;
+      $('kzgPrev').textContent = d.prompt;
+      $('kzgGaps').innerHTML = d.gaps?.length
+        ? `<b style="color:#ffb0be">${d.gaps.length} still missing:</b> ${esc(d.gaps.join(', '))}`
+        : `<b style="color:#34d399">Nothing missing.</b> ${d.filled} fields filled${d.medium ? ` · ${d.medium}` : ''}.`;
+      $('kzgGaps').querySelector('.go')?.remove();
+      const send = box.querySelector('[data-a="send-prompt"]');
+      send.hidden = false;
+      $('kzgSay').textContent = '';
+    } catch (e) { $('kzgSay').textContent = e.message; }
+  }
+
+  const open = () => { pop.hidden = false; $('kzgMode').textContent = mode() === 'tj' ? 'TJ mode · written on this computer, not kept' : 'Task mode · safe for work'; if (!$('kzgNine').hidden) return; $('kzgReq').focus(); };
   async function go() {
     $('kzgSay').textContent = 'Kizzy is writing…';
     try {
@@ -58,6 +176,7 @@
     } catch (e) { $('kzgSay').textContent = e.message; }
   }
   window.kizzyGenerate = (text) => { open(); $('kzgReq').value = text; go(); };
+
   /* A saved THE BAR prompt, by item number: the prompt itself, not a new one. */
   async function useSaved() {
     const id = $('kzgSaved').value;
@@ -70,14 +189,37 @@
       $('kzgSay').textContent = ''; pop.hidden = true;
     } catch (e) { $('kzgSay').textContent = e.message; }
   }
+  /* The same saved prompt, opened as editable fields: the fastest way to make a case variant. */
+  async function fillFromSaved() {
+    const id = $('kzgSaved').value;
+    if (!id) { $('kzgSay').textContent = 'Pick an item first.'; return; }
+    $('kzgSay').textContent = 'Reading the saved prompt into the fields…';
+    try {
+      const d = await (await fetch(`/api/mastergen/saved?id=${encodeURIComponent(id)}`)).json();
+      if (!d.ok) throw new Error(d.error || 'no saved prompt');
+      const a = await (await (fetch('/api/mastergen/assemble', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: d.prompt }) }))).json();
+      fillSections(a.sections || {});
+      tab('nine');
+      await assemble();
+      $('kzgSay').textContent = `${d.id} loaded. Edit a field, then ASSEMBLE.`;
+    } catch (e) { $('kzgSay').textContent = e.message; }
+  }
+
   btn.addEventListener('click', open);
   for (const ev of ['pointerdown', 'pointerup']) btn.addEventListener(ev, (e) => e.stopPropagation());
   pop.addEventListener('click', (e) => {
     if (e.target.classList.contains('x')) pop.hidden = true;
     const c = e.target.closest('.card'); if (c) { preset = preset === c.dataset.p ? '' : c.dataset.p; box.querySelectorAll('.card').forEach((n) => n.classList.toggle('on', n.dataset.p === preset)); }
-    if (e.target.dataset?.a === 'go') go();
-    if (e.target.dataset?.a === 'saved') useSaved();
-    if (e.target.dataset?.a === 'bar') { pop.hidden = true; window.kizzyBar?.(); }
+    const a = e.target.dataset?.a;
+    if (a === 'go') go();
+    if (a === 'saved') useSaved();
+    if (a === 'fill') fillFromSaved();
+    if (a === 'tab-write') tab('write');
+    if (a === 'tab-nine') tab('nine');
+    if (a === 'assemble') assemble();
+    if (a === 'clear') { fillSections(Object.fromEntries((SCHEMA?.sections || []).map((s) => [s.name, { text: '', query: {} }]))); $('kzgGaps').textContent = ''; $('kzgPrev').hidden = true; box.querySelector('[data-a="send-prompt"]').hidden = true; built = ''; }
+    if (a === 'send-prompt') { if (built) { window.dispatchEvent(new CustomEvent('kizzy-prompt', { detail: { text: built, prompt: built, mode: mode() } })); pop.hidden = true; } }
+    if (a === 'bar') { pop.hidden = true; window.kizzyBar?.(); }
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') pop.hidden = true; });
   place(); setInterval(place, 3000);
@@ -87,7 +229,6 @@
   bar.id = 'kzbPop'; bar.hidden = true; bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'THE BAR');
   bar.style.cssText = 'position:fixed;inset:3vh 3vw;z-index:2147483001;overflow:auto;box-sizing:border-box;background:#0d0618;color:#eee;border:2px solid #f6d77a;border-radius:22px;padding:30px 36px;box-shadow:0 0 0 100vmax rgba(5,2,12,.8);font:16px/1.45 system-ui,sans-serif';
   document.body.append(bar);
-  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let B = null;
   function drawBar(live = []) {
     const last = live.length ? null : B.last;

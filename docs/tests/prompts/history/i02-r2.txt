@@ -1,0 +1,104 @@
+PRIMA_DONNA: Two friends share wired earbuds on a dusk bus; the window reflection must read first.
+query PRIMA_DONNA {
+  star: "two friends sharing earbuds"
+  kind: "people"
+  purpose: "catch the last quiet minute of closeness before one gets off the bus"
+  must_read_as: "an unposed documentary photograph, not a staged portrait"
+  featured_by: "the shared earbud cable and the doubled reflection in the window glass"
+}
+
+WHO: A nineteen-year-old with coiled hair leans into a twenty-year-old with dark hair; one bud each, both looking down at the phone.
+query WHO {
+  subject: "two friends listening to one song together"
+  age: "19 and 20"
+  look: "short coiled hair and freckles; straight dark hair tucked behind one ear"
+  wardrobe: "oversized thrifted fleece; worn denim jacket"
+  expression: "half-smile, eyes down at the phone"
+  action: "sharing one pair of wired earbuds, one bud each, thumb mid-scroll"
+  shot_size: "medium close two-shot"
+  subject_count: "2"
+}
+
+SETTING: Upper deck of a city bus at dusk, rain beading the glass; subjects at 1.2 m.
+query SETTING {
+  place: "upper deck of a city bus"
+  time_of_day: "dusk"
+  weather: "light rain"
+  foreground: "scuffed seat back and a hanging strap"
+  background: "rain-beaded window, sodium streetlights and wet blue evening sliding past"
+  light_available: "low mixed tungsten ceiling practical plus cold dusk through glass"
+  subject_distance_m: "1.2"
+}
+
+REASON: Warm, ordinary intimacy with no drama; the eye lands on the doubled reflection, then resolves to the two heads.
+query REASON {
+  feeling: "warm, ordinary intimacy, no drama"
+  story_beat: "the last quiet minute before one of them pulls the cord"
+  first_look: "the reflection in the glass reads before the faces do"
+  emphasis: "the doubled image in the window"
+}
+
+FACTS: Pores, fine forearm hair, faint cheek flush; fleece pilling, denim twill, cracked phone corner, paper ticket; sodium amber, dusk blue, faded red seat fabric.
+query FACTS {
+  hands: "one hand holding the phone, thumb mid-scroll; the other resting on a knee"
+  eyes: "downcast, catch-light from the phone screen"
+  hair: "individual strands, one flyaway at the temple"
+  skin: "pores, fine forearm hair, faint flush on the cheeks"
+  fabric: "fleece pilling, denim twill weave"
+  props: "wired earbuds, phone with a cracked corner, paper bus ticket"
+  text_on_screen: "none legible"
+  colours: "sodium amber, dusk blue, faded red seat fabric"
+}
+
+PHYSICS: The pair fills the frame in the mid-ground at 1.2 m, window 1.6 m behind; reflection offset by parallax, rain beads refracting streetlights; locked single exposure.
+query PHYSICS {
+  frame_box: "0.08,0.06,0.94,0.96"
+  size_of_frame: "two heads and shoulders filling about 70% of the frame"
+  depth_plane: "mid-ground, subjects at 1.2 m, window at 1.6 m"
+  from: "0.0 s — single still frame"
+  to: "0.0 s — same frame, no change"
+  path: "none; locked camera, no motion"
+  timing: "single exposure"
+  covers: "the whole 4:5 frame, no crop in post"
+  fine_detail: "reflection offset a few pixels by parallax, rain beads refracting streetlights, condensation softening the frame edge"
+}
+
+DIRECTOR: 50mm prime at T2.0 on a cinema camera holds both heads and the reflection; diffused key with negative fill at 3:1, Portra 400 grade, no movement.
+query DIRECTOR {
+  camera: "cinema camera"
+  lens: "50mm prime"
+  focal_mm: "50"
+  t_stop: "T2.0"
+  focus: "near eye of the leaning friend, reflection soft by one stop"
+  shutter: "1/50 s, 180-degree shutter"
+  key: "diffused key through the rain-beaded glass, camera-left, negative fill camera-right"
+  fill_ratio: "3:1"
+  rim: "warm tungsten ceiling practical, 3200K, behind"
+  white_balance_k: "3800"
+  grade: "Kodak Portra 400 print emulation, gentle highlight rolloff"
+  grain: "fine 400-speed grain"
+  movement: "none"
+  method: "still"
+  why: "medium close two-shot at 1.2 m in low mixed light with the reflection as emphasis sets 50mm at T2.0, a diffused key with negative fill at 3:1, and a locked still frame"
+}
+
+OUTPUT: One still frame, 4:5, 3000x3750, seed 77412, silent.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "3000x3750"
+  seed: "77412"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra fingers, doll-symmetry faces, on-camera flash, HDR halo, legible text, illustration, watermark.
+query NEGATIVE {
+  skin: "plastic skin, waxy smoothing, airbrushed pores"
+  hands: "extra fingers, fused knuckles, six fingers"
+  face: "doll symmetry, dead eyes, no catch-light"
+  light: "on-camera flash, HDR halo, flat even lighting"
+  text: "legible signage, warped text, gibberish lettering"
+  other: "illustration, watermark, logo, plastic skin, extra fingers, warped text"
+}

@@ -30,6 +30,7 @@ export const STANDARDS = {
    stay the same, so THE BAR's columns and history mean the same thing for every case. */
 export const STANDARDS_OBJECT = {
   ...STANDARDS,
+  colorist: 'The finish follows the standard: print-emulation grade, no clipping, true material undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
   texture: 'Materials read true: surface sheen, wear, scratches, fibres or ink at the stated scale; no decal-flat or plastic sheen.',
   life: 'The star and its space read as real and used: believable weight, scale and imperfection; nothing frozen, toy-like or synthetic.',
 };

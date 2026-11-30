@@ -1,0 +1,104 @@
+PRIMA_DONNA: One off-white leather sneaker hovers above a Sahara dune at golden hour, the hero frame of a footwear campaign. It must read as a real photographed shoe, not a synthetic 3D model.
+query PRIMA_DONNA {
+  star: "single off-white leather sneaker"
+  kind: "thing"
+  purpose: "hero campaign still for a footwear launch"
+  must_read_as: "a real photographed shoe, not a synthetic 3D model"
+  featured_by: "low golden-hour sun and a long raking shadow"
+}
+
+WHO: A single sneaker, no foot inside, tilts three-quarter to camera with the toe down two degrees, as if set down by an unseen hand. Full product in frame, one object only.
+query WHO {
+  subject: "one low-top sneaker"
+  age: "not applicable, inanimate product"
+  look: "bone-white full-grain leather upper, sand suede overlays, gum rubber midsole"
+  wardrobe: "flat waxed cotton laces, tied"
+  expression: "not applicable, no person"
+  action: "hovering motionless a hand's width above the sand"
+  shot_size: "full product, three-quarter hero angle"
+  subject_count: 1
+}
+
+SETTING: Wind-rippled dunes at golden hour, sun eight degrees above the horizon, clear dry air with faint haze. A sand ridge fills the foreground, softer crests fall away behind.
+query SETTING {
+  place: "open Sahara-style sand dunes"
+  time_of_day: "golden hour, sun eight degrees up"
+  weather: "clear, dry, faint haze"
+  foreground: "rippled sand ridge with crisp wind texture"
+  background: "soft dune crests dissolving into warm haze"
+  light_available: "low warm direct sun plus open sky bounce"
+  subject_distance_m: 1.2
+}
+
+REASON: The frame sells quiet luxury: the shoe at rest above the world, its long shadow doing the talking. Emphasis on material honesty and that shadow.
+query REASON {
+  feeling: "quiet luxury, stillness, heat"
+  story_beat: "the shoe pauses above the dune before it lands"
+  first_look: "the sneaker, then the shadow"
+  emphasis: "leather and suede texture, and the long shadow"
+}
+
+FACTS: Bone-white full-grain leather, sand suede overlays, flat waxed laces, gum midsole; stitching and perforations stay crisp. No person, no hands, no text; palette of bone, ochre, amber and umber.
+query FACTS {
+  hands: "none, no person in frame"
+  eyes: "none"
+  hair: "none"
+  skin: "none, no person in frame"
+  fabric: "full-grain leather, brushed suede, waxed cotton laces"
+  props: "long cast shadow, a few drifting sand grains"
+  text_on_screen: "none"
+  colours: "bone white, sand ochre, warm amber, deep umber shadow"
+}
+
+PHYSICS: The sneaker sits in the mid-ground at 1.2 m, about 45% of frame width, its shadow raking to the lower right. Fine detail: stitch pitch, midsole texture, individual sand grains.
+query PHYSICS {
+  frame_box: "0.18,0.22,0.82,0.78"
+  size_of_frame: "sneaker spans roughly 45% of frame width"
+  depth_plane: "mid-ground, 1.2 m from camera"
+  from: "n/a, still frame"
+  to: "n/a, still frame"
+  path: "n/a, still frame"
+  timing: "n/a, still frame"
+  covers: "n/a, still frame"
+  fine_detail: "stitch pitch, perforations, midsole grain, individual sand grains, shadow edge softness"
+}
+
+DIRECTOR: Eighty-five millimetre prime at T2.8, focus on the toe box falling to the dune crests, low sun from camera left at 4:1 with sky bounce fill and a warm heel rim. Print-emulation grade, fine organic grain, locked off.
+query DIRECTOR {
+  camera: "full-frame cinema camera body"
+  lens: "85 mm prime, mild telephoto compression"
+  focal_mm: 85
+  t_stop: 2.8
+  focus: "razor on the toe box, soft falloff to the dune crests"
+  shutter: "1/250 s, 180-degree"
+  key: "low golden-hour sun from camera left, eight degrees elevation"
+  fill_ratio: "4:1 key to fill, sky bounce only"
+  rim: "warm rim along the heel from the same sun"
+  white_balance_k: 5200
+  grade: "print-emulation grade, Portra-like, no clipping, true material colour"
+  grain: "fine organic grain"
+  movement: "none, locked off"
+  method: "still"
+  why: "full product shot size, 1.2 m subject distance, golden-hour light and a still medium decide an 85 mm prime at T2.8, locked off"
+}
+
+OUTPUT: A single 4:5 still at 4K, no motion, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: 0
+  fps: 0
+  resolution: "4K, 3200x4000"
+  seed: 4471
+  audio: "none"
+}
+
+NEGATIVE: No person, no hands, no face, no raw overhead sun or clipped highlights, no invented logos or warped text, no plastic sheen or double shadows.
+query NEGATIVE {
+  skin: "no skin, no person"
+  hands: "no hands, no feet"
+  face: "no face"
+  light: "no raw overhead sun, no hard flash, no clipped highlights, no HDR halos"
+  text: "no warped text, no invented logos"
+  other: "plastic skin, extra fingers, warped text, plastic sheen, double shadow, floating debris, synthetic sharpening"
+}

@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as byo from './providers.mjs';
 import { allowed } from './hollavoice.mjs';
-import { SECTIONS, normalizeNine } from './seven.mjs';
+import { SECTIONS, normalizeNine, sevenText, sevenGaps } from './seven.mjs';
+import { parsePrompt, validateFields, MEDIA } from './nine-schema.mjs';
 
 export const KINDS = {
   people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
@@ -89,4 +90,22 @@ export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, 
   }
   const recent = () => { try { return fs.readFileSync(file, 'utf8').trim().split('\n').slice(-12).reverse().map((l) => JSON.parse(l)); } catch { return []; } };
   return { generate, recent };
+}
+
+/* Assemble a prompt from the structured generator, or read one back into the same shape. No model call, so it is free,
+   instant, and the fields are exactly what the linter will check. Used by POST /api/mastergen/assemble. */
+export function assemble(input = {}) {
+  const read = input.prompt ? parsePrompt(String(input.prompt)) : null;
+  const spec = {};
+  for (const [name] of SECTIONS) {
+    const given = read ? read[name] : input.sections?.[name];
+    const query = { ...((read ? given?.fields : given?.query) || {}) };
+    spec[name] = { text: String(given?.text || '').trim(), query: Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v ?? '').trim()])) };
+  }
+  const prompt = sevenText(spec);
+  const gaps = sevenGaps(spec);
+  const medium = String(spec.OUTPUT.query.medium || '').trim().toLowerCase();
+  const problems = validateFields(Object.fromEntries(SECTIONS.map(([n]) => [n, spec[n].query])), { medium });
+  const filled = SECTIONS.reduce((c, [n]) => c + Object.values(spec[n].query).filter((v) => v).length, 0);
+  return { ok: gaps.length === 0, prompt, gaps, problems, medium: MEDIA.includes(medium) ? medium : '', filled, sections: spec };
 }

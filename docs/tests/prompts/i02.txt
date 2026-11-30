@@ -1,4 +1,4 @@
-PRIMA_DONNA: Two friends share wired earbuds on a dusk bus; the shot catches the last quiet minute before one gets off, and the window reflection must read first.
+PRIMA_DONNA: Two friends share wired earbuds on a dusk bus; the window reflection must read first.
 query PRIMA_DONNA {
   star: "two friends sharing earbuds"
   kind: "people"
@@ -7,7 +7,7 @@ query PRIMA_DONNA {
   featured_by: "the shared earbud cable and the doubled reflection in the window glass"
 }
 
-WHO: A nineteen-year-old with coiled hair and freckles leans into a twenty-year-old with dark hair tucked behind one ear; one bud each, both looking down at the phone.
+WHO: A nineteen-year-old with coiled hair leans into a twenty-year-old with dark hair; one bud each, both looking down at the phone.
 query WHO {
   subject: "two friends listening to one song together"
   age: "19 and 20"
@@ -19,7 +19,7 @@ query WHO {
   subject_count: "2"
 }
 
-SETTING: Upper deck of a city bus at dusk, rain beading the glass; scuffed seat back and hanging strap in front, sodium streetlights sliding past behind. Subjects at 1.2 m.
+SETTING: Upper deck of a city bus at dusk, rain beading the glass; subjects at 1.2 m.
 query SETTING {
   place: "upper deck of a city bus"
   time_of_day: "dusk"
@@ -30,7 +30,7 @@ query SETTING {
   subject_distance_m: "1.2"
 }
 
-REASON: Warm, ordinary intimacy with no drama; the eye lands on the doubled reflection, then resolves to the two heads leaning together.
+REASON: Warm, ordinary intimacy with no drama; the eye lands on the doubled reflection, then resolves to the two heads.
 query REASON {
   feeling: "warm, ordinary intimacy, no drama"
   story_beat: "the last quiet minute before one of them pulls the cord"
@@ -38,7 +38,7 @@ query REASON {
   emphasis: "the doubled image in the window"
 }
 
-FACTS: Pores, fine forearm hair, faint cheek flush; one thumb mid-scroll, one hand on a knee. Fleece pilling, denim twill, cracked phone corner, paper ticket; sodium amber, dusk blue, faded red seat fabric; no legible text.
+FACTS: Pores, fine forearm hair, faint cheek flush; fleece pilling, denim twill, cracked phone corner, paper ticket; sodium amber, dusk blue, faded red seat fabric.
 query FACTS {
   hands: "one hand holding the phone, thumb mid-scroll; the other resting on a knee"
   eyes: "downcast, catch-light from the phone screen"
@@ -50,7 +50,7 @@ query FACTS {
   colours: "sodium amber, dusk blue, faded red seat fabric"
 }
 
-PHYSICS: The pair fills 0.08,0.06 to 0.94,0.96 in the mid-ground at 1.2 m, window at 1.6 m behind. Reflection offset a few pixels by parallax, rain beads refracting streetlights, condensation at the frame edge; locked single exposure.
+PHYSICS: The pair fills the frame in the mid-ground at 1.2 m, window 1.6 m behind; reflection offset by parallax, rain beads refracting streetlights; locked single exposure.
 query PHYSICS {
   frame_box: "0.08,0.06,0.94,0.96"
   size_of_frame: "two heads and shoulders filling about 70% of the frame"
@@ -63,23 +63,23 @@ query PHYSICS {
   fine_detail: "reflection offset a few pixels by parallax, rain beads refracting streetlights, condensation softening the frame edge"
 }
 
-DIRECTOR: 35mm prime at T2 on a full-frame body holds both heads and the reflection in one plane; warm ceiling practical keyed at 3:1 with a cool dusk rim through the glass. Portra 400 emulation, fine grain, no movement.
+DIRECTOR: 50mm prime at T2.0 on a cinema camera holds both heads and the reflection; diffused key with negative fill at 3:1, Portra 400 grade, no movement.
 query DIRECTOR {
-  camera: "full-frame mirrorless body"
-  lens: "35mm prime"
-  focal_mm: "35"
+  camera: "cinema camera"
+  lens: "50mm prime"
+  focal_mm: "50"
   t_stop: "T2.0"
   focus: "near eye of the leaning friend, reflection soft by one stop"
-  shutter: "1/60"
-  key: "warm tungsten ceiling practical, 3200K, 45 degrees camera-left above"
+  shutter: "1/50 s, 180-degree shutter"
+  key: "diffused key through the rain-beaded glass, camera-left, negative fill camera-right"
   fill_ratio: "3:1"
-  rim: "cool dusk through the window, 5600K, camera-right behind"
+  rim: "warm tungsten ceiling practical, 3200K, behind"
   white_balance_k: "3800"
   grade: "Kodak Portra 400 print emulation, gentle highlight rolloff"
   grain: "fine 400-speed grain"
   movement: "none"
   method: "still"
-  why: "medium close two-shot at 1.2 m in low mixed light with the reflection as emphasis calls for 35mm at T2 and a locked still frame"
+  why: "medium close two-shot at 1.2 m in low mixed light with the reflection as emphasis sets 50mm at T2.0, a diffused key with negative fill at 3:1, and a locked still frame"
 }
 
 OUTPUT: One still frame, 4:5, 3000x3750, seed 77412, silent.
@@ -93,12 +93,12 @@ query OUTPUT {
   audio: "none"
 }
 
-NEGATIVE: No plastic or airbrushed skin, extra or fused fingers, doll-symmetry faces, on-camera flash, HDR halo, legible or warped text, CGI, illustration, watermark.
+NEGATIVE: No plastic skin, extra fingers, doll-symmetry faces, on-camera flash, HDR halo, legible text, illustration, watermark.
 query NEGATIVE {
   skin: "plastic skin, waxy smoothing, airbrushed pores"
   hands: "extra fingers, fused knuckles, six fingers"
   face: "doll symmetry, dead eyes, no catch-light"
   light: "on-camera flash, HDR halo, flat even lighting"
   text: "legible signage, warped text, gibberish lettering"
-  other: "CGI, illustration, watermark, logo, plastic skin, extra fingers, warped text"
+  other: "illustration, watermark, logo, plastic skin, extra fingers, warped text"
 }

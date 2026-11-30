@@ -7,19 +7,19 @@ query PRIMA_DONNA {
   featured_by: "low three-quarter hero angle with the crystal drop catching the key"
 }
 
-WHO: One new 40 mm steel watch, deep green sunburst dial, sapphire crystal, rests on wet slate with one bead on the crystal; close-up product hero.
+WHO: One 40 mm steel dive watch rests on wet slate, bezel turned to camera, crystal beaded, in a close-up hero.
 query WHO {
   subject: "a luxury automatic watch"
   age: "new"
   look: "40 mm brushed steel case, polished bezel, deep green sunburst dial, applied indices, sapphire crystal"
-  wardrobe: "brushed steel bracelet with polished centre links"
-  expression: "none; dial reads calm and precise"
-  action: "resting on wet slate, one water bead on the crystal"
-  shot_size: "close-up product hero"
+  wardrobe: "brushed steel bracelet with polished centre links, coiled beside the case"
+  expression: "dial reads calm and precise; a single specular glint on the crystal is its micro-expression"
+  action: "resting on wet slate at a low three-quarter angle, bezel turned to camera, one water bead on the crystal, reflection pooling in the slate beneath"
+  shot_size: "close-up product hero, watch filling the frame"
   subject_count: "1"
 }
 
-SETTING: Dark studio tabletop, wet black slate, controlled light, water sheen foreground, charcoal falloff behind, diffused key, negative fill and rim at 0.45 m.
+SETTING: Dark studio tabletop, wet black slate, controlled strobe, water sheen foreground, charcoal falloff behind.
 query SETTING {
   place: "dark studio tabletop, wet black slate slab"
   time_of_day: "controlled studio, no daylight"
@@ -30,7 +30,7 @@ query SETTING {
   subject_distance_m: "0.45"
 }
 
-REASON: Quietly expensive and precise, the beat after a dive; first look is the crystal drop, emphasis on polished steel against wet stone.
+REASON: Quietly expensive and precise, the beat after a dive; first look the crystal bead, emphasis on steel against wet stone.
 query REASON {
   feeling: "quiet precision and expensive calm"
   story_beat: "the moment after a dive, water still beading"
@@ -38,7 +38,7 @@ query REASON {
   emphasis: "material contrast: polished steel, brushed steel, wet stone"
 }
 
-FACTS: Hands at 10:10 with lume fill, no on-screen text; deep green, steel grey, black slate, cool white highlights; bead, slate grain, faint mist.
+FACTS: Hands at 10:10 with lume fill, no on-screen text; deep green, steel grey, black slate, cool white highlights.
 query FACTS {
   hands: "hour, minute and seconds hands set to 10:10, lume-filled"
   eyes: "n/a"
@@ -50,7 +50,7 @@ query FACTS {
   colours: "deep green dial, steel grey, black slate, cool white highlights"
 }
 
-PHYSICS: Frame box 0.12,0.10,0.88,0.90; watch fills 55% of width on the front plane, slate receding; bead meniscus, brushed grain, bezel knurling, sapphire AR tint.
+PHYSICS: Frame box 0.12,0.10,0.88,0.90; watch fills 55% of width on the front plane, slate receding.
 query PHYSICS {
   frame_box: "0.12,0.10,0.88,0.90"
   size_of_frame: "watch fills about 55% of width"
@@ -63,7 +63,7 @@ query PHYSICS {
   fine_detail: "bead meniscus, brushed grain direction, bezel knurling, sapphire AR tint"
 }
 
-DIRECTOR: 85 mm macro at T2.8, 1/100 s, focus on bead and dial; diffused key camera left at 45°, 3:1 negative fill right, rim behind right, 5600 K; print-emulation grade, gentle rolloff, no clipping, fine grain.
+DIRECTOR: 85 mm macro at T2.8, 1/100 s, focus on bead and dial; diffused key camera left at 45°, 3:1 negative fill right, rim behind right, 5600 K; print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR, no synthetic sharpening.
 query DIRECTOR {
   camera: "large-format cinema camera"
   lens: "85 mm macro prime"
@@ -75,11 +75,11 @@ query DIRECTOR {
   fill_ratio: "3:1 with negative fill camera right"
   rim: "strip light behind right"
   white_balance_k: "5600"
-  grade: "print-emulation grade, gentle highlight rolloff, no clipping, fine organic grain, no synthetic sharpening"
+  grade: "print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR, no synthetic sharpening"
   grain: "fine organic"
   movement: "none"
   method: "still"
-  why: "close-up shot_size, 0.45 m subject distance, controlled light and material emphasis, medium still → still with 85 mm macro"
+  why: "close-up shot_size, low three-quarter posture and bead interaction, 0.45 m subject distance, controlled light and material emphasis, medium still → still with 85 mm macro"
 }
 
 OUTPUT: Commercial product still, 4:5, 4096x5120, seed 4127, no audio.
@@ -93,12 +93,12 @@ query OUTPUT {
   audio: "none"
 }
 
-NEGATIVE: No plastic skin, extra fingers, warped text, logos, duplicate watch, dry slate, dust, clutter, flat flash or blown highlights.
+NEGATIVE: No duplicate watch, dry slate, dust, clutter, flat flash or blown highlights.
 query NEGATIVE {
   skin: "no plastic skin"
   hands: "no extra fingers"
   face: "none"
-  light: "no flat on-camera flash, no blown highlights, no hard shadows"
+  light: "no flat on-camera flash, no blown highlights, no hard shadows, no hyper-HDR"
   text: "no logos, no brand names, no warped text"
   other: "no duplicate watch, no floating watch, no dry slate, no dust, no clutter"
 }

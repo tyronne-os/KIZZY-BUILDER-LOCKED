@@ -63,22 +63,17 @@ query PHYSICS {
   fine_detail: "pink layer offset 1.5 mm up-left of teal; 45 lpi dots; ink squash at the trimmed edge"
 }
 
-DIRECTOR: An 80 mm macro at T8 holds the whole sheet sharp; raking tungsten at 4:1 with a white bounce card; riso print-emulation grade, paper white at 92 IRE, no clipping.
+DIRECTOR: Cinema body with 80 mm prime at T2.8, 180-degree shutter; editorial close-up framing of the poster surface so selective focus at T2.8 makes the ink texture and misregistration pop against a soft background; diffused tungsten key at 25° from upper left through a 2×2 m silk, white bounce fill at 3:1; riso print-emulation grade, paper white at 92 IRE, no clipping.
 query DIRECTOR {
-  camera: "large-format repro stand, plumb to the sheet"
-  lens: "80 mm macro, flat-field"
+  lens: "80 mm prime"
   focal_mm: "80"
-  t_stop: "8"
-  focus: "full sheet sharp corner to corner, deep depth of field"
-  shutter: "1/125"
-  key: "single raking tungsten 3200 K, 25° above the sheet from upper left"
-  fill_ratio: "4:1, white bounce card at lower right"
-  rim: "none"
-  white_balance_k: "3200"
+  t_stop: "T2.8"
+  depth_of_field: "editorial close-up; ink surface and misregistration sharp; poster edges and wall behind softened by T2.8 at this distance"
+  key: "diffused tungsten 3200 K through a 2×2 m silk, 25° from upper left; diffused key, not bare-bulb raking"
+  fill_ratio: "3:1 key to fill; white bounce card lower right"
   grade: "riso print emulation: paper white held at 92 IRE, no clipping, true ink hues, fine organic grain, no synthetic sharpening"
-  movement: "none"
   method: "still"
-  why: "SETTING.subject_distance_m and OUTPUT.medium fix a flat still; the 4:1 raking key from SETTING.light_available is what makes ink relief and misregistration legible"
+  why: "80 mm at T2.8 on the poster surface gives 3:1 diffused key that makes the ink relief and 1.5 mm misregistration legible while the shallow DOF separates the sheet from its background"
 }
 
 OUTPUT: One still, 4:5, 4096×5120, no audio.

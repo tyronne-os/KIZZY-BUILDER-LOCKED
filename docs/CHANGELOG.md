@@ -2,6 +2,54 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 22:35 CST: v1.0.62
+45 files changed, 3447 insertions(+), 306 deletions(-)
+- added `docs/KIZZY_REALNESS_THEORY.md`
+- added `docs/tests/bar-rounds-before-template-r2.ndjson`
+- added `docs/tests/bar-rounds-before-template.ndjson`
+- added `docs/tests/bar-run.log`
+- added `docs/tests/prompts-retry.log`
+- added `docs/tests/prompts/history/i01-r1.txt`
+- added `docs/tests/prompts/history/i02-r1.txt`
+- added `docs/tests/prompts/history/i02-r2.txt`
+- added `docs/tests/prompts/history/i02-r3.txt`
+- added `docs/tests/prompts/history/i03-r1.txt`
+- added `docs/tests/prompts/history/i03-r2.txt`
+- added `docs/tests/prompts/history/i03-r3.txt`
+- added `docs/tests/prompts/history/i04-r1.txt`
+- added `docs/tests/prompts/history/i04-r2.txt`
+- added `docs/tests/prompts/history/i04-r3.txt`
+- added `docs/tests/prompts/history/i05-r1.txt`
+- added `docs/tests/prompts/history/i05-r2.txt`
+- added `docs/tests/prompts/history/i05-r3.txt`
+- added `docs/tests/prompts/history/i06-r1.txt`
+- added `docs/tests/prompts/history/i07-r1.txt`
+- added `docs/tests/prompts/history/i08-r1.txt`
+- added `docs/tests/prompts/history/i09-r1.txt`
+- added `docs/tests/prompts/history/i10-r1.txt`
+- changed `docs/tests/prompts/i01.txt`
+- changed `docs/tests/prompts/i02.txt`
+- changed `docs/tests/prompts/i03.txt`
+- changed `docs/tests/prompts/i04.txt`
+- changed `docs/tests/prompts/i05.txt`
+- changed `docs/tests/prompts/i06.txt`
+- changed `docs/tests/prompts/i07.txt`
+- changed `docs/tests/prompts/i08.txt`
+- changed `docs/tests/prompts/i09.txt`
+- changed `docs/tests/prompts/i10.txt`
+- added `docs/tests/reports/20261129-2116-before-template.md`
+- changed `server/director.mjs`
+- changed `server/mastergen.mjs`
+- added `server/nine-schema.mjs`
+- changed `server/server.mjs`
+- changed `server/seven.mjs`
+- added `tools/bar-agent.mjs`
+- added `tools/bar-judge.mjs`
+- changed `tools/bar-lint.mjs`
+- changed `tools/tests/barlint.test.mjs`
+- added `tools/tests/nine-schema.test.mjs`
+- changed `web/kizzy-gen.js`
+
 ## 2026-11-29 21:00 CST: v1.0.61
 29 files changed, 1904 insertions(+), 740 deletions(-)
 - changed `AGENTS.md`

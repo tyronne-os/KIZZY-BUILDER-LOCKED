@@ -7,15 +7,15 @@ query PRIMA_DONNA {
   featured_by: "low golden-hour sun and a long raking shadow"
 }
 
-WHO: A single sneaker, no foot inside, tilts three-quarter to camera with the toe down two degrees, as if set down by an unseen hand. Full product in frame, one object only.
+WHO: A single sneaker tilts three-quarter to camera, toe slightly down; shot size is full-product hero. Its posture is mid-hover — a hand's width above the sand, casting a long raking shadow. The micro-detail is a small crease in the leather at the toe flex point and a faint compression mark in the collar foam from previous wear; these make it feel like a real, used object, not a synthetic replica.
 query WHO {
   subject: "one low-top sneaker"
   age: "not applicable, inanimate product"
-  look: "bone-white full-grain leather upper, sand suede overlays, gum rubber midsole"
+  look: "bone-white full-grain leather upper, slight crease at toe flex, faint collar compression from use, sand suede overlays, gum rubber midsole"
   wardrobe: "flat waxed cotton laces, tied"
   expression: "not applicable, no person"
-  action: "hovering motionless a hand's width above the sand"
-  shot_size: "full product, three-quarter hero angle"
+  action: "hovering a hand's width above the sand, toe slightly down, casting a long raking shadow; small imperfections prove it has been worn"
+  shot_size: "full product, three-quarter hero angle; subject fills 45% of frame width"
   subject_count: 1
 }
 
@@ -26,7 +26,7 @@ query SETTING {
   weather: "clear, dry, faint haze"
   foreground: "rippled sand ridge with crisp wind texture"
   background: "soft dune crests dissolving into warm haze"
-  light_available: "low warm direct sun plus open sky bounce"
+  light_available: "golden-hour diffused sun through atmospheric haze plus open sky bounce; never overhead or raw"
   subject_distance_m: 1.2
 }
 
@@ -71,7 +71,7 @@ query DIRECTOR {
   t_stop: 2.8
   focus: "razor on the toe box, soft falloff to the dune crests"
   shutter: "1/250 s, 180-degree"
-  key: "low golden-hour sun from camera left, eight degrees elevation"
+  key: "golden-hour diffused haze light from camera left, eight degrees elevation; never raw overhead"
   fill_ratio: "4:1 key to fill, sky bounce only"
   rim: "warm rim along the heel from the same sun"
   white_balance_k: 5200

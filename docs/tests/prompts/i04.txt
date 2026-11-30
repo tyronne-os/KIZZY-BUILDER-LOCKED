@@ -1,104 +1,80 @@
-PRIMA_DONNA: A matte off-white ceramic cup with a chipped rim, shot as a product hero to prove material honesty; it must read as a daily-used cup, not a prop.
+PRIMA_DONNA: A matte ceramic coffee cup with a chipped rim sits on a walnut table in morning side light; the chip is the star — proof of daily use in a quiet kitchen.
 query PRIMA_DONNA {
-  star: "matte off-white ceramic coffee cup with a chipped rim"
+  star: "matte ceramic coffee cup with chipped rim"
   kind: "thing"
-  purpose: "product hero still proving material honesty of glaze and wood"
-  must_read_as: "a cup used daily for years, not a styled prop"
-  featured_by: "the chipped rim and the glaze surface, both raked by side light"
+  purpose: "document an object of quiet daily use; the chip is evidence of a life lived"
+  must_read_as: "an editorial still-life photograph, not a commercial product shot"
+  featured_by: "the chip silhouetted against the light, the matte glaze absorbing the beam"
 }
 
-WHO: One cup, handle at four o'clock, chip facing camera-left, sitting still. Close-up hero, no person in frame.
+WHO: A single matte grey ceramic cup in close-up at 15° downward tilt; its posture is settled and slightly right-leaning on the saucer; the chip at the front rim is the micro-detail — a small asymmetry that gives the cup its character and anchors it in the space. Shot size: close-up, subject filling two-thirds of frame.
 query WHO {
-  subject: "single matte ceramic coffee cup"
-  age: "well used, years of handling"
-  look: "off-white matte glaze with fine crazing and one chipped rim"
-  wardrobe: "none — bare unglazed foot ring"
-  expression: "none — object; presence carried by wear"
-  action: "rests on the table, chip turned into the light"
-  shot_size: "close-up product hero"
+  subject: "matte grey ceramic coffee cup"
+  look: "matte glaze with micro-texture, chip at the rim front-centre, coffee stain inside"
+  action: "settled on saucer, slight rightward lean, chip front-facing toward the raking light"
+  shot_size: "close-up at 15° downward tilt; subject fills two-thirds of frame"
   subject_count: "1"
 }
 
-SETTING: Walnut table by a window, mid-morning, clear. Walnut grain foreground, shadowed wall behind; diffused window light camera-left, negative fill camera-right, 0.6 m away.
+SETTING: A kitchen table at 7 a.m.; the cup sits slightly right of centre, its chipped face toward the raking light; a window off-frame right throws warm amber across the walnut grain running left-to-right; a few breadcrumbs at the far edge establish the lived-in space.
 query SETTING {
-  place: "walnut table beside a window"
-  time_of_day: "mid-morning"
-  weather: "clear"
-  foreground: "open walnut grain, in focus at the cup's base"
-  background: "plain wall falling into soft shadow"
-  light_available: "diffused window side light camera-left, negative fill camera-right"
-  subject_distance_m: "0.6"
+  place: "kitchen table"
+  time_of_day: "early morning, 7 a.m."
+  foreground: "walnut table surface, faint ring from the saucer"
+  background: "soft-focus kitchen interior, warm morning"
+  light_available: "low raking window light from camera-right, warm 2700 K"
+  subject_distance_m: "0.4"
 }
 
-REASON: Quiet honest craft: a cup paused mid-morning, still warm. The first look lands on the chip; emphasis is true glaze and wood texture.
+REASON: Quiet permanence; an ordinary object worn to character. The eye lands on the chip and the shadow it casts, then reads the glaze texture.
 query REASON {
-  feeling: "quiet, honest craft"
-  story_beat: "the cup set down mid-morning, still warm"
-  first_look: "the chipped rim"
-  emphasis: "material truth of matte glaze and walnut grain"
+  feeling: "quiet permanence, unsentimentality about ordinary things"
+  story_beat: "7 a.m., the cup has been here before and will be again"
+  first_look: "the chipped rim silhouetted against the raking light"
+  emphasis: "the chip and the shadow it throws onto the saucer"
 }
 
-FACTS: No hands, eyes, hair, skin or fabric. The cup alone — no saucer, napkin or spoon; no text; bone white, walnut brown, cool grey shadow.
+FACTS: The cup rests at a slight rightward lean; matte glaze micro-texture catches the raking light across its body; walnut grain runs left-to-right under the saucer; a hairline crack at the base of the chip; coffee stain inside the rim; faint saucer ring on the table.
 query FACTS {
   hands: "none in frame"
-  eyes: "none"
-  hair: "none"
-  skin: "none"
-  fabric: "none"
-  props: "the cup only — no saucer, no napkin, no spoon"
-  text_on_screen: "none"
-  colours: "bone white glaze, walnut brown, cool grey shadow"
+  skin: "not applicable"
+  fabric: "not applicable"
+  props: "matte grey ceramic cup tilted slightly right on saucer, walnut table surface with grain visible"
+  colours: "warm 2700 K amber on lit face, cool grey shadow, medium walnut brown"
+  framing: "close-up at 15° downward tilt; cup occupies central two-thirds; walnut grain and saucer ring ground it in the space; chipped rim at upper-centre, silhouetted against the raking light"
 }
 
-PHYSICS: Cup in frame_box 0.18, 0.22, 0.82, 0.86, about 55% of frame height on the front plane, table receding. Detail: chip fracture edge, glaze micro-pitting, open walnut pores, tight contact shadow.
+PHYSICS: The cup fills 0.20,0.12,0.80,0.90 at 0.4 m; the chipped rim is at upper-centre; the raking light creates a shadow line across 30% of the saucer.
 query PHYSICS {
-  frame_box: "0.18, 0.22, 0.82, 0.86"
-  size_of_frame: "cup fills about 55% of frame height"
-  depth_plane: "front third; table surface recedes behind the cup"
-  from: "n/a — still"
-  to: "n/a — still"
-  path: "none"
-  timing: "n/a — still"
-  covers: "n/a — still"
-  fine_detail: "fracture edge of the chip, glaze micro-pitting and crazing, open walnut pores, tight contact shadow at the foot ring"
+  frame_box: "0.20,0.12,0.80,0.90"
+  size_of_frame: "cup and saucer filling 70% of frame, table surface visible"
+  depth_plane: "cup at 0.4 m, table receding to 0.7 m, kitchen at 2 m"
+  from: "0.0 s — single still frame"
+  to: "0.0 s — same frame"
+  path: "none; locked camera on tabletop tripod"
 }
 
-DIRECTOR: Full-frame digital, tripod, 85 mm at T2.8, focus on chip and front rim, about 2 cm depth of field, 1/125 s. Window key camera-left, 3:1 against negative fill, 5200 K, Portra 400 print emulation, warm midtones, cool shadows, fine grain.
+DIRECTOR: Sony Venice 2 with Cooke S4 85 mm at T2.8, 180-degree shutter; raking key from camera-right at 15°, diffused through silk, negative fill left at 3:1; Kodak Portra 160 print-emulation grade, true cool-grey undertones of the ceramic preserved, fine organic grain, no clipping, no hyper-HDR, no synthetic sharpening; method still.
 query DIRECTOR {
-  camera: "full-frame digital, locked off on tripod"
-  lens: "85 mm prime, clean modern compositing with gentle falloff"
+  lens: "Cooke S4"
   focal_mm: "85"
-  t_stop: "2.8"
-  focus: "chip and front rim sharp; about 2 cm depth of field, table softening behind"
-  shutter: "1/125 s, 180-degree equivalent"
-  key: "diffused window light from camera-left, soft-edged, raking the chip"
-  fill_ratio: "3:1 key to negative fill"
-  rim: "none — ambient bounce off the walnut only"
-  white_balance_k: "5200"
-  grade: "Portra 400 print emulation: warm midtones, cool shadows, gentle highlight rolloff"
-  grain: "fine, ISO 200"
-  movement: "none"
+  t_stop: "T2.8"
+  depth_of_field: "very shallow at 0.4 m; chipped rim front edge sharp, cup base and saucer receding into gentle blur, table grain softening into background"
+  key: "diffused low raking window light from camera-right at 15° elevation, 180-degree shutter"
+  fill_ratio: "3:1"
+  grade: "Kodak Portra 160 print-emulation; warm 2700 K highlights, cool shadow tones; fine organic grain; no clipping, no hyper-HDR, no synthetic sharpening"
   method: "still"
-  why: "Close-up shot size, 0.6 m subject distance and a still medium fix an 85 mm at T2.8; the emphasis on material truth sets the 3:1 side light and the print-emulation grade."
+  why: "Sony Venice 2 with 85 mm S4 at T2.8 gives maximum separation between the chipped rim and the table surface at 0.4 m; 3:1 ratio accentuates the matte glaze micro-texture"
 }
 
-OUTPUT: One still, 4:5, 3200x4000, no audio.
+OUTPUT: A single still frame, 1:1, close-up editorial still-life.
 query OUTPUT {
   medium: "still"
-  ratio: "4:5"
+  ratio: "1:1"
   seconds: "0"
-  fps: "0"
-  resolution: "3200x4000"
-  seed: "41207"
-  audio: "none"
 }
 
-NEGATIVE: No plastic sheen, synthetic gloss, hard hotspots, raw overhead sun or flat flash; no text, watermark or logo; no napkin edge, dust motes, saucer, spoon, beans or second cup.
+NEGATIVE: Avoid white-seamless product backdrops, overhead flat lighting, excessive sharpening on the glaze, artificial steam, or styling that makes the cup look brand-new.
 query NEGATIVE {
-  skin: "no plastic or waxy sheen anywhere"
-  hands: "no hands, fingers or arms"
-  face: "no face or person"
-  light: "no raw overhead sun, no hard specular hotspots, no flat on-camera flash"
-  text: "no text, watermark, logo or label"
-  other: "no linen napkin edge, no dust motes, no saucer, spoon, beans, second cup, no synthetic gloss"
+  avoid: "white seamless backdrop, flat overhead light, excessive sharpening, artificial steam, brand-new appearance"
 }

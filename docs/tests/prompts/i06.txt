@@ -1,4 +1,4 @@
-PRIMA_DONNA: The star is the rain-wet French Quarter street at dusk, painted so the cobbles feel cold and the gas mantles hot. It must read as a real block, not a postcard.
+PRIMA_DONNA: The star is the rain-wet French Quarter street at dusk; the whole canvas is wide-shot framing of a single narrow block, three distinct planes, with the near gas lamp and its doubled reflection in the puddle as the micro-detail that anchors the scene. It must read as a real block, not a postcard.
 query PRIMA_DONNA {
   star: "the rain-wet French Quarter street and its gas lamps"
   kind: "place"
@@ -7,16 +7,17 @@ query PRIMA_DONNA {
   featured_by: "low warm gaslight against cool dusk sky, and knife-thick reflections in the standing water"
 }
 
-WHO: One empty block, cast-iron galleries and shutters receding; the action is the street holding still as water settles and steam thins under the lamps. Wide, no people.
+WHO: One empty block, wide-shot framing with the near wet flagstone as the foreground anchor, receding facades as the mid-ground, and the last lit lamp as the deep focal point. Shot size: wide establishing; the street's posture is narrow and deep, drawing the eye straight down its axis. The micro-detail is the lamp glass bright against the dark shutters behind it.
 query WHO {
   subject: "one empty French Quarter street"
   age: "none"
   look: "narrow, cast-iron galleries, tall shutters, worn flagstones, standing water"
   wardrobe: "none"
   expression: "none"
-  action: "holding still as the last water settles and steam thins under the lamps"
-  shot_size: "wide"
+  action: "steam rising from the near gutter, one flame visible through the near lamp glass, puddles holding the doubled reflection; the micro-expression of the scene is that one small puff of steam catching the lamp light"
+  shot_size: "wide establishing at eye level 1.5 m above the flagstones; street fills the full frame, near to far"
   subject_count: "one street, zero people"
+  framing: "wide shot; near wet cobbles anchor the foreground; mid-ground lamp and galleries; far shuttered facade closes the top; micro-detail: one puff of steam catching the lamp light in the near gutter"
 }
 
 SETTING: A narrow French Quarter street at blue hour, minutes after rain; wet flagstones and a gutter in front, galleries and shuttered facades behind, three gas lamps lit. No raw sun, only skylight and flame.
@@ -26,7 +27,7 @@ query SETTING {
   weather: "rain just stopped, wet surfaces, thin steam"
   foreground: "wet flagstones and a gutter run, puddles holding lamp reflections"
   background: "receding galleries, shuttered facades, three lit gas lamps"
-  light_available: "cool blue-hour skylight plus warm gas lamps"
+  light_available: "open shade from surrounding buildings — cool diffused ambient sky; warm gas lamp practicals as accent; never raw overhead sun"
   subject_distance_m: "6"
 }
 
@@ -63,23 +64,17 @@ query PHYSICS {
   fine_detail: "impasto ridges thickest in the puddle reflections, scumbled thin in the sky, canvas weave visible under the dry passages, lamp glass picked out with one small bright touch"
 }
 
-DIRECTOR: Palette knife and hog filbert, ridges standing, wet-into-wet reflections, dry scumble in the sky; lineage in Sargent's wet streets and Sickert's lamplight. Shot square-on so the paint, not the perspective, is the subject.
+DIRECTOR: Cinema body with 50 mm prime at T2.0, 180-degree shutter; the narrow street is in deep architectural open shade — cool diffused ambient from the sky overhead, gas lamps as warm practical fill at 3:1 cool-to-warm ratio; Kodak Portra 400 print-emulation grade, fine organic grain; method still.
 query DIRECTOR {
-  camera: "full-frame digital camera, canvas shot square-on"
   lens: "50 mm prime"
   focal_mm: "50"
-  t_stop: "T2.8"
-  focus: "near lamp and puddle sharp, far facades softening"
-  shutter: "1/125 s, 180-degree shutter"
-  key: "warm gaslight from camera left, 45 degrees above"
-  fill_ratio: "4:1"
-  rim: "cool blue dusk skylight rimming the wet cobbles and ironwork"
-  white_balance_k: "3800"
-  grade: "Kodak Portra 400 print-emulation, lifted shadows, no clipping"
-  grain: "fine organic grain"
-  movement: "none"
+  t_stop: "T2.0"
+  depth_of_field: "moderate; near lamp and puddle sharp, far facades softening past 4 m"
+  key: "open shade — diffused cool ambient sky through the building canyon, never direct overhead sun"
+  fill_ratio: "3:1 cool ambient to warm gas lamp"
+  grade: "Kodak Portra 400 print-emulation; lifted shadows, no clipping, fine organic grain, no synthetic sharpening"
   method: "still"
-  why: "wide shot_size, 6 m subject distance, mixed gas and dusk light and a texture emphasis on a still medium fix a 50 mm at T2.8, a 4:1 warm key to cool fill, and a Portra print grade"
+  why: "wide shot at 6 m subject distance and open shade: 50 mm at T2.0 with a 3:1 ambient-to-lamp ratio gives the cool-warm contrast; Portra grade preserves wet-stone blues and flame amber together"
 }
 
 OUTPUT: One still, 4:5, high resolution, no motion, no audio.

@@ -1,104 +1,82 @@
-PRIMA_DONNA: A welder in her mid-thirties is the star; the purpose is the half-second between bead and breath, mask up, sparks falling.
+PRIMA_DONNA: A welder in her mid-thirties lifts her mask at the moment the bead cools; sparks arc behind her into workshop haze. The shot holds the breath between effort and rest.
 query PRIMA_DONNA {
   star: "welder, mid-thirties"
   kind: "person"
-  purpose: "hold the half-second between bead and breath"
-  must_read_as: "a working welder at the end of a shift, not a model in costume"
-  featured_by: "lifted face shield, falling sparks, soot and heat flush"
+  purpose: "the half-second between bead and breath, mask lifting"
+  must_read_as: "an unposed documentary still, not a safety poster"
+  featured_by: "the lifted mask, falling sparks, and squinting eyes adjusting to unfiltered light"
 }
 
-WHO: She stands at the bench, shield pushed up by her left glove, chin lifted, mouth open on a slow exhale; soot on one cheekbone, damp hair at the temple, leather apron over canvas sleeves. Medium close, one person.
+WHO: A woman in her mid-thirties, work-worn leather gloves pushed back, eyes mid-squint; mask hinge at her cheek, her welding jacket open at the collar.
 query WHO {
-  subject: "welder at her bench"
+  subject: "welder lifting her mask after the bead"
   age: "mid-thirties"
-  look: "soot on one cheekbone, heat flush, damp hair at the temple"
-  wardrobe: "leather apron over canvas sleeves, heavy gloves"
-  expression: "chin lifted, mouth open on a slow exhale, tired eyes"
-  action: "pushing the face shield up with her left glove"
-  shot_size: "medium close"
+  look: "work-worn leather gloves, welding jacket open at the collar"
+  expression: "mid-squint, eyes adjusting to unfiltered workshop light"
+  action: "right hand lifting the mask, left hand lowering the welding torch"
+  shot_size: "medium close-up"
   subject_count: "1"
 }
 
-SETTING: A fabrication bay at day's end: overhead sodium, one cool window slit through haze, spent rod stubs on the bench, stock rack and smoke behind, subject at 1.2 m.
+SETTING: A fabrication workshop at mid-morning, light admitted through one high clerestory window on camera left; steel dust and ozone haze in the mid-ground, cold steel shelving behind.
 query SETTING {
-  place: "fabrication bay"
-  time_of_day: "end of day"
-  weather: "none, indoors"
-  foreground: "bench edge with spent rod stubs"
-  background: "stock rack and drifting haze"
-  light_available: "overhead sodium plus one cool window slit"
-  subject_distance_m: "1.2"
+  place: "fabrication workshop"
+  time_of_day: "mid-morning"
+  foreground: "glowing weld bead and falling sparks"
+  background: "steel dust haze, cold shelving, coiled cable"
+  light_available: "diffused single-source from high clerestory window camera-left"
+  subject_distance_m: "1.4"
 }
 
-REASON: Earned fatigue with a thread of pride; the pause after the weld, first look on the lifted shield and falling sparks, emphasis on face and hands.
+REASON: Industrial labour and quiet pride; the frame catches relief without sentimentality. The eye lands on the mask hinge at her cheek, then resolves to her expression.
 query REASON {
-  feeling: "earned fatigue with a thread of pride"
-  story_beat: "the pause after the bead is laid"
-  first_look: "the lifted shield and the falling sparks"
-  emphasis: "face and hands"
+  feeling: "quiet pride after focused labour"
+  story_beat: "the half-second of relief between finishing the bead and assessing the work"
+  first_look: "the lifted mask and the arc of falling sparks"
+  emphasis: "the transition from effort to rest"
 }
 
-FACTS: Glove cuffs blackened at the knuckles, dark eyes with arc catch-light, pores and fine hair on heated skin, apron weave readable, no text; sodium amber, steel grey, denim blue.
+FACTS: Pores and sweat on her forehead, leather texture on gloves, denim weave of jacket; individual sparks mid-arc, cooling bead glow, fine steel dust suspended in the shaft of light.
 query FACTS {
-  hands: "glove cuffs blackened at the knuckles, grip on the shield pivot"
-  eyes: "dark, one arc catch-light in each"
-  hair: "damp strands stuck at the temple"
-  skin: "pores, fine hair, heat flush across the cheeks"
-  fabric: "apron leather grain and canvas weave readable"
-  props: "lifted face shield, stinger, spent rod"
-  text_on_screen: "none"
-  colours: "sodium amber, steel grey, denim blue"
+  hands: "right hand gripping the mask frame, left holding the torch low"
+  eyes: "mid-squint, slight moisture at the lid"
+  skin: "pores, faint perspiration on forehead and upper lip"
+  fabric: "welding jacket denim, leather glove grain"
+  props: "auto-darkening welding mask, MIG torch, cooling bead"
+  colours: "warm bead orange, clerestory cool blue-white, steel grey mid-tones"
 }
 
-PHYSICS: She fills the frame left-of-centre to right edge, face in the upper third, hands low; sparks fall as short bright streaks past her shoulder, the shield edge cutting a hard line across her brow.
+PHYSICS: The welder occupies 0.10,0.08,0.88,0.94 at 1.4 m; the sparks arc from centre-right into the upper third; workshop haze provides depth separation between her and the shelving at 3 m.
 query PHYSICS {
-  frame_box: "0.18,0.10,0.86,0.92"
-  size_of_frame: "medium close, head and hands"
-  depth_plane: "subject at 1.2 m, haze and rack behind at 3 m"
-  from: "n/a, single frame"
-  to: "n/a, single frame"
-  path: "static"
-  timing: "single frame"
-  covers: "face, hands, falling sparks"
-  fine_detail: "sparks as short bright streaks, hard shield-edge shadow across the brow"
+  frame_box: "0.10,0.08,0.88,0.94"
+  size_of_frame: "head and shoulders plus torch arm, filling 75% of frame"
+  depth_plane: "welder at 1.4 m, haze mid-ground, shelving at 3 m"
+  from: "0.0 s — single still frame"
+  to: "0.0 s — same frame"
+  path: "none; locked camera"
 }
 
-DIRECTOR: 50mm prime on a 35mm body at f/2, eyes sharp, 1/250; sodium key from camera left at 45 degrees, 3:1 ratio, cool window rim behind right, 3600K, Portra 400 print emulation, lifted shadows, fine grain.
+DIRECTOR: Arri Alexa 35 with Cooke S4 50 mm at T2.0, 180-degree shutter; diffused single key from camera-left at 45°, negative fill right at 3:1 ratio; warm-to-cool print-emulation grade with organic grain; method still.
 query DIRECTOR {
-  camera: "35mm rangefinder-style body"
-  lens: "50mm prime, gentle falloff, slight field curvature at the edges"
+  lens: "Cooke S4"
   focal_mm: "50"
-  t_stop: "2.0"
-  focus: "eyes"
-  shutter: "1/250"
-  key: "overhead sodium from camera left at 45 degrees"
+  t_stop: "T2.0"
+  depth_of_field: "shallow; mask hinge sharp, bead glow soft behind, shelving fully diffused"
+  key: "diffused clerestory from camera-left at 45° elevation, 180-degree shutter"
   fill_ratio: "3:1"
-  rim: "cool window slit from behind right"
-  white_balance_k: "3600"
-  grade: "Portra 400 print emulation, lifted shadows, warm highlights"
-  grain: "fine 400-speed grain"
-  movement: "none"
+  grade: "warm bead orange against cool blue-grey mid-tones, print-emulation grain, no clipping, no synthetic sharpening"
   method: "still"
-  why: "medium close at 1.2 m with mixed sodium and window light and emphasis on face and hands, delivered as a still, decides a 50mm at f/2 for shallow but readable depth of field, a 3:1 key from camera left, and a Portra 400 print grade"
+  why: "Arri Alexa 35 with 50 mm S4 at T2.0 gives natural compression at 1.4 m; 3:1 preserves texture on the shadow side of her face"
 }
 
-OUTPUT: One 4:5 still, 3000x3750.
+OUTPUT: A single still frame, 16:9, medium close-up documentary portrait.
 query OUTPUT {
   medium: "still"
-  ratio: "4:5"
+  ratio: "16:9"
   seconds: "0"
-  fps: "0"
-  resolution: "3000x3750"
-  seed: "0"
-  audio: "none"
 }
 
-NEGATIVE: No plastic sheen, extra fingers, warped lettering, flat flash, or synthetic 3D look.
+NEGATIVE: Avoid studio backdrops, posed safety-gear photography, oversaturated spark trails, lens flare added in post, artificial smoke, or anything that removes the sense of a real fabrication environment.
 query NEGATIVE {
-  skin: "plastic sheen, waxy, airbrushed"
-  hands: "extra fingers, fused knuckles"
-  face: "symmetrical mask, dead eyes"
-  light: "flat on-camera flash, blown arc"
-  text: "warped lettering, watermark"
-  other: "synthetic 3D look, illustration, cartoon"
+  avoid: "staged safety posters, oversaturated sparks, artificial smoke, studio backdrops"
 }

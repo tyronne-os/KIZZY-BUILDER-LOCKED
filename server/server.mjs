@@ -24,7 +24,8 @@ import { lead as kizzyLead } from './lead.mjs';
 import { magpie } from './magpie.mjs';
 import { relaySwap } from './relayswap.mjs';
 import { theBar, SUITE as BAR_SUITE, RUBRIC as BAR_RUBRIC, VERSION as BAR_VERSION, savedPrompt, PROMPTS_DIR } from './thebar.mjs';
-import { masterGen, PRESETS as GEN_PRESETS, KINDS as GEN_KINDS, TARGETS as GEN_TARGETS } from './mastergen.mjs';
+import { masterGen, assemble as ASSEMBLE, PRESETS as GEN_PRESETS, KINDS as GEN_KINDS, TARGETS as GEN_TARGETS } from './mastergen.mjs';
+import { UI as NINE_UI } from './nine-schema.mjs';
 import { holla } from './holla.mjs';
 import { hollaVoice, SPEAKERS, allowed } from './hollavoice.mjs';
 import { layers as mindLayers, compose, waker, publicSelf } from './mind.mjs';
@@ -4995,7 +4996,7 @@ if (req.method === 'POST' && p === '/api/experts') {
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
     /* Master prompt generator (server/mastergen.mjs). GET also lists the saved THE BAR prompts by item. */
-    if (p === '/api/mastergen' || p === '/api/mastergen/saved') {
+    if (p === '/api/mastergen' || p === '/api/mastergen/saved' || p === '/api/mastergen/assemble') {
       try {
         if (req.method === 'GET' && p === '/api/mastergen/saved') {
           const id = String(url.searchParams.get('id') || '');
@@ -5005,7 +5006,8 @@ if (req.method === 'POST' && p === '/api/experts') {
           if (!prompt) return json(res, 404, { ok: false, error: `no saved prompt for ${id} yet` });
           return json(res, 200, { ok: true, id, type: c.type, kind: c.kind, request: c.request, prompt });
         }
-        if (req.method === 'GET') return json(res, 200, { ok: true, presets: GEN_PRESETS, kinds: Object.keys(GEN_KINDS), targets: Object.keys(GEN_TARGETS),
+        if (req.method === 'POST' && p === '/api/mastergen/assemble') return json(res, 200, { ok: true, ...ASSEMBLE(await body(req)) });
+        if (req.method === 'GET') return json(res, 200, { ok: true, presets: GEN_PRESETS, kinds: Object.keys(GEN_KINDS), targets: Object.keys(GEN_TARGETS), schema: NINE_UI(),
           saved: BAR_SUITE.map((c) => ({ id: c.id, type: c.type, kind: c.kind, request: c.request, saved: !!savedPrompt(PROMPTS_DIR, c.id) })) });
         return json(res, 200, { ok: true, result: await (masterGenInst ||= masterGen({ dataDir: DATA })).generate(await body(req)) });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
