@@ -18,7 +18,7 @@ them, or does it look like a machine?"
 Name:         [TBD — hunting during break]
 Known for:    [one line: what makes their work unmistakably theirs]
 Portfolio:    [URL]
-Not AI because: [specific: texture? typography? color tension? layout rule-breaking?]
+Not machine-made because: [specific: texture? typography? color tension? layout rule-breaking?]
 Pipeline injection point: PRIMA_DONNA display / card layout
 Reference works:
   - [title, year, URL]
@@ -31,7 +31,7 @@ Jev check: "Does the PRIMA_DONNA render card carry the visual weight of this des
 Name:         [TBD]
 Known for:
 Portfolio:
-Not AI because:
+Not machine-made because:
 Pipeline injection point: Kizzy UI chrome / overlay typography
 Reference works:
 Jev check: "Does the UI chrome feel designed or generated?"
@@ -42,7 +42,7 @@ Jev check: "Does the UI chrome feel designed or generated?"
 Name:         [TBD]
 Known for:
 Portfolio:
-Not AI because:
+Not machine-made because:
 Pipeline injection point: THE BAR results display / data visualization
 Reference works:
 Jev check: "Does the scoring display have editorial judgment or is it a default chart?"
@@ -76,7 +76,7 @@ Jev check: "Does the scoring display have editorial judgment or is it a default 
 ## Candidate names to research during the break
 (TJ fills this in — these are starting points, not confirmed picks)
 
-- Research: who is doing the most un-AI editorial web design right now?
+- Research: who is doing the most un-machine editorial web design right now?
 - Research: who is the best typographer working in motion + still hybrid layouts?
 - Research: who designs data visualization that reads like a magazine, not a dashboard?
 

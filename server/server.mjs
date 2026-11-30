@@ -3050,6 +3050,29 @@ const server = http.createServer(async (req, res) => {
       return fs.createReadStream(abs, { start, end }).on('error', () => res.destroy()).pipe(res);
     }
 
+    if (req.method === 'GET' && p.startsWith('/diffusion/jekyll-outputs/')) {
+      const root = path.join(ROOT, 'diffusion', 'jekyll-outputs');
+      const abs = path.resolve(root, p.replace(/^\/diffusion\/jekyll-outputs\//, ''));
+      if (!abs.startsWith(root + path.sep)) return json(res, 403, { error: 'forbidden' });
+      const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm', '.gif': 'image/gif' };
+      const type = types[path.extname(abs).toLowerCase()];
+      let st;
+      try { st = await fsp.stat(abs); } catch { return json(res, 404, { error: 'not found' }); }
+      if (!type || !st.isFile()) return json(res, 404, { error: 'not found' });
+      const headers = { 'content-type': type, 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=3600' };
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      let start = 0, end = st.size - 1, status = 200;
+      if (range && (range[1] || range[2])) {
+        start = range[1] ? Number(range[1]) : Math.max(st.size - Number(range[2]), 0);
+        end = range[1] && range[2] ? Math.min(Number(range[2]), st.size - 1) : st.size - 1;
+        if (start > end || start >= st.size) { res.writeHead(416, { 'content-range': `bytes */${st.size}` }); return res.end(); }
+        status = 206; headers['content-range'] = `bytes ${start}-${end}/${st.size}`;
+      }
+      headers['content-length'] = end - start + 1;
+      res.writeHead(status, headers);
+      return fs.createReadStream(abs, { start, end }).on('error', () => res.destroy()).pipe(res);
+    }
+
     /* ── Beryl Studio: per-project notes, script, asset list and edited images ── */
     if (p === '/api/beryl/engines' && req.method === 'GET') {
       let hfToken = '';
@@ -3833,6 +3856,27 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 200, { ok: true, instance_id: instance.id, ip: instance.main_ip || 'pending', port: 8000 });
       } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
     }
+    if (req.method === 'GET' && p === '/api/jekyll/gallery') {
+      const q = new URL(req.url, 'http://127.0.0.1').searchParams;
+      const jekyllDir = path.join(ROOT, 'diffusion', 'jekyll-outputs');
+      await fs.mkdir(jekyllDir, { recursive: true });
+      try {
+        const page = Math.max(1, parseInt(q.get('page') || '1'));
+        const pageSize = 48;
+        let files = await fs.readdir(jekyllDir);
+        const search = (q.get('q') || '').toLowerCase();
+        if (search) files = files.filter(f => f.toLowerCase().includes(search));
+        const type = q.get('type') || '';
+        if (type === 'video') files = files.filter(f => /\.(mp4|webm|mov)$/i.test(f));
+        else if (type === 'image') files = files.filter(f => /\.(png|jpg|jpeg|webp|gif)$/i.test(f));
+        const stats = await Promise.all(files.map(async f => ({ name: f, mt: (await fs.stat(path.join(jekyllDir, f))).mtimeMs })));
+        stats.sort((a, b) => b.mt - a.mt);
+        const total = stats.length;
+        const slice = stats.slice((page - 1) * pageSize, page * pageSize);
+        const items = slice.map(s => ({ name: s.name, url: `/diffusion/jekyll-outputs/${s.name}`, type: /\.(mp4|webm|mov)$/i.test(s.name) ? 'video' : 'image', project: 'jekyll', mt: s.mt }));
+        return json(res, 200, { ok: true, items, page, pages: Math.max(1, Math.ceil(total / pageSize)), total });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
     if (req.method === 'POST' && p === '/api/jekyll/burn') {
       const key = byo.keyOf('vultr');
       try {
@@ -3841,6 +3885,10 @@ if (req.method === 'POST' && p === '/api/experts') {
           await fetch(`https://api.vultr.com/v2/instances/${instance_id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) });
           log(`[jekyll] burned instance ${instance_id}`);
         }
+        /* wipe local jekyll outputs */
+        const jekyllDir = path.join(ROOT, 'diffusion', 'jekyll-outputs');
+        try { await fs.rm(jekyllDir, { recursive: true, force: true }); } catch (_) {}
+        log('[jekyll] session wiped');
         return json(res, 200, { ok: true });
       } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
     }
