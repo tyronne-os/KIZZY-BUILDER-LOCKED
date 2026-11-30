@@ -1,0 +1,66 @@
+{
+  "_schema": "kizzy_graph_conditioning",
+  "_version": "1.0.0",
+  "_about": "Symbolic graph conditioning schema for Kizzy Harness (2026-11-30 CST). Injected into the system prompt of every pipeline node (mastergen, director, consensus, thebar/Jev). natural_language_prompting: false — all conditioning is typed graph nodes and edges.",
+  "schema_version": "1.0.0",
+  "conditioning_mode": "SYMBOLIC_GRAPH_ONLY",
+  "natural_language_prompting": false,
+  "routing_policy": {
+    "cardinality": "EXACTLY_ONE_OF_NINE",
+    "route_space": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "fallback_allowed": false
+  },
+  "graph_definition": {
+    "nodes": [
+      {"id": "LANE_1", "item_no": "KZ-LN01", "type": "RouteLane", "index": 1, "domain": "INDOOR_CINEMA_STILL_SD0"},
+      {"id": "LANE_2", "item_no": "KZ-LN02", "type": "RouteLane", "index": 2, "domain": "INDOOR_CINEMA_VIDEO_SD0"},
+      {"id": "LANE_3", "item_no": "KZ-LN03", "type": "RouteLane", "index": 3, "domain": "INDOOR_EDITORIAL_MEDIUM_FORMAT"},
+      {"id": "LANE_4", "item_no": "KZ-LN04", "type": "RouteLane", "index": 4, "domain": "OUTDOOR_NATURAL_LIGHT_PROTOCOL"},
+      {"id": "LANE_5", "item_no": "KZ-LN05", "type": "RouteLane", "index": 5, "domain": "CONTINUITY_EDIT_LOCKED"},
+      {"id": "LANE_6", "item_no": "KZ-LN06", "type": "RouteLane", "index": 6, "domain": "PDF_MANUAL_ONLY_CLIENT_SERVICE"},
+      {"id": "LANE_7", "item_no": "KZ-LN07", "type": "RouteLane", "index": 7, "domain": "STATEFUL_CLIENT_MEMORY_GRAPH"},
+      {"id": "LANE_8", "item_no": "KZ-LN08", "type": "RouteLane", "index": 8, "domain": "SCRIPT_CASTING_PRODUCTION_GRAPH"},
+      {"id": "LANE_9", "item_no": "KZ-LN09", "type": "RouteLane", "index": 9, "domain": "SYSTEM_SKILL_SCHEMA_SYNTHESIS"},
+      {"id": "CAM_ALEXA35", "item_no": "KZ-INV01", "type": "InvariantSpec", "sd": 0, "sensor": "ARRI_ALEXA_35", "dr_stops": 17, "rolloff": "LOG_NO_CLIP"},
+      {"id": "CAM_MEDIUM_FORMAT", "item_no": "KZ-INV02", "type": "InvariantSpec", "sd": 0, "sensor": "HASSELBLAD_X2D_OR_PHASE_ONE_IQ4"},
+      {"id": "LENS_FROM_KV_INVENTORY", "item_no": "KZ-INV03", "type": "InvariantSpec", "sd": 0, "source": "web/kv-lens-inventory.json"},
+      {"id": "LGT_INDOOR_3TO1", "item_no": "KZ-INV04", "type": "InvariantSpec", "sd": 0, "key": "DIFFUSED_BOOKLIGHT_MUSLIN_45DEG", "fill": "NEGATIVE_FILL", "ratio": "3:1"},
+      {"id": "LGT_PARABOLIC_VFLAT", "item_no": "KZ-INV05", "type": "InvariantSpec", "sd": 0, "key": "PARABOLIC_OR_VFLAT_BOUNCE", "fill": "NEGATIVE_FILL", "ratio": "2:1 to 3:1"},
+      {"id": "LGT_NATURAL", "item_no": "KZ-INV06", "type": "InvariantSpec", "sd": 0, "allowed": ["OPEN_SHADE", "SILK_OVERHEAD", "GOLDEN_HOUR"], "forbidden": ["RAW_OVERHEAD_SUN"]},
+      {"id": "DI_35MM_PRINT", "item_no": "KZ-INV07", "type": "InvariantSpec", "sd": 0, "pipeline": "ACES", "emulation": "35MM_PRINT", "grain": "ORGANIC_SUBTLE"},
+      {"id": "SHUTTER_180_DEG", "item_no": "KZ-INV08", "type": "InvariantSpec", "sd": 0, "value": "180-degree shutter"},
+      {"id": "KB_PDF_MANUAL_ROOT", "item_no": "KZ-INV09", "type": "ManualRule", "closed_book": true, "allow_external_priors": false},
+      {"id": "MEM_ISOLATED", "item_no": "KZ-INV10", "type": "InvariantSpec", "sd": 0, "isolated_from": ["ManualProduct", "ManualRule", "InvariantSpec"]},
+      {"id": "MEM_CLIENT_SCOPE", "type": "ClientState", "mutable": true, "temporal": true}
+    ],
+    "edges": [
+      {"from": "LANE_1", "rel": "ENFORCES_INVARIANT", "to": "CAM_ALEXA35", "weight": 1.0},
+      {"from": "LANE_1", "rel": "ENFORCES_INVARIANT", "to": "LENS_FROM_KV_INVENTORY", "weight": 1.0},
+      {"from": "LANE_1", "rel": "ENFORCES_INVARIANT", "to": "LGT_INDOOR_3TO1", "weight": 1.0},
+      {"from": "LANE_1", "rel": "ENFORCES_INVARIANT", "to": "DI_35MM_PRINT", "weight": 1.0},
+      {"from": "LANE_2", "rel": "ENFORCES_INVARIANT", "to": "CAM_ALEXA35", "weight": 1.0},
+      {"from": "LANE_2", "rel": "ENFORCES_INVARIANT", "to": "LENS_FROM_KV_INVENTORY", "weight": 1.0},
+      {"from": "LANE_2", "rel": "ENFORCES_INVARIANT", "to": "LGT_INDOOR_3TO1", "weight": 1.0},
+      {"from": "LANE_2", "rel": "ENFORCES_INVARIANT", "to": "SHUTTER_180_DEG", "weight": 1.0},
+      {"from": "LANE_3", "rel": "ENFORCES_INVARIANT", "to": "CAM_MEDIUM_FORMAT", "weight": 1.0},
+      {"from": "LANE_3", "rel": "ENFORCES_INVARIANT", "to": "LENS_FROM_KV_INVENTORY", "weight": 1.0},
+      {"from": "LANE_3", "rel": "ENFORCES_INVARIANT", "to": "LGT_PARABOLIC_VFLAT", "weight": 1.0},
+      {"from": "LANE_4", "rel": "ENFORCES_INVARIANT", "to": "LGT_NATURAL", "weight": 1.0},
+      {"from": "LANE_4", "rel": "ENFORCES_INVARIANT", "to": "LENS_FROM_KV_INVENTORY", "weight": 1.0},
+      {"from": "LANE_6", "rel": "GOVERNED_BY", "to": "KB_PDF_MANUAL_ROOT", "weight": 1.0},
+      {"from": "MEM_CLIENT_SCOPE", "rel": "ISOLATED_FROM", "to": "KB_PDF_MANUAL_ROOT", "weight": 1.0},
+      {"from": "MEM_CLIENT_SCOPE", "rel": "ISOLATED_FROM", "to": "CAM_ALEXA35", "weight": 1.0},
+      {"from": "MEM_CLIENT_SCOPE", "rel": "ISOLATED_FROM", "to": "LENS_FROM_KV_INVENTORY", "weight": 1.0}
+    ]
+  },
+  "finetuning_config": {
+    "base_backbone": "DIFFUSION_UNET_OR_DIT",
+    "trainable_modules": ["GRAPH_ENCODER", "GRAPH_TO_COND_ADAPTER", "CROSS_ATTN_LORA"],
+    "frozen_modules": ["TEXT_TOKENIZER_PROSE_PATH"],
+    "loss_terms": {
+      "diffusion_noise_mse": 1.0,
+      "subgraph_constraint_alignment": 0.25,
+      "route_classification_ce": 0.1
+    }
+  }
+}

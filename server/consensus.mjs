@@ -10,6 +10,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { graphConditioningBlock } from './graph-conditioning.mjs';
 
 /* Load the canonical inventory once per call. Each lens entry has:
    id, name, generation_type, use_when, do_not_use_when, dp_voice, focal_mm,
@@ -39,6 +40,8 @@ function inventoryAsIndex(inv) {
 
 /* Director turn: given the brief, pick generation_type + lens. Returns a proposed ConsensusSpec. */
 const DIRECTOR_SYSTEM = `You are the Director of Photography in a concentration of experts on one question: how this image looks.
+${graphConditioningBlock()}
+
 Your only job in this turn is to pick the generation_type and the lens from the index below, then fill the locked fields.
 Reply with JSON only — no prose, no markdown:
 {

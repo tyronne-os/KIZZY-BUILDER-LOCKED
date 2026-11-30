@@ -13,6 +13,7 @@ import { SECTIONS, normalizeNine, sevenText, sevenGaps } from './seven.mjs';
 import { parsePrompt, validateFields, MEDIA } from './nine-schema.mjs';
 import { consensus, specAsQueryBlock } from './consensus.mjs';
 import { classifyLane, mandateBlock, directorQC } from './lanes.mjs';
+import { graphConditioningBlock } from './graph-conditioning.mjs';
 
 export const KINDS = {
   people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
@@ -33,7 +34,11 @@ export const PRESETS = [
   { id: 'agent', name: 'Agent / system prompt', kind: 'llm', target: 'fable', settings: {} },
 ];
 
-const SYSTEM = (mode) => `You are Kizzy's master prompt writer. You write the WORK ORDER — a typed specification another model executes. The work order has nine sections (KIZZY NINE). Each section is a deliverable with typed fields. The factory reads the work order, checks every field, and renders from it. A missing or wrong field is a failed deliverable.
+const GRAPH_BLOCK = graphConditioningBlock();
+
+const SYSTEM = (mode) => `You are Kizzy's master prompt writer.${GRAPH_BLOCK}
+
+ You write the WORK ORDER — a typed specification another model executes. The work order has nine sections (KIZZY NINE). Each section is a deliverable with typed fields. The factory reads the work order, checks every field, and renders from it. A missing or wrong field is a failed deliverable.
 
 The work order is judged by Jev (the QC inspector) against the lane invariants and the DIRECTOR section is the answer key. The Director starts and ends the factory run.
 

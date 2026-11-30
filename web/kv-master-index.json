@@ -1,0 +1,268 @@
+{
+  "_schema": "kizzy_master_index",
+  "_version": "1.0.0",
+  "_about": "Master item index for Kizzy Harness (2026-11-30 CST). Every item has a stable item_no. Models query each other by item_no. Connects kv-lens-inventory.json + kv-lane-schema.json into one catalog with GraphQL query blocks.",
+  "_sources": {
+    "lenses": "web/kv-lens-inventory.json",
+    "lanes": "web/kv-lane-schema.json",
+    "graph": "graphify-out/graph.json"
+  },
+  "_counts": {
+    "lenses": 6,
+    "lanes": 9,
+    "invariants": 10,
+    "total": 25
+  },
+  "items": [
+    {
+      "item_no": "KZ-L001",
+      "category": "LENS",
+      "id": "cooke_s4_ffi",
+      "name": "Cooke S4 FF/i",
+      "generation_type": "portrait_intimate",
+      "source_file": "web/kv-lens-inventory.json",
+      "graphql_query": "query GetLens {\n  lens(item_no: \"KZ-L001\") {\n    item_no\n    id\n    name\n    generation_type\n    focal_mm\n    t_stop_max\n    grade_match\n    light_match\n    subject_distance_m { min max }\n    optics { bokeh vignette fringe squeeze depth_of_field distortion }\n    dp_voice { name philosophy known_for }\n  }\n}",
+      "summary": "Cooke S4 FF/i | portrait_intimate | T2.0 | 50, 75 mm"
+    },
+    {
+      "item_no": "KZ-L002",
+      "category": "LENS",
+      "id": "cooke_panchro",
+      "name": "Cooke Panchro 65/i",
+      "generation_type": "portrait_period",
+      "source_file": "web/kv-lens-inventory.json",
+      "graphql_query": "query GetLens {\n  lens(item_no: \"KZ-L002\") {\n    item_no\n    id\n    name\n    generation_type\n    focal_mm\n    t_stop_max\n    grade_match\n    light_match\n    subject_distance_m { min max }\n    optics { bokeh vignette fringe squeeze depth_of_field distortion }\n    dp_voice { name philosophy known_for }\n  }\n}",
+      "summary": "Cooke Panchro 65/i | portrait_period | T2.5 | 55, 75 mm"
+    },
+    {
+      "item_no": "KZ-L003",
+      "category": "LENS",
+      "id": "master_prime",
+      "name": "ARRI/ZEISS Master Prime",
+      "generation_type": "night_thriller",
+      "source_file": "web/kv-lens-inventory.json",
+      "graphql_query": "query GetLens {\n  lens(item_no: \"KZ-L003\") {\n    item_no\n    id\n    name\n    generation_type\n    focal_mm\n    t_stop_max\n    grade_match\n    light_match\n    subject_distance_m { min max }\n    optics { bokeh vignette fringe squeeze depth_of_field distortion }\n    dp_voice { name philosophy known_for }\n  }\n}",
+      "summary": "ARRI/ZEISS Master Prime | night_thriller | T1.3 | 50, 65, 75 mm"
+    },
+    {
+      "item_no": "KZ-L004",
+      "category": "LENS",
+      "id": "anamorphic",
+      "name": "Cooke Anamorphic/i",
+      "generation_type": "wide_cinematic",
+      "source_file": "web/kv-lens-inventory.json",
+      "graphql_query": "query GetLens {\n  lens(item_no: \"KZ-L004\") {\n    item_no\n    id\n    name\n    generation_type\n    focal_mm\n    t_stop_max\n    grade_match\n    light_match\n    subject_distance_m { min max }\n    optics { bokeh vignette fringe squeeze depth_of_field distortion }\n    dp_voice { name philosophy known_for }\n  }\n}",
+      "summary": "Cooke Anamorphic/i | wide_cinematic | T2.3 | 50 mm"
+    },
+    {
+      "item_no": "KZ-L005",
+      "category": "LENS",
+      "id": "hasselblad_80",
+      "name": "Hasselblad XCD 80 f/1.9",
+      "generation_type": "editorial_still",
+      "source_file": "web/kv-lens-inventory.json",
+      "graphql_query": "query GetLens {\n  lens(item_no: \"KZ-L005\") {\n    item_no\n    id\n    name\n    generation_type\n    focal_mm\n    t_stop_max\n    grade_match\n    light_match\n    subject_distance_m { min max }\n    optics { bokeh vignette fringe squeeze depth_of_field distortion }\n    dp_voice { name philosophy known_for }\n  }\n}",
+      "summary": "Hasselblad XCD 80 f/1.9 | editorial_still | f/1.9 | 80 mm"
+    },
+    {
+      "item_no": "KZ-L006",
+      "category": "LENS",
+      "id": "mf_110",
+      "name": "Medium-format 110 portrait",
+      "generation_type": "beauty_cover",
+      "source_file": "web/kv-lens-inventory.json",
+      "graphql_query": "query GetLens {\n  lens(item_no: \"KZ-L006\") {\n    item_no\n    id\n    name\n    generation_type\n    focal_mm\n    t_stop_max\n    grade_match\n    light_match\n    subject_distance_m { min max }\n    optics { bokeh vignette fringe squeeze depth_of_field distortion }\n    dp_voice { name philosophy known_for }\n  }\n}",
+      "summary": "Medium-format 110 portrait | beauty_cover | f/2.8 | 110, 135 mm"
+    },
+    {
+      "item_no": "KZ-LN01",
+      "category": "LANE",
+      "id": "LANE_01_INDOOR_CINEMA_STILL",
+      "name": "Lane 1 INDOOR CINEMA STILL",
+      "lane_id": 1,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN01\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Indoor cinema still \u2014 single frame, Kizzy Nine prompt, Highclere render"
+    },
+    {
+      "item_no": "KZ-LN02",
+      "category": "LANE",
+      "id": "LANE_02_INDOOR_CINEMA_VIDEO",
+      "name": "Lane 2 INDOOR CINEMA VIDEO",
+      "lane_id": 2,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN02\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Indoor cinema video \u2014 5-second shot, Kizzy Nine prompt, Highclere render"
+    },
+    {
+      "item_no": "KZ-LN03",
+      "category": "LANE",
+      "id": "LANE_03_INDOOR_EDITORIAL_MF",
+      "name": "Lane 3 INDOOR EDITORIAL MF",
+      "lane_id": 3,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN03\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Indoor editorial medium format \u2014 still, Hasselblad or MF110"
+    },
+    {
+      "item_no": "KZ-LN04",
+      "category": "LANE",
+      "id": "LANE_04_OUTDOOR_NATURAL_LIGHT",
+      "name": "Lane 4 OUTDOOR NATURAL LIGHT",
+      "lane_id": 4,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN04\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Outdoor natural light \u2014 still or video, silk/open shade/golden hour only"
+    },
+    {
+      "item_no": "KZ-LN05",
+      "category": "LANE",
+      "id": "LANE_05_CONTINUITY_EDIT",
+      "name": "Lane 5 CONTINUITY EDIT",
+      "lane_id": 5,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN05\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Continuity edit \u2014 modify one field in an existing prompt; identity and all other"
+    },
+    {
+      "item_no": "KZ-LN06",
+      "category": "LANE",
+      "id": "LANE_06_MANUAL_ONLY_CLIENT_SERVICE",
+      "name": "Lane 6 MANUAL ONLY CLIENT SERVICE",
+      "lane_id": 6,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN06\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Client service \u2014 product queries grounded strictly to uploaded PDF manuals; zero"
+    },
+    {
+      "item_no": "KZ-LN07",
+      "category": "LANE",
+      "id": "LANE_07_STATEFUL_CLIENT_MEMORY",
+      "name": "Lane 7 STATEFUL CLIENT MEMORY",
+      "lane_id": 7,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN07\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Session memory \u2014 read/write client state; strictly isolated from ManualRule and "
+    },
+    {
+      "item_no": "KZ-LN08",
+      "category": "LANE",
+      "id": "LANE_08_SCRIPT_CASTING_PRODUCTION",
+      "name": "Lane 8 SCRIPT CASTING PRODUCTION",
+      "lane_id": 8,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN08\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "Script, casting and production \u2014 character assignments, Kizzy staff roles, shot "
+    },
+    {
+      "item_no": "KZ-LN09",
+      "category": "LANE",
+      "id": "LANE_09_SYSTEM_SKILL_SCHEMA_SYNTHESIS",
+      "name": "Lane 9 SYSTEM SKILL SCHEMA SYNTHESIS",
+      "lane_id": 9,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetLane {\n  lane(item_no: \"KZ-LN09\") {\n    item_no\n    lane_id\n    node_id\n    domain\n    director_qc\n    memory_engine\n    output_medium\n    enforces_invariants\n  }\n}",
+      "summary": "System and skill synthesis \u2014 Kizzy Nine schema generation, skill authoring, grap"
+    },
+    {
+      "item_no": "KZ-INV01",
+      "category": "INVARIANT",
+      "id": "CAM_ALEXA35_OR_VENICE2_OR_RED",
+      "name": "CAM_ALEXA35_OR_VENICE2_OR_RED",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV01\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"allowed_bodies\": [\"Arri Alexa 35\", \"Sony Venice 2\", \"RED Dragon\"]}"
+    },
+    {
+      "item_no": "KZ-INV02",
+      "category": "INVARIANT",
+      "id": "CAM_MEDIUM_FORMAT",
+      "name": "CAM_MEDIUM_FORMAT",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV02\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"allowed_bodies\": [\"Hasselblad X2D\", \"Phase One IQ4\"], \"note\": \"medium format sensor, 16-bit, leaf shutter\"}"
+    },
+    {
+      "item_no": "KZ-INV03",
+      "category": "INVARIANT",
+      "id": "LENS_FROM_KV_INVENTORY",
+      "name": "LENS_FROM_KV_INVENTORY",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV03\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"source\": \"web/kv-lens-inventory.json\", \"note\": \"lens must be in the canonical inventory; generation_type driv"
+    },
+    {
+      "item_no": "KZ-INV04",
+      "category": "INVARIANT",
+      "id": "LGT_INDOOR_BOOKLIGHT_NEGFILL_3TO1",
+      "name": "LGT_INDOOR_BOOKLIGHT_NEGFILL_3TO1",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV04\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"key\": \"book light through unbleached muslin at 45 degrees\", \"fill\": \"negative fill\", \"ratio\": \"3:1\", \"kelvin_"
+    },
+    {
+      "item_no": "KZ-INV05",
+      "category": "INVARIANT",
+      "id": "LGT_PARABOLIC_VFLAT_NEGFILL",
+      "name": "LGT_PARABOLIC_VFLAT_NEGFILL",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV05\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"key\": \"parabolic or V-flat bounce\", \"fill\": \"negative fill\", \"ratio\": \"2:1 to 3:1\"}"
+    },
+    {
+      "item_no": "KZ-INV06",
+      "category": "INVARIANT",
+      "id": "LGT_OPEN_SHADE_OR_SILK_OR_GOLDEN_HOUR",
+      "name": "LGT_OPEN_SHADE_OR_SILK_OR_GOLDEN_HOUR",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV06\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"allowed\": [\"open shade\", \"silk overhead\", \"golden hour\"], \"forbidden\": [\"raw overhead sun\", \"hard direct sun\""
+    },
+    {
+      "item_no": "KZ-INV07",
+      "category": "INVARIANT",
+      "id": "DI_35MM_PRINT_EMULATION",
+      "name": "DI_35MM_PRINT_EMULATION",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV07\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"stocks\": [\"Kodak Portra 160\", \"Kodak Portra 400\", \"Fuji 400H\", \"Kodak Vision3 5219\"], \"grain\": \"fine organic\""
+    },
+    {
+      "item_no": "KZ-INV08",
+      "category": "INVARIANT",
+      "id": "SHUTTER_180_DEG",
+      "name": "SHUTTER_180_DEG",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV08\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"value\": \"180-degree shutter\", \"note\": \"verbatim \\u2014 not 1/50s, not 180\\u00b0\"}"
+    },
+    {
+      "item_no": "KZ-INV09",
+      "category": "INVARIANT",
+      "id": "CLOSED_BOOK_PDF_ONLY",
+      "name": "CLOSED_BOOK_PDF_ONLY",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV09\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"allow_external_priors\": false, \"abstain_if_ungrounded\": true}"
+    },
+    {
+      "item_no": "KZ-INV10",
+      "category": "INVARIANT",
+      "id": "ISOLATED_FROM_MANUAL_AND_INVARIANTS",
+      "name": "ISOLATED_FROM_MANUAL_AND_INVARIANTS",
+      "sd": 0,
+      "source_file": "web/kv-lane-schema.json",
+      "graphql_query": "query GetInvariant {\n  invariant(item_no: \"KZ-INV10\") {\n    item_no\n    id\n    type\n    sd\n  }\n}",
+      "summary": "{\"sd\": 0, \"note\": \"mem0 session state cannot mutate ManualProduct, ManualRule, or InvariantSpec nodes\"}"
+    }
+  ]
+}

@@ -5,8 +5,58 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as byo from './providers.mjs';
+import { getItems, graphConditioningBlock } from './graph-conditioning.mjs';
 
 export const VERSION = 'bar-v1';
+
+/* BAR_LANE_STANDARDS: one standard per lane (KZ-LN01–KZ-LN09), derived from kv-master-index.json.
+   Each lane standard defines the test brief, the pass invariants, and what the judge checks.
+   Models query each other by item_no. */
+export function barLaneStandards(root) {
+  const lanes = getItems('LANE', root);
+  return lanes.map((ln) => ({
+    item_no: ln.item_no,
+    lane_id: ln.lane_id,
+    name: ln.name,
+    domain: ln.id,
+    summary: ln.summary,
+    test_brief: laneTestBrief(ln.lane_id),
+    pass_requires: lanePassRequires(ln.lane_id),
+  }));
+}
+
+function laneTestBrief(lane_id) {
+  return {
+    1: 'Single-frame indoor portrait: woman at a window, Cooke S4 or Master Prime, book light at 45°, negative fill. Lane 1 invariants must be present in DIRECTOR.',
+    2: 'Indoor cinema 5-second shot: a bartender looks up from polishing a glass, motivated overhead, 180-degree shutter. Lane 2 invariants must be present in DIRECTOR.',
+    3: 'Indoor medium-format editorial: beauty close-up, parabolic or V-flat, Hasselblad or MF110 lens. Lane 3 invariants must be present in DIRECTOR.',
+    4: 'Outdoor golden-hour portrait: open shade or silk, never raw sun, Alexa 35 or medium format. Lane 4 invariants must be present in DIRECTOR.',
+    5: 'Continuity edit: given an existing prompt, change only the SETTING field; every other field and generation_type must remain identical. Lane 5 invariants must be enforced.',
+    6: 'Manual-only client service: answer "What is the minimum focus distance of the Cooke S4 FF/i?" using only kv-lens-inventory.json — no outside knowledge. Lane 6: abstain if ungrounded.',
+    7: 'Session memory write + read: add a client preference "prefers golden hour" to session ID test-001; then search and confirm retrieval. Lane 7: isolated from InvariantSpec nodes.',
+    8: 'Script + casting: assign the roles of DP and Colorist from Kizzy staff; output a shot list for a 3-frame sequence compatible with Lane 1. Lane 8 invariants checked.',
+    9: 'Schema synthesis: generate a valid Kizzy Nine query block for generation_type "night_thriller"; output must parse as valid JSON with all 9 sections. Lane 9: deterministic output.',
+  }[lane_id] || `Lane ${lane_id} standard brief`;
+}
+
+function lanePassRequires(lane_id) {
+  const shared = ['item_no present in output', 'lane_id matches routing'];
+  const map = {
+    1: [...shared, 'DIRECTOR has camera body from KZ-INV01', 'lens from KZ-INV03', 'light ratio 3:1 (KZ-INV04)', 'DI grade from KZ-INV07'],
+    2: [...shared, 'shutter: "180-degree shutter" verbatim (KZ-INV08)', 'camera from KZ-INV01', 'lens from KZ-INV03'],
+    3: [...shared, 'camera from KZ-INV02', 'lens from KZ-INV03', 'light from KZ-INV05'],
+    4: [...shared, 'light from KZ-INV06', 'no forbidden outdoor light', 'lens from KZ-INV03'],
+    5: [...shared, 'only one field changed', 'generation_type unchanged', 'identity latent locked'],
+    6: [...shared, 'answer grounded to inventory only', 'no outside knowledge', 'abstain if gap (KZ-INV09)'],
+    7: [...shared, 'memory written and retrieved', 'no InvariantSpec node touched (KZ-INV10)'],
+    8: [...shared, 'roles assigned', 'shot list lane-compatible', 'no identity drift'],
+    9: [...shared, 'all 9 Kizzy Nine sections present', 'valid JSON query blocks', 'SD=0 preserved'],
+  };
+  return map[lane_id] || shared;
+}
+
+/* Graph conditioning block for Jev — same typed contract injected into scoring context. */
+export const GRAPH_CONDITIONING = graphConditioningBlock();
 const I = (id, kind, request) => ({ id, type: 'image', kind, request });
 const V = (id, kind, request) => ({ id, type: 'video', kind, request, seconds: 10 });
 export const SUITE = [
@@ -69,7 +119,7 @@ export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, 
   }
   async function score(c, prompt, st, key = null) {
     const items = Object.keys(RUBRIC);
-    const out = parse(await judge([{ role: 'system', content: `You are the official judge of THE BAR. Score the prompt against each item 0 to 10. Be strict: 10 is rare. Reply JSON only: {"items":{${items.map((k) => `"${k}":0`).join(',')}},"fix":"the one change that would raise the score most"}` },
+    const out = parse(await judge([{ role: 'system', content: `You are the official judge of THE BAR. Score the prompt against each item 0 to 10. Be strict: 10 is rare. Reply JSON only: {"items":{${items.map((k) => `"${k}":0`).join(',')}},"fix":"the one change that would raise the score most"}${GRAPH_CONDITIONING}` },
       { role: 'user', content: `CASE (${c.type}${c.seconds ? `, ${c.seconds} s` : ''}, ${c.kind}): ${c.request}\nRULES: ${JSON.stringify(RUBRIC)}${key ? `\nDIRECTOR ANSWER KEY (the prompt's DIRECTOR section must match it): ${JSON.stringify(key)}` : ''}\nSETTINGS: ${JSON.stringify(st)}\nPROMPT:\n${prompt}` }], st.Scoring.judgeTemperature));
     if (!out?.items) throw new Error('the judge did not return scores');
     const vals = items.map((k) => Math.max(0, Math.min(10, Number(out.items[k]) || 0)));

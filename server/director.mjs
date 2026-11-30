@@ -9,6 +9,7 @@ import path from 'node:path';
 import * as byo from './providers.mjs';
 import { sevenText, sevenGaps, sevenGuide, chooseLens, starKind } from './seven.mjs';
 import { jev, noul, score, choice, box } from './jev.mjs';
+import { graphConditioningBlock } from './graph-conditioning.mjs';
 
 const FILE = path.join(os.homedir(), '.config', 'kizzy', 'director.json');
 const DEEPSEEK = { base: 'https://api.vultrinference.com/v1', model: 'deepseek-v4.1-flash-1017:free' };
