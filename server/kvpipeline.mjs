@@ -10,6 +10,7 @@ import { promisify } from 'node:util';
 import * as byo from './providers.mjs';
 import { sections } from './opsbrain.mjs';
 import { director as makeDirector } from './director.mjs';
+import { beauticianPrompt } from './beautician.mjs';
 
 const sh = promisify(execFile);
 export const BRAIN = 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning';
@@ -22,6 +23,7 @@ export const STAGES = {
   'Realism Spec': { what: 'Its only job: choose light, lens, shutter, grade and texture from your words and clues in the reference picture.', learn: 'A reference with clear light direction gives the most exact settings.' },
   'Director': { what: 'DeepSeek, as DP and Senior DI Colorist, writes the five-block prompt from the Realism Spec.', learn: 'Give the story; the Director adds the cinematography.' },
   'Jev Governance': { what: 'Jev checks the prompt against the standard, eight items, before any GPU time is spent.', learn: 'A failed item is sent back to the Director up to twice.' },
+  'The Beautician': { what: 'Locks natural skin micro-structure, hair strands and nails before the render. Strips plastic/airbrushed defaults.', learn: '10–20 s pass that injects subsurface scattering, pore variation and lived-in texture language.' },
   'Kizzy Highclere': { what: 'Kandinsky Pro with upscaling on a paid GPU job.', learn: 'Send only shots you have already proven on Floor.' },
   'Post-Process': { what: 'Takes the last frame and scores its realness.', learn: 'A clean, still last frame continues well; a blurred hand does not.' },
   'Render': { what: 'The finished clip, saved to your session.', learn: 'Drag a finished clip onto the gold node to continue from it.' },
@@ -182,6 +184,26 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
         : { say: verdict.pass ? 'CONFIRMED: meets the standard' : `NOT CONFIRMED: ${verdict.fix}`, verdict }); stop();
       if (verdict && !verdict.error && !verdict.pass && override !== true) throw new Error(`Jev did not confirm (${verdict.fix}). Nothing rendered: tick "Render even if Jev says no" to override.`);
     }
+
+    /* THE BEAUTICIAN: injects skin/hair/nails realism language after governance, before the render. */
+    emit({ stage: 3, node: 'The Beautician', running: true });
+    try {
+      const negMatch = directed.match(/^NEGATIVE:\s*([\s\S]*?)(?=\nquery NEGATIVE|\nquery \w|\Z)/m);
+      const existingNeg = negMatch ? negMatch[1].trim() : '';
+      const { prompt: bPos, negative: bNeg } = beauticianPrompt('', existingNeg, { shot_type: directed });
+      /* Append beautician positive terms to the DIRECTOR section prose (after the last query block line) */
+      directed = directed.replace(/(query DIRECTOR\s*\{[\s\S]*?\})/m, (m) => `${m}\n/* beautician: ${bPos.slice(0, 300)} */`);
+      /* Extend NEGATIVE section with beautician negatives */
+      if (negMatch) {
+        directed = directed.replace(/^(NEGATIVE:\s*)/m, `$1${bNeg}, `);
+      } else {
+        directed = `${directed}\n\nNEGATIVE: ${bNeg}\nquery NEGATIVE {\n}`;
+      }
+      step(3, 'The Beautician', { say: 'Skin · hair · nails locked' }); stop();
+    } catch (e) {
+      step(3, 'The Beautician', { say: `Skipped: ${e.message}` }); stop();
+    }
+
     const chosen = 'top';
     const lens = privateRun ? lensProfile(root, {}, chosenLook) : lensProfile(root, settingsUsed || {}, chosenLook);
     if (confirm !== true && own !== true) throw new Error('Highclere is a paid render: confirm it to run.');
