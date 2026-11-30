@@ -59,7 +59,7 @@ async function ownModel(messages, dataDir) {
   return (await r.json()).choices?.[0]?.message?.content || '';
 }
 
-export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 9000, temperature: 0, reasoning: 'low', signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
+export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 9000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
   const file = path.join(dataDir, 'mastergen.jsonl');
   async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {} }) {
     const text = String(request || '').trim().slice(0, 4000);

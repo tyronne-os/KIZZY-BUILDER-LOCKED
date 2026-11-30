@@ -5,6 +5,40 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## FOR DEEPSEEK (KIZZY-SEEK): read this first (2026-11-29 21:10 CST)
+
+**Who you are here.** You are a model running on TJ's own computer, through OpenCode, with access to this device: files,
+terminal, the running app, GitHub sign-in. You carry out tasks on TJ's behalf with as little manual work from TJ as
+possible. Do the whole task, verify it, report briefly. TJ is on a long stretch and tired: do not hand them steps you can
+do yourself.
+
+**Do without asking:** read, edit, run, test, take screenshots of the app, call the local API, commit locally.
+**Ask TJ first:** spending money, renting or starting any server or GPU, deleting, publishing, git push.
+**Never:** read or print keys, chats, voices, memory (`data/neocortex.json*`) or settings; nothing points at Hugging Face;
+never write the two-letter word; do not restart or kill the running Kizzy (TJ does: `bash tools/kizzy-go.sh`); no
+erotic writing; the filter against sexual content involving minors stays; nothing covers Kizzy's face.
+
+**What exists**
+- App: `server/server.mjs` at http://127.0.0.1:8099, pages in `web/`, voice :8096, ears :8097, local models :11434 and :8080.
+- Pages: home (Kizzy Harness), Highclere studio (`studio.html`), backend cluster (`vanity-backend.html`), Holla, Krewe,
+  TJ Team. One menu: `web/kizzy-nav.js`. Her panel: `web/kizzy-agent.js` (home), `web/kizzy-follow.js` (other pages).
+- Her bar: Relay (`server/relayswap.mjs`), Clear TJ (`web/tj-clear.js`), Prompt generator (`web/kizzy-gen.js`,
+  `server/mastergen.mjs`) with THE BAR (`server/thebar.mjs`, 20 items i01-i10 and v01-v10).
+- Prompt template Kizzy Nine: `server/seven.mjs`, `docs/KIZZY_SEVEN.md`. Director: `server/director.mjs`,
+  `beryl-vanity/director/STANDARD.md`. Lenses: `web/kv-lenses.json`, `web/kv-lens-recipes.json`.
+- Cluster pipeline: `server/kvpipeline.mjs`. Highclere GPU app: `beryl-vanity/highclere/`.
+- TJ and Task chats are separate (each chat has a `mode`).
+- Keys are saved and working: DeepSeek (Vultr Inference) and Jev. Call the API; never open the key files.
+
+**Your task:** `docs/RELAY_TASK_THEBAR.md`. Prompts go in `docs/tests/prompts/`, reports in `docs/tests/reports/`.
+**GPU:** none rented. TJ approved rentals for testing, but each start still needs TJ's own yes ($2.40 an hour, billed
+by the full hour).
+**Check your work:** `for f in tools/tests/*.test.mjs; do node $f >/dev/null 2>&1 || echo FAIL $f; done`
+**GitHub:** working folder pushes to `origin` (KIZZY-BUILDER-LOCKED) with `kizzy-version --push`. The clean repository
+KIZZY-HIGHCLERE gets snapshots only, with `bash tools/push-highclere.sh`. Never `git push` a branch to it: old history
+holds private data. Both pushes need TJ's word.
+**Leave notes** at the top of this file with date and Central time: what ran, what failed, what is not verified.
+
 ## Pick up here (updated 2026-11-29 14:20 CST)
 
 Read this section first, then the newest entries at the end of `docs/KIZZY_OWNERS_MANUAL.md`. Older history is below; where it differs, this section rules.
@@ -880,3 +914,116 @@ The folder `beryl-vanity/` and the file names inside it were not renamed. Only t
 - *Symptom:* the same request produced different prompts on different runs.
 - *Cause:* the compose call ran at temperature `0.2`.
 - *Fix:* temperature is now `0`, with the comment "zero
+
+## 2026-11-29 20:46 CST: change notes up to b1d2cac
+
+` blocks are stripped before parsing and salvage — that's a change within parse (parse already stripped? The diff shows parse line unchanged in context with the strip; salvage also strips). Actually the parse line shown is context (unchanged), already stripping think tags. Salvage adds stripping too. I won't claim think-stripping as new.
+
+Constraint: salvage requires the text to contain PRIMA_DONNA and be >80 chars; end anchor `query NEGATIVE` is optional (body extends to end if not found). Right: `end = s.lastIndexOf('query NEGATIVE')`; if end > start, slice to the `}` after it, else whole rest. So not strictly required to end there. Good—I'll say it starts at PRIMA_DONNA and, when a `query NEGATIVE {...}` block exists, ends there.
+
+B. Saved-prompt scoring in THE BAR (server/thebar.mjs)
+- What: run({only, lens, saved:true}) reads docs/tests/prompts/<id>.txt and scores it; the writer is not called; results include `source: "saved"` or `"writer"`.
+- Steps: put prompt files; call. Via tool: `node tools/bar-score.mjs --items i01,v03 --lens cooke_s4`. Default in bar-score is saved mode; `--write` to generate fresh.
+- Expected: one JSON line per case then done line; result case has source, prompt, pass, mean; missing file → error "no saved prompt for i01 in docs/tests/prompts".
+- Overriding promptsDir possible via theBar({promptsDir}).
+
+C. tools/bar-prompts.mjs
+- What: writes one Kizzy Nine prompt file per item using masterGen through the module; no server restart needed; checks all nine sections and their `query SECTION { }` blocks.
+- Steps: `node tools/bar-prompts.mjs` for all 20, `node tools/bar-prompts.mjs i01,v03` for a list, `REDO=1 node tools/bar-prompts.mjs` to rewrite existing.
+- Expected: file per item in docs/tests/prompts/, console line `<id> written <len> nine-ok` or `MISSING ...` / `kept` / `ERROR`.
+- Note: with no argument list, existing files are kept unless REDO is set. Cost: one writer call per item written, no price stated.
+
+Wait — with only.length === 0, existing files kept; with a list, it overwrites (the skip check is `only.length === 0 && fs.existsSync(file) && !REDO`). So passing a list rewrites those items even without REDO. Good, state exactly.
+
+D. tools/bar-score.mjs
+- What: scores from a script with fresh modules, so a fix on disk works without restarting Kizzy; same output shape as POST /api/thebar/run.
+- Steps: options --items (list or all), --lens, --write, --out, --no-jev, --quiet.
+- Expected: one JSON line per case + done line; with --out writes file; exit 2 on unknown item with "no such item: ..."; stderr summary `scored saved prompts for N: P pass`; if Jev key missing, the jev call throws 'no Jev key' — actually with --no-jev it's null. Hmm: if jev is provided as function and no key, throws 'no Jev key' per case, caught and recorded as case error. I'll mention.
+- Cost: none stated (local).
+
+E. Private data exclusion in .gitignore
+- What: data/neocortex.json*, data/mastergen.jsonl, data/thebar-runs.jsonl, data/thebar-settings.json, data/relay-swap.json, data/vanity-runs.jsonl no longer tracked/committed. Steps: nothing for a user; note the files remain on disk. Expected: `git status` no longer lists them (untracked-and-ignored). Careful: .gitignore only affects untracked files; already-tracked files need `git rm --cached` which isn't shown. I'll say: new files at those paths will not be added by `git add .` — already-tracked ones are not handled by this change (not shown). Keep simple.
+
+F. AGENTS.md project instructions — not a user-facing feature; it's for the harness. Maybe skip in manual or mention briefly as "no user-facing change". The manual part says "for each new or changed feature" — AGENTS.md is an instructions file read by the harness. I could include it as "project instructions file" since it's new. Its use: read by OpenCode / KIZZY-SEEK. It's arguably not owner-facing. I'll include it briefly? The instruction says don't invent features. AGENTS.md is real. I'll include it under a short entry, since it affects anyone working with the harness. Hmm — Part 2 is "owner's manual". The owner is TJ. I'll include a short entry for the harness instructions, and one for the relay task doc, as "documents" not features? Better to keep manual to usable things: prompt writer behavior, saved prompts, the two tools, the gitignore. And note that docs (AGENTS.md, relay task) carry the rules and the plan.
+
+Also note: item-requests.txt is data for the 20 items; usable reference. Could list under manual as "the item list". Maybe mention in handoff, not manual.
+
+Nothing about index.html, app.js, server.mjs in the diff given — so I can't describe those changes.
+
+Let me now be careful with the "Error loops, debugging and lessons" — what's visible:
+
+1. Symptom: `docs/tests/bar-smoke.ndjson` records i01 as `"error":"The writer did not return a prompt. Try once more.","pass":false,"mean":0`; run ended with cases:1, passed:0, mean:0.
+   Cause: in mastergen.mjs, the writer's reply had no usable `prompt` — either invalid JSON (the prompt is embedded as a JSON string containing `field: "value"` quotes and line breaks) or plain text. The relay doc marks this as a likely cause, not proven.
+   Fix: `salvage()` keeps a plain-text Kizzy Nine reply (from PRIMA_DONNA to the `}` after `query NEGATIVE`, or the rest of the text when that block is absent; requires >80 chars), and the writer is called once more when the first reply yields nothing.
+   Avoid: check the raw reply first; keep it in the log.
+
+2. Symptom: bar-smoke.err and bar-smoke.log are empty files; the raw reply that caused the failure isn't recorded anywhere.
+   Cause: the smoke run wrote the ndjson lines only; stdout/stderr weren't captured or the writer's reply isn't part of the case record (case records keep error text only).
+   Fix: none in the given diff — the ndjson lines the runner emits carry the error text, not the reply.
+   Avoid: before changing the writer, capture the raw reply so the cause is proven, not guessed.
+
+Is that fair? The ndjson doesn't include raw. The log/err files are empty. So yes, visible.
+
+3. Symptom/lesson: server changes don't reach the running server until TJ restarts it.
+   Cause: Kizzy is running with modules loaded.
+   Fix in given work: tools/bar-score.mjs and tools/bar-prompts.mjs import server modules directly, so a fixed file is used without a restart.
+   Avoid: after a server edit, either test through a script that imports the module fresh, or note that a restart is needed.
+
+4. Lesson (from the tested checks): two failure modes now covered by tests: plain-text reply, and a writer that misses once. Test file `tools/tests/mastergen.test.mjs`; run with `for f in tools/tests/*.test.mjs; do node $f >/dev/null 2>&1 || echo FAIL $f; done`.
+
+5. `.gitignore`: private data paths (neocortex, mastergen.jsonl, thebar runs/settings, relay swap, vanity runs) were not excluded before; now added. Avoid: add the ignore entry before the file is created. This is a visible state, not an error loop. Include maybe.
+
+Also: `saved: true` on an item with no file produces `no saved prompt for <id> in docs/tests/prompts` — a known error path; the tool bar-score defaults to saved mode, so running it before writing prompts fails per case. That's a real trap visible from the code: `saved: !write`. Lesson: write prompts first (`node tools/bar-prompts.mjs`) or pass `--write`. Include it as a likely error loop, phrased as "this is what the code does".
+
+Now, the smoke ndjson shows "mean":0 and pass false; version "bar-v1".
+
+How to continue: order per relay doc:
+1. Re-run the smoke test i01 with lens cooke_s4 after the writer fix, e.g. `node tools/bar-score.mjs --items i01 --lens cooke_s4 --write --out docs/tests/bar-smoke.ndjson` — but careful: --write uses masterGen instead of saved prompts; since prompts don't exist yet, --write is the right call for the smoke. Actually with no prompts written, `--items i01 --lens cooke_s4` (saved) would fail with "no saved prompt". So use --write. Good. That's a derived instruction, not invented: the options are real and do exactly that.
+2. Write the 20 prompts: `node tools/bar-prompts.mjs` (all 20), keep or REDO. Check nine-ok. Files in docs/tests/prompts/.
+3. Score saved prompts: `node tools/bar-score.mjs --items all --lens cooke_s4 --out docs/tests/reports/...` — note bar-score doesn't create the reports dir; --out to a path whose directory exists. Actually fs.writeFileSync fails if dir missing. Mention: create the directory first if writing under docs/tests/reports. Is that inventing? It's a factual consequence of the code shown (no mkdir in bar-score.mjs). I'll phrase carefully.
+4. Build tools/bar-run.sh (not in the given files), render gating via GET /api/highclere-gpu, YES prompt, $2.397/hr printed — that's from the relay doc's spec, not yet built. State as planned/spec, not existing.
+5. Update handoff and manual; docs/tests/DONE when "Done means" holds.
+
+Also note: the relay doc's step 3 also asks for selectable prompts in the prompt generator (web/kizzy-gen.js + GET route in server/server.mjs) — not visible in the given diff. State it as remaining, since only the theBar saved option exists among shown files.
+
+Also AGENTS.md says "Claude was due back at 11:00 PM CST on 2026-11-29".
+
+Now version/labels: I'll say "from v1.0.41 to v1.0.53" maybe. Commits show 1.0.41–1.0.53. Fine to reference.
+
+Careful about "never use the word AI" — avoid it. Avoid the two-letter word. I won't use "AI" anywhere. Also avoid writing it in any form. Fine.
+
+Now write Part 1 with ### headings. Verbose, plain, instructional.
+
+Let me draft.
+
+---
+
+# Handoff — THE BAR: stand-ins to real tests (v1.0.41 → v1.0.53, 2026-11-29 CST)
+
+### What changed and why
+
+**Private data kept out of Git.** `.gitignore` gains six paths... (list). Reason stated in the diff comment: "private, never in Git (2026-11-29)". Note .gitignore stops new files being added; it does not untrack a file already committed — no step for that appears in the diff.
+
+**Project instructions.** AGENTS.md new, read by OpenCode / KIZZY-SEEK — rules overriding global contract for this project: ask before spending/renting/deleting/publishing/push; date+Central time on doc entries; never read keys/neocortex/settings; don't restart the Kizzy server (TJ restarts with `bash tools/kizzy-go.sh`); version 1 features closed, new features are version 2; names Highclere (was Vanity), Kizzy Harness (was Kizzy Builder); test loop command; graphify usage.
+
+**Relay task.** docs/RELAY_TASK_THEBAR.md new: six ordered steps... including permissions table, guard rails (GPU/key/settings commands return NOT RUN), GPU facts (Vultr A100 80 GB, $2.397/hour billed by full hour, off at 20:36 CST, self-off after 15 quiet minutes, 4 hours max, only TJ starts it), local API list, known lead on the first real failure.
+
+**Writer makes a prompt out of a plain reply, and asks again once.** server/mastergen.mjs: `salvage()`, `read()`, second `call()`.
+
+**THE BAR can score saved prompts.** server/thebar.mjs: PROMPTS_DIR, savedPrompt(), promptsDir option, `saved` flag, `source` field.
+
+**Two script tools.** bar-prompts.mjs, bar-score.mjs.
+
+**Item list.** docs/tests/item-requests.txt: 20 items i01–i10 (image), v01–v10 (video) with kind and request.
+
+**Tests.** two new checks.
+
+### How to continue
+
+Then ordered steps.
+
+### Error loops, debugging and lessons
+
+Visible problems, each symptom/cause/fix/avoid.
+
+Then

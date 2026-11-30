@@ -1,0 +1,54 @@
+PRIMA_DONNA: Teen chess player mid-thought, tournament table; portrait of concentration.
+query PRIMA_DONNA {
+  name: "teen chess player"
+  purpose: "concentration"
+}
+
+WHO: Medium close-up, one girl, hand hovering over knight.
+query WHO {
+  shot_size: "medium close-up"
+  subject: "one girl"
+  action: "hand over knight"
+}
+
+SETTING: Tournament hall, 1.2 m, soft window light left, crowd bokeh.
+query SETTING {
+  place: "tournament hall"
+  distance_m: "1.2"
+  light: "soft window left"
+}
+
+REASON: Emphasis eyes and hand; tension.
+query REASON {
+  emphasis: "eyes, hand"
+}
+
+FACTS: Staunton knight, clock, scoresheet, faint acne, chapped lip, uneven collar.
+query FACTS {
+  props: "knight, clock, scoresheet"
+}
+
+PHYSICS: Face upper third, hand lower right; shallow DOF, crowd soft bokeh.
+query PHYSICS {
+  frame_box: "0.18,0.12,0.82,0.78"
+  focus: "near eye"
+  dof: "shallow"
+}
+
+DIRECTOR: 85mm T1.8; still; why: medium close-up at 1.2 m, soft side light, eye/hand emphasis.
+query DIRECTOR {
+  lens: "85mm"
+  t_stop: "T1.8"
+  method: "still"
+  grade: "Portra 400"
+}
+
+OUTPUT: Still, 4:5, pores and fine hair.
+query OUTPUT {
+  ratio: "4:5"
+}
+
+NEGATIVE: No plastic skin, extra fingers, warped text.
+query NEGATIVE {
+  avoid: "plastic skin, extra fingers, warped text"
+}

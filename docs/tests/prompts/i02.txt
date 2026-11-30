@@ -1,94 +1,88 @@
 PRIMA_DONNA
-Two friends, 22 and 19, share one set of wired earbuds on the rear bench of a city bus at dusk; the frame exists to hold the small physical fact of two heads leaning together so a single song reaches both of them.
-
+Two friends in their mid-twenties, a woman window-side and a man aisle-side, sharing one pair of wired earbuds; the purpose is a quiet, unposed portrait of platonic intimacy on a city bus at dusk.
 query PRIMA_DONNA {
-  star: "two friends, 22 and 19, one wired earbud each"
-  purpose: "documentary still about shared music at the end of a working day"
-  emotional_key: "unhurried, unperformed closeness"
+  star: "Two friends in their mid-twenties sharing one pair of wired earbuds"
+  purpose: "quiet, unposed portrait of platonic intimacy on a city bus at dusk"
 }
 
 WHO
-Person A, 22, on the window side: short cropped hair with a few strands lifted by static, a faint acne scar on the left cheekbone, one eyebrow sitting a few millimetres higher than the other, visible pores across the nose, a chapped lower lip, navy wool coat with pilled cuffs and a grey scarf, left earbud in, looking out through her own reflection. Person B, 19, leaning in until their temples almost touch: longer hair tucked behind one ear with loose strands crossing the cheek, freckles over the nose bridge, a small mole under the right eye, olive undertone with a little shine on the forehead from the day, faded burgundy hoodie with the sleeve stretched over the knuckles, right earbud in, eyes down on a phone held low. Both have catch-light in the eye from the window; neither performs for the camera.
-
+Medium close two-shot: the woman has a dark wool coat, loose strands escaping a low bun, a small mole under her left eye; the man has a faded olive parka, close-cropped hair, a faint scar on his right eyebrow. Skin is unretouched with visible pores and fine cheek hair, one eyelid slightly lower than the other, eyes carrying a single window catch-light.
 query WHO {
-  shot_size: "medium close two-shot, both heads and shoulders"
-  subject_a: "22, cropped hair, acne scar left cheekbone, asymmetric brows, navy wool coat, grey scarf, left earbud, gazing out the window"
-  subject_b: "19, hair behind one ear, freckles, mole under right eye, olive undertone, burgundy hoodie, right earbud, looking down at phone"
-  skin: "unretouched, pores, fine vellus hair, true undertones, natural shine"
-  asymmetry: "one brow higher, scar, mole, hair parting off-centre"
-  eyes: "window catch-light, alive, focused off-camera"
+  shot_size: "medium close two-shot"
+  subjects: "woman window-side, man aisle-side, mid-twenties"
+  wardrobe: "dark wool coat and low bun; faded olive parka and close-cropped hair"
+  skin_detail: "unretouched pores, fine cheek hair, true undertones"
+  asymmetry: "one eyelid slightly lower; faint scar on his right eyebrow; small mole under her left eye"
+  gaze: "both looking toward the window reflection, not at camera"
 }
 
 SETTING
-Interior of a city bus, rear bench, window pair, twenty minutes after sunset. Warm 3000K LED strip runs along the ceiling above and slightly left of them; cool 6500K dusk comes through the glass at camera left; a sodium streetlamp passes outside and lays a moving amber streak across the top of the window. Outside: wet asphalt, a lit shopfront, a stopped bus shelter. Subject distance 1.2 m.
-
+Interior of a city bus at dusk, the window glass behind them holding a dimmer double reflection of both faces and the passing street; the aisle recedes to a blurred route map and handrail. Light is low and mixed: cool dusk through the glass from camera left, warm overhead fluorescents, 3:1 ratio.
 query SETTING {
-  location: "city bus rear bench, window seat pair"
-  subject_distance_m: 1.2
-  light_available: "3000K interior LED strip overhead-left, 6500K dusk through glass, passing sodium streetlamp"
-  light_ratio: "3:1 warm key to cool window fill"
-  time_of_day: "dusk, twenty minutes after sunset"
-  weather: "light rain, street wet, glass beaded"
+  location: "city bus interior, window seat and aisle seat"
+  time: "dusk"
+  light_available: "low mixed: cool dusk 5600K from camera left through glass, warm 3200K overhead fluorescents, 3:1 ratio"
+  subject_distance_m: 1.8
+  window: "glass with dimmer double reflection, faint condensation ring on ledge"
+  background: "blurred route map, handrail, empty aisle"
 }
 
 REASON
-Emphasis is the reflection: the glass carries a second, dimmer version of Person A's face at roughly thirty percent opacity, offset and slightly compressed, so the frame reads as a person and her echo in the same pane. The earbud cable is the only physical line joining the two of them, and it should be readable end to end.
-
+The frame is built around the shared cable and the glass reflection, so the intimacy reads without performance; the bus stays specific but secondary. The mood is tired, warm, and private.
 query REASON {
-  emphasis: "reflection layering — a face and its ghost in the same glass"
-  secondary: "the earbud cable as the visible line between two people"
+  emphasis: "intimacy and reflection"
+  story_beat: "two friends sharing one pair of earbuds in a quiet pause"
+  mood: "tired, warm, private"
 }
 
 FACTS
-Worn moquette with a cigarette burn, a route card in a scratched holder, condensation beading across the lower third of the glass, a scuff arc where a shoulder has rubbed for years, the phone face-down and dim, one earbud cable with a repaired section wrapped in black electrical tape.
-
+One white wired earbud sits in each outer ear, the cable splitting at the sternum; a scuffed phone lies face-down on the woman's thigh, a paper transfer ticket is tucked in the man's parka pocket, and a condensation ring sits on the window ledge. The woman's left temple is close to the glass; the man's shoulder overlaps hers by a few centimeters.
 query FACTS {
-  props: "wired earbuds with taped repair, phone face-down, route card, wool coat, hoodie"
-  wear: "pilled cuffs, cigarette burn in moquette, condensation, scuffed glass"
-  continuity: "exactly one earbud per person, cable unbroken between them"
+  props: "scuffed phone face-down on her thigh; paper transfer ticket in his parka pocket; condensation ring on window ledge"
+  cable: "white wired earbuds, one in each outer ear, split at the sternum"
+  wardrobe_details: "dark wool coat with visible weave; faded olive parka with softened seams"
+  hands: "her hand resting loose on the phone; his hand tucked into parka pocket"
+  window_details: "faint condensation ring, fine dust at the lower edge, dimmer double reflection"
 }
 
 PHYSICS
-The glass pane fills the left edge of the frame; Person A sits against it, Person B leans in from the right, and the cable loops down between their laps. Focus sits on Person B's near eye at 1.15 m; at 35mm and T2.0 both faces stay inside the depth of field, while the reflection loses contrast rather than sharpness. The reflection is mirrored across the glass normal, compressed about eight percent vertically, and dimmed to thirty percent.
-
+The pair occupies frame_box 0.16,0.18,0.88,0.94, with the woman's face at 0.22,0.30,0.48,0.62 and the man's at 0.52,0.28,0.78,0.60; the reflection sits in 0.05,0.10,0.55,0.70, 12 cm behind the glass plane, dimmer and slightly soft. The cable makes a shallow V from her right ear to his left ear, and the focus plane is the woman's near eye at 1.8 m, falling off to f/2 on the man's far ear.
 query PHYSICS {
-  frame_box_glass: "0.00,0.00,0.24,1.00"
-  frame_box_person_a_head: "0.20,0.20,0.46,0.64"
-  frame_box_person_b_head: "0.50,0.24,0.76,0.68"
-  frame_box_reflection_a: "0.02,0.22,0.20,0.62"
-  frame_box_cable: "0.44,0.62,0.58,0.80"
-  focus_plane_m: 1.15
-  dof: "both faces inside; reflection lower contrast, not blurred"
-  reflection_opacity: 0.3
-  reflection_geometry: "mirrored across the glass normal, compressed 8% vertically, offset 4 cm"
+  frame_box: "0.16,0.18,0.88,0.94"
+  subject_positions: "woman face 0.22,0.30,0.48,0.62; man face 0.52,0.28,0.78,0.60"
+  reflection_box: "0.05,0.10,0.55,0.70"
+  cable_path: "shallow V from her right ear at 0.44,0.52 to his left ear at 0.56,0.50, dipping to 0.50,0.66 at the split"
+  focus_plane: "woman's near eye at 1.8 m; f/2 falloff to man's far ear"
+  light_geometry: "cool dusk 5600K from camera left through glass, warm 3200K overhead, 3:1 ratio, soft window edge on her cheek"
 }
 
 DIRECTOR
-35mm prime at T2.0 on a full-frame body, handheld at seated eye level, 1/60 at ISO 1600, no flash and no fill. Why: a medium close two-shot at 1.2 m in mixed low light with the reflection as the subject needs a wide-ish prime to hold both faces and the glass in one plane, and handheld because a tripod would turn a moment into a portrait.
-
+Shoot still with a Leica M11 and Summilux-M 35mm f/1.4 ASPH at T2.0, 1/125 s, ISO 800, focused on the woman's near eye; grade to Kodak Portra 400 print emulation with gentle highlight roll-off and true skin undertones. The medium close two-shot at 1.8 m in low mixed dusk light, with intimacy and reflection as the emphasis and a still medium, fixes the 35 mm prime and the still method.
 query DIRECTOR {
-  method: "still"
-  lens: "35mm prime"
+  camera: "Leica M11"
+  lens: "Summilux-M 35mm f/1.4 ASPH"
   t_stop: "T2.0"
-  camera: "full-frame mirrorless, handheld, seated eye level"
-  shutter: "1/60"
-  iso: "1600"
-  why: "medium close two-shot at 1.2 m, mixed low light, reflection emphasis → 35mm at T2.0 handheld"
+  shutter: "1/125 s"
+  iso: "800"
+  focus: "woman's near eye"
+  method: "still"
+  grade: "Kodak Portra 400 print emulation, gentle highlight roll-off, true skin undertones"
+  why: "medium close two-shot at 1.8 m, low mixed dusk light, intimacy/reflection emphasis, still medium"
 }
 
 OUTPUT
-3:2 still at 6000x4000, graded as Kodak Portra 400 print: gentle halation blooming off the streetlamp, warm mid-tones in the wool and hoodie, shadows lifted with a green-cyan cast inside the glass, fine grain across the whole frame.
-
+Deliver a 4:5 still at 4096 x 5120, sRGB, unretouched documentary finish with fine grain and no text. Highclere realism rules apply: pores, fine hair, fabric weave, true undertones, small natural asymmetry.
 query OUTPUT {
-  medium: "still image"
-  aspect_ratio: "3:2"
-  resolution: "6000x4000"
-  grade: "Kodak Portra 400 print emulation, halation on the streetlamp, lifted shadows, fine grain"
+  medium: "still photograph"
+  aspect_ratio: "4:5"
+  resolution: "4096 x 5120"
+  color_profile: "sRGB"
+  finish: "unretouched documentary still, fine grain, no text"
+  realism_rules: "Highclere"
 }
 
 NEGATIVE
-No studio lighting, no direct flash, no fill card, no symmetrical or mirrored faces, no waxy or airbrushed skin, no HDR halos, no extra fingers, no duplicated or missing earbuds, no warped or doubled reflection, no legible brand text, no watermark, no lens flare, no one looking at the camera, no smiling for the shot.
-
+Avoid plastic skin, extra fingers, warped text, over-smoothing, HDR halos, beauty retouching, synthetic bokeh, duplicated earbuds, and any legible brand or route text.
 query NEGATIVE {
-  avoid: "studio lighting, direct flash, fill card, waxy skin, airbrushed, HDR halo, symmetrical faces, extra fingers, duplicated earbuds, warped reflection, legible brand text, watermark, lens flare, subject looking at camera, posed smile"
+  avoid: "plastic skin, extra fingers, warped text, over-smoothing, HDR halos, beauty retouching, synthetic bokeh, duplicated earbuds, legible brand or route text"
 }

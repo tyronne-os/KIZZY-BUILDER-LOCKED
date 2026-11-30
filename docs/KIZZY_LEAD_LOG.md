@@ -34,3 +34,9 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: tools/tmp-rate-limit-handoff.py, tools/wait-reset.mjs, tools/relay.mjs
 - Last check: passed (node tools/tests/relay.test.mjs && echo '---' && node tools/relay.mjs --set-reset 2>&1 | head -3)
+
+## 2026-11-29 20:48 CST
+- Asked: Build from this spec. Check each requirement with a run before saying it is done. # Relay task: take THE BAR from stand-ins to real tests Written 2026-11-29 20:35 CST by Claude for DeepSeek. TJ asked for this. Claude returns at 11:00 PM CST. ## Read first `docs/KIZZY_SEVEN.md` (the nine-section temp
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: server/mastergen.mjs, tools/bar-prompts.mjs
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && for i in $(seq 1 17); do sleep 10; pgrep -f 'node tools/bar-prompts.mjs' >/dev/null || brea)

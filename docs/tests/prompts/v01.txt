@@ -1,0 +1,94 @@
+PRIMA_DONNA
+A woman in her early thirties is the star of this shot; her purpose is the half-second turn from the rain-streaked window to a smile meant for someone standing just outside the frame.
+query PRIMA_DONNA {
+  star: "one woman, early thirties"
+  purpose: "turn from window, then a smile that lands off camera"
+  emotional_beat: "smile arrives a beat after the eyes"
+}
+
+WHO
+She has unretouched skin with pores visible across the nose and inner cheeks, faint sun freckles, a small dry patch at the left jaw, and one eyebrow sitting a few millimetres higher than the other. Dark hair is pulled back with strands escaped at the temple and nape, and she wears a worn oatmeal wool sweater whose knit and one small pill on the left cuff read clearly; her eyes are hazel-green with a wet window catch-light.
+query WHO {
+  age: "early thirties"
+  skin: "unretouched, visible pores, faint freckles, dry patch at left jaw"
+  asymmetry: "left eyebrow higher than right, mouth corner lifts slightly more on the left"
+  hair: "dark, pulled back, loose strands at temple and nape"
+  wardrobe: "oatmeal wool sweater, visible knit, small pill on left cuff"
+  eyes: "hazel-green, wet catch-light from window"
+}
+
+SETTING
+A small apartment kitchen-living room at late afternoon under a flat overcast sky: a tall sash window at frame left with rain running in uneven rivulets and beaded droplets, a chipped white sill, a ceramic mug going cold, a radiator, a coat on a hook, a short stack of mail. Light is soft overcast daylight through wet glass, keyed from the window at roughly 3:1 with a cool bounce off the far wall filling the shadow side; no practicals are on.
+query SETTING {
+  location: "small apartment kitchen-living room"
+  time: "late afternoon, overcast"
+  window: "tall sash, frame left, rain rivulets and beaded droplets, chipped white sill"
+  props: "cooling mug on sill, radiator, coat on hook, stack of mail, spider plant"
+  light_geometry: "soft key through wet glass from frame left, cool bounce fill from far wall"
+  ratio: "3:1"
+  subject_distance_m: 1.2
+}
+
+REASON
+The whole shot is the pivot and the smile: the body turns first, the head follows, and the smile only fully arrives after the eyes have found the person. Nothing else in the frame should compete for attention.
+query REASON {
+  emphasis: "the turn and the delayed smile"
+  secondary: "rain on glass as texture, not subject"
+  avoid: "busy background, competing highlights"
+}
+
+FACTS
+Rain on the glass is real water with weight, running down in irregular tracks and pooling at the sill; the sweater has actual fibre, the mug has a chip on the rim, and the room smells of nothing in particular. Her face is lit only by the window, so the shadow side stays open but genuinely darker.
+query FACTS {
+  rain: "irregular tracks, beaded droplets, pooling at sill"
+  fabric: "real wool fibre, slight pilling"
+  mug: "chipped rim, cooling"
+  lighting_truth: "single window source, open but darker shadow side"
+}
+
+PHYSICS
+She starts at the window in near-profile at frame left, then pivots at the hips and shoulders about seventy degrees to face camera-right, head leading the body by a few frames, weight settling onto the back foot. The camera pushes in ten centimetres on a slider over the full five seconds; one continuous take, no cut.
+query PHYSICS {
+  from: "frame_box 0.18,0.12,0.62,0.95 — near-profile at window, frame left"
+  to: "frame_box 0.30,0.10,0.78,0.95 — three-quarter to camera, eyeline to right edge"
+  path: "hip and shoulder pivot of about 70 degrees, head leads, weight shifts to back foot"
+  timing: "0.0-1.2s hold at glass, breath fogs a small patch; 1.2-2.6s turn begins, head first; 2.6-3.8s face arrives, smile builds from the eyes; 3.8-5.0s settle, one blink, small exhale"
+  covers: "single continuous take, no cut, no coverage"
+  camera_move: "10 cm slider push-in across the full 5 s"
+  micro_motion: "one involuntary blink at 4.1s and a swallow just before the smile"
+  eyeline: "settles just right of lens, off-frame person at roughly 1.5 m"
+}
+
+DIRECTOR
+Motion, shot on a 65mm prime at 1.2 m in soft window light, because the beat lives in the timing of the turn and the smile rather than in any single frame. The camera is the answer key: a slow ten-centimetre push that never draws attention to itself, holding her face large in frame while the rain stays soft behind her.
+query DIRECTOR {
+  method: "motion"
+  why: "medium close-up at 1.2 m, soft window light, and an emphasis on the turn and delayed smile make timing the subject"
+  lens: "Cooke S4 65mm at T2.8"
+  body: "ARRI Alexa 35"
+  depth_of_field: "shallow, window rain falls just out of focus"
+  framing: "eye level, her face on the left third at start, drifting to centre-right by the end"
+  grade: "Kodak Portra 400 print emulation, gentle highlight rolloff, true skin undertone"
+}
+
+OUTPUT
+A five-second 24 fps shot at 1.85:1 with sync sound: rain on glass, muffled street below, a radiator tick, her breath, the soft friction of wool, and a quiet inhale just before the smile.
+query OUTPUT {
+  medium: "video"
+  duration_s: 5
+  fps: 24
+  aspect_ratio: "1.85:1"
+  sound: "rain on glass, muffled street, radiator tick, breath, wool friction, quiet inhale before the smile"
+  resolution: "full sensor, no crop"
+}
+
+NEGATIVE
+No plastic or airbrushed skin, no symmetrical face, no toothy posed grin, no slow motion, no morphing hands or extra fingers, no heavy lens flare, no teal-and-orange grade, no text or watermark, and never the words photorealistic, 8K, masterpiece, perfect, flawless or CGI.
+query NEGATIVE {
+  skin: "no plastic, no airbrush, no poreless smoothing"
+  face: "no perfect symmetry, no posed toothy grin"
+  motion: "no slow motion, no morphing, no extra fingers"
+  grade: "no teal-and-orange, no heavy flare"
+  banned_words: "photorealistic, 8K, masterpiece, perfect, flawless, CGI"
+  overlay: "no text, no watermark"
+}

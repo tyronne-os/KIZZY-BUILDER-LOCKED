@@ -1,0 +1,89 @@
+PRIMA_DONNA
+The star is a pastry chef's hands — a working pair in their mid-thirties, right hand leading, left thumb carrying a small healed burn scar and a nail cut shorter than the others — and the purpose is to show craft through touch alone.
+query PRIMA_DONNA {
+  subject: "pastry chef's hands"
+  age: "mid-thirties"
+  handedness: "right-handed"
+  distinguishing_marks: "healed burn scar on left thumb; left thumbnail cut shorter; faint flour in knuckle creases"
+  purpose: "show craft through touch, no face"
+}
+
+WHO
+Extreme close-up macro of both hands and forearms, no face, no head; sleeves of a worn white chef's jacket rolled to mid-forearm, twill weave visible, a faint blue ink stain at the right cuff.
+query WHO {
+  shot_size: "extreme close-up macro"
+  framing: "hands and forearms only; no face or head"
+  wardrobe: "worn white chef's jacket, sleeves rolled to mid-forearm, visible twill weave, faint blue ink stain on right cuff"
+  visible_body: "hands, wrists, forearms"
+  skin: "unretouched, pores, fine hairs, true undertones, small asymmetry"
+}
+
+SETTING
+A marble pastry slab in a working bakery at 6:40 a.m., cool north window light from camera left, a warm 40 W bulb deep in the background, a thin haze of flour in the air.
+query SETTING {
+  location: "working bakery, marble pastry slab"
+  time: "6:40 a.m."
+  subject_distance_m: "0.32"
+  light_available: "soft north window from camera left, white bounce card right, low warm backlight from background bulb"
+  atmosphere: "thin flour haze, cool ambient with warm background pocket"
+  props: "marble slab, bench scraper just out of focus, small bowl of T55 flour"
+}
+
+REASON
+The emphasis is on skin texture, dough elasticity and suspended flour motes; the mood is quiet concentration before service.
+query REASON {
+  emphasis: "skin texture, dough elasticity, suspended flour motes"
+  mood: "quiet concentration before service"
+  story: "the fold is the moment the dough comes together"
+}
+
+FACTS
+The dough is a 68% hydration brioche, cold butter flecks still visible, resting at 16°C on the marble; the room is 22°C and the flour is T55, dusted lightly, not caked.
+query FACTS {
+  dough: "68% hydration brioche with cold butter flecks"
+  dough_temp_c: "16"
+  ambient_temp_c: "22"
+  flour: "T55, lightly dusted"
+  skin_details: "pores, fine hairs, flour in creases, cuticle, one small scar"
+  surface: "cold marble with faint knife scratches"
+}
+
+PHYSICS
+Frame the hands from just above the left wrist to the right fingertips, with the fold centered low; focus on the thumb pressing into the dough, depth of field about 8 mm at T/5.6, flour motes sharp near the focus plane and soft elsewhere.
+query PHYSICS {
+  frame_box: "0.06,0.14,0.94,0.90"
+  focus_plane: "thumb pressing into the fold, lower center"
+  dof_mm: "8"
+  motion: "still; flour motes suspended, a few falling"
+  material_response: "dough deforms and recoils under thumb; skin compresses at knuckle; flour dusts the crease"
+  light_ratio: "3:1"
+  backlight: "low warm bulb rims flour motes and forearm hair"
+}
+
+DIRECTOR
+Shoot still on a full-frame Sony A7R V with a 100mm macro prime at T/5.6, 1/250 s, ISO 400; the macro shot size at 0.32 m with controlled window light and texture emphasis decides the lens and aperture.
+query DIRECTOR {
+  method: "still"
+  camera: "Sony A7R V"
+  lens: "100mm macro prime"
+  t_stop: "T/5.6"
+  shutter: "1/250 s"
+  iso: "400"
+  why: "macro shot size at 0.32 m, controlled window light and texture emphasis decide 100mm macro at T/5.6"
+}
+
+OUTPUT
+A 3:2 still image, 6000 x 4000 px, graded to Portra 400 print emulation with warm neutral skin, slight halation in the backlight and fine grain.
+query OUTPUT {
+  medium: "still image"
+  aspect_ratio: "3:2"
+  long_edge_px: "6000"
+  grade: "Portra 400 print emulation, warm neutral skin, slight halation, fine grain"
+  crop: "none"
+}
+
+NEGATIVE
+No face, no extra fingers, no plastic skin, no symmetry correction, no rendered look, no text, no watermark, no oversharpening, no HDR, no white studio void, no clean unused hands, no clay-like dough, no floating flour clumps.
+query NEGATIVE {
+  avoid: "face, extra fingers, plastic skin, symmetry correction, rendered look, text, watermark, oversharpening, HDR, white studio void, clean unused hands, clay-like dough, floating flour clumps"
+}

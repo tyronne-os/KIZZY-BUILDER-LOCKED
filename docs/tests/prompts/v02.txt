@@ -1,0 +1,94 @@
+PRIMA_DONNA
+The star is the client — a man of 28 with medium-brown skin and a fresh low fade — seen mostly through the mirror he is checking, with the barber, a man of 56, as the second body in frame. The purpose is a five-second craft film: the last beat of a haircut, where the work is finished and the client decides he likes it.
+
+query PRIMA_DONNA {
+  star: 'client, man 28, medium-brown skin, low fade, light stubble'
+  second: 'barber, man 56, grey-flecked beard, dark canvas apron over white tee'
+  purpose: 'five-second craft film, the last beat of a haircut'
+  emotional_target: 'quiet approval, not performance'
+}
+
+WHO
+Two men at the chair, close enough that the barber's forearm crosses the frame. The client sits still under the cape, chin level, eyes on the mirror; the barber stands behind his right shoulder, neck brush in his right hand, left hand flat on the client's crown to steady him.
+
+query WHO {
+  shot_size: 'medium close two-shot, client head and shoulders plus barber hands and chest'
+  cast: '2'
+  framing_note: 'mirror occupies right third, client reflection reads clearly'
+  eyeline: 'client to his own reflection, barber to the nape'
+}
+
+SETTING
+A two-chair neighbourhood barbershop on a Saturday at 11:20, big street window camera-left throwing cool daylight across the room, warm tungsten pendants and a lit mirror bulb strip on the right. Worn checkerboard lino, talc dust in the air, a shelf of bottles, a folded towel on the counter, a smudged mirror that has been wiped a thousand times.
+
+query SETTING {
+  location: 'neighbourhood barbershop, two chairs, mirror wall'
+  time_of_day: 'Saturday 11:20'
+  subject_distance_m: '1.4'
+  light_available: 'cool window daylight camera-left, warm tungsten pendants and mirror bulbs right, 3:1 ratio'
+  set_detail: 'checkerboard lino, talc dust, bottles, folded towel, smudged mirror'
+}
+
+REASON
+The film exists for the half-second where the client's eyes lift and he tilts his chin to check the fade line — the sale is made in the mirror, not in the chair. Everything else in the frame serves that look.
+
+query REASON {
+  emphasis: 'the client eyes lifting to the mirror and the small chin tilt that follows'
+  secondary: 'talc dust and cut hair falling through the window light'
+  avoid: 'big smiles, thumbs up, any performed reaction'
+}
+
+FACTS
+Skin is unretouched: visible pores across the nose and cheek, a faint shaving line at the nape, one small mole below the client's left ear, the barber's cracked knuckles and a plaster on his thumb. The cape is woven nylon with a visible grid holding a dusting of fine hair; the mirror carries a smear at chest height and its reflection must match the room exactly — same bottles, same light, same two men.
+
+query FACTS {
+  skin: 'pores, faint razor line at nape, small mole below left ear, natural asymmetry'
+  hands: 'barber cracked knuckles, plaster on right thumb, short nails'
+  wardrobe: 'woven nylon cape with fine hair dust, dark canvas apron, white tee'
+  props: 'neck brush with pale bristles, talc, comb in apron pocket'
+  continuity: 'mirror reflection matches room and both men exactly, no drift'
+}
+
+PHYSICS
+The shot opens tight on the nape as the brush sweeps up once, then the camera eases back and right by 25 cm over the remaining seconds, bringing the mirror and the client's face fully into frame by 2.4 s. The brush leaves frame at 1.8 s; the client's eyes lift at 3.1 s; he holds, tilts his chin four degrees, and blinks once at 4.3 s.
+
+query PHYSICS {
+  from: '0.0s, tight on nape and brush, mirror edge only at frame right'
+  to: '5.0s, medium close two-shot, mirror and client reflection fully in frame'
+  path: 'camera eases back and 25cm right on a slight arc, no zoom'
+  timing: 'brush sweep 0.0-1.8s, brush exits 1.8s, eyes lift 3.1s, chin tilt 3.6s, single blink 4.3s'
+  covers: 'mirror readable from 2.4s to end; both faces unobstructed at 4.0s'
+}
+
+DIRECTOR
+Method is motion: a slow arc-back on a fluid head with a hint of operator breath, 40mm prime open enough to keep the barber's near shoulder soft. Chosen because the shot size is a two-shot at 1.4 m under mixed daylight and tungsten, and the emphasis is a facial beat that needs the mirror revealed — a locked-off frame would kill the reveal.
+
+query DIRECTOR {
+  method: 'motion'
+  camera: 'ARRI Alexa Mini LF'
+  lens: '40mm Signature Prime'
+  t_stop: 'T2.0'
+  support: 'fluid head, 25cm arc-back, faint operator breath'
+  frame_rate: '24fps'
+  grade: 'Kodak 2383 print emulation, warm highlights, slightly lifted blacks'
+  why: 'two-shot at 1.4m, mixed practical light, and a facial beat that needs the mirror revealed — motion, not a lock-off'
+}
+
+OUTPUT
+Five seconds, 2.39:1, 24 fps, diegetic sound only: clipper hum dying out, bristles on skin, a talc puff, distant radio and street, and the client's low 'mm' at 4.4 s. No music, no titles.
+
+query OUTPUT {
+  duration_s: '5'
+  aspect: '2.39:1'
+  fps: '24'
+  sound: 'clipper hum fading, bristle sweep, talc puff, distant radio, street, low mm at 4.4s'
+  medium: 'video'
+  titles: 'none'
+}
+
+NEGATIVE
+No smoothed or airbrushed skin, no beauty filter, no plastic sheen, no warped or extra fingers, no floating props, no mismatched reflection, no morphing faces, no slow motion, no speed ramps, no lens flare, no text or logos, no one looking at camera, no grinning.
+
+query NEGATIVE {
+  exclude: 'airbrushed skin, beauty filter, plastic sheen, warped hands, extra fingers, floating props, mismatched mirror reflection, morphing faces, slow motion, speed ramp, lens flare, text, logo, eyeline to camera, grinning'
+}

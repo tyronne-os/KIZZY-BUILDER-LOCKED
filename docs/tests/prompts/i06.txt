@@ -1,0 +1,62 @@
+KIZZY NINE
+PRIMA_DONNA: The star is the rain-slicked New Orleans street at blue hour, a vertical corridor of wet flagstone, asphalt, and cast-iron gas lamps; its purpose is to make the viewer feel humid after-storm air and the physical drag of thick oil paint.
+query PRIMA_DONNA {
+  star: "rain-slicked New Orleans street at blue hour"
+  purpose: "humid after-storm air and physical thick oil paint"
+}
+WHO: A single oil painting of the street, with two gas lamps and one distant figure under an umbrella; no close portrait, so skin detail stays subordinate.
+query WHO {
+  subject: "New Orleans street after rain with gas lamps"
+  shot_size: "wide establishing"
+  figure: "one distant figure under umbrella, face not readable"
+}
+SETTING: French Quarter side street just after a summer storm, blue-hour sky, wet flagstones and asphalt, warm gas lamps, steam from a grate; subject distance about 12 m to the nearest lamp.
+query SETTING {
+  place: "French Quarter side street, New Orleans"
+  time: "blue hour just after summer storm"
+  subject_distance_m: "12"
+  light_available: "low blue-hour sky, warm gas lamps, wet specular reflections"
+  weather: "rain just stopped, humid, puddles and steam"
+}
+REASON: Emphasis on wet impasto relief and the amber-to-blue color clash of gaslight on water; mood is quiet, gritty, lived-in, not nostalgic postcard.
+query REASON {
+  emphasis: "wet impasto relief and amber gaslight on blue wet street"
+  mood: "quiet, gritty, lived-in"
+}
+FACTS: Oil on stretched linen primed with warm ochre ground; thick impasto applied with hog-bristle brush and palette knife, ridges and scumbles left visible. Palette by pigment: lead white, ivory black, yellow ochre, burnt sienna, viridian, ultramarine blue, small cadmium red; composition is 4:5 vertical with street receding to a vanishing point slightly left of center, gas lamps flanking, wet reflection band across lower third. Lineage: American Impressionist street scenes crossed with Ashcan School grit, not photoreal; texture should read as touchable ridges, buttery lamp glass, smooth glaze puddles. Any visible skin, if present, has pores and fine hair under paint, never plastic.
+query FACTS {
+  medium: "oil on stretched linen"
+  surface: "warm ochre-primed linen"
+  tools: "hog-bristle brush, palette knife, scumble"
+  palette: "lead white, ivory black, yellow ochre, burnt sienna, viridian, ultramarine blue, cadmium red"
+  composition: "4:5 vertical, street recedes to vanishing point slightly left of center, two flanking gas lamps, reflection band lower third"
+  lineage: "American Impressionist street scene crossed with Ashcan School grit"
+  texture: "touchable impasto ridges, buttery lamp glass, smooth glaze puddles"
+  skin_detail: "pores and fine hair if skin appears, subordinate to impasto"
+}
+PHYSICS: Frame the whole street edge to edge; nearest left gas lamp occupies left midground, right lamp balances, vanishing point at 0.46,0.58, wet reflection band fills lower third, distant figure small at 0.52,0.50,0.58,0.66.
+query PHYSICS {
+  frame_box: "0.00,0.00,1.00,1.00"
+  vanishing_point: "0.46,0.58"
+  left_gas_lamp: "0.18,0.22,0.30,0.78"
+  right_gas_lamp: "0.72,0.18,0.84,0.74"
+  wet_reflection_band: "0.00,0.62,1.00,1.00"
+  distant_figure: "0.52,0.50,0.58,0.66"
+}
+DIRECTOR: Method still, 35mm-equivalent lens at slight low angle, deep focus; chosen because WHO.shot_size is wide establishing, SETTING.subject_distance_m is 12, light is low blue-hour plus gas lamps, REASON.emphasis is wet impasto texture, and OUTPUT.medium is oil painting.
+query DIRECTOR {
+  method: "still"
+  lens: "35mm equivalent, slight low angle, deep focus"
+  why: "wide establishing shot at 12 m in low mixed light needs deep focus and a slightly low angle to hold street, lamps, and reflections; oil-painting medium favors still texture over motion"
+}
+OUTPUT: One finished oil painting, 4:5 portrait, full-bleed, no border, no text, no signature; Highclere realism rules apply only to material truth, not photographic skin.
+query OUTPUT {
+  medium: "image"
+  ratio: "4:5"
+  finish: "single finished oil painting, full-bleed, no border, no text, no signature"
+  realism: "Highclere material truth, not photographic"
+}
+NEGATIVE: Avoid photographic realism, digital airbrush, plastic skin, extra fingers, warped text, watermark, signature, frame, cartoon, 3D render, smooth gradients, muddy color, flat lighting, overexposed gas lamps, dry brush, and any readable signage.
+query NEGATIVE {
+  avoid: "photographic realism, digital airbrush, plastic skin, extra fingers, warped text, watermark, signature, frame, cartoon, 3D render, smooth gradients, muddy color, flat lighting, overexposed gas lamps, dry brush, readable signage"
+}

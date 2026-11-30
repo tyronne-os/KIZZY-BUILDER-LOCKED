@@ -1056,3 +1056,53 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 ## 2026-11-29 20:22 CST: Kizzy Nine (version 1 complete)
 - Template now nine sections: PRIMA_DONNA (the star: person, people, place or thing, and the purpose) and PHYSICS (exact placement: frame box for stills; from, to, path, timing for video) added. Jev checks the star was featured and, on frames, where it is (Box). THE BAR adds a "star" rule. Docs: docs/KIZZY_SEVEN.md.
 - TJ: this concludes version 1 features; new features go in version 2.
+
+## 2026-11-29 20:46 CST: change notes up to b1d2cac
+
+Part 2 features.
+
+Let me write out in detail with accuracy.
+
+For the smoke re-run instruction: `node tools/bar-score.mjs --items i01 --lens cooke_s4 --write --out docs/tests/bar-smoke.ndjson`. This writes new prompt via masterGen and scores with lens cooke_s4. Output same shape as existing ndjson. Good.
+
+Note bar-score's `--out` writes at the end and also on error; it does not create directories.
+
+For scoring saved prompts, promptsDir default is PROMPTS = docs/tests/prompts in bar-score; theBar default PROMPTS_DIR same path.
+
+Note the lens id `cooke_s4` comes from web/kv-lens-recipes.json (recipe()), file not shown in the given diff but referenced.
+
+Also, "GET /api/thebar" returns suite, rubric, settings, lenses, last run — from relay doc.
+
+Costs: GPU $2.397/hour. Prompt writer/model calls: no price stated. Jev: no price stated.
+
+Let me also mention the smoke failure status clearly: the only run on record (bar-smoke.ndjson, timestamp 1796006585785) failed before the fix; no successful run is in the given files. That's honest and important.
+
+Timestamp 1796006585785 → that's ms; corresponds to 2026-11-29 ~20:43 CST? 1796006585785/1000 = 1796006585 s. Let's not compute; could be off. Actually 1796006585 epoch seconds ≈ 2026-11-29? 1,760,000,000 ≈ 2025-10... Let's not state. Hmm, 1796006585 - 1764000000 (2025-11-24) = 32,006,585 s ≈ 370 days → 2026-11-29. Good, consistent. But don't need.
+
+Now write. Keep it instructional, verbose but not padded with policies.
+
+For "how to avoid" in lessons — keep to what's visible.
+
+Manual section: "If nothing a user can use changed, say so." Something did change. Provide entries.
+
+For each feature: what it is, exact steps, expected result, cost if stated.
+
+Manual entries:
+
+1. Prompt writing that survives a plain reply (mastergen salvage + retry)
+2. The prompt generator keeps a plain Kizzy Nine reply — same as 1, combine.
+3. THE BAR scoring saved prompts (saved mode)
+4. tools/bar-prompts.mjs
+5. tools/bar-score.mjs
+6. Private data files in .gitignore
+7. Nine-section check (checkNine) — part of bar-prompts output; can be its own small entry or folded into 4. Fold into 4 but describe the console verdict.
+
+Also maybe the item list as a reference: 20 ids and requests with their kinds. Could be listed briefly in handoff, not manual. I'll list count and format.
+
+Also AGENTS.md entry under manual? It's "read by OpenCode / KIZZY-SEEK" — a feature for the harness user. I'll add a short entry: "Project instructions file". Steps: none to use; the harness reads it from the repo root. Expected: rules apply. Hmm "exact steps to use it" — you edit the file and the harness reads it. I'll include with a note that it's read automatically. It's fine.
+
+Actually the manual is for the owner; AGENTS.md is owner-facing enough (it records owner TJ's rules). I'll include.
+
+Cost note for mastergen retry: "at most two writer calls per request; no price is stated in the given material." Good.
+
+Write the final answer. Use ### headings throughout. Part

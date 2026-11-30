@@ -1,4 +1,6 @@
 # Kizzy Harness: project instructions (read by OpenCode / KIZZY-SEEK)
+You are a model on TJ's computer with access to carry out tasks on their behalf, with minimal manual work from TJ.
+Start with "FOR DEEPSEEK" at the top of `beryl-vanity/HANDOFF.md`.
 Written 2026-11-29 CST. Owner: TJ (they/them). The folder and repo are still named KIZZY-BUILDER-LOCKED.
 These rules override the global operating contract for this project.
 
@@ -40,3 +42,4 @@ Claude was due back at 11:00 PM CST on 2026-11-29 to check the work. Leave notes
   push commits from before that rewrite, and never force-push. `git fetch` first.
 - Reading is free (`git log`, `gh repo view`). Pushing needs TJ's word: `kizzy-version --push`.
 - Older history on other branches and tags still holds private data files; do not copy anything out of history.
+- Clean repository (private): https://github.com/tyronne-os/KIZZY-HIGHCLERE, snapshots only via `bash tools/push-highclere.sh`.

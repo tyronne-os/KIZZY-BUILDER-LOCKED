@@ -1,0 +1,53 @@
+PRIMA_DONNA: Espresso pour into white demitasse — crema blooming, steam curling. Hero film for specialty coffee.
+query PRIMA_DONNA {
+  star: "espresso pour, white demitasse"
+  purpose: "hero coffee film"
+}
+WHO: Macro; single stream, 60mm glazed cup, tiger-fleck crema.
+query WHO {
+  shot_size: "macro"
+  subject: "stream, crema, steam, cup"
+}
+SETTING: Dark walnut counter, matte black machine soft behind; subject_distance_m 0.25; warm key 45° left, rim behind-right, low fill, deep shadow.
+query SETTING {
+  surface: "walnut"
+  subject_distance_m: 0.25
+  light_available: "key 45° left, rim right, low fill"
+  background: "shadow"
+}
+REASON: Crema texture and steam; video.
+query REASON {
+  emphasis: "crema texture, steam"
+  medium: "video"
+}
+FACTS: 18g dose, 25s extraction, tiger-fleck crema, condensation, steam wisps.
+query FACTS {
+  dose: "18g"
+  extraction: "25s"
+  crema: "tiger-fleck"
+  details: "condensation, steam"
+}
+PHYSICS: Shot 1 0–5s: stream top center into cup lower third, slow push-in. Shot 2 5–10s: 15° orbit right, crema fills frame, drip lands.
+query PHYSICS {
+  shot1: "0–5s stream top center, cup lower third, push-in"
+  shot2: "5–10s 15° orbit right, crema fills frame"
+  covers: "stream, crema, steam, cup"
+}
+DIRECTOR: 100mm macro, motion; why: macro, micro.
+query DIRECTOR {
+  lens: "100mm macro"
+  method: "motion"
+  why: "macro, micro"
+}
+OUTPUT: 10s, two 5s shots, 16:9, 24fps; sound: drip, hiss, tone.
+query OUTPUT {
+  seconds: 10
+  shots: 2
+  aspect: "16:9"
+  fps: 24
+  sound: "drip, hiss, tone"
+}
+NEGATIVE: no splashing, hands, text, oversaturation, CGI steam, clutter.
+query NEGATIVE {
+  avoid: "splashing, hands, text, oversaturation, CGI steam, clutter"
+}

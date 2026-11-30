@@ -1,0 +1,55 @@
+PRIMA_DONNA: Cream cardstock paper city self-folds on oak desk; purpose continuous transformation.
+query PRIMA_DONNA {
+  subject: "paper city"
+  purpose: "self-folding"
+}
+
+WHO: Miniature paper city, macro_close, scored cardstock, visible creases.
+query WHO {
+  shot_size: "macro_close"
+}
+
+SETTING: Oak desk, warm low lamp, subject_distance_m 0.35.
+query SETTING {
+  subject_distance_m: 0.35
+  light_available: "warm low key"
+}
+
+REASON: Emphasis transformation; orbit reveals fold mechanics.
+query REASON {
+  emphasis: "transformation"
+}
+
+FACTS: Papercraft, bone/ochre/ink palette, score lines, knife marks, Bauhaus pop-up lineage.
+query FACTS {
+  medium: "papercraft"
+  palette: "bone, ochre, ink"
+}
+
+PHYSICS: From low-left to high-right, 120° arc, 0-10s, covers full city, micro paper flex.
+query PHYSICS {
+  from: "low-left"
+  to: "high-right"
+  path: "120° arc"
+  timing: "0-10s"
+  covers: "full city"
+}
+
+DIRECTOR: 100mm macro, method motion; why cameraMoveRequired and microMovement.
+query DIRECTOR {
+  lens: "100mm macro"
+  method: "motion"
+  why: "cameraMoveRequired+microMovement"
+}
+
+OUTPUT: 10s, 24fps, 16:9.
+query OUTPUT {
+  seconds: 10
+  fps: 24
+  aspect: "16:9"
+}
+
+NEGATIVE: No text, hands, plastic, seams.
+query NEGATIVE {
+  avoid: "text, hands, plastic, seams"
+}

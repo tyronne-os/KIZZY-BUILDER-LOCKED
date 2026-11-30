@@ -1,0 +1,48 @@
+PRIMA_DONNA: Grandfather and grandchild teach first cast at sunrise.
+query PRIMA_DONNA {
+star: "grandfather, grandchild"
+purpose: "first cast"
+}
+WHO: Medium-wide; pores, gray stubble, fine hair, cotton weave, undertones, asymmetry, catch-light, one blink.
+query WHO {
+shot_size: "medium-wide"
+detail: "pores, weave, undertones, blink"
+}
+SETTING: Wooden dock, still lake, sunrise, warm side light 3:1.
+query SETTING {
+subject_distance_m: "3.5"
+light_available: "sunrise side light 3:1"
+}
+REASON: Emphasis on trust and transfer.
+query REASON {
+emphasis: "trust, transfer"
+}
+FACTS: Spincast rod, line, bobber.
+query FACTS {
+props: "spincast rod, line, bobber"
+}
+PHYSICS: 0-5s slow push wide to medium; 5-10s close hands, line arcs.
+query PHYSICS {
+from: "0.10,0.15,0.90,0.85"
+to: "0.25,0.20,0.75,0.80"
+path: "slow push"
+timing: "0-5s"
+covers: "wide to medium"
+}
+DIRECTOR: Real body, 35mm prime, T2.8, motion; camera move required.
+query DIRECTOR {
+lens: "35mm prime"
+t_stop: "T2.8"
+method: "motion"
+why: "camera move required"
+}
+OUTPUT: 10s, 24fps, sound water lap, reel click, whisper, print grade.
+query OUTPUT {
+medium: "video"
+fps: "24"
+sound: "water, reel, whisper"
+}
+NEGATIVE: No plastic skin, extra fingers, warped rod.
+query NEGATIVE {
+avoid: "plastic skin, extra fingers, warped rod"
+}

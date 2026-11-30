@@ -1,0 +1,51 @@
+PRIMA_DONNA: Cream suede trail sneaker, rust accents, floating over dunes at golden hour.
+query PRIMA_DONNA {
+  subject: "cream suede trail sneaker, rust accents"
+}
+
+WHO: Single shoe, three-quarter front, toe left, laces tied.
+query WHO {
+  shot_size: "close"
+  angle: "three-quarter front, toe left"
+}
+
+SETTING: Dune ridge, warm sand, low sun behind right, long shadow left.
+query SETTING {
+  subject_distance_m: "0.6"
+  light_available: "low golden sun"
+}
+
+REASON: Show suede nap and long shadow; type space top-left.
+query REASON {
+  emphasis: "suede texture, long shadow"
+}
+
+FACTS: Suede nap, mesh tongue, gum outsole, stitch rows, metal eyelets.
+query FACTS {
+  materials: "suede, mesh, gum rubber, metal"
+}
+
+PHYSICS: Hovers 0.4 m, shadow 3 m left, no contact, sharp grains.
+query PHYSICS {
+  frame_box: "0.18,0.30,0.82,0.72"
+  hover_m: "0.4"
+  shadow: "long left 3 m"
+}
+
+DIRECTOR: 85mm f/4, camera at sand level; still.
+query DIRECTOR {
+  lens: "85mm"
+  method: "still"
+  why: "close, 0.6 m, golden, still"
+}
+
+OUTPUT: 4:5 photoreal, Highclere, type space top-left.
+query OUTPUT {
+  ratio: "4:5"
+  realism: "Highclere"
+}
+
+NEGATIVE: plastic skin, extra fingers, warped text, blur.
+query NEGATIVE {
+  avoid: "plastic skin, extra fingers, warped text, blur"
+}

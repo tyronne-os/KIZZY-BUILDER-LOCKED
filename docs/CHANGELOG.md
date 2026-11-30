@@ -2,6 +2,36 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:50 CST: v1.0.56
+27 files changed, 1269 insertions(+), 258 deletions(-)
+- changed `AGENTS.md`
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `docs/tests/bar-prompts.log`
+- changed `docs/tests/bar-smoke.err`
+- changed `docs/tests/bar-smoke.log`
+- changed `docs/tests/bar-smoke.ndjson`
+- added `docs/tests/prompts-draft.log`
+- changed `docs/tests/prompts/i01.txt`
+- changed `docs/tests/prompts/i02.txt`
+- changed `docs/tests/prompts/i03.txt`
+- changed `docs/tests/prompts/i04.txt`
+- changed `docs/tests/prompts/i05.txt`
+- added `docs/tests/prompts/i06.txt`
+- added `docs/tests/prompts/i07.txt`
+- added `docs/tests/prompts/i08.txt`
+- added `docs/tests/prompts/i09.txt`
+- added `docs/tests/prompts/i10.txt`
+- added `docs/tests/prompts/v01.txt`
+- added `docs/tests/prompts/v02.txt`
+- added `docs/tests/prompts/v04.txt`
+- added `docs/tests/prompts/v07.txt`
+- added `docs/tests/prompts/v09.txt`
+- changed `server/mastergen.mjs`
+- changed `tools/bar-prompts.mjs`
+- added `tools/push-highclere.sh`
+
 ## 2026-11-29 20:46 CST: v1.0.55
 10 files changed, 193 insertions(+), 13 deletions(-)
 - changed `AGENTS.md`
