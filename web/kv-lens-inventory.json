@@ -21,6 +21,7 @@
   ],
   "lenses": [
     {
+      "item_no": "KZ-L001",
       "id": "cooke_s4_ffi",
       "name": "Cooke S4 FF/i",
       "family": "cinema",
@@ -44,9 +45,9 @@
         "colour": "measured yellow bias on vector scope; colour-matched across all focal lengths; warmth is in the colour science not just the grade"
       },
       "dp_voice": {
-        "name": "Rodrigo Prieto ASC AMC",
-        "philosophy": "Light that wraps, never light that hits. The face must feel inhabited, not lit. The warmth is in the science — the lens colour, the grade, the ratio together.",
-        "known_for": "Silence (Scorsese), Brokeback Mountain, Argo, Frida"
+        "name": "TBD — source: official Cooke S4 FF/i product manual",
+        "philosophy": "Pin sharp at the focal plane with creamy falloff beyond — sharpness where you need it, softness where you don't. Source-coloured flare that envelops without overpowering. Colour-matched warmth across all focal lengths, in the colour science, not just the grade.",
+        "known_for": "source: cookeoptics.com/lens/s4-ff-i/ — specific DP citation needed from product manual"
       },
       "character": "warm, gentle, kind to skin; 9-blade curved iris; gentle contrast fall-off; dimensional; sharpness holds edge to edge",
       "skin_rendering": "natural skin tones with gentleness akin to very light filtration; detail resolves with gentle clarity, not brittle or clinical",
@@ -73,6 +74,7 @@
       }
     },
     {
+      "item_no": "KZ-L002",
       "id": "cooke_panchro",
       "name": "Cooke Panchro 65/i",
       "family": "cinema",
@@ -123,6 +125,7 @@
       }
     },
     {
+      "item_no": "KZ-L003",
       "id": "master_prime",
       "name": "ARRI/ZEISS Master Prime",
       "family": "cinema",
@@ -177,6 +180,7 @@
       }
     },
     {
+      "item_no": "KZ-L004",
       "id": "anamorphic",
       "name": "Cooke Anamorphic/i",
       "family": "cinema",
@@ -215,6 +219,7 @@
       }
     },
     {
+      "item_no": "KZ-L005",
       "id": "hasselblad_80",
       "name": "Hasselblad XCD 80 f/1.9",
       "family": "medium format",
@@ -231,9 +236,9 @@
       "shutter": "integral central shutter; 60 min to 1/2000 s; full flash synchronisation at all speeds",
       "autofocus": "twin AF motors",
       "dp_voice": {
-        "name": "Solve Sundsbo",
-        "philosophy": "Medium format is not about more resolution — it is about tonal depth. The gradation between shadow and light on skin, on fabric, on a surface. That is what separates editorial from commercial.",
-        "known_for": "Vogue Italia, Vogue Paris, V Magazine; Hasselblad ambassador"
+        "name": "TBD — source: official Hasselblad XCD 80 f/1.9 product guide",
+        "philosophy": "Largest aperture of any Hasselblad lens. Strong subject isolation through smooth medium-format bokeh. Very fine tonal gradation and micro-detail — crisp textile weave and pores. Clean, modern character, not vintage.",
+        "known_for": "source: hasselblad.com/x-system/lenses/xcd-1-9-80/ — specific photographer citation needed from product guide"
       },
       "character": "largest aperture of any Hasselblad lens; strong subject isolation; smooth medium-format bokeh; very fine tonal gradation; crisp textile weave and pores; clean, modern, not vintage",
       "prompt_words": [
@@ -257,6 +262,7 @@
       }
     },
     {
+      "item_no": "KZ-L006",
       "id": "mf_110",
       "name": "Medium-format 110 portrait",
       "family": "medium format",
@@ -269,9 +275,9 @@
       "t_stop_max": "f/2.8",
       "aperture_range": "f/2.8–f/32",
       "dp_voice": {
-        "name": "Nick Knight OBE",
-        "philosophy": "The compression at 110 mm takes the face out of space and turns it into a surface. Pores, fabric, expression — the medium format holds all of it at once. A cover is a confrontation, not a document.",
-        "known_for": "Dior, Yohji Yamamoto, Alexander McQueen; SHOWstudio founder"
+        "name": "TBD — source: TJ standard + medium-format cover craft documentation",
+        "philosophy": "Flattened flattering perspective through cover-shoot compression. Maximum facial geometry flattery. Crisp textile weave and pores with creamy fall-off — maximum subject-to-background separation at 110 mm.",
+        "known_for": "source: TJ standard — specific photographer citation to be confirmed from medium-format cover documentation"
       },
       "character": "flattened flattering perspective; cover-shoot compression; maximum facial geometry flattery; crisp textile weave and pores; creamy fall-off; maximum subject-to-background separation",
       "prompt_words": [

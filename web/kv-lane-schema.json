@@ -1,0 +1,340 @@
+{
+  "_schema": "kizzy_nine_lane_routing",
+  "_version": "1.0.0",
+  "_about": "9-lane workflow routing mandate for Kizzy Harness (2026-11-30 CST). Every request is classified to exactly one lane before any node runs. The lane determines which invariants are locked (SD=0), which memory engine governs, and whether Director QC is required at both ends. Zero fallback: if the classifier cannot resolve, the request does not proceed.",
+  "_memory_engines": {
+    "cognee": "ManualProduct, ManualRule, InvariantSpec, CrewAuthority \u2014 PDF manuals, optical specs, lighting rules",
+    "graphiti": "ManualRule_Temporal, ProjectState_Temporal, ClientEntitlement_Temporal \u2014 time-bounded facts, superseded rules",
+    "mem0": "ClientSessionState \u2014 per-session conversational memory, isolated from all invariants"
+  },
+  "_director_role": "QC supervisor at both ends \u2014 classification at entry, Jev fidelity check at exit. DIRECTOR section is the answer key the frame is judged against.",
+  "routing_policy": {
+    "cardinality": "EXACTLY_ONE_OF_NINE",
+    "fallback_allowed": false,
+    "director_qc_entry": true,
+    "director_qc_exit": true,
+    "natural_language_conditioning": false,
+    "note": "The lane classifier runs first. All other nodes are blocked until a lane_id 1-9 is confirmed."
+  },
+  "edge_types": [
+    "ROUTES_TO",
+    "ENFORCES_INVARIANT",
+    "GOVERNED_BY",
+    "ALLOWS_PRODUCT",
+    "SUPERSEDED_BY",
+    "ISOLATED_FROM"
+  ],
+  "lanes": [
+    {
+      "item_no": "KZ-LN01",
+      "lane_id": 1,
+      "node_id": "LANE_01_INDOOR_CINEMA_STILL",
+      "domain": "Indoor cinema still \u2014 single frame, Kizzy Nine prompt, Highclere render",
+      "generation_types": [
+        "portrait_intimate",
+        "portrait_period",
+        "editorial_still",
+        "beauty_cover"
+      ],
+      "enforces_invariants": [
+        "CAM_ALEXA35_OR_VENICE2_OR_RED",
+        "LENS_FROM_KV_INVENTORY",
+        "LGT_INDOOR_BOOKLIGHT_NEGFILL_3TO1",
+        "DI_35MM_PRINT_EMULATION",
+        "SHUTTER_LOCKED_NA_STILL"
+      ],
+      "governed_by": [
+        "ROLE_DP_CINEMATOGRAPHER",
+        "ROLE_SENIOR_DI_COLORIST"
+      ],
+      "memory_engine": "cognee",
+      "director_qc": "both_ends",
+      "output_medium": "still",
+      "sd": 0
+    },
+    {
+      "lane_id": 2,
+      "node_id": "LANE_02_INDOOR_CINEMA_VIDEO",
+      "domain": "Indoor cinema video \u2014 5-second shot, Kizzy Nine prompt, Highclere render",
+      "generation_types": [
+        "portrait_intimate",
+        "portrait_period",
+        "night_thriller"
+      ],
+      "enforces_invariants": [
+        "CAM_ALEXA35_OR_VENICE2_OR_RED",
+        "LENS_FROM_KV_INVENTORY",
+        "LGT_INDOOR_BOOKLIGHT_NEGFILL_3TO1",
+        "DI_35MM_PRINT_EMULATION",
+        "SHUTTER_180_DEG"
+      ],
+      "governed_by": [
+        "ROLE_DP_CINEMATOGRAPHER",
+        "ROLE_SENIOR_DI_COLORIST"
+      ],
+      "memory_engine": "cognee",
+      "director_qc": "both_ends",
+      "output_medium": "motion",
+      "sd": 0,
+      "item_no": "KZ-LN02"
+    },
+    {
+      "lane_id": 3,
+      "node_id": "LANE_03_INDOOR_EDITORIAL_MF",
+      "domain": "Indoor editorial medium format \u2014 still, Hasselblad or MF110",
+      "generation_types": [
+        "editorial_still",
+        "beauty_cover"
+      ],
+      "enforces_invariants": [
+        "CAM_MEDIUM_FORMAT",
+        "LENS_MF_80_110_LEAF_SHUTTER",
+        "LGT_PARABOLIC_VFLAT_NEGFILL",
+        "DI_EDITORIAL_GRADE_UNRETOUCHED"
+      ],
+      "governed_by": [
+        "ROLE_VOGUE_VISUALS_DIRECTOR",
+        "ROLE_SENIOR_DI_COLORIST"
+      ],
+      "memory_engine": "cognee",
+      "director_qc": "both_ends",
+      "output_medium": "still",
+      "sd": 0,
+      "item_no": "KZ-LN03"
+    },
+    {
+      "lane_id": 4,
+      "node_id": "LANE_04_OUTDOOR_NATURAL_LIGHT",
+      "domain": "Outdoor natural light \u2014 still or video, silk/open shade/golden hour only",
+      "generation_types": [
+        "portrait_intimate",
+        "portrait_period",
+        "wide_cinematic"
+      ],
+      "enforces_invariants": [
+        "CAM_ALEXA35_OR_MF",
+        "LENS_FROM_KV_INVENTORY",
+        "LGT_OPEN_SHADE_OR_SILK_OR_GOLDEN_HOUR",
+        "LGT_NO_RAW_OVERHEAD_SUN",
+        "DI_35MM_PRINT_EMULATION"
+      ],
+      "governed_by": [
+        "ROLE_DP_CINEMATOGRAPHER",
+        "ROLE_VOGUE_VISUALS_DIRECTOR"
+      ],
+      "memory_engine": "cognee",
+      "director_qc": "both_ends",
+      "output_medium": "still|motion",
+      "sd": 0,
+      "item_no": "KZ-LN04"
+    },
+    {
+      "lane_id": 5,
+      "node_id": "LANE_05_CONTINUITY_EDIT",
+      "domain": "Continuity edit \u2014 modify one field in an existing prompt; identity and all other invariants locked",
+      "generation_types": [
+        "any \u2014 inherits the locked lane from the source prompt"
+      ],
+      "enforces_invariants": [
+        "LOCK_IDENTITY_LATENT",
+        "LOCK_ACTIVE_LANE_INVARIANTS",
+        "DELTA_ONLY_TARGET_ATTR",
+        "NO_GENERATION_TYPE_CHANGE"
+      ],
+      "governed_by": [
+        "ROLE_DP_CINEMATOGRAPHER",
+        "ROLE_SENIOR_DI_COLORIST"
+      ],
+      "memory_engine": "graphiti",
+      "director_qc": "exit_only",
+      "output_medium": "inherits",
+      "sd": 0,
+      "item_no": "KZ-LN05"
+    },
+    {
+      "lane_id": 6,
+      "node_id": "LANE_06_MANUAL_ONLY_CLIENT_SERVICE",
+      "domain": "Client service \u2014 product queries grounded strictly to uploaded PDF manuals; zero outside knowledge",
+      "generation_types": [
+        "none \u2014 text output only"
+      ],
+      "enforces_invariants": [
+        "CLOSED_BOOK_PDF_ONLY",
+        "ZERO_EXTERNAL_PRODUCT_PRIORS",
+        "ABSTAIN_IF_UNGROUNDED",
+        "MEM0_SESSION_ISOLATED_FROM_MANUAL"
+      ],
+      "governed_by": [
+        "KB_PDF_MANUAL_ROOT"
+      ],
+      "memory_engine": "cognee + mem0",
+      "director_qc": "none",
+      "output_medium": "text",
+      "sd": 0,
+      "skill": "manual-only-client-service",
+      "item_no": "KZ-LN06"
+    },
+    {
+      "lane_id": 7,
+      "node_id": "LANE_07_STATEFUL_CLIENT_MEMORY",
+      "domain": "Session memory \u2014 read/write client state; strictly isolated from ManualRule and InvariantSpec nodes",
+      "generation_types": [
+        "none \u2014 memory operation only"
+      ],
+      "enforces_invariants": [
+        "TEMPORAL_VALIDITY_CHECK",
+        "ISOLATED_FROM_MANUAL_AND_INVARIANTS",
+        "MEM0_SCOPED_TO_SESSION_ID"
+      ],
+      "governed_by": [
+        "GRAPHITI_TEMPORAL_CLOCK",
+        "MEM0_CLIENT_SCOPE"
+      ],
+      "memory_engine": "mem0 + graphiti",
+      "director_qc": "none",
+      "output_medium": "state",
+      "sd": 0,
+      "item_no": "KZ-LN07"
+    },
+    {
+      "lane_id": 8,
+      "node_id": "LANE_08_SCRIPT_CASTING_PRODUCTION",
+      "domain": "Script, casting and production \u2014 character assignments, Kizzy staff roles, shot lists",
+      "generation_types": [
+        "compatible with lanes 1-4"
+      ],
+      "enforces_invariants": [
+        "KIZZY_STAFF_ROLE_MAPPING",
+        "LANES_1_TO_4_COMPATIBLE",
+        "NO_IDENTITY_DRIFT"
+      ],
+      "governed_by": [
+        "ROLE_DP_CINEMATOGRAPHER",
+        "JEV_ORCHESTRATOR"
+      ],
+      "memory_engine": "cognee + mem0",
+      "director_qc": "exit_only",
+      "output_medium": "prompt_set",
+      "sd": 0,
+      "item_no": "KZ-LN08"
+    },
+    {
+      "lane_id": 9,
+      "node_id": "LANE_09_SYSTEM_SKILL_SCHEMA_SYNTHESIS",
+      "domain": "System and skill synthesis \u2014 Kizzy Nine schema generation, skill authoring, graph updates",
+      "generation_types": [
+        "none \u2014 schema/skill output only"
+      ],
+      "enforces_invariants": [
+        "DETERMINISTIC_SCHEMA_OUTPUT",
+        "SD0_PRESERVED",
+        "GRAPHIFY_UPDATED_ON_EXIT"
+      ],
+      "governed_by": [
+        "JEV_ORCHESTRATOR"
+      ],
+      "memory_engine": "cognee",
+      "director_qc": "none",
+      "output_medium": "schema|skill",
+      "sd": 0,
+      "item_no": "KZ-LN09"
+    }
+  ],
+  "invariant_nodes": {
+    "CAM_ALEXA35_OR_VENICE2_OR_RED": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "allowed_bodies": [
+        "Arri Alexa 35",
+        "Sony Venice 2",
+        "RED Dragon"
+      ],
+      "item_no": "KZ-INV01"
+    },
+    "CAM_MEDIUM_FORMAT": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "allowed_bodies": [
+        "Hasselblad X2D",
+        "Phase One IQ4"
+      ],
+      "note": "medium format sensor, 16-bit, leaf shutter",
+      "item_no": "KZ-INV02"
+    },
+    "LENS_FROM_KV_INVENTORY": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "source": "web/kv-lens-inventory.json",
+      "note": "lens must be in the canonical inventory; generation_type drives selection",
+      "item_no": "KZ-INV03"
+    },
+    "LGT_INDOOR_BOOKLIGHT_NEGFILL_3TO1": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "key": "book light through unbleached muslin at 45 degrees",
+      "fill": "negative fill",
+      "ratio": "3:1",
+      "kelvin_range": [
+        4300,
+        5600
+      ],
+      "item_no": "KZ-INV04"
+    },
+    "LGT_PARABOLIC_VFLAT_NEGFILL": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "key": "parabolic or V-flat bounce",
+      "fill": "negative fill",
+      "ratio": "2:1 to 3:1",
+      "item_no": "KZ-INV05"
+    },
+    "LGT_OPEN_SHADE_OR_SILK_OR_GOLDEN_HOUR": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "allowed": [
+        "open shade",
+        "silk overhead",
+        "golden hour"
+      ],
+      "forbidden": [
+        "raw overhead sun",
+        "hard direct sun"
+      ],
+      "item_no": "KZ-INV06"
+    },
+    "DI_35MM_PRINT_EMULATION": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "stocks": [
+        "Kodak Portra 160",
+        "Kodak Portra 400",
+        "Fuji 400H",
+        "Kodak Vision3 5219"
+      ],
+      "grain": "fine organic",
+      "no_clipping": true,
+      "no_synthetic_sharpening": true,
+      "item_no": "KZ-INV07"
+    },
+    "SHUTTER_180_DEG": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "value": "180-degree shutter",
+      "note": "verbatim \u2014 not 1/50s, not 180\u00b0",
+      "item_no": "KZ-INV08"
+    },
+    "CLOSED_BOOK_PDF_ONLY": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "allow_external_priors": false,
+      "abstain_if_ungrounded": true,
+      "item_no": "KZ-INV09"
+    },
+    "ISOLATED_FROM_MANUAL_AND_INVARIANTS": {
+      "type": "InvariantSpec",
+      "sd": 0,
+      "note": "mem0 session state cannot mutate ManualProduct, ManualRule, or InvariantSpec nodes",
+      "item_no": "KZ-INV10"
+    }
+  }
+}

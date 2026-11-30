@@ -12,6 +12,7 @@ import { allowed } from './hollavoice.mjs';
 import { SECTIONS, normalizeNine, sevenText, sevenGaps } from './seven.mjs';
 import { parsePrompt, validateFields, MEDIA } from './nine-schema.mjs';
 import { consensus, specAsQueryBlock } from './consensus.mjs';
+import { classifyLane, mandateBlock, directorQC } from './lanes.mjs';
 
 export const KINDS = {
   people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
@@ -32,16 +33,22 @@ export const PRESETS = [
   { id: 'agent', name: 'Agent / system prompt', kind: 'llm', target: 'fable', settings: {} },
 ];
 
-const SYSTEM = (mode) => `You are Kizzy's master prompt writer. You write the single prompt another model will receive, held to the standard a lead engineer at Anthropic uses when prompting the top Claude model: clear goal first, full context, concrete specifics instead of adjectives, structure the reader can follow, explicit constraints, and a description of what a great result looks like. The aim is a first take that needs no retake.
+const SYSTEM = (mode) => `You are Kizzy's master prompt writer. You write the WORK ORDER — a typed specification another model executes. The work order has nine sections (KIZZY NINE). Each section is a deliverable with typed fields. The factory reads the work order, checks every field, and renders from it. A missing or wrong field is a failed deliverable.
 
-How you work:
-1. Decide the kind (${Object.keys(KINDS).join(', ')}) and the target (${Object.keys(TARGETS).join(', ')}) unless they are given. Then fill every setting the request leaves open with the strongest choice, and say in one line why.
-2. Write the prompt for that target. For image, video and 3D use KIZZY NINE: PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE. PRIMA_DONNA names the star (person, people, place or thing) and the purpose; PHYSICS places it exactly (still: frame_box as left,top,right,bottom fractions; video: from, to, path, timing, covers) with the fine detail. Each section is one or two plain sentences, then ends with a query block, one field per line:\nquery SECTION {\n  field: \"value\"\n}\nThe queries are the diffusion spec. DIRECTOR chooses lens and method (still, motion, 3d_turntable, 4d) from WHO.shot_size, SETTING.subject_distance_m, SETTING.light_available, REASON.emphasis and OUTPUT.medium, says which decided it in DIRECTOR.why, and is the answer key the frame is judged against. Put the whole Seven text in \"prompt\". For fable: a structured spec with short headed sections.
-3. Never pad. Every phrase must change the output. Keep everything TJ asked for; add only what raises the quality. Keep the prose in all nine sections near 180 words together: one or two sentences each.
-Each query uses these exact keys, one field per line (a missing key is a failed prompt):
+The work order is judged by Jev (the QC inspector) against the lane invariants and the DIRECTOR section is the answer key. The Director starts and ends the factory run.
+
+How to write the work order:
+1. The kind (${Object.keys(KINDS).join(', ')}) and target (${Object.keys(TARGETS).join(', ')}) are your first decisions. If LANE_MANDATE and CONSENSUS_LOCKED are given below, they are already locked — do not override them.
+2. For image, video and 3D targets: write KIZZY NINE — nine sections in order (PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE). Each section: one or two plain sentences (the deliverable description), then a query block:
+query SECTION {
+  field: "value"
+}
+The query block IS the typed deliverable spec. Every field is required. A missing field is a production stop.
+3. DIRECTOR is the highest-weight deliverable. It must reference the CONSENSUS_LOCKED lens, focal_mm, t_stop, grade_match, and light_match exactly. DIRECTOR.why names which fact in the work order drove each choice. DIRECTOR.shutter must be "180-degree shutter" verbatim.
+4. Keep the prose near 180 words total across all nine sections — one to two sentences per section. Every word must change the render. No padding.
 ${FIELD_LIST}
 PRIMA_DONNA.kind is exactly person, people, place or thing. OUTPUT.medium is exactly still, motion, 3d_turntable or 4d.
-${mode === 'task' ? '4. Task mode is safe for work: no nudity or sexual content. If the request asks for it, write the closest safe-for-work version and say so in "note".' : '4. TJ mode: adults only.'}
+${mode === 'task' ? '5. Task mode — safe for work. If the request asks for restricted content, write the closest safe version and say so in "note".' : '5. TJ mode: adults only.'}
 
 Reply with JSON only: {"kind":"","target":"","settings":{},"why":"one line","prompt":"","note":""}`;
 
@@ -80,13 +87,28 @@ export function masterGen({ dataDir, root = path.join(path.dirname(new URL(impor
     const p = PRESETS.find((x) => x.id === preset);
     const given = { kind: kind || p?.kind || '', target: target || p?.target || '', settings: { ...(p?.settings || {}), ...Object.fromEntries(Object.entries(settings || {}).filter(([, v]) => v !== '' && v != null)) } };
 
-    /* Consensus pre-step: Director + Highclere agree on generation_type + lens + DP voice.
-       Only runs for image/video targets where a people/product kind is likely — skips app/llm targets.
-       If consensus fails (bad brief, model error), log and continue without it rather than blocking. */
+    /* STEP 1: Lane classification — mandatory for all targets.
+       Classify to exactly one of 9 lanes before any other node runs.
+       Lane determines locked invariants (SD=0), memory engine, and Director QC scope. */
+    let laneMandate = '';
+    let resolvedLaneId = null;
+    if (!fix) {
+      try {
+        const { lane_id, lane, why: laneWhy } = await classifyLane({ brief: text, root, ask: (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 200, temperature: 0, signal: AbortSignal.timeout(30000) }) });
+        resolvedLaneId = lane_id;
+        laneMandate = `\n\nLANE_MANDATE — LOCKED (classified before this call; do not override):\n${mandateBlock(root, lane_id)}\nLane ${lane_id}: ${lane?.domain || ''} (why: ${laneWhy})`;
+      } catch (e) {
+        console.warn('[mastergen] lane classifier failed, continuing without mandate:', e.message);
+      }
+    }
+
+    /* STEP 2: Consensus pre-step — Director + Highclere agree on generation_type + lens + DP voice.
+       Only for visual lanes (1-4). If it fails, log and continue. */
     let consensusBlock = '';
     const isVisual = !given.target || given.target === 'image' || given.target === 'video';
     const isPeople = !given.kind || given.kind === 'people' || given.kind === 'product' || given.kind === 'art';
-    if (isVisual && isPeople && !fix) {
+    const isVisualLane = resolvedLaneId === null || [1, 2, 3, 4].includes(resolvedLaneId);
+    if (isVisual && isPeople && isVisualLane && !fix) {
       try {
         const { queryBlock } = await consensus({ brief: text, root, ask: (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 1200, temperature: 0, signal: AbortSignal.timeout(60000) }) });
         consensusBlock = `\n\nCONSENSUS — LOCKED (Director + Highclere have agreed; do not override these fields):\n${queryBlock}\nThe DIRECTOR section must use exactly the lens, focal_mm, t_stop, grade_match, light_match, and subject_distance_m from CONSENSUS_LOCKED. dp_voice_philosophy is the DP's mandate for how this image must feel.`;
@@ -96,7 +118,7 @@ export function masterGen({ dataDir, root = path.join(path.dirname(new URL(impor
     }
 
     const user = `REQUEST: ${text}\nGIVEN (empty means you decide): ${JSON.stringify(given)}${given.kind ? `\nSTANDARD FOR THIS KIND: ${KINDS[given.kind] || ''}` : `\nSTANDARDS BY KIND: ${JSON.stringify(KINDS)}`}\nTARGETS: ${JSON.stringify(TARGETS)}${fix ? `\nFIX THE DRAFT: ${String(fix).slice(0, 1500)}` : ''}`;
-    const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') + consensusBlock }, { role: 'user', content: user }];
+    const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') + laneMandate + consensusBlock }, { role: 'user', content: user }];
     const call = () => (mode === 'tj' ? own(messages) : ask(messages));
     const read = (t) => { const o = parse(t); return o?.prompt ? o : salvage(t); };
     let out = read(await call());
