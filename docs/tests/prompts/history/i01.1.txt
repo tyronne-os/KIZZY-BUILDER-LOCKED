@@ -1,0 +1,94 @@
+PRIMA_DONNA
+A woman in her mid-sixties is the sole subject, framed close from collarbone to crown, made to show a face that has laughed often and loudly. The purpose is an honest editorial character study, warm but unsentimental, where the laugh lines and the wool are as important as the eyes.
+query PRIMA_DONNA {
+  subject: "woman in her mid-sixties, sole subject"
+  purpose: "honest editorial character study, warm and unsentimental"
+}
+
+WHO
+She has deep laugh lines at the outer eyes and full nasolabial folds, with a left smile crease slightly deeper than the right; her skin is unretouched, showing pores, fine vellus hair, faint sun spots and true pink-to-olive undertones. Her eyes are dark hazel with a rectangular window catch-light, her hair is silver-brown pulled back with loose strands at the temple, and she wears a heavy oatmeal wool sweater with a visible cable knit.
+query WHO {
+  age: "mid-sixties"
+  shot_size: "close portrait, collarbone to crown"
+  face: "deep crow's feet, full nasolabial folds, left smile crease deeper"
+  skin: "unretouched, visible pores, fine vellus hair, faint sun spots, pink-to-olive undertones"
+  eyes: "dark hazel, rectangular window catch-light, alert and amused"
+  hair: "silver-brown, pulled back, loose strands at temple"
+  asymmetry: "left smile crease deeper; right eyebrow a few millimetres higher"
+  expression: "mid-laugh, lips parted, cheeks lifted, eyes crinkled"
+  wardrobe: "heavy oatmeal wool sweater, visible cable knit, soft shoulder drape"
+}
+
+SETTING
+She stands indoors beside a north-facing window in a quiet room with a plain plaster wall two metres behind her, on an overcast afternoon. The window is camera left, large and soft, with a 3:1 falloff from her near cheek to the far side of her face.
+query SETTING {
+  location: "quiet room, plain plaster wall two metres behind subject"
+  subject_distance_m: 0.85
+  light_available: "soft overcast north window light, camera left"
+  light_geometry: "large window as key at 45 degrees camera left, white wall as fill camera right"
+  light_ratio: "3:1"
+  background: "plain plaster wall, slight cool grey, out of focus"
+  time_of_day: "overcast afternoon"
+  frame_box: "0.16,0.05,0.84,0.95"
+}
+
+REASON
+The frame exists to catch the involuntary half-second after a laugh, when the face is still moving and the laugh lines are deepest. Emphasis is on skin texture, the wool weave and the window catch-light, not on glamour.
+query REASON {
+  intent: "catch the involuntary half-second after a laugh"
+  emphasis: "skin texture, laugh lines, wool weave, window catch-light"
+  mood: "warm, candid, unsentimental"
+}
+
+FACTS
+Her near eye is the sharpest point, with individual lower lashes and a wet meniscus visible; the laugh lines are creases in the skin, not drawn lines, and the wool has individual fibres and a few loose pills. The window catch-light is a soft rectangle, the background plaster has subtle trowel marks, and there is no retouching, no makeup shine and no jewellery.
+query FACTS {
+  focus: "near eye, individual lower lashes, wet meniscus"
+  skin_detail: "pores, fine hair, creases with depth, faint sun spots"
+  fabric: "oatmeal wool, cable knit, individual fibres, few loose pills"
+  catch_light: "soft rectangular window reflection in both eyes"
+  background_detail: "subtle plaster trowel marks"
+  retouching: "none; no makeup shine, no jewellery"
+}
+
+PHYSICS
+The head fills the frame from just below the collarbone to the crown, with the near eye on the upper-left third and the far shoulder falling out of focus; frame_box is 0.16,0.05,0.84,0.95. Depth of field is shallow but not paper-thin, holding both eyes and the mouth while the ear and background soften, and the window light wraps the cheek with a gentle falloff.
+query PHYSICS {
+  frame_box: "0.16,0.05,0.84,0.95"
+  focus_plane: "near eye"
+  depth_of_field: "both eyes and mouth sharp, ear and background soft"
+  light_falloff: "gentle 3:1 wrap from camera-left window"
+  fabric_physics: "wool holds its knit structure, soft shoulder drape, no stretch"
+  hair_physics: "loose temple strands catch light, rest of hair soft"
+  micro_asymmetry: "left smile crease deeper, right eyebrow higher"
+}
+
+DIRECTOR
+Method is still, because OUTPUT.medium is a single image and REASON.emphasis is on a held micro-expression; the close WHO.shot_size and 0.85 m SETTING.subject_distance_m call for a short telephoto prime, and the soft window light allows a moderate T-stop. Camera is a Fujifilm GFX 100 II with the GF 110mm f/2 at T2.2, ISO 200, 1/125 s, graded to Kodak Portra 400 print emulation with neutral skin and gentle highlight roll-off.
+query DIRECTOR {
+  method: "still"
+  camera: "Fujifilm GFX 100 II"
+  lens: "GF 110mm f/2"
+  t_stop: "T2.2"
+  iso: "200"
+  shutter: "1/125s"
+  grade: "Kodak Portra 400 print emulation, neutral skin, gentle highlight roll-off"
+  why: "OUTPUT.medium image and REASON.emphasis on a held micro-expression choose still; WHO.shot_size close and SETTING.subject_distance_m 0.85 m choose a short telephoto prime; soft window light allows T2.2."
+}
+
+OUTPUT
+A single 4:5 vertical still, 3200 by 4000 pixels, in Display P3, finished with the Highclere realism rules and a fine print grain that does not mask pores.
+query OUTPUT {
+  medium: "image"
+  aspect_ratio: "4:5"
+  resolution: "3200x4000"
+  color_space: "Display P3"
+  realism_rules: "Highclere"
+  finish: "fine print grain, no skin smoothing"
+}
+
+NEGATIVE
+No plastic skin, no extra fingers, no warped text, no beauty retouch, no waxy texture, no symmetrical face, no dead eyes, no blown highlights, no harsh shadows, no HDR look, no illustration, no cartoon, no watermark, no logo.
+query NEGATIVE {
+  negative_prompt: "plastic skin, extra fingers, warped text, over-smoothing, beauty retouch, waxy texture, symmetrical face, dead eyes, blown highlights, harsh shadows, HDR, illustration, cartoon, watermark, logo, text"
+}

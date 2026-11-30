@@ -20,15 +20,16 @@ const PRIMA_NEEDS = ['star', 'kind', 'purpose'];
 export function parsePrompt(t) {
   const s = String(t || '');
   const out = {};
+  const head = (n, from = 0) => { const m = s.slice(from).match(new RegExp(`^${n}:?(?=\\s|$)`, 'm')); return m ? from + m.index : -1; };
   for (let i = 0; i < NINE.length; i++) {
     const name = NINE[i];
-    const at = s.search(new RegExp(`^${name}:`, 'm'));
+    const at = head(name);
     if (at < 0) continue;
-    const next = NINE.slice(i + 1).map((n) => s.slice(at + 1).search(new RegExp(`^${n}:`, 'm'))).filter((x) => x >= 0);
-    const end = next.length ? at + 1 + Math.min(...next) : s.length;
+    const next = NINE.slice(i + 1).map((n) => head(n, at + 1)).filter((x) => x >= 0);
+    const end = next.length ? Math.min(...next) : s.length;
     const chunk = s.slice(at, end);
     const q = chunk.search(new RegExp(`^query ${name}\\s*\\{`, 'm'));
-    const text = (q >= 0 ? chunk.slice(0, q) : chunk).replace(new RegExp(`^${name}:`), '').trim();
+    const text = (q >= 0 ? chunk.slice(0, q) : chunk).replace(new RegExp(`^${name}:?`), '').trim();
     const fields = {};
     if (q >= 0) {
       const close = chunk.indexOf('}', q);
@@ -70,7 +71,7 @@ export function lintPrompt(text, c) {
   const lower = (s) => String(s || '').toLowerCase();
   const banned = BANNED.filter((w) => NINE.filter((n) => n !== 'NEGATIVE').some((n) => lower(spec[n]?.text).includes(w) || Object.values(spec[n]?.fields || {}).some((v) => lower(v).includes(w))));
   if (banned.length) soft.push(`banned in prose: ${banned.join(', ')}`);
-  return { ok: !hard.length, hard, soft, prose, spec };
+  return { ok: !hard.length, hard: [...new Set(hard)], soft: [...new Set(soft)], prose, spec };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

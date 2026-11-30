@@ -1,0 +1,104 @@
+PRIMA_DONNA: The star is a woman in her sixties; the purpose is a close portrait caught in an unposed second of laughter. She must read as a real sixty-something woman, not a model, carried by her eyes and deep laugh lines.
+query PRIMA_DONNA {
+  star: "the woman in her sixties"
+  kind: "person"
+  purpose: "a close portrait caught in an unposed second of laughter"
+  must_read_as: "a real sixty-something woman, not a model"
+  featured_by: "her eyes and the deep laugh lines around them"
+}
+
+WHO: A sixty-four-year-old woman with silver-streaked hair turns from the window toward the camera, caught mid-breath in a laugh. Close-up, head and shoulders, one person.
+query WHO {
+  subject: "woman in her sixties"
+  age: "64"
+  look: "deep laugh lines, sun-weathered skin, silver-streaked hair"
+  wardrobe: "oatmeal wool crewneck sweater"
+  expression: "mid-laugh, eyes crinkled, mouth open"
+  action: "turning from the window toward the camera, caught mid-breath"
+  shot_size: "close-up"
+  subject_count: "1"
+}
+
+SETTING: She sits at a kitchen table beside a large north-facing window on a bright overcast mid-morning. A mug edge blurs in the foreground, a plant and pale wall behind, window 0.9 m away.
+query SETTING {
+  place: "kitchen table beside a large window"
+  time_of_day: "mid-morning"
+  weather: "bright overcast"
+  foreground: "edge of a ceramic mug, out of focus"
+  background: "pale kitchen wall and a blurred hanging plant"
+  light_available: "large north-facing window, soft directional"
+  subject_distance_m: "0.9"
+}
+
+REASON: The feeling is warm, unguarded recognition — the second after a joke lands. First look to her eyes; emphasis on skin texture and laugh lines.
+query REASON {
+  feeling: "warm, unguarded recognition"
+  story_beat: "the second after a joke lands"
+  first_look: "her eyes"
+  emphasis: "skin texture and deep laugh lines"
+}
+
+FACTS: Grey-green eyes with window catch-light and slight asymmetry; fine silver-brown strands at the temple. Pores, vellus hair, sun spots, broken capillaries on the nose; oatmeal cable-knit wool with visible fibres; no text.
+query FACTS {
+  hands: "not in frame"
+  eyes: "grey-green, window catch-light, slight asymmetry"
+  hair: "silver-brown, fine strands escaping at the temple"
+  skin: "pores, vellus hair on cheek, sun spots, broken capillaries on nose"
+  fabric: "oatmeal cable-knit wool, individual fibres visible"
+  props: "ceramic mug edge"
+  text_on_screen: "none"
+  colours: "oatmeal, warm grey, muted sage"
+}
+
+PHYSICS: Head and shoulders fill 0.18,0.08 to 0.86,0.92, subject at 0.9 m, background at 2.4 m. The frame is locked: no from, no to, no path, no timing.
+query PHYSICS {
+  frame_box: "0.18,0.08,0.86,0.92"
+  size_of_frame: "head and shoulders fill 70% of frame height"
+  depth_plane: "subject 0.9 m, background 2.4 m"
+  from: "static"
+  to: "static"
+  path: "none, locked frame"
+  timing: "n/a"
+  covers: "face, neck, sweater collar"
+  fine_detail: "pores, vellus hair, knit loops, individual eyebrow hairs"
+}
+
+DIRECTOR: An 85 mm prime on a full-frame body at T2.0, focused on the near eye, 1/250, window key at camera-left 45° off axis, 3:1 ratio, no rim. Portra 400 print emulation, fine grain, no movement — still.
+query DIRECTOR {
+  camera: "full-frame mirrorless body"
+  lens: "85 mm prime"
+  focal_mm: "85"
+  t_stop: "2.0"
+  focus: "near eye, lashes sharp, ear soft"
+  shutter: "1/250"
+  key: "window at camera-left, 45° off axis, soft"
+  fill_ratio: "3:1"
+  rim: "none, natural falloff"
+  white_balance_k: "5200"
+  grade: "Portra 400 print emulation, gentle highlight rolloff"
+  grain: "fine, ISO 400"
+  movement: "none"
+  method: "still"
+  why: "close-up at 0.9 m, soft window light and skin emphasis → still, 85 mm at T2.0"
+}
+
+OUTPUT: A single still at 4:5, 4096 × 5120, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096 × 5120"
+  seed: "4172"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra fingers, warped text, CGI or illustration.
+query NEGATIVE {
+  skin: "plastic skin, airbrushed, waxy, poreless"
+  hands: "extra fingers, deformed hands"
+  face: "doll-like symmetry, uncanny, dead eyes"
+  light: "flat on-camera flash, hard specular"
+  text: "warped text, watermark"
+  other: "CGI, 3D render, illustration, oversharpened"
+}

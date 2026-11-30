@@ -2,6 +2,21 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:56 CST: v1.0.59
+12 files changed, 671 insertions(+), 148 deletions(-)
+- added `docs/tests/prompts-fix.log`
+- added `docs/tests/prompts/history/i01.1.txt`
+- added `docs/tests/prompts/history/i01.2.txt`
+- added `docs/tests/prompts/history/i01.3.txt`
+- added `docs/tests/prompts/history/i03.1.txt`
+- changed `docs/tests/prompts/i01.txt`
+- changed `docs/tests/prompts/i03.txt`
+- changed `server/mastergen.mjs`
+- changed `server/thebar.mjs`
+- changed `tools/bar-lint.mjs`
+- changed `tools/bar-prompts.mjs`
+- added `tools/bar-report.mjs`
+
 ## 2026-11-29 20:52 CST: v1.0.58
 3 files changed, 100 insertions(+), 1 deletion(-)
 - changed `server/mastergen.mjs`

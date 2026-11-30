@@ -15,6 +15,8 @@ export const KINDS = {
   llm: 'A prompt or agent for a language model (Fable). Role and goal, the context it is given, exact inputs and output format, the steps or principles to follow, what to do when unsure, worked examples of good output, and how success is judged. Plain direct language, no shouting.',
 };
 export const TARGETS = { image: 'a still image model', video: 'a video model (Kizzy Highclere: 5 s shots, camera and motion matter, sound if wanted)', fable: 'Fable, the top Claude model, building it in one pass' };
+/* The exact query keys per section, straight from seven.mjs, so the writer cannot invent a near-miss key. */
+const FIELD_LIST = SECTIONS.map(([n, what, f]) => `- ${n} (${what}): ${f.join(', ')}`).join('\n');
 export const PRESETS = [
   { id: 'portrait', name: 'Editorial portrait', kind: 'people', target: 'image', settings: { lens: '85 mm T2.0', light: 'book light 45°, 3:1', ratio: '4:5' } },
   { id: 'scene', name: 'Cinematic scene', kind: 'people', target: 'video', settings: { lens: '65 mm T2.2', light: 'motivated practicals', ratio: '16:9', seconds: 5 } },
@@ -29,7 +31,10 @@ const SYSTEM = (mode) => `You are Kizzy's master prompt writer. You write the si
 How you work:
 1. Decide the kind (${Object.keys(KINDS).join(', ')}) and the target (${Object.keys(TARGETS).join(', ')}) unless they are given. Then fill every setting the request leaves open with the strongest choice, and say in one line why.
 2. Write the prompt for that target. For image, video and 3D use KIZZY NINE: PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE. PRIMA_DONNA names the star (person, people, place or thing) and the purpose; PHYSICS places it exactly (still: frame_box as left,top,right,bottom fractions; video: from, to, path, timing, covers) with the fine detail. Each section is one or two plain sentences, then ends with a query block, one field per line:\nquery SECTION {\n  field: \"value\"\n}\nThe queries are the diffusion spec. DIRECTOR chooses lens and method (still, motion, 3d_turntable, 4d) from WHO.shot_size, SETTING.subject_distance_m, SETTING.light_available, REASON.emphasis and OUTPUT.medium, says which decided it in DIRECTOR.why, and is the answer key the frame is judged against. Put the whole Seven text in \"prompt\". For fable: a structured spec with short headed sections.
-3. Never pad. Every phrase must change the output. Keep everything TJ asked for; add only what raises the quality.
+3. Never pad. Every phrase must change the output. Keep everything TJ asked for; add only what raises the quality. Keep the prose in all nine sections near 180 words together: one or two sentences each.
+Each query uses these exact keys, one field per line (a missing key is a failed prompt):
+${FIELD_LIST}
+PRIMA_DONNA.kind is exactly person, people, place or thing. OUTPUT.medium is exactly still, motion, 3d_turntable or 4d.
 ${mode === 'task' ? '4. Task mode is safe for work: no nudity or sexual content. If the request asks for it, write the closest safe-for-work version and say so in "note".' : '4. TJ mode: adults only.'}
 
 Reply with JSON only: {"kind":"","target":"","settings":{},"why":"one line","prompt":"","note":""}`;
@@ -61,14 +66,14 @@ async function ownModel(messages, dataDir) {
 
 export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 9000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
   const file = path.join(dataDir, 'mastergen.jsonl');
-  async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {} }) {
+  async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {}, fix = '' }) {
     const text = String(request || '').trim().slice(0, 4000);
     if (!text) throw new Error('Tell her what to make first.');
     const no = allowed({ text });
     if (no) throw new Error(no);
     const p = PRESETS.find((x) => x.id === preset);
     const given = { kind: kind || p?.kind || '', target: target || p?.target || '', settings: { ...(p?.settings || {}), ...Object.fromEntries(Object.entries(settings || {}).filter(([, v]) => v !== '' && v != null)) } };
-    const user = `REQUEST: ${text}\nGIVEN (empty means you decide): ${JSON.stringify(given)}${given.kind ? `\nSTANDARD FOR THIS KIND: ${KINDS[given.kind] || ''}` : `\nSTANDARDS BY KIND: ${JSON.stringify(KINDS)}`}\nTARGETS: ${JSON.stringify(TARGETS)}`;
+    const user = `REQUEST: ${text}\nGIVEN (empty means you decide): ${JSON.stringify(given)}${given.kind ? `\nSTANDARD FOR THIS KIND: ${KINDS[given.kind] || ''}` : `\nSTANDARDS BY KIND: ${JSON.stringify(KINDS)}`}\nTARGETS: ${JSON.stringify(TARGETS)}${fix ? `\nFIX THE DRAFT: ${String(fix).slice(0, 1500)}` : ''}`;
     const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') }, { role: 'user', content: user }];
     const call = () => (mode === 'tj' ? own(messages) : ask(messages));
     const read = (t) => { const o = parse(t); return o?.prompt ? o : salvage(t); };

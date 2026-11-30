@@ -81,7 +81,7 @@ export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, 
     const jevPass = jv && !jv.error ? jv.pass : null;
     /* Jev missing or down: with requireBoth on, the case cannot pass; that is shown, never hidden. */
     const pass = deepseekPass && (st.Scoring.requireBoth ? jevPass === true : jevPass !== false);
-    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), fidelity, lensSeen: key && lensSeen ? lensSeen.id === key.lens : null, deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
+    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), fidelity, lensSeen: key && lensSeen ? lensSeen.id === key.lens : null, primaDonna: jv?.primaDonna ?? null, jevItems: jv?.items ? Object.fromEntries(Object.entries(jv.items).filter(([, v]) => !v.pass).map(([k]) => [k, false])) : null, deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
   }
   /* A lens run: every case is written and judged with that lens's recipe as the DIRECTOR answer key. */
   const recipe = (id) => { try { const r = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'web', 'kv-lens-recipes.json'), 'utf8')).recipes[id]; return r ? { lens: id, ...r } : null; } catch { return null; } };
