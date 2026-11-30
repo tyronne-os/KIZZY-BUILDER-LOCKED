@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as byo from './providers.mjs';
 import { allowed } from './hollavoice.mjs';
+import { SECTIONS } from './seven.mjs';
 
 export const KINDS = {
   people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
@@ -33,15 +34,19 @@ ${mode === 'task' ? '4. Task mode is safe for work: no nudity or sexual content.
 
 Reply with JSON only: {"kind":"","target":"","settings":{},"why":"one line","prompt":"","note":""}`;
 
-/* A writer sometimes answers in plain text or leaves the prompt out of its JSON. Keep the Seven text if it is there. */
+/* A writer sometimes answers in plain text or leaves the prompt out of its JSON. Keep the Seven text only when all
+   nine sections and their query blocks are there: a reply cut off mid-prompt must be retried, not scored. */
 const salvage = (t) => {
   const s = String(t || '').replace(/<think[\s\S]*?<\/think>/g, '');
   const start = s.indexOf('PRIMA_DONNA');
   if (start < 0) return null;
-  const end = s.lastIndexOf('query NEGATIVE');
-  const body = end > start ? s.slice(start, s.indexOf('}', end) + 1) : s.slice(start);
-  const prompt = body.replace(/\\n/g, '\n').replace(/\\"/g, '"').trim();
-  return prompt.length > 80 ? { prompt } : null;
+  let body = s.slice(start).replace(/\\n/g, '\n').replace(/\\"/g, '"');
+  const neg = body.indexOf('query NEGATIVE');
+  const end = neg >= 0 ? body.indexOf('}', neg) : -1;
+  if (end > 0) body = body.slice(0, end + 1);
+  body = body.trim();
+  if (!SECTIONS.every(([n]) => body.includes(`query ${n} {`))) return null;
+  return body.length > 80 ? { prompt: body } : null;
 };
 const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); try { return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch { return null; } };
 

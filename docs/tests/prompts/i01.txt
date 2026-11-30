@@ -1,0 +1,26 @@
+PRIMA_DONNA
+Star: a woman in her sixty-third year, the subject and emotional center; purpose: a close portrait that reads as a real person caught between sentences, not a beauty image. She is the only figure; the window and sweater are supporting texture.
+query PRIMA_DONNA {
+  subject: "woman, 63, deep laugh lines, warm brown eyes, silver-brown hair"
+  purpose: "close portrait of a real person, unretouched, warm and alert"
+  count: "one"
+}
+
+WHO
+Close-up, head and shoulders, face turned 12° toward camera left, chin level, eyes to lens with a small catch-light in each; deep crow's feet and nasolabial folds, pores across nose and cheeks, faint sun spots, one eyebrow a few millimetres higher than the other, lips closed in a just-finished laugh. Hair: fine silver-brown, loose behind ear, several strands crossing the cheek; sweater: oatmeal cable-knit wool, visible ply and fuzz.
+query WHO {
+  shot_size: "close-up"
+  subject: "woman in her sixties"
+  age: "63"
+  expression: "closed-lip residual laugh, eyes alive"
+  asymmetry: "left eyebrow higher, smile line deeper on right"
+  skin: "unretouched, pores, laugh lines, faint sun spots, true undertone"
+  hair: "fine silver-brown, loose strands"
+  wardrobe: "oatmeal cable-knit wool sweater"
+  gaze: "direct to lens"
+}
+
+SETTING
+Interior room beside a large north-facing window, late morning, soft overcast daylight; a pale plaster wall 1.2 m behind her falls gently out of focus. No props in frame except the sweater collar and a sliver of window frame at far left.
+query SETTING {
+  location: "interior, beside large north

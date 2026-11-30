@@ -2,6 +2,17 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:45 CST: v1.0.54
+8 files changed, 242 insertions(+), 7 deletions(-)
+- changed `docs/tests/bar-prompts.log`
+- changed `docs/tests/bar-smoke.err`
+- changed `docs/tests/bar-smoke.log`
+- changed `docs/tests/bar-smoke.ndjson`
+- added `docs/tests/prompts/i01.txt`
+- added `docs/tests/prompts/i02.txt`
+- added `docs/tests/prompts/i03.txt`
+- changed `server/mastergen.mjs`
+
 ## 2026-11-29 20:44 CST: v1.0.53
 6 files changed, 139 insertions(+), 11 deletions(-)
 - added `AGENTS.md`

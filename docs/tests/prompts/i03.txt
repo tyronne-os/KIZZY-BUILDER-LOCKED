@@ -1,0 +1,104 @@
+PRIMA_DONNA
+A woman in her late thirties, a working welder, is the star: she has just flipped her flip-front mask up onto her forehead and is looking out through the falling sparks. The purpose is a portrait where the job is legible on her skin, not worn as a costume.
+
+query PRIMA_DONNA {
+  subject: "woman welder, late thirties, mask flipped up to forehead"
+  purpose: "portrait of labour written on the face"
+  star_count: "1"
+}
+
+WHO
+She has a square jaw, a nose broken once and set slightly off, a two-centimetre scar through the left eyebrow, and a face asymmetric in the ordinary way — the right eye a touch lower, the left cheek fuller. Her skin is unretouched: pores visible across the nose and cheeks, fine lines at the eye corners, a soot smudge along the right cheekbone, a bead of sweat at the temple cutting a clean line through the grime, a chapped lower lip, no makeup. Her hair is dark and pulled back, loose strands stuck to the sweat at her hairline; her eyes are hazel with a hard catch-light from the sparks and a smaller one from the overhead lamp, and they look just past the lens, not into it. She wears a heavy leather welding jacket, cracked and pocked with burn marks, collar turned up, a gauntlet glove on the hand holding the mask at her forehead, the knuckles scuffed.
+
+query WHO {
+  age: "late thirties"
+  build: "solid, broad shoulders"
+  skin: "unretouched, visible pores, soot smudge right cheekbone, sweat bead at temple"
+  hair: "dark, pulled back, loose strands at hairline"
+  eyes: "hazel, two catch-lights, gaze past the lens"
+  asymmetry: "scar through left eyebrow, right eye slightly lower"
+  wardrobe: "cracked leather welding jacket, gauntlet glove"
+  expression: "flat, tired, unperformed"
+}
+
+SETTING
+A fabrication shop at the end of the day: a steel bench behind her, a half-finished gate frame clamped in a jig, the roller door open camera-left onto flat grey overcast, and the air thick with welding smoke that catches the light in visible shafts. Sparks are still falling from the work behind her right shoulder — a loose shower, some bright and near, some dimming as they drop.
+
+query SETTING {
+  location: "fabrication workshop, end of shift"
+  background: "steel bench, clamped gate frame, open roller door camera-left"
+  atmosphere: "welding smoke haze, visible light shafts"
+  subject_distance_m: 1.2
+  light_available: "cool overcast from roller door camera-left, warm spark shower from below-right, dim tungsten overhead"
+}
+
+REASON
+The frame exists for the half-second after the mask comes up — the exhale, the heat still on her face, the decision to stop. It should read as a person at the end of a shift, not a symbol of industry.
+
+query REASON {
+  emphasis: "skin texture, the exhale, heat on the face"
+  mood: "tired, unperformed, dignified"
+  avoid: "heroic iconography, calendar-photo sentiment"
+}
+
+FACTS
+The mask is a fibre-metal flip-front with chipped black paint and a gold-tinted lens, held up by her gloved hand, its headband denting her hair. The jacket has a scorched patch at the left cuff, there is a small burn scar on the back of her right hand, and the bench behind her holds a wire brush, a chipping hammer and a coffee cup gone cold.
+
+query FACTS {
+  mask: "fibre-metal flip-front, chipped black paint, gold-tinted lens, headband in her hair"
+  jacket: "scorched left cuff, burn pocks"
+  hands: "gauntlet glove, small burn scar on right hand"
+  props: "wire brush, chipping hammer, cold coffee cup on bench"
+}
+
+PHYSICS
+Her face sits in the frame box left 0.33, top 0.16, right 0.67, bottom 0.64; the mask and gloved hand occupy the upper left of that box, and the spark shower falls through the lower right quadrant from 0.72,0.55 to 0.95,0.98. Light arrives from two directions: a soft cool key from camera-left at roughly 45 degrees off the roller door, and a hard warm low fill from below-right off the sparks, giving a 4:1 ratio with the warm side winning on the jaw and throat, while the overhead tungsten adds a small hot spot on the crown of her head. Sparks obey gravity — near ones are short bright commas with a faint motion trail, far ones thin orange streaks — and the haze scatters the warm light into a soft glow around her shoulders without washing out her skin. Depth of field is shallow: her eyes and the soot smudge are sharp, the mask edge softens, the bench and gate frame fall into a smooth blur.
+
+query PHYSICS {
+  frame_box: "0.33,0.16,0.67,0.64"
+  spark_path: "0.72,0.55 to 0.95,0.98"
+  key_light: "soft cool overcast, camera-left, 45 degrees"
+  fill_light: "hard warm sparks, below-right, low"
+  ratio: "4:1, warm side dominant on jaw and throat"
+  haze: "scatters warm light, glow at shoulders, skin stays clean"
+  dof: "eyes and cheek sharp, mask edge soft, background blurred"
+  motion: "near sparks short bright commas with faint trail, far sparks thin streaks"
+}
+
+DIRECTOR
+A 50mm prime at T2.0 on a full-frame body, 1/250s, ISO 400, handheld at chest height, framed as a medium close-up — the 1.2 m subject distance and the emphasis on skin texture decide the lens and the still method. The camera does not flatter her; it stands where a colleague would stand.
+
+query DIRECTOR {
+  lens: "50mm prime"
+  t_stop: "T2.0"
+  shutter: "1/250s"
+  iso: "400"
+  camera: "full-frame, handheld at chest height"
+  shot_size: "medium close-up"
+  method: "still"
+  why: "1.2 m subject distance plus skin-texture emphasis gives a 50mm at T2.0; the moment is a held half-second, so still"
+}
+
+OUTPUT
+A single 3:2 still at 6000x4000, graded to Kodak Portra 400 — warm midtones, slightly lifted blacks, gentle halation on the brightest sparks, no digital sharpening halo. Deliver as a 16-bit TIFF and a web JPEG.
+
+query OUTPUT {
+  medium: "still image"
+  aspect_ratio: "3:2"
+  resolution: "6000x4000"
+  grade: "Kodak Portra 400 emulation, warm midtones, lifted blacks, halation on sparks"
+  delivery: "16-bit TIFF plus web JPEG"
+}
+
+NEGATIVE
+No plastic or airbrushed skin, no beauty-dish catch-lights, no HDR glow, no heavy lens flare, no symmetrical or idealized face, no clean new gear, no CGI sheen, no text, no watermark, no extra fingers, no sparks that float upward or hang motionless.
+
+query NEGATIVE {
+  skin: "no plastic, no airbrush, no poreless smoothing"
+  light: "no HDR glow, no heavy flare, no beauty-dish catch-lights"
+  face: "no symmetry, no idealized features"
+  gear: "no clean new equipment"
+  render: "no CGI sheen, no illustration"
+  artifacts: "no text, no watermark, no extra fingers"
+  physics: "no sparks floating upward, no frozen spark cloud"
+}
