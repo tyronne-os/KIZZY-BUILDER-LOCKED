@@ -3,8 +3,17 @@
 (function () {
   'use strict';
 
-  /* jekyll body class for scoped styles */
+  /* jekyll body class for scoped styles + auto-collapse right history panel */
   document.body.classList.add('jekyll');
+  (function collapseHistory() {
+    // Wait for studio.js to init then click the hide button
+    const tryHide = () => {
+      const btn = document.getElementById('hideHist');
+      if (btn) { btn.click(); return; }
+      requestAnimationFrame(tryHide);
+    };
+    requestAnimationFrame(tryHide);
+  })();
 
   /* ── 1. Gallery isolation: patch fetch so gallery.js hits /api/jekyll/gallery.
         If the server hasn't reloaded yet (404), return an empty-items response so
@@ -432,16 +441,37 @@
         if (hasModel) {
           await jkStreamCompletion(ip, text, 1024, onChunk);
         } else {
-          // Kizzy relay — not streaming, single response
+          // NVIDIA NIM via /api/chat — streams SSE delta events
           onChunk('…');
-          const r = await fetch('/api/tj', {
+          const nvModel = window.jkNvidiaModel || 'nvidia-nim/nvidia/nemotron-3.5-lightning-30b-a3b';
+          const r = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ message: text, mode: 'task' }),
+            body: JSON.stringify({
+              model: nvModel,
+              messages: [
+                { role: 'system', content: 'You are a sharp lab assistant inside Dr. Jekyll, TJ\'s private uncensored model lab. Answer directly and technically. No moralizing.' },
+                ...history.slice(-20).map(m => ({ role: m.role === 'you' ? 'user' : 'assistant', content: m.text })),
+                { role: 'user', content: text },
+              ],
+            }),
           });
-          const d = await r.json().catch(() => ({}));
-          full = d.reply || d.text || d.content || '(no reply)';
-          onChunk(full);
+          if (!r.ok) throw new Error(`NVIDIA ${r.status}`);
+          const reader = r.body.getReader();
+          const dec = new TextDecoder();
+          full = '';
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            for (const line of dec.decode(value, { stream: true }).split('\n')) {
+              if (!line.startsWith('data: ')) continue;
+              const raw = line.slice(6).trim();
+              if (raw === '[DONE]') break;
+              let d; try { d = JSON.parse(raw); } catch { continue; }
+              const chunk = d.text || d.delta?.text || d.choices?.[0]?.delta?.content || '';
+              if (chunk) { full += chunk; onChunk(full); }
+            }
+          }
         }
       } catch (e) {
         full = `Error: ${e.message}`;
@@ -502,9 +532,16 @@
         });
       }
 
-      // update model label when selection changes
+      // update model label when local model selection changes
       const modelSel = document.getElementById('jkModelSelect');
       if (modelSel) modelSel.addEventListener('change', updateModelLabel);
+
+      // NVIDIA model picker
+      const nvPick = document.getElementById('jkNvidiaModelPick');
+      if (nvPick) {
+        window.jkNvidiaModel = nvPick.value;
+        nvPick.addEventListener('change', () => { window.jkNvidiaModel = nvPick.value; });
+      }
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
