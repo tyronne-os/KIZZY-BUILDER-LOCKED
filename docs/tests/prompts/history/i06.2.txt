@@ -1,0 +1,104 @@
+PRIMA_DONNA: Royal Street itself is the star — a place, not a backdrop — painted as the subject: a fine-art oil of the block just after rain, lit by its own gas lamps.
+query PRIMA_DONNA {
+  star: "the 700 block of Royal Street, New Orleans"
+  kind: "place"
+  purpose: "a fine-art oil painting of the street just after rain, gas lamps as the only warm light"
+  must_read_as: "a place with weight and weather, never a backdrop or a photo"
+  featured_by: "the lamp flame doubled in the standing puddle, and impasto ridges catching raking light"
+}
+
+WHO: No people. The street acts: steam lifts off the slate, the puddle goes still. Wide shot, zero figures.
+query WHO {
+  subject: "the street surface, its puddles and its three gas lamps"
+  age: "n/a"
+  look: "wet flagstone, slate roof, cast iron, peeling shutter paint"
+  wardrobe: "n/a"
+  expression: "n/a"
+  action: "steam lifting off slate while the puddle settles to a mirror"
+  shot_size: "wide"
+  subject_count: "0"
+}
+
+SETTING: Royal Street, French Quarter, blue hour, rain just stopped, gutters running. Foreground flagstone banquette and puddle; background cast-iron galleries, shutters, corner grocery; three lit gas lamps plus the last cool sky; subject 12 m out.
+query SETTING {
+  place: "Royal Street, French Quarter, New Orleans"
+  time_of_day: "blue hour, minutes after a downpour"
+  weather: "rain stopped, gutters still running, air heavy"
+  foreground: "flagstone banquette, one wide puddle, a hitching post"
+  background: "cast-iron galleries, louvred shutters, corner grocery, slate roofs"
+  light_available: "low — three lit gas lamps plus residual cool skylight"
+  subject_distance_m: "12"
+}
+
+REASON: The hush after weather, the beat when the quarter belongs to the lamps. First look: flame doubled in the puddle. Emphasis: impasto and reflected light.
+query REASON {
+  feeling: "hush after weather, warm lamps holding off the dark"
+  story_beat: "the street exhaling once the rain has passed"
+  first_look: "the gas flame doubled, upright and inverted, in the puddle"
+  emphasis: "paint surface and reflected light, in that order"
+}
+
+FACTS: Three gas lamps, hitching post, leaning bicycle, canvas awning, faded sign reading ROYAL. Pigments: lead white, ivory black, viridian, Prussian blue, raw umber, cadmium orange.
+query FACTS {
+  hands: "none"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "canvas awning, slack and rain-darkened"
+  props: "three gas lamps, hitching post, leaning bicycle, faded sign reading ROYAL"
+  text_on_screen: "ROYAL, hand-lettered, weathered, correctly spelled"
+  colours: "lead white, ivory black, viridian, Prussian blue, raw umber, cadmium orange"
+}
+
+PHYSICS: Full canvas 0,0,1,1, mid-ground plane; still, so from, to and path are none. Fine detail: impasto ridges in raking light, brush hairs dragged through wet white.
+query PHYSICS {
+  frame_box: "0.0,0.0,1.0,1.0"
+  size_of_frame: "full bleed, no border"
+  depth_plane: "mid-ground, banquette to gallery line"
+  from: "none (still frame)"
+  to: "none (still frame)"
+  path: "none (still frame)"
+  timing: "n/a (still)"
+  covers: "full canvas"
+  fine_detail: "palette-knife ridges catching raking light, single brush hairs dragged through wet white, grit of linen under thin passages"
+}
+
+DIRECTOR: Eye level 1.5 m, 35 mm, f/8, hyperfocal from 2 m. Key warm gaslight camera-left 2700 K, fill 4:1, cool skylight rim, 4200 K. Pigment-led grade, warm lamps against viridian shadow, canvas tooth, no digital grain. Still: wide shot, 12 m, low light.
+query DIRECTOR {
+  camera: "eye level, 1.5 m, square to the street"
+  lens: "moderate wide"
+  focal_mm: "35"
+  t_stop: "f/8"
+  focus: "hyperfocal, sharp from 2 m to the gallery line"
+  shutter: "n/a (still)"
+  key: "warm gaslight, camera-left, 2700 K"
+  fill_ratio: "4:1"
+  rim: "cool skylight rim on gallery edges and lamp glass"
+  white_balance_k: "4200"
+  grade: "pigment-led: warm cadmium lamp cores against viridian and Prussian shadow, no digital glow"
+  grain: "linen tooth and paint ridge, no digital grain"
+  movement: "none"
+  method: "still"
+  why: "wide shot_size plus 12 m subject distance plus low light_available plus emphasis on surface all resolve to a held 35 mm frame at f/8"
+}
+
+OUTPUT: Still, 4:5, 4096x5120, fixed seed, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "1947"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra fingers, faces, flat flash, HDR glow, warped lettering, airbrush, lens flare, watermark, photo look.
+query NEGATIVE {
+  skin: "no plastic skin, no visible pores, no figures at all"
+  hands: "no hands, no extra fingers"
+  face: "no faces, no silhouettes of people"
+  light: "no flat flash, no HDR bloom, no neon, no lens flare"
+  text: "no warped, gibberish or duplicated lettering"
+  other: "no digital airbrush, no watermark, no photographic realism, no clean vector edges"
+}

@@ -1,104 +1,104 @@
-PRIMA_DONNA: The star is a pastry chef's hands folding dough on a marble bench; the purpose is a macro study of craft, pressure and flour.
+PRIMA_DONNA: A pastry chef's hands at work, the purpose one fold that shows craft. The chef reads as practiced.
 query PRIMA_DONNA {
-  star: "a pastry chef's hands folding dough"
-  kind: "people"
-  purpose: "macro study of craft, pressure and flour"
-  must_read_as: "a working pastry chef's hands, not a model's"
-  featured_by: "macro framing and raking north window light"
+  star: "a pastry chef's hands"
+  kind: "person"
+  purpose: "show craft in a single fold"
+  must_read_as: "a practiced chef, not a model"
+  featured_by: "macro framing on flour-dusted hands"
 }
 
-WHO: A chef in their thirties, sleeves rolled, short nails, flour to the wrist, folds and turns a soft dough with both hands.
+WHO: A chef in their late thirties folds soft butter dough, palm pressing, fingers turning. Macro, hands filling the frame, one person, concentration in the wrists.
 query WHO {
   subject: "pastry chef's hands and forearms"
-  age: "thirties"
-  look: "strong tendons, flour-dusted knuckles, short clean nails"
-  wardrobe: "rolled linen apron sleeve, visible weave"
-  expression: "none, hands only"
-  action: "folding and turning soft dough"
+  age: "late thirties"
+  look: "strong tendons, flour in the knuckle creases, a small burn scar on the left wrist"
+  wardrobe: "rolled linen sleeves, dark apron edge at frame top"
+  expression: "absorbed concentration, read in the set of the wrists"
+  action: "folding soft butter dough, heel of the palm pressing, fingers lifting and turning"
   shot_size: "macro"
-  subject_count: "2 hands"
+  subject_count: "1"
 }
 
-SETTING: A bakery kitchen at early morning, soft north window light, flour suspended above the bench, the room falling to grey behind.
+SETTING: A marble bench in a working bakery at early morning, flour drift and scraper soft in front, steel bench behind, window light from the left at 0.35 m.
 query SETTING {
-  place: "marble bench in a bakery kitchen"
+  place: "marble pastry bench in a working bakery kitchen"
   time_of_day: "early morning"
-  weather: "indoor, none"
-  foreground: "flour dust and dough edge"
-  background: "blurred bowl and steel bench, falling to grey"
-  light_available: "soft north window, low contrast"
+  weather: "still indoor air, no draft"
+  foreground: "a drift of flour and a bench scraper, soft"
+  background: "steel bench and a proofing basket, blurred"
+  light_available: "cool window light from the left, warm overhead practical off"
   subject_distance_m: "0.35"
 }
 
-REASON: The frame should feel like held breath: the instant the dough takes the fold, flour in the air, nothing else.
+REASON: Quiet craft, the beat before dough comes together; first look is flour suspended in a light shaft. Emphasis on hands and flour cloud.
 query REASON {
-  feeling: "quiet concentration, held breath"
-  story_beat: "the dough takes the fold"
-  first_look: "flour suspended mid-air above the hands"
-  emphasis: "skin and dough texture"
+  feeling: "quiet craft"
+  story_beat: "the fold before the dough comes together"
+  first_look: "flour suspended in a shaft of window light"
+  emphasis: "hands and flour cloud"
 }
 
-FACTS: Pores and fine forearm hair, flour in every crease, linen cuff with visible weave, pale elastic dough; cream, flour white, cool marble grey.
+FACTS: Short nails, flour in the creases, a red knuckle; pores, fine forearm hair, blue wrist veins; frayed linen cuff, wooden scraper, steel bowl. Flour white, marble grey, oatmeal, dough ivory. No text.
 query FACTS {
-  hands: "flour in creases, short nails, tendons under skin"
+  hands: "short nails, flour paste in the creases, one knuckle red from the oven"
   eyes: "not in frame"
-  hair: "fine forearm hair, flour-dusted"
-  skin: "pores, fine hair, true undertone, small asymmetry"
-  fabric: "linen apron cuff, visible weave"
-  props: "soft dough, marble bench, flour drift"
+  hair: "fine forearm hair lit by the window"
+  skin: "pores, fine hair, faint blue veins at the wrist"
+  fabric: "linen weave, a frayed cuff"
+  props: "wooden bench scraper, small mound of flour, stainless bowl"
   text_on_screen: "none"
-  colours: "cream, flour white, cool marble grey"
+  colours: "flour white, marble grey, linen oatmeal, dough ivory"
 }
 
-PHYSICS: Hands and dough fill frame_box 0.08,0.12,0.92,0.88 — dough nearest, hands mid-plane, kitchen far; a single still, no path, flour caught at the top of the fold.
+PHYSICS: Hands in a box 0.08,0.10,0.92,0.90, three quarters of the frame, near hand sharp, far hand a stop softer. Flour grains catch light, dough matte, thumb crease holds shadow, a tendon flexing.
 query PHYSICS {
-  frame_box: "0.08,0.12,0.92,0.88"
-  size_of_frame: "hands and dough fill 70 percent"
-  depth_plane: "dough front, hands mid, kitchen far"
-  from: "none — still frame"
-  to: "none — still frame"
-  path: "none — still frame"
-  timing: "none"
-  covers: "hands, dough, flour particles"
-  fine_detail: "flour grains catching light, gluten strands in the fold"
+  frame_box: "0.08,0.10,0.92,0.90"
+  size_of_frame: "hands span three quarters of the frame"
+  depth_plane: "near hand at the front, far hand a stop softer"
+  from: "n/a, still"
+  to: "n/a, still"
+  path: "n/a, still"
+  timing: "n/a, still"
+  covers: "hands, dough, flour cloud"
+  fine_detail: "flour grains catching light, matte dough surface, a crease of skin at the thumb, a tendon flexing"
 }
 
-DIRECTOR: 100mm macro prime at f/5.6 on a Leica R6, focus on the fold, soft north window key camera left with 1:3 fill, Portra 400 print grade, fine grain.
+DIRECTOR: Cinema body on sticks, 85 mm macro at T2.8, focus on the near knuckle, 1/50 s. Window key camera left at 45 degrees, 3:1 with negative fill, cool rim, 5200 K, print-emulation grade, fine grain.
 query DIRECTOR {
-  camera: "Leica R6"
-  lens: "100mm APO Macro-Elmarit"
-  focal_mm: "100"
-  t_stop: "5.6"
-  focus: "razor on the fold, soft falloff at knuckles"
-  shutter: "1/125"
-  key: "soft north window, camera left, 45 degrees"
-  fill_ratio: "1:3"
-  rim: "none, ambient bounce from marble"
+  camera: "cinema body on a tripod"
+  lens: "85 mm macro prime"
+  focal_mm: "85"
+  t_stop: "T2.8"
+  focus: "near knuckle sharp, far hand falling off"
+  shutter: "1/50 s, 180-degree"
+  key: "diffused window light from camera left at 45 degrees"
+  fill_ratio: "3:1 with negative fill"
+  rim: "thin cool rim from the window edge"
   white_balance_k: "5200"
-  grade: "Kodak Portra 400 print emulation, warm highlights, gentle contrast"
-  grain: "fine 400-speed grain"
-  movement: "none"
+  grade: "print-emulation grade, no clipping, true skin undertones, fine organic grain"
+  grain: "fine organic, 400-speed feel"
+  movement: "none, a still"
   method: "still"
-  why: "macro shot_size, 0.35 m subject distance, soft window light and texture emphasis decide a 100mm macro still at f/5.6"
+  why: "macro shot size, 0.35 m distance and soft window light with a craft emphasis decide a still on an 85 mm macro at T2.8, 3:1, print grade."
 }
 
-OUTPUT: One still, 4:5, 3000×3750, no motion, no audio.
+OUTPUT: Still, 4:5, high resolution, seed 4711, no audio.
 query OUTPUT {
   medium: "still"
   ratio: "4:5"
   seconds: "0"
   fps: "0"
-  resolution: "3000x3750"
-  seed: "4127"
+  resolution: "high"
+  seed: "4711"
   audio: "none"
 }
 
-NEGATIVE: No plastic skin, no extra or fused fingers, no face, no flat flash, no warped text, no CGI.
+NEGATIVE: No plastic skin, waxy sheen, extra fingers, fused knuckles, face or eyes, flat flash, clipped highlights, warped text, logos, synthetic illustration, stock gloss, oversharpened edges.
 query NEGATIVE {
-  skin: "plastic skin, waxy, airbrushed"
-  hands: "extra fingers, fused fingers, six fingers"
-  face: "no face in frame"
-  light: "flat on-camera flash, harsh specular"
-  text: "warped text, watermark"
-  other: "CGI, illustration, oversharpened"
+  skin: "plastic skin, waxy sheen, airbrushed pores"
+  hands: "extra fingers, fused knuckles, six fingers"
+  face: "no face, no eyes"
+  light: "flat on-camera flash, clipped highlights"
+  text: "warped text, watermarks, logos"
+  other: "synthetic illustration, stock-photo gloss, oversharpened edges"
 }

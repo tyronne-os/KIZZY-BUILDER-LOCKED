@@ -1,104 +1,104 @@
-PRIMA_DONNA: A late-fifties street saxophonist is the star; purpose is breath made visible in cold night air.
+PRIMA_DONNA: A tenor saxophonist holds one long note under a bridge at 1am; cold air turns his breath into a lit plume.
 query PRIMA_DONNA {
-  star: "late-fifties street saxophonist"
+  star: "a tenor saxophonist under a road bridge"
   kind: "person"
-  purpose: "show breath made visible in cold night air under a bridge"
-  must_read_as: "a working musician, not a model"
-  featured_by: "medium close-up on face, hands and breath plume"
+  purpose: "make the visible breath the subject of the shot"
+  must_read_as: "a working street musician mid-phrase, not a posed model"
+  featured_by: "85 mm at chest height, breath plume crossing the sodium lamp"
 }
 
-WHO: He plays one slow phrase and lets it fade, breath pluming; medium close-up, one subject.
+WHO: A man near forty, stubble, cold-flushed cheeks, wool overcoat, fingerless gloves, eyes shut, brows drawn, holding a low note. Medium close-up, alone in frame.
 query WHO {
-  subject: "street saxophonist"
-  age: "late fifties"
-  look: "weathered, grey stubble, knit cap"
-  wardrobe: "wool coat, scarf, fingerless gloves"
-  expression: "absorbed, eyes down then up"
-  action: "plays one slow phrase and lets it fade, breath pluming"
+  subject: "street saxophonist playing a held low note"
+  age: "late thirties"
+  look: "weathered, stubble, cold-red nose, broken capillaries on the cheeks"
+  wardrobe: "charcoal wool overcoat, fingerless gloves, dark scarf"
+  expression: "eyes closed, brows drawn, absorbed"
+  action: "holds one long note, breath fogging out around the mouthpiece"
   shot_size: "medium close-up"
   subject_count: "1"
 }
 
-SETTING: Under a concrete road bridge at night, cold, still, mist; wet asphalt and cable case foreground, sodium lamps and traffic streaks behind; sodium plus cool LED at 2.2 m.
+SETTING: Tiled underpass under a concrete road bridge, 1am, still air at minus two. Wet asphalt and a puddle ahead, piers fading behind, one sodium lamp, subject at 1.6 m.
 query SETTING {
-  place: "under a concrete road bridge on a river embankment"
-  time_of_day: "night"
-  weather: "cold, still, light mist"
-  foreground: "wet asphalt, open cable case"
-  background: "sodium lamps, traffic streaks on the bridge deck"
-  light_available: "mixed sodium streetlamp and one cool LED worklight"
-  subject_distance_m: "2.2"
+  place: "tiled underpass beneath a concrete road bridge"
+  time_of_day: "1am"
+  weather: "cold, dry, still air, minus two"
+  foreground: "wet asphalt and a puddle holding sodium reflection"
+  background: "bridge piers receding into dark, one distant streetlight"
+  light_available: "low: one sodium lamp overhead plus spill from a shuttered shop"
+  subject_distance_m: "1.6"
 }
 
-REASON: For solitary warmth: the phrase ends, breath hangs in lamp light; emphasis on breath and hands.
+REASON: Solitude kept warm inside cold: the note held past comfort. The first look is the breath plume in sodium light; emphasis stays on breath and lamp.
 query REASON {
-  feeling: "solitary warmth"
-  story_beat: "the phrase ends and breath hangs in the lamp light"
-  first_look: "breath cloud catching sodium light"
-  emphasis: "breath and hands"
+  feeling: "solitary, warm inside cold"
+  story_beat: "the note held past the point where the lungs want to stop"
+  first_look: "the breath plume catching the sodium lamp"
+  emphasis: "breath and light"
 }
 
-FACTS: Worn hands, eyes down then up, grey stubble under a knit cap, cold-flushed skin with pores, wool coat and scarf, worn-lacquer tenor sax; no text; amber, blue-grey, brass.
+FACTS: Left hand upper stack, right lower, tarnished brass keywork. Wet lash line, short damp hair, visible pores, broken capillaries. Wool weave, pilled cuffs, open case with coins, no on-screen text, sodium amber on blue-grey.
 query FACTS {
-  hands: "worn, left on pearls, right fingers on keys"
-  eyes: "downcast then lifted, catch-light"
-  hair: "grey stubble under a knit cap"
-  skin: "cold-flushed, pores, true undertones, small asymmetry"
-  fabric: "wool coat weave, scarf rib"
-  props: "tenor sax with worn lacquer, neck strap, reed"
+  hands: "left on the upper stack, right on the lower, fingers seated on the keys"
+  eyes: "closed, wet lash line, one slow involuntary flicker"
+  hair: "short, damp at the temples from cold"
+  skin: "visible pores, broken capillaries, cold-red nose, no smoothing"
+  fabric: "wool weave, pilled cuff, scarf fibres, tarnished brass keywork"
+  props: "tenor sax with worn lacquer, neck strap, open case with loose coins"
   text_on_screen: "none"
-  colours: "sodium amber, blue-grey, brass"
+  colours: "sodium amber, cold blue-grey shadow, dull brass"
 }
 
-PHYSICS: Frame 0.18,0.12,0.86,0.92; subject 2.2 m, pier 6 m; chest-height 30° off-axis to a 20 cm push-in and slight rise over 10 s in two 5 s beats; breath plume and valve condensation.
+PHYSICS: Chest to above head, bell low right, subject 1.6 m against piers at six to twelve. Still through the first exhale, then a twenty-centimetre drift right and five in, no zoom, full ten seconds.
 query PHYSICS {
-  frame_box: "0.18,0.12,0.86,0.92"
-  size_of_frame: "medium close-up"
-  depth_plane: "subject at 2.2 m, bridge pier at 6 m"
-  from: "chest height, 30° off axis"
-  to: "20 cm closer, 5 cm higher"
-  path: "slow arc push-in"
-  timing: "10 s, two 5 s beats"
-  covers: "full frame"
-  fine_detail: "breath plume density, valve condensation, coat weave"
+  frame_box: "0.18,0.10,0.86,0.94"
+  size_of_frame: "medium close-up, head and shoulders plus the sax bell"
+  depth_plane: "subject at 1.6 m, piers at 6 to 12 m"
+  from: "static, breath just starting at the mouthpiece"
+  to: "camera 20 cm right and 5 cm closer, second exhale crossing the lamp"
+  path: "slow lateral arc, no zoom, no handheld sway"
+  timing: "0-5 s hold and first exhale, 5-10 s drift and second exhale"
+  covers: "full 10 seconds"
+  fine_detail: "breath plume turbulence, condensation on the mouthpiece, coat fibres, puddle ripple"
 }
 
-DIRECTOR: Full-frame body, 85 mm at T1.8, eye focus, 1/48 s; sodium key 45° left at 3200 K, 4:1 fill, cool LED rim behind right, 3800 K; Portra 400 grade, fine grain; slow push-in with micro drift.
+DIRECTOR: Alexa 35, 85 mm Supreme at T2.0, focus on the near eye, twelve centimetres of depth, piers soft. Sodium key front-left through a scrim at three to one, blue rim behind right, 3200 K, Kodak 2383 print emulation, fine organic grain.
 query DIRECTOR {
-  camera: "full-frame mirrorless body"
-  lens: "85 mm prime"
+  camera: "Arri Alexa 35"
+  lens: "Zeiss Supreme Prime, clean centre sharpness, gentle falloff"
   focal_mm: "85"
-  t_stop: "T1.8"
-  focus: "eye AF on near eye, breath in focus"
-  shutter: "1/48 s"
-  key: "sodium streetlamp 45° camera left, 3200 K"
-  fill_ratio: "4:1"
-  rim: "cool LED behind right, 3800 K"
-  white_balance_k: "3800"
-  grade: "Portra 400 print emulation, lifted shadows"
-  grain: "fine 400-speed"
-  movement: "slow push-in with micro handheld drift"
+  t_stop: "T2.0"
+  focus: "near eye, about 12 cm of depth of field, piers soft"
+  shutter: "180 degree, 1/48"
+  key: "sodium lamp front-left through a diffusing scrim, 3:1 against cold ambient"
+  fill_ratio: "3:1"
+  rim: "cool blue rim from the distant streetlight, behind right"
+  white_balance_k: "3200"
+  grade: "Kodak 2383 print emulation, amber highlights, blue-grey shadows, no clipping"
+  grain: "fine organic 35 mm grain"
+  movement: "slow lateral drift right, 20 cm over 10 s"
   method: "motion"
-  why: "medium close-up at 2.2 m in low light with breath emphasis → 85 mm at T1.8, motion"
+  why: "medium close-up at 1.6 m in low light with emphasis on breath decided the 85 mm at T2.0 and the slow lateral drift"
 }
 
-OUTPUT: Video, 16:9, 10 s, 24 fps, 1920×1080, seed 47, audio: saxophone, breath, traffic, river.
+OUTPUT: Ten seconds, 24 fps, 2.39:1, two five-second beats: hold and exhale, drift and second exhale. Sound of street, traffic, sax, breath.
 query OUTPUT {
-  medium: "video"
-  ratio: "16:9"
+  medium: "motion"
+  ratio: "2.39:1"
   seconds: "10"
   fps: "24"
-  resolution: "1920x1080"
-  seed: "47"
-  audio: "saxophone phrase, breath, distant traffic, river"
+  resolution: "3840x1608"
+  seed: "77413"
+  audio: "cold street ambience, distant traffic, the held sax note, audible breath"
 }
 
-NEGATIVE: No plastic skin, extra or fused fingers, symmetry-perfect face, flat flash, neon spill, watermark, captions, CGI look, crowd, rain.
+NEGATIVE: No waxy skin, fused fingers, over-symmetrical face, dead catch-light, flat flash, clipped highlights, watermarks, signage lettering, synthetic look, warped keywork.
 query NEGATIVE {
-  skin: "no plastic smoothing, no waxy sheen"
-  hands: "no extra or fused fingers"
-  face: "no symmetry-perfect face, no uncanny stare"
-  light: "no flat on-camera flash, no neon spill"
-  text: "no watermark, no captions"
-  other: "no CGI look, no crowd, no rain"
+  skin: "waxy sheen, plastic smoothing, airbrushed texture"
+  hands: "extra fingers, fused fingers, fingers off the keys"
+  face: "over-symmetrical face, uncanny eyes, dead catch-light"
+  light: "flat on-camera flash, raw overhead sun, clipped highlights"
+  text: "watermarks, captions, signage lettering"
+  other: "synthetic look, warped sax keywork, floating props, crowd, lens flare wash"
 }

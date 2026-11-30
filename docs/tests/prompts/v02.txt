@@ -1,104 +1,113 @@
-PRIMA_DONNA: A barber and his client in a working shop, in the thirty seconds that end a haircut.
+PRIMA_DONNA: A barber in his late fifties and his client share the frame; the prompt exists to catch the last ten seconds of a fade — the brush, the step back, the mirror check.
+
 query PRIMA_DONNA {
-  star: "a barber and his client, two men in a two-chair shop"
+  star: "a barber and his client"
   kind: "people"
-  purpose: "show the last beat of a fade — the brush, the step back, the mirror check"
-  must_read_as: "a real neighbourhood barbershop on an ordinary afternoon, not a set"
-  featured_by: "the barber's brush hand and the client's eyes in the mirror"
+  purpose: "show the final beat of a haircut: neck brush, step back, mirror check"
+  must_read_as: "two working men in a real shop, not models"
+  featured_by: "the neck duster at the nape and the client's eyes finding the mirror"
 }
 
-WHO: A barber in his late forties brushes the neck of a client in his early thirties, then steps back as the client turns to the mirror.
+WHO: The barber, 58, grey stubble and thick forearms, brushes talc from the client's nape and steps back; the client, 27, turns his chin toward the mirror. Medium close-up two-shot.
+
 query WHO {
-  subject: "a barber and his client"
-  age: "barber late forties, client early thirties"
-  look: "barber heavy-set, forearms marked, client lean, close-cropped fade"
-  wardrobe: "barber in a faded oxblood apron over a grey tee, client in a black cape over a white tee"
-  expression: "barber flat and practised, client unreadable then quietly pleased"
-  action: "barber sweeps the nape with a neck brush and steps back; client turns his chin into the mirror"
-  shot_size: "medium two-shot over the client's shoulder into the mirror"
-  subject_count: 2
+  subject: "a barber finishing a fade on a seated client"
+  age: "barber 58, client 27"
+  look: "barber ruddy and weathered, deep nasolabial folds; client close-cropped fade with a faint razor line"
+  wardrobe: "barber in a faded black cotton apron over a grey tee, sleeves rolled; client in an oxblood nylon cape over a white collar"
+  expression: "barber absorbed, lips parted; client flat, then a single small nod"
+  action: "brush the nape, step back, client turns his chin to the mirror"
+  shot_size: "medium close-up"
+  subject_count: "2"
 }
 
-SETTING: A narrow two-chair shop with chipped enamel and a mirror wall, late afternoon, overcast light through a propped door.
+SETTING: A two-chair neighbourhood barbershop at late afternoon, overcast outside, talc hanging in the air over the counter. Soft window light from camera-left mixes with a warm bulb over the mirror; the men stand 1.1 m from the lens.
+
 query SETTING {
-  place: "narrow two-chair barbershop, chipped enamel, full mirror wall"
+  place: "two-chair neighbourhood barbershop, grey tile, wall mirror"
   time_of_day: "late afternoon"
-  weather: "overcast, door propped open"
-  foreground: "clipper tray, talc bottle, folded towel"
-  background: "second chair, window with hand-painted lettering, coat hooks"
-  light_available: "mixed — cool window daylight plus one warm overhead"
-  subject_distance_m: 1.8
+  weather: "overcast, wet pavement outside the window"
+  foreground: "talc dust in the air, a comb and clipper at the counter edge"
+  background: "mirror holding the client's face and the shop's rear wall, one empty chair"
+  light_available: "soft window light camera-left plus a warm tungsten bulb over the mirror"
+  subject_distance_m: "1.1"
 }
 
-REASON: Quiet competence and the small relief of being finished — the last beat of the service, read in hands and eyes.
+REASON: The shot is about quiet competence and the small relief of being finished. First look lands on the brush at the neck; the emphasis is the client's eyes in the mirror.
+
 query REASON {
   feeling: "quiet competence, small relief"
-  story_beat: "the service is over and the client has to approve it"
-  first_look: "the brush at the nape"
-  emphasis: "hands and eyes"
+  story_beat: "the last beat of the service"
+  first_look: "the neck duster at the nape"
+  emphasis: "the client's eyes in the mirror"
 }
 
-FACTS: Talc on the barber's knuckles, loose hairs on the cape, a shaving nick, real pores; warm brown, oxblood, cool window grey.
+FACTS: Skin keeps its pores, the shaving irritation at the nape, and true undertones — olive client, ruddy barber. The cape creases at the shoulder, talc sits in the fade, and the barber wears a plaster on his left index finger.
+
 query FACTS {
-  hands: "barber's knuckles with talc dust, short nails, one old scar"
-  eyes: "client's eyes find the mirror and hold; barber watches the reflection, not the man"
-  hair: "fresh fade with the hard line softened, loose cut hairs on the cape and collar"
-  skin: "visible pores, true undertone, a small shaving nick below the jaw, no retouching"
-  fabric: "cape weave with a crease at the shoulder, apron cotton worn thin at the pocket"
-  props: "neck brush, talc bottle, comb in the barber's pocket, clippers resting on the tray"
-  text_on_screen: "none legible"
-  colours: "warm brown, oxblood, cool window grey, talc white"
+  hands: "barber's right hand on the duster, dry knuckles, plaster on the left index"
+  eyes: "client's eyes lift to the mirror, one blink"
+  hair: "individual strands, talc caught in the fade"
+  skin: "visible pores, razor irritation at the nape, olive and ruddy undertones"
+  fabric: "nylon cape weave, cotton apron with bleach spots"
+  props: "neck duster, Wahl clipper, talc bottle, comb in a jar"
+  text_on_screen: "none"
+  colours: "warm brown, oxblood, cool grey tile"
 }
 
-PHYSICS: Both faces in the mirror, talc drifting in window light; a twelve-centimetre push on a slight right arc — brush, step back, mirror check.
+PHYSICS: The pair fills the frame from 0.18 to 0.86 across; the barber sits at 1.6 m, the client at 1.1 m, the mirror plane at 2.4 m. The camera pushes 20 cm with a 3-degree arc to camera-right across ten seconds, split into two five-second beats.
+
 query PHYSICS {
-  frame_box: "0.08,0.10,0.92,0.94"
-  size_of_frame: "medium two-shot, both men from chest up, mirror filling the upper two-thirds"
-  depth_plane: "mid — client's back in the near plane, reflection a half-metre behind"
-  from: "brush at the nape, barber's hand low, client's head down"
-  to: "barber stepped back, client's chin turned, his eyes meeting his own in the mirror"
-  path: "slow dolly in twelve centimetres with a three-degree arc to camera-right"
-  timing: "0–4 s brush, 4–7 s step back, 7–10 s mirror check and a single nod"
-  covers: "both faces in the reflection and the back of the client's head in the near plane"
-  fine_detail: "talc drifting through the window light; one involuntary swallow and a blink at 6 s"
+  frame_box: "0.18,0.12,0.86,0.94"
+  size_of_frame: "medium close-up"
+  depth_plane: "barber 1.6 m, client 1.1 m, mirror plane 2.4 m"
+  from: "camera 1.4 m out, barber's hand at the nape"
+  to: "camera 1.2 m out, barber stepped back, client's chin turned"
+  path: "slow push-in with a 3-degree arc to camera-right"
+  timing: "0-5 s brush and step back; 5-10 s chin turn and nod"
+  covers: "both men, the mirror, the counter edge"
+  fine_detail: "talc drifting, cape creasing at the shoulder, one breath in the chest"
 }
 
-DIRECTOR: Fifty millimetre at T2.0, large soft key through the window at 4:1, warm kicker behind, focus on the reflection.
+DIRECTOR: Cooke S4/i at 75 mm and T2.8 gives a warm falloff and a shallow plane that holds the client's near eye in the mirror while the barber softens at 1.6 m. Key is a soft 4x4 at 45 degrees camera-left, 3:1 to fill, with a cool mirror-edge rim; grade is Portra 400 print emulation.
+
 query DIRECTOR {
-  camera: "ARRI Alexa Mini LF"
-  lens: "Zeiss Supreme Prime"
-  focal_mm: 50
-  t_stop: "T2.0"
-  focus: "split between the client's nape and his reflection, settling on the reflection"
-  shutter: "1/48"
-  key: "large soft source through the window, 45 degrees camera-left, half power"
-  fill_ratio: "4:1"
-  rim: "small warm kicker off the back wall, just enough to separate the barber's shoulder"
-  white_balance_k: 4300
-  grade: "Kodak 2383 print emulation, gentle halation in the window"
-  grain: "fine 35 mm grain"
-  movement: "slow dolly in with a three-degree arc, no handheld"
+  camera: "Arri Alexa 35, fluid head"
+  lens: "Cooke S4/i, warm falloff, soft edges"
+  focal_mm: "75"
+  t_stop: "2.8"
+  focus: "client's near eye in the mirror sharp, barber soft at 1.6 m"
+  shutter: "1/48 s, 180-degree"
+  key: "soft 4x4 diffusion at 45 degrees camera-left, 2.2 m high"
+  fill_ratio: "3:1"
+  rim: "cool 5600 K bounce off the mirror edge, half a stop under key"
+  white_balance_k: "4300"
+  grade: "Kodak Portra 400 print emulation, halation on the bulb, cyan-lifted shadows"
+  grain: "fine 35 mm grain, 400 ISO structure"
+  movement: "20 cm push-in plus 3-degree arc, no cut"
   method: "motion"
-  why: "medium two-shot at 1.8 m in mixed light with the emphasis on hands and eyes needs a 50 mm at T2.0 and a slow push, so motion"
+  why: "medium close-up at 1.1 m, mixed window and tungsten light, emphasis on a small facial beat — motion, not still or turntable"
 }
 
-OUTPUT: Ten seconds, 24 fps, 16:9, room tone, bristles, idle clipper, a chair creak, no music.
+OUTPUT: Ten seconds at 24 fps, 16:9, with room tone, the clipper tailing off, bristle hiss and a chair creak.
+
 query OUTPUT {
   medium: "motion"
   ratio: "16:9"
-  seconds: 10
-  fps: 24
-  resolution: "1920x1080"
-  seed: 4471
-  audio: "room tone, brush bristles on skin, idle clipper, one chair creak, no music"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "41827"
+  audio: "room tone, clipper hum tailing off, bristle hiss, chair creak"
 }
 
-NEGATIVE: No plastic skin, fused fingers, symmetry-perfect face, flat flash, teal-orange wash, legible logos, CGI sheen, slow motion.
+NEGATIVE: No airbrushed skin, no extra fingers, no overly symmetrical face, no flat flash, no lettering, no warped mirror.
+
 query NEGATIVE {
-  skin: "no plastic smoothing, no waxy sheen, no airbrush"
-  hands: "no fused or extra fingers, no clawed grip on the brush"
-  face: "no symmetry-perfect face, no glassy uncanny eyes"
-  light: "no flat on-camera flash, no teal-orange wash, no bloom"
-  text: "no legible signage, logos or brand marks"
-  other: "no CGI look, no slow motion, no lens flare, no music"
+  skin: "airbrushed skin, plastic sheen"
+  hands: "six fingers, fused knuckles"
+  face: "overly symmetrical face, dead eye highlights"
+  light: "flat on-camera flash, computer-generated sheen"
+  text: "lettering, logos, watermarks"
+  other: "extra limbs, warped mirror reflection, floating props"
 }

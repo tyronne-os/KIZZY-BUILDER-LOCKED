@@ -1,104 +1,104 @@
-PRIMA_DONNA: A chipped matte stoneware cup is hero of a morning coffee campaign; the damage must read as proof of love, not defect. Hand-thrown, daily-used, still worth buying.
+PRIMA_DONNA: A matte off-white ceramic cup with a chipped rim, shot as a product hero to prove material honesty; it must read as a daily-used cup, not a prop.
 query PRIMA_DONNA {
-  star: "the chipped matte stoneware coffee cup"
+  star: "matte off-white ceramic coffee cup with a chipped rim"
   kind: "thing"
-  purpose: "hero product still for a morning coffee campaign"
-  must_read_as: "hand-thrown stoneware, used daily for years, still desirable"
-  featured_by: "low three-quarter hero angle at table height"
+  purpose: "product hero still proving material honesty of glaze and wood"
+  must_read_as: "a cup used daily for years, not a styled prop"
+  featured_by: "the chipped rim and the glaze surface, both raked by side light"
 }
 
-WHO: One cup, eggshell glaze, 9 cm tall, 8 cm rim, 300 ml, motionless. Medium close-up, single subject, no hands.
+WHO: One cup, handle at four o'clock, chip facing camera-left, sitting still. Close-up hero, no person in frame.
 query WHO {
-  subject: "matte ceramic coffee cup with a chipped rim"
-  age: "years of daily use"
-  look: "eggshell matte glaze, unglazed foot ring, 9 cm tall, 8 cm rim, 300 ml"
-  wardrobe: "none — bare ceramic"
-  expression: "none; the chip is the face"
-  action: "resting, steam just gone"
-  shot_size: "medium close-up"
+  subject: "single matte ceramic coffee cup"
+  age: "well used, years of handling"
+  look: "off-white matte glaze with fine crazing and one chipped rim"
+  wardrobe: "none — bare unglazed foot ring"
+  expression: "none — object; presence carried by wear"
+  action: "rests on the table, chip turned into the light"
+  shot_size: "close-up product hero"
   subject_count: "1"
 }
 
-SETTING: Walnut table, 7:40, clear morning, low hard sun through a window at camera left. Foreground grain and three stray grounds; pale plaster wall 1.2 m behind.
+SETTING: Walnut table by a window, mid-morning, clear. Walnut grain foreground, shadowed wall behind; diffused window light camera-left, negative fill camera-right, 0.6 m away.
 query SETTING {
-  place: "oiled walnut table beside a window"
-  time_of_day: "7:40 am"
-  weather: "clear, cold, bright"
-  foreground: "table grain and three scattered coffee grounds"
-  background: "pale plaster wall, 1.2 m back, soft falloff"
-  light_available: "low hard direct sun from camera left, no fill"
-  subject_distance_m: "0.55"
+  place: "walnut table beside a window"
+  time_of_day: "mid-morning"
+  weather: "clear"
+  foreground: "open walnut grain, in focus at the cup's base"
+  background: "plain wall falling into soft shadow"
+  light_available: "diffused window side light camera-left, negative fill camera-right"
+  subject_distance_m: "0.6"
 }
 
-REASON: Quiet ritual and honest craft; the chip catches light a half-second before the glaze. Emphasis on material and that 4 mm chip.
+REASON: Quiet honest craft: a cup paused mid-morning, still warm. The first look lands on the chip; emphasis is true glaze and wood texture.
 query REASON {
-  feeling: "quiet morning ritual, honest craft"
-  story_beat: "the cup that gets picked up first"
-  first_look: "the chip catches light before the glaze does"
-  emphasis: "material truth and the chip"
+  feeling: "quiet, honest craft"
+  story_beat: "the cup set down mid-morning, still warm"
+  first_look: "the chipped rim"
+  emphasis: "material truth of matte glaze and walnut grain"
 }
 
-FACTS: No hands, eyes, hair or skin. Linen napkin edge out of focus at right; eggshell, walnut, warm white, one cool shadow blue. No text.
+FACTS: No hands, eyes, hair, skin or fabric. The cup alone — no saucer, napkin or spoon; no text; bone white, walnut brown, cool grey shadow.
 query FACTS {
-  hands: "none"
+  hands: "none in frame"
   eyes: "none"
   hair: "none"
   skin: "none"
-  fabric: "linen napkin edge, out of focus, right"
-  props: "cup only, no saucer, three coffee grounds"
+  fabric: "none"
+  props: "the cup only — no saucer, no napkin, no spoon"
   text_on_screen: "none"
-  colours: "eggshell, walnut brown, warm white, one cool shadow blue"
+  colours: "bone white glaze, walnut brown, cool grey shadow"
 }
 
-PHYSICS: Cup spans 0.18–0.82 across, 0.22–0.86 down, 55% of frame height at 0.55 m. Locked frame, single exposure; chip at 11 o'clock, 4 mm, glaze crazing, one dust mote.
+PHYSICS: Cup in frame_box 0.18, 0.22, 0.82, 0.86, about 55% of frame height on the front plane, table receding. Detail: chip fracture edge, glaze micro-pitting, open walnut pores, tight contact shadow.
 query PHYSICS {
-  frame_box: "0.18,0.22,0.82,0.86"
-  size_of_frame: "cup fills 55% of frame height"
-  depth_plane: "mid-ground at 0.55 m"
-  from: "static"
-  to: "static"
-  path: "none — locked frame"
-  timing: "single exposure"
-  covers: "cup body, rim chip, handle, table grain"
-  fine_detail: "4 mm chip at 11 o'clock, glaze crazing, one dust mote on the shoulder"
+  frame_box: "0.18, 0.22, 0.82, 0.86"
+  size_of_frame: "cup fills about 55% of frame height"
+  depth_plane: "front third; table surface recedes behind the cup"
+  from: "n/a — still"
+  to: "n/a — still"
+  path: "none"
+  timing: "n/a — still"
+  covers: "n/a — still"
+  fine_detail: "fracture edge of the chip, glaze micro-pitting and crazing, open walnut pores, tight contact shadow at the foot ring"
 }
 
-DIRECTOR: 100 mm macro at f/5.6, 1/250, focus on the chip; hard key camera left at 4:1, bare rim light behind right. Warm neutral grade, fine grain; still follows from close shot size, 0.55 m and hard available light.
+DIRECTOR: Full-frame digital, tripod, 85 mm at T2.8, focus on chip and front rim, about 2 cm depth of field, 1/125 s. Window key camera-left, 3:1 against negative fill, 5200 K, Portra 400 print emulation, warm midtones, cool shadows, fine grain.
 query DIRECTOR {
-  camera: "full-frame mirrorless on tripod"
-  lens: "macro prime"
-  focal_mm: "100"
-  t_stop: "5.6"
-  focus: "rim chip sharp, handle front edge soft"
-  shutter: "1/250"
-  key: "hard low sun, camera left, 20 degrees above table"
-  fill_ratio: "4:1"
-  rim: "bare strobe behind right at 1/8 power to separate the handle"
+  camera: "full-frame digital, locked off on tripod"
+  lens: "85 mm prime, clean modern compositing with gentle falloff"
+  focal_mm: "85"
+  t_stop: "2.8"
+  focus: "chip and front rim sharp; about 2 cm depth of field, table softening behind"
+  shutter: "1/125 s, 180-degree equivalent"
+  key: "diffused window light from camera-left, soft-edged, raking the chip"
+  fill_ratio: "3:1 key to negative fill"
+  rim: "none — ambient bounce off the walnut only"
   white_balance_k: "5200"
-  grade: "warm neutral, lifted blacks, no crush"
-  grain: "fine, 400 ISO equivalent"
+  grade: "Portra 400 print emulation: warm midtones, cool shadows, gentle highlight rolloff"
+  grain: "fine, ISO 200"
   movement: "none"
   method: "still"
-  why: "medium close-up plus 0.55 m subject distance plus hard available light plus material emphasis selects still, 100 mm at f/5.6"
+  why: "Close-up shot size, 0.6 m subject distance and a still medium fix an 85 mm at T2.8; the emphasis on material truth sets the 3:1 side light and the print-emulation grade."
 }
 
-OUTPUT: One still, 4:5, 4096 x 5120, no audio.
+OUTPUT: One still, 4:5, 3200x4000, no audio.
 query OUTPUT {
   medium: "still"
   ratio: "4:5"
   seconds: "0"
   fps: "0"
-  resolution: "4096 x 5120"
-  seed: "0"
+  resolution: "3200x4000"
+  seed: "41207"
   audio: "none"
 }
 
-NEGATIVE: No hands or skin, no flat flash or double shadows, no logos or lettering, no plastic sheen, no perfect rim, no saucer or spoon.
+NEGATIVE: No plastic sheen, synthetic gloss, hard hotspots, raw overhead sun or flat flash; no text, watermark or logo; no napkin edge, dust motes, saucer, spoon, beans or second cup.
 query NEGATIVE {
-  skin: "no hands, no fingers, no skin"
-  hands: "none"
-  face: "none"
-  light: "no flat on-camera flash, no double shadows, no blown highlights"
-  text: "no logos, no lettering, no watermark"
-  other: "no plastic sheen, no unbroken rim, no saucer, no spoon, no liquid glare"
+  skin: "no plastic or waxy sheen anywhere"
+  hands: "no hands, fingers or arms"
+  face: "no face or person"
+  light: "no raw overhead sun, no hard specular hotspots, no flat on-camera flash"
+  text: "no text, watermark, logo or label"
+  other: "no linen napkin edge, no dust motes, no saucer, spoon, beans, second cup, no synthetic gloss"
 }

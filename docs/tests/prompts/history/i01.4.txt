@@ -1,0 +1,104 @@
+PRIMA_DONNA: The star is a woman of sixty-four; the purpose is a close portrait that reads as a real person mid-thought at a window.
+query PRIMA_DONNA {
+  star: "woman of sixty-four at a window"
+  kind: "person"
+  purpose: "close portrait of a real, unretouched person mid-thought"
+  must_read_as: "a candid photograph of someone's mother, not a sitter"
+  featured_by: "the lines around her eyes and the wool at her shoulder"
+}
+
+WHO: Sixty-four, deep laugh lines, grey hair with escaping strands, oatmeal wool sweater; half-smile, breath paused, eyes just off the lens, close framing.
+query WHO {
+  subject: "woman"
+  age: "64"
+  look: "deep laugh lines at eyes and mouth, grey hair pulled back, strands escaping, small asymmetry at the left brow"
+  wardrobe: "oatmeal wool crew-neck sweater, slightly pilled"
+  expression: "half-smile, lips closed, eyes warm and just off the lens"
+  action: "breath paused mid-thought, head turned a few degrees from the window"
+  shot_size: "close-up"
+  subject_count: "1"
+}
+
+SETTING: A north-facing room, overcast late morning; window frame at the left foreground, unlit room behind, window light only from a metre.
+query SETTING {
+  place: "north-facing room, plain plaster wall"
+  time_of_day: "late morning"
+  weather: "overcast"
+  foreground: "window frame edge, soft and out of focus at the left"
+  background: "unlit interior falling to shadow two metres behind"
+  light_available: "window light only, soft and directional"
+  subject_distance_m: "0.9"
+}
+
+REASON: Warmth without performance, the pause after a joke; the first thing read is the lines around her eyes.
+query REASON {
+  feeling: "warmth without performance"
+  story_beat: "the pause after a joke she has just heard"
+  first_look: "the deep lines around her eyes"
+  emphasis: "skin texture and living eyes"
+}
+
+FACTS: Pores and fine facial hair visible, catch-light in the eyes, wool knit with pilling, oatmeal, grey and warm brown, no text.
+query FACTS {
+  hands: "out of frame"
+  eyes: "grey-green, catch-light in both, slight wetness at the lower lid"
+  hair: "grey, pulled back, individual strands escaping at the temple"
+  skin: "pores, fine facial hair, broken capillaries at the cheek, true undertone"
+  fabric: "oatmeal wool knit, visible stitch, small pilling at the shoulder"
+  props: "none"
+  text_on_screen: "none"
+  colours: "oatmeal, grey, warm brown, muted green"
+}
+
+PHYSICS: Head and shoulders fill 0.18,0.06 to 0.86,0.94 on the subject plane; static frame; fine detail is wool fibres and hair strands in the light.
+query PHYSICS {
+  frame_box: "0.18,0.06,0.86,0.94"
+  size_of_frame: "head and shoulders fill the frame, crown near the top edge"
+  depth_plane: "subject plane at 0.9 m, background at 3 m"
+  from: "static"
+  to: "static"
+  path: "none"
+  timing: "single exposure"
+  covers: "face, throat, sweater neckline"
+  fine_detail: "individual wool fibres, fine hair on the cheek catching light, texture in the laugh lines"
+}
+
+DIRECTOR: 75mm prime at T2.0, near-eye focus, 1/250, window key at 1:3, no rim, 5600K, Portra 400 grade, fine grain; still method follows the close shot and window-only light.
+query DIRECTOR {
+  camera: "full-frame mirrorless body"
+  lens: "75mm prime"
+  focal_mm: "75"
+  t_stop: "2.0"
+  focus: "near eye, iris sharp, ear soft"
+  shutter: "1/250"
+  key: "window, soft, 45 degrees to her left"
+  fill_ratio: "1:3"
+  rim: "none"
+  white_balance_k: "5600"
+  grade: "Kodak Portra 400 print emulation, gentle highlight roll-off"
+  grain: "fine, even, visible in shadow"
+  movement: "none"
+  method: "still"
+  why: "close shot size and window-only light at 0.9 m rule out motion and 3D; a 75mm at T2.0 keeps the face true and the background soft"
+}
+
+OUTPUT: One still, 4:5, 3600x4500, fixed seed, silent.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "3600x4500"
+  seed: "41827"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, no extra or fused fingers, no symmetrical face, no flat light, no warped text.
+query NEGATIVE {
+  skin: "plastic, airbrushed, waxy, no pores"
+  hands: "extra or fused fingers, hands in frame"
+  face: "perfectly symmetrical, doll-like, uncanny"
+  light: "flat frontal flash, hard specular hotspots"
+  text: "warped or invented lettering"
+  other: "CGI, illustration, heavy makeup, retouched teeth"
+}

@@ -1,0 +1,104 @@
+PRIMA_DONNA: Two old friends, one arriving, one waiting, at the arrivals barrier; the shot exists for the second after contact. The greeter's face over the traveller's shoulder carries it.
+query PRIMA_DONNA {
+  star: "two old friends, one arriving, one waiting"
+  kind: "people"
+  purpose: "show the second after contact at an airport arrivals gate"
+  must_read_as: "a real reunion between two people who have not met in years"
+  featured_by: "the greeter's face over the traveller's shoulder"
+}
+
+WHO: Two women, late thirties, friends since school, first meeting in four years. Traveller in creased linen, greeter in a wool coat, mid-embrace, eyes shut, half-laughing.
+query WHO {
+  subject: "two women reuniting at an arrivals barrier"
+  age: "38 and 41"
+  look: "unretouched, freckles and sun lines on one, a small scar through the other's left eyebrow"
+  wardrobe: "traveller in a creased linen shirt, greeter in a charcoal wool coat"
+  expression: "traveller's eyes shut, greeter's open and wet, mouth open in a half-laugh"
+  action: "arms closing into a full embrace"
+  shot_size: "medium close two-shot"
+  subject_count: "2"
+}
+
+SETTING: Airport arrivals hall, late afternoon, chrome barrier rail in the foreground, blurred arrivals board behind. Cool glazing daylight mixed with warm tungsten overhead, subjects at 1.6 m.
+query SETTING {
+  place: "airport arrivals hall at the barrier gate"
+  time_of_day: "late afternoon"
+  weather: "overcast daylight through glazing, indoors"
+  foreground: "top of a luggage trolley and the chrome barrier rail, soft"
+  background: "blurred arrivals board and other travellers, 6 m back"
+  light_available: "mixed cool daylight from glazing plus warm tungsten ceiling fixtures"
+  subject_distance_m: "1.6"
+}
+
+REASON: Relief, the beat just after contact. First look on the traveller's face; emphasis on hands and crushed fabric at the shoulder.
+query REASON {
+  feeling: "relief"
+  story_beat: "the second after contact, before either speaks"
+  first_look: "the traveller's face"
+  emphasis: "hands and the fabric crush at the shoulder"
+}
+
+FACTS: Short unpainted nails, one hand flat and fingers spread on the back. Traveller's eyes closed, greeter's open and wet; hair flattened by a headrest. Pores, nose shine, linen crease at the elbow, wool nap.
+query FACTS {
+  hands: "greeter's hand flat on the traveller's back, fingers spread, short unpainted nails"
+  eyes: "traveller's closed, greeter's open and wet with a catch-light"
+  hair: "traveller's flattened by a headrest, greeter's greying at the temple"
+  skin: "pores, faint shine on the nose, true undertone, one cheek redder than the other"
+  fabric: "linen weave creased at the elbow, wool coat nap catching the rim light"
+  props: "rolling case handle, paper arrivals slip in the greeter's coat pocket"
+  text_on_screen: "arrivals board legible only as blurred glyphs, no readable words"
+  colours: "cool grey-green hall, warm skin, one red coat in the background"
+}
+
+PHYSICS: Medium close two-shot, box 0.18,0.12,0.86,0.92, subject plane 1.6 m against 6 m. Hands apart at 0.0 s, contact 3.2 s, second squeeze 8.0 s, full embrace by 10.0 s; camera pushes 0.35 m in, drifting 4 cm left.
+query PHYSICS {
+  frame_box: "0.18,0.12,0.86,0.92"
+  size_of_frame: "medium close two-shot"
+  depth_plane: "subject plane 1.6 m, background 6 m"
+  from: "hands still apart, 0.0 s"
+  to: "full embrace, faces over shoulders, 10.0 s"
+  path: "slow push in along the lens axis, 0.35 m over the shot, drifting 4 cm left"
+  timing: "contact at 3.2 s, hold, second squeeze at 8.0 s"
+  covers: "both faces from 3.2 s onward"
+  fine_detail: "fabric compressing at the shoulder, the greeter's fingers pressing then relaxing"
+}
+
+DIRECTOR: Large-format body handheld on a shoulder rig, 50 mm prime at T2.0, continuous eye focus, 1/48. Soft north daylight key 45 degrees camera left, 3:1 fill, warm tungsten rim, 4300 K, print-emulation grade, fine grain.
+query DIRECTOR {
+  camera: "large-format digital body, handheld on a shoulder rig"
+  lens: "50 mm prime"
+  focal_mm: "50"
+  t_stop: "2.0"
+  focus: "continuous eye AF on the traveller, drifting to the greeter at 6 s"
+  shutter: "1/48"
+  key: "soft north daylight through glazing, 45 degrees camera left"
+  fill_ratio: "3:1"
+  rim: "warm tungsten top-back from ceiling fixtures"
+  white_balance_k: "4300"
+  grade: "print emulation, slight halation in highlights, cool shadows"
+  grain: "fine, 400-speed feel"
+  movement: "slow push in with a small left drift, handheld breath"
+  method: "motion"
+  why: "medium close two-shot at 1.6 m with mixed light and emphasis on hands gives 50 mm at T2.0 handheld push; motion because OUTPUT.medium is video"
+}
+
+OUTPUT: Motion, 16:9, 10 seconds, 24 fps, 3840x2160, seed 41720, hall ambience, muffled PA, fabric rustle, one wet laugh.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "41720"
+  audio: "hall ambience, muffled PA announcement, fabric rustle, one wet laugh"
+}
+
+NEGATIVE: No plastic skin or orange tone, no fused fingers, no symmetry mask or dead eyes, no on-camera flash, no readable signage, no logos, no slow motion.
+query NEGATIVE {
+  skin: "no plastic smoothing, no waxy sheen, no orange tone"
+  hands: "no fused fingers, no six fingers, no clawed grip"
+  face: "no symmetry-perfect mask, no dead or glassy eyes"
+  light: "no flat on-camera flash, no HDR halo, no green cast"
+  text: "no readable signage, no watermark, no captions"
+  other: "no logos, no crowd looking at lens, no slow motion, no lens flare"
+}

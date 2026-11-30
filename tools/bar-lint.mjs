@@ -68,8 +68,11 @@ export function lintPrompt(text, c) {
   }
   const prose = NINE.reduce((n, s) => n + (spec[s]?.text || '').split(/\s+/).filter(Boolean).length, 0);
   if (prose > 220) soft.push(`prose ${prose} words`);
+  /* Banned words count everywhere, the NEGATIVE block included: the judge reads the whole prompt and marks them down
+     even when they sit in a list of things to avoid (proven on i03 at 21:04 CST, 2026-11-29: "studio-perfect" cost
+     banned 6). */
   const lower = (s) => String(s || '').toLowerCase();
-  const banned = BANNED.filter((w) => NINE.filter((n) => n !== 'NEGATIVE').some((n) => lower(spec[n]?.text).includes(w) || Object.values(spec[n]?.fields || {}).some((v) => lower(v).includes(w))));
+  const banned = BANNED.filter((w) => NINE.some((n) => lower(spec[n]?.text).includes(w) || Object.values(spec[n]?.fields || {}).some((v) => lower(v).includes(w))));
   if (banned.length) soft.push(`banned in prose: ${banned.join(', ')}`);
   return { ok: !hard.length, hard: [...new Set(hard)], soft: [...new Set(soft)], prose, spec };
 }

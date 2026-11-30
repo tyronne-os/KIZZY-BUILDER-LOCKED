@@ -1,80 +1,104 @@
-PRIMA_DONNA
-A self-folding origami city, about 18 cm across, rising from a single sheet of cream cotton-rag paper on a walnut desk. It is the star and the only thing that moves; the camera orbits it like a documentary crew filming a tabletop miracle.
+PRIMA_DONNA: A 0.6 m paper city of hand-cut card is the star; the shot shows it folding itself shut on a desk while the camera orbits.
 query PRIMA_DONNA {
-  star: "origami paper city, 18 cm across, folded from one uncut sheet"
-  purpose: "to be filmed folding itself up out of a flat sheet in a single 10-second orbit"
+  star: "a 0.6 m paper city, hand-cut from card"
+  kind: "thing"
+  purpose: "show the city folding itself shut as the camera orbits"
+  must_read_as: "a real, tactile paper model, not CGI"
+  featured_by: "wide deep-focus orbit at desk height"
 }
 
-WHO
-Macro close shot: the city occupies roughly 70% of frame width, shot near tabletop height so the towers stand against the lamp glow and the desk grain runs out of focus behind them. No hands, no tools, no operator in frame.
+WHO: Forty-odd buildings of cream card, ochre and vermilion ink, silver foil windows, caught mid-fold: walls hinge inward, roofs flatten, one spire quivers upright.
 query WHO {
-  shot_size: "macro close, city fills 70% of frame width"
-  subject: "paper city only, no human presence"
-  camera_height: "0.12 m rising to 0.20 m, near tabletop"
+  subject: "a paper city folding itself"
+  age: "hours old, freshly built"
+  look: "hand-cut card architecture, deckle edges, printed façades"
+  wardrobe: "ochre and vermilion ink, silver foil windows, ink-black doorways"
+  expression: "mid-fold, half-collapsed, one spire still standing"
+  action: "walls hinge inward, roofs flatten, streets close like a book"
+  shot_size: "wide"
+  subject_count: "1 city, 40+ buildings"
 }
 
-SETTING
-A dark study desk at night, lens 0.34 m from the city, lit by a green-glass banker's lamp at camera-left throwing warm 2700K tungsten across the paper, with a faint 5600K window fill from behind to separate the towers from the shadow. Low-key, deep raw-umber shadows, one soft highlight along each crease.
+SETTING: An oak desk by an overcast studio window, late afternoon; offcuts, a scalpel and tweezers foreground, grey wall behind.
 query SETTING {
-  subject_distance_m: "0.34"
-  light_available: "warm 2700K banker's lamp key at camera-left, cool 5600K window fill behind, low-key"
-  surface: "oiled walnut desk, visible open grain, faint dust"
-  background: "unlit study falling to near-black beyond 0.6 m"
+  place: "oak desk in a studio, window camera-left"
+  time_of_day: "late afternoon"
+  weather: "overcast, soft"
+  foreground: "card offcuts, scalpel, steel ruler, tweezers"
+  background: "grey studio wall, softly out of focus"
+  light_available: "diffused window light, 3.5:1 with negative fill camera-right"
+  subject_distance_m: 1.2
 }
 
-REASON
-Emphasis on the fold transformation and the tooth of the paper: every crease must read as a physical crease with a bright edge and a soft shadow, and the sheet must visibly resist before it snaps into place.
+REASON: Quiet astonishment: the city gives itself back to the desk, and the fold, not the buildings, is the first thing you see.
 query REASON {
-  emphasis: "fold transformation and paper surface texture"
-  secondary: "scale illusion — a city small enough to hold"
+  feeling: "quiet astonishment"
+  story_beat: "the city gives itself back to the desk"
+  first_look: "the hinge lines, not the skyline"
+  emphasis: "the fold and the orbit"
 }
 
-FACTS
-One uncut 24 × 24 cm sheet of 160 gsm cotton rag, pre-creased on a 1 cm grid; palette is cream, Prussian blue, vermilion, cadmium yellow and viridian, with the desk in raw umber. The paper holds a crease, springs back slightly, casts a soft-edged shadow, and shows visible fibre tooth and a few stray fibres at every torn edge. Nothing is CGI, nothing is plastic, nothing glows from within.
+FACTS: Paper only: 220 gsm card with deckle edges and visible fibre, hinge creases whitening, silver foil catching the key; no people, no text.
 query FACTS {
-  material: "160 gsm cotton-rag paper, uncut, pre-creased on 1 cm grid"
-  palette: "cream, Prussian blue, vermilion, cadmium yellow, viridian, raw umber desk"
-  texture: "visible fibre tooth, stray fibres at edges, matte, no sheen"
-  physics_note: "paper holds creases, springs slightly, casts soft shadows"
+  hands: "none in frame"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "220 gsm card, deckle edges, visible fibre, matte tooth"
+  props: "scalpel, steel ruler, tweezers, PVA bottle, offcuts"
+  text_on_screen: "none"
+  colours: "cream, ochre, vermilion, silver foil, ink-black"
 }
 
-PHYSICS
-Shot 1 (0.0–5.0 s): the sheet lies flat, first creases snap at 0.4 s, towers rise and lock between 1.2 s and 4.0 s, bridges fold down and click at 4.6 s. Shot 2 (5.0–10.0 s): the orbit continues on the same arc, the last spire unfolds at 6.2 s, the city settles with a single tremor at 8.0 s, and a small paper bird lifts off the tallest roof at 8.6 s and drifts out of frame. Camera travels a constant-radius 120° arc from azimuth −60° to +70°, rising 8 cm, no zoom, no handheld shake. Micro-movement throughout: fibres twitch, dust motes drift through the lamp beam, the filament flickers once at 3.1 s, one loose corner flutters at 7.4 s.
+PHYSICS: The city sits mid-frame on the desk plane; the camera orbits 140° clockwise at 1.2 m, rising 8 cm, linear over ten seconds, easing at the end.
 query PHYSICS {
-  from: "azimuth -60°, height 0.12 m, distance 0.34 m"
-  to: "azimuth +70°, height 0.20 m, distance 0.30 m"
-  path: "constant-radius orbital arc, smooth rise, no zoom, no shake"
-  timing: "0.0-5.0 s shot 1 fold-rise; 5.0-10.0 s shot 2 orbit continues, city settles, bird lifts at 8.6 s"
-  covers: "full city footprint inside frame at all times; desk edge never enters frame"
-  micro: "fibre twitch, dust motes in beam, lamp filament flicker at 3.1 s, corner flutter at 7.4 s"
+  frame_box: "0.08,0.18,0.92,0.86"
+  size_of_frame: "city spans 70% of frame width"
+  depth_plane: "mid-ground, on the desk surface"
+  from: "azimuth 200°, height 0.35 m, radius 1.2 m"
+  to: "azimuth 340°, height 0.43 m, radius 1.2 m"
+  path: "clockwise orbit, constant radius, 8 cm rise"
+  timing: "0–5 s 200°→270°, 5–10 s 270°→340°, constant rate, ease-out from 9 s"
+  covers: "140° arc, full city in frame throughout"
+  fine_detail: "hinge creases whitening as they bend, foil windows flexing, a spire quivering, dust motes in the key"
 }
 
-DIRECTOR
-60mm macro cine lens at T2.8, motion method, shallow depth of field with focus held on the nearest tower face and the far towers falling soft. Chosen because WHO.shot_size is macro, SETTING.subject_distance_m is 0.34, REASON.emphasis is fold detail and OUTPUT.medium is live-action-feeling video — a long macro lens is the only glass that renders paper tooth and crease shadow at this scale, and the orbit is the only camera move.
+DIRECTOR: A 35 mm macro at f/11 holds the miniature sharp front to back, lit by a diffused window key at 3.5:1 with negative fill, finished in Portra 400 print emulation.
 query DIRECTOR {
-  lens: "60mm macro cine, T2.8"
+  camera: "ARRI Alexa 35"
+  lens: "35 mm macro prime, flat field, no focus breathing"
+  focal_mm: 35
+  t_stop: "T11"
+  focus: "deep — desk front edge to the city's back wall all sharp"
+  shutter: "180°"
+  key: "diffused window key, camera-left, 45° elevation"
+  fill_ratio: "3.5:1"
+  rim: "none; negative fill camera-right"
+  white_balance_k: 5600
+  grade: "Kodak Portra 400 print emulation, soft toe, no clipping, fine organic grain"
+  grain: "fine 35 mm grain, no synthetic sharpening"
+  movement: "clockwise orbit, 140°"
   method: "motion"
-  focus: "nearest tower face sharp, far towers soft, no focus hunting"
-  why: "macro shot size + 0.34 m distance + fold-detail emphasis + video medium force a long macro lens and a single orbital move"
+  why: "WHO.shot_size wide plus SETTING.subject_distance_m 1.2 and REASON.emphasis on the fold demand deep focus on a 0.6 m miniature, so the 35 mm macro at f/11 overrides the 50–85 mm standard; 180° shutter, 3.5:1 diffused key and print-emulation grade held."
 }
 
-OUTPUT
-10 seconds, 24 fps, two 5-second shots joined on a matched orbit so the arc reads as continuous, 16:9, 1920×1080. Sound on: close paper-crease foley timed to each fold, low room tone, faint lamp hum, one soft paper-thin chime when the bridges lock at 4.6 s.
+OUTPUT: Ten seconds, 16:9, 4K at 24 fps, with room tone, paper creak and soft hinge snaps.
 query OUTPUT {
-  duration_s: "10"
-  fps: "24"
-  shots: "2 x 5 s, matched orbit, continuous arc"
-  aspect_ratio: "16:9"
-  resolution: "1920x1080"
-  sound: "paper crease foley, room tone, lamp hum, single soft chime at 4.6 s"
+  medium: "motion"
+  ratio: "16:9"
+  seconds: 10
+  fps: 24
+  resolution: "4K"
+  seed: 41720
+  audio: "room tone, paper creak, soft hinge snaps, no music"
 }
 
-NEGATIVE
-No hands, no tools, no faces, no text, no logos, no watermarks. No plastic sheen, no CGI gloss, no liquid morphing, no glowing seams, no fire, no smoke, no sparks, no confetti. No fast cuts, no whip pans, no zoom, no handheld shake, no lens flare, no depth-of-field breathing. No cartoon physics — the paper must never stretch, melt or float without a crease driving it.
+NEGATIVE: No hands, faces, raw overhead sun, hard hotspots, captions, logos, plastic sheen or synthetic sharpening.
 query NEGATIVE {
-  exclude: "hands, tools, faces, text, logos, watermarks"
-  exclude_material: "plastic sheen, CGI gloss, liquid morphing, glowing seams"
-  exclude_fx: "fire, smoke, sparks, confetti, lens flare"
-  exclude_camera: "fast cuts, whip pans, zoom, handheld shake, focus hunting"
-  exclude_physics: "stretching, melting, floating without a crease"
+  skin: "no skin, no waxy sheen"
+  hands: "no hands, no fingers"
+  face: "no faces"
+  light: "no raw overhead sun, no hard specular hotspots, no HDR glow"
+  text: "no captions, no logos, no readable signage"
+  other: "no CGI plastic sheen, no lens flare, no extra cities, no synthetic sharpening"
 }

@@ -1,104 +1,104 @@
-PRIMA_DONNA: A fifteen-year-old tournament chess player is the star; the purpose is the second before a move.
+PRIMA_DONNA: A teenage chess player is the star, caught in the second before committing a move, reading as a real competitor.
 query PRIMA_DONNA {
-  star: "fifteen-year-old tournament chess player"
+  star: "teenage chess player"
   kind: "person"
-  purpose: "catch the second before a move"
-  must_read_as: "a real teenage tournament player, not a model"
-  featured_by: "face and hovering hand over the board"
+  purpose: "catch the second before a move is committed"
+  must_read_as: "a real competitor, not a posed model"
+  featured_by: "face and hovering hand at the board"
 }
 
-WHO: Lean, cowlicked dark hair, faint chin acne, navy blazer over grey sweater, lips parted, eyes off-camera, knight hovering in her right hand; medium close-up, one subject.
+WHO: A lean 16-year-old in a plain cotton tournament shirt sits at the board, lips parted, eyes on a square, right hand hovering a knight, alive, nothing frozen or doll-like.
 query WHO {
   subject: "teenage chess player"
-  age: "15"
-  look: "lean, dark cowlicked hair, faint chin acne, unpolished"
-  wardrobe: "navy school blazer over grey sweater, collar slightly askew"
-  expression: "absorbed, lips parted, eyes fixed off-camera"
-  action: "hovering a knight above the board"
+  age: "16"
+  look: "lean, unremarkable, real"
+  wardrobe: "plain cotton tournament shirt, slightly wrinkled collar"
+  expression: "absorbed, lips parted, eyes fixed on the board, alive, nothing frozen or doll-like"
+  action: "hovering a knight over a square without placing it"
   shot_size: "medium close-up"
   subject_count: "1"
 }
 
-SETTING: Late-afternoon tournament hall: board edge and clock foreground, soft crowd 4–6 m back, mixed window and overhead light, subject at 1.2 m.
+SETTING: Tournament hall table late afternoon, captured pawn and board edge foreground, soft crowd out of focus behind, window light from camera left at 1.2 m.
 query SETTING {
-  place: "tournament hall"
+  place: "tournament hall table"
   time_of_day: "late afternoon"
-  weather: "indoor, none"
-  foreground: "chessboard edge and analogue clock"
+  weather: "indoors"
+  foreground: "captured pawn and board edge"
   background: "out-of-focus crowd of players and parents"
-  light_available: "mixed window and overhead fluorescent"
+  light_available: "soft window light from camera left plus overhead hall fluorescents"
   subject_distance_m: "1.2"
 }
 
-REASON: Quiet pressure before commitment; first look is her eyes, face and hand carrying emphasis.
+REASON: Quiet pressure, the last thought before commitment; first look on the eyes, then the hovering hand, concentration and board as emphasis.
 query REASON {
   feeling: "quiet pressure"
-  story_beat: "the pause before a move"
-  first_look: "her eyes"
-  emphasis: "face and hand"
+  story_beat: "the last thought before committing to a move"
+  first_look: "the eyes, then the hovering hand"
+  emphasis: "concentration and the board"
 }
 
-FACTS: Short nails, red cuticles, knight held by its head; dark eyes with window catch-light; pores, fine cheek hair, faint flush; wool weave, cotton ribbing; warm wood, navy, grey, cool light.
+FACTS: Short dark hair, a few strands out of place, dark eyes with catch-light, pores and fine hair, faint cheek flush, cotton weave, wooden pieces, scoresheet, digital clock, warm wood, muted greys, soft blue shirt.
 query FACTS {
-  hands: "right hand holds knight by the head, short nails, red cuticles"
-  eyes: "dark brown, window catch-light"
-  hair: "dark, fine strands, cowlick"
-  skin: "pores, fine cheek hair, faint flush"
-  fabric: "wool blazer weave, cotton sweater ribbing"
-  props: "wooden knight, analogue clock, scoresheet"
+  hands: "right hand hovering, fingers slightly curled, short nails"
+  eyes: "dark, window catch-light"
+  hair: "short dark, a few strands out of place"
+  skin: "pores, fine hair, faint cheek flush"
+  fabric: "cotton weave visible at the collar"
+  props: "wooden chess pieces, scoresheet, digital clock"
   text_on_screen: "none"
-  colours: "navy, grey, warm wood, cool daylight"
+  colours: "warm wood, muted hall greys, soft blue shirt"
 }
 
-PHYSICS: Frame box 0.18, 0.10, 0.86, 0.92 holds face, hand and board edge; subject 1.2 m, board 0.9 m, crowd 4–6 m; still, no path; detail to hairs and wool fibres.
+PHYSICS: Subject in frame_box 0.18,0.10,0.86,0.92, medium close-up on the 1.2 m plane, crowd at 4-6 m; static frame, fine detail holds pores, fine hair, cotton weave, wood grain.
 query PHYSICS {
   frame_box: "0.18,0.10,0.86,0.92"
   size_of_frame: "medium close-up"
-  depth_plane: "subject 1.2 m, board 0.9 m, crowd 4–6 m"
-  from: "n/a"
-  to: "n/a"
-  path: "n/a"
-  timing: "n/a"
-  covers: "face, hand, board edge"
-  fine_detail: "individual hairs, wool fibres, clock dust"
+  depth_plane: "subject at 1.2 m, crowd at 4-6 m"
+  from: "static"
+  to: "static"
+  path: "none"
+  timing: "single frame"
+  covers: "face, hand, board"
+  fine_detail: "skin pores, fine hair, cotton weave, wood grain, board dust"
 }
 
-DIRECTOR: 75 mm at T2.0, near-eye focus, 1/250, window key camera left 45°, 3:1 fill, soft overhead rim, 5200 K, Portra 400 grade, fine grain; medium close-up at 1.2 m and face emphasis decide a still.
+DIRECTOR: Cinema camera, 85 mm prime at T2.2, 180-degree shutter, near-eye focus, soft background; window key from camera left at 3:1, faint overhead rim, 4300 K, print-emulation grade, true skin undertones, fine organic grain.
 query DIRECTOR {
-  camera: "full-frame mirrorless"
-  lens: "75 mm prime"
-  focal_mm: "75"
-  t_stop: "2.0"
-  focus: "near eye"
-  shutter: "1/250"
-  key: "window light camera left at 45°"
+  camera: "cinema camera"
+  lens: "85 mm prime"
+  focal_mm: "85"
+  t_stop: "T2.2"
+  focus: "near eye sharp, background soft"
+  shutter: "180-degree"
+  key: "soft window light from camera left"
   fill_ratio: "3:1"
-  rim: "soft overhead fluorescent from behind"
-  white_balance_k: "5200"
-  grade: "Kodak Portra 400 print emulation, gentle highlight roll-off"
-  grain: "fine 400-speed grain"
+  rim: "faint overhead hall light on hair"
+  white_balance_k: "4300"
+  grade: "print-emulation grade, true skin undertones, fine organic grain, no clipping, no hyper-HDR or synthetic sharpening"
+  grain: "fine organic"
   movement: "none"
   method: "still"
-  why: "medium close-up at 1.2 m with mixed light and face emphasis decides a still frame on a 75 mm at f/2"
+  why: "medium close-up at 1.2 m with soft window light and a 3:1 ratio calls for an 85 mm at T2.2 to separate the face from the crowd"
 }
 
-OUTPUT: 4:5 still at 3200×4000, no motion, no audio.
+OUTPUT: 4:5 still at 2400x3000, seed 0, no audio.
 query OUTPUT {
   medium: "still"
   ratio: "4:5"
-  seconds: "0"
-  fps: "0"
-  resolution: "3200x4000"
+  seconds: "n/a"
+  fps: "n/a"
+  resolution: "2400x3000"
   seed: "0"
   audio: "none"
 }
 
-NEGATIVE: No plastic skin, extra or fused fingers, doll symmetry, glassy eyes, flat flash, blown highlights, warped text, CGI, watermark.
+NEGATIVE: No plastic or waxy skin, no extra or fused fingers, no doll-like or frozen face, no clipped highlights or hyper-HDR, no warped text, no synthetic illustration, watermark or logo.
 query NEGATIVE {
-  skin: "plastic, waxy, airbrushed"
+  skin: "plastic skin, waxy, airbrushed"
   hands: "extra fingers, fused fingers"
-  face: "doll symmetry, glassy eyes"
-  light: "flat on-camera flash, blown highlights"
-  text: "warped text, gibberish"
-  other: "CGI, illustration, watermark"
+  face: "doll-like, uncanny, frozen"
+  light: "clipped highlights, hyper-HDR"
+  text: "warped text"
+  other: "synthetic illustration, watermark, logo"
 }

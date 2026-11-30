@@ -1,0 +1,104 @@
+PRIMA_DONNA: A fifteen-year-old tournament chess player is the star; the purpose is the second before a move.
+query PRIMA_DONNA {
+  star: "fifteen-year-old tournament chess player"
+  kind: "person"
+  purpose: "catch the second before a move"
+  must_read_as: "a real teenage tournament player, not a model"
+  featured_by: "face and hovering hand over the board"
+}
+
+WHO: Lean, cowlicked dark hair, faint chin acne, navy blazer over grey sweater, lips parted, eyes off-camera, knight hovering in her right hand; medium close-up, one subject.
+query WHO {
+  subject: "teenage chess player"
+  age: "15"
+  look: "lean, dark cowlicked hair, faint chin acne, unpolished"
+  wardrobe: "navy school blazer over grey sweater, collar slightly askew"
+  expression: "absorbed, lips parted, eyes fixed off-camera"
+  action: "hovering a knight above the board"
+  shot_size: "medium close-up"
+  subject_count: "1"
+}
+
+SETTING: Late-afternoon tournament hall: board edge and clock foreground, soft crowd 4–6 m back, mixed window and overhead light, subject at 1.2 m.
+query SETTING {
+  place: "tournament hall"
+  time_of_day: "late afternoon"
+  weather: "indoor, none"
+  foreground: "chessboard edge and analogue clock"
+  background: "out-of-focus crowd of players and parents"
+  light_available: "mixed window and overhead fluorescent"
+  subject_distance_m: "1.2"
+}
+
+REASON: Quiet pressure before commitment; first look is her eyes, face and hand carrying emphasis.
+query REASON {
+  feeling: "quiet pressure"
+  story_beat: "the pause before a move"
+  first_look: "her eyes"
+  emphasis: "face and hand"
+}
+
+FACTS: Short nails, red cuticles, knight held by its head; dark eyes with window catch-light; pores, fine cheek hair, faint flush; wool weave, cotton ribbing; warm wood, navy, grey, cool light.
+query FACTS {
+  hands: "right hand holds knight by the head, short nails, red cuticles"
+  eyes: "dark brown, window catch-light"
+  hair: "dark, fine strands, cowlick"
+  skin: "pores, fine cheek hair, faint flush"
+  fabric: "wool blazer weave, cotton sweater ribbing"
+  props: "wooden knight, analogue clock, scoresheet"
+  text_on_screen: "none"
+  colours: "navy, grey, warm wood, cool daylight"
+}
+
+PHYSICS: Frame box 0.18, 0.10, 0.86, 0.92 holds face, hand and board edge; subject 1.2 m, board 0.9 m, crowd 4–6 m; still, no path; detail to hairs and wool fibres.
+query PHYSICS {
+  frame_box: "0.18,0.10,0.86,0.92"
+  size_of_frame: "medium close-up"
+  depth_plane: "subject 1.2 m, board 0.9 m, crowd 4–6 m"
+  from: "n/a"
+  to: "n/a"
+  path: "n/a"
+  timing: "n/a"
+  covers: "face, hand, board edge"
+  fine_detail: "individual hairs, wool fibres, clock dust"
+}
+
+DIRECTOR: 75 mm at T2.0, near-eye focus, 1/250, window key camera left 45°, 3:1 fill, soft overhead rim, 5200 K, Portra 400 grade, fine grain; medium close-up at 1.2 m and face emphasis decide a still.
+query DIRECTOR {
+  camera: "full-frame mirrorless"
+  lens: "75 mm prime"
+  focal_mm: "75"
+  t_stop: "2.0"
+  focus: "near eye"
+  shutter: "1/250"
+  key: "window light camera left at 45°"
+  fill_ratio: "3:1"
+  rim: "soft overhead fluorescent from behind"
+  white_balance_k: "5200"
+  grade: "Kodak Portra 400 print emulation, gentle highlight roll-off"
+  grain: "fine 400-speed grain"
+  movement: "none"
+  method: "still"
+  why: "medium close-up at 1.2 m with mixed light and face emphasis decides a still frame on a 75 mm at f/2"
+}
+
+OUTPUT: 4:5 still at 3200×4000, no motion, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "3200x4000"
+  seed: "0"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra or fused fingers, doll symmetry, glassy eyes, flat flash, blown highlights, warped text, CGI, watermark.
+query NEGATIVE {
+  skin: "plastic, waxy, airbrushed"
+  hands: "extra fingers, fused fingers"
+  face: "doll symmetry, glassy eyes"
+  light: "flat on-camera flash, blown highlights"
+  text: "warped text, gibberish"
+  other: "CGI, illustration, watermark"
+}

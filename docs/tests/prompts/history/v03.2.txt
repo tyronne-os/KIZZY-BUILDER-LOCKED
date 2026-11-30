@@ -1,0 +1,104 @@
+PRIMA_DONNA: A faceted crystal perfume bottle of amber liquid, 90 ml, on honed dark stone: the hero of a luxury fragrance launch film. It must read as one unhurried, expensive camera move on a single object, featured by a slow dolly push-in while a strip light sweeps the glass.
+query PRIMA_DONNA {
+  star: "faceted crystal perfume bottle, 90 ml, amber liquid, brushed gold collar"
+  kind: "thing"
+  purpose: "hero product film for a luxury fragrance launch"
+  must_read_as: "one continuous, unhurried, expensive move on a single bottle"
+  featured_by: "slow dolly push-in with a strip-light sweep across the facets"
+}
+
+WHO: The bottle alone, no hands and no model, holding still while only light and a 1 mm liquid settle move. Medium close-up, one subject, the bottle reaching 58% of frame height by the end.
+query WHO {
+  subject: "the bottle alone"
+  age: "contemporary"
+  look: "heavy 12-facet crystal, thick base, brushed gold collar, no label text"
+  wardrobe: "polished glass, brushed metal, matte stone"
+  expression: "none"
+  action: "bottle holds still; light sweeps, meniscus settles 1 mm"
+  shot_size: "medium close-up"
+  subject_count: 1
+}
+
+SETTING: A seamless studio: honed dark basalt plinth, deep charcoal sweep falling to near-black behind, a faint reflection pool in the foreground. Controlled light only — strip key, black fill, hard rim, no ambient.
+query SETTING {
+  place: "seamless studio, honed dark basalt plinth"
+  time_of_day: "controlled, n/a"
+  weather: "none"
+  foreground: "out-of-focus plinth edge, faint reflection pool"
+  background: "charcoal sweep to near-black, one soft gradient"
+  light_available: "controlled: strip key, black fill, hard rim, no ambient"
+  subject_distance_m: 0.9
+}
+
+REASON: The reveal: the moment glass catches light and the scent becomes visible. Restrained luxury, held breath, emphasis on refraction and the amber glow.
+query REASON {
+  feeling: "restrained luxury, held breath"
+  story_beat: "the reveal — glass catches light, scent becomes visible"
+  first_look: "white light travelling across the facets"
+  emphasis: "glass refraction and amber liquid glow"
+}
+
+FACTS: No hands, faces or skin in frame; no label text, upper third left clean for type. Palette: amber, warm gold, charcoal, one cool white highlight; a single water-clear reflection beneath the bottle.
+query FACTS {
+  hands: "none in frame"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "none"
+  props: "bottle only, one water-clear base reflection"
+  text_on_screen: "none — upper third clean for type"
+  colours: "amber, warm gold, charcoal, one cool white highlight"
+}
+
+PHYSICS: Start box 0.30,0.16,0.70,0.88; end 0.22,0.10,0.78,0.94. Straight dolly in along the lens axis with a 2° rise, no lateral drift, 10 s continuous, ease in 1.5 s and out 1 s. Strip reflection crosses left to right between t=2.0 and 6.5 s; meniscus settles by t=8 s; base reflection stays locked.
+query PHYSICS {
+  frame_box: "0.30,0.16,0.70,0.88 at t=0; 0.22,0.10,0.78,0.94 at t=10"
+  size_of_frame: "3840x2160, bottle centred, top third empty"
+  depth_plane: "bottle front face 0.9 m, background sweep 3.5 m"
+  from: "medium, bottle 40% of frame height"
+  to: "medium close-up, bottle 58% of frame height"
+  path: "straight dolly in on lens axis, 2° rise, no lateral drift"
+  timing: "10 s; ease-in 1.5 s, constant, ease-out 1 s"
+  covers: "one continuous 10 s take, no cuts"
+  fine_detail: "strip reflection left to right t=2.0–6.5 s; meniscus settles 1 mm by t=8 s; base reflection locked"
+}
+
+DIRECTOR: ARRI Alexa 35 on a motion-control dolly, 100 mm macro at f/5.6, focus on the front facet, 1/48 s. Strip softbox 45° camera left flagged to a narrow band, black fill camera right at 1:4, hard gridded fresnel rim from back right, 5600 K, neutral grade with warm amber highlights and fine 2% grain.
+query DIRECTOR {
+  camera: "ARRI Alexa 35 on motion-control dolly"
+  lens: "100mm macro prime"
+  focal_mm: 100
+  t_stop: "f/5.6"
+  focus: "front facet at 0.9 m, background falls off"
+  shutter: "1/48 s, 180°"
+  key: "1.2 m strip softbox, 45° camera left, 3/4 back, flagged to a narrow band"
+  fill_ratio: "1:4, black fill card camera right"
+  rim: "hard 650 W fresnel through 20° grid, back right, grazing the collar"
+  white_balance_k: 5600
+  grade: "neutral, warm amber highlights, cool neutral shadows, gentle S-curve, no crush"
+  grain: "fine, 2%"
+  movement: "slow push-in with travelling light sweep"
+  method: "motion"
+  why: "medium close-up + 0.9 m subject distance + refraction emphasis + motion medium → 100mm macro on motion-control dolly at f/5.6"
+}
+
+OUTPUT: A 10 s 16:9 4K video at 24 fps, seed 77421, with quiet room tone and one soft glass chime as the light leaves the shoulder.
+query OUTPUT {
+  medium: "video"
+  ratio: "16:9"
+  seconds: 10
+  fps: 24
+  resolution: "3840x2160"
+  seed: 77421
+  audio: "quiet room tone, one soft glass chime at t=6.5 s; no music"
+}
+
+NEGATIVE: No hands, faces or skin; no flat on-camera flash, blown speculars or coloured gels; no label text, logo, watermark or on-screen type; no extra bottles, props, dust, fingerprints, camera shake, cuts or zoom.
+query NEGATIVE {
+  skin: "no hands, no faces, no skin"
+  hands: "none"
+  face: "none"
+  light: "no flat on-camera flash, no blown specular clipping, no coloured gels"
+  text: "no label text, no logo, no watermark, no on-screen type"
+  other: "no extra bottles, no props, no dust, no fingerprints, no camera shake, no cuts, no zoom"
+}

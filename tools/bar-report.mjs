@@ -15,6 +15,8 @@ const files = String(opt('rounds')).split(',').filter(Boolean);
 const out = opt('out');
 const command = opt('command', 'bash tools/bar-run.sh');
 const renderFile = opt('render');
+/* The moment this run started: "change" compares against runs from before it, never against this run's own rounds. */
+const since = Number(opt('since')) || null;
 
 const readLines = (f) => fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const rounds = files.map((f) => { const l = readLines(f); return { cases: l.filter((o) => o.case).map((o) => o.case), done: l.find((o) => o.done)?.done || null, error: l.find((o) => o.error)?.error || null }; });
@@ -23,7 +25,7 @@ const at = done?.at || Date.now();
 
 /* Previous run per item: the latest stored result before this run started. */
 let history = [];
-try { history = fs.readFileSync(path.join(ROOT, 'data', 'thebar-runs.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((h) => h.at < at).reverse(); } catch {}
+try { history = fs.readFileSync(path.join(ROOT, 'data', 'thebar-runs.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((h) => h.at < (since || at)).reverse(); } catch {}
 const prevMean = (id) => { for (const h of history) { const r = (h.results || []).find((x) => x.id === id); if (r && typeof r.mean === 'number' && !r.error) return r.mean; } return null; };
 const signed = (n) => (n == null ? '—' : `${n >= 0 ? '+' : ''}${n}`);
 const tf = (v) => (v === true ? 'yes' : v === false ? 'no' : v == null ? '—' : String(v));
@@ -51,7 +53,7 @@ let md = `# THE BAR · ${stamp} CST\n\n\`${command}\`\n\n`;
 md += `Saved prompts scored${done?.lens ? ` with the ${done.lens} lens` : ''}. ${rounds.length} round${rounds.length === 1 ? '' : 's'}, ${total} item${total === 1 ? '' : 's'}.\n\n`;
 if (done?.error) md += `**Run error:** ${done.error}\n\n`;
 md += `| item | round | DeepSeek mean | Jev pass | director_fidelity | prima_donna | lens_seen | result | change | fix |\n|---|---|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n\n`;
-md += `**${passed} of ${total} pass · mean ${mean}${changed != null ? ` · change ${signed(changed)}` : ''}.**\n`;
+md += `**${passed} of ${total} pass · mean ${mean}${changed != null ? ` · whole-run change ${signed(changed)} against the last run of the same size` : ''}.**\n`;
 
 if (renderFile) {
   /* Render results: clip name, frames at start/middle/end, and Jev's verdict on each frame. */

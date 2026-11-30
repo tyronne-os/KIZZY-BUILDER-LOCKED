@@ -1,0 +1,104 @@
+PRIMA_DONNA: A welder in her thirties, caught the second her helmet flips up: a working tradeswoman mid-shift, not a model.
+query PRIMA_DONNA {
+  star: "a welder in her thirties"
+  kind: "person"
+  purpose: "show the second after she lifts her helmet, sparks still falling"
+  must_read_as: "a working tradeswoman mid-shift, not a model"
+  featured_by: "medium close shot, low angle, sparks as the only motion"
+}
+
+WHO: She is 34, soot-smudged, a scar through one eyebrow, half-smiling; left hand lifts the mask, right holds the stinger.
+query WHO {
+  subject: "welder lifting her welding mask"
+  age: "34"
+  look: "broad-shouldered, soot-smudged jaw, small scar through one eyebrow"
+  wardrobe: "heavy cotton work shirt with scorched cuff, split-leather welding gloves"
+  expression: "tired half-smile, eyes narrowed against the light"
+  action: "left hand flips the helmet up, right hand still holds the stinger"
+  shot_size: "medium close"
+  subject_count: "1"
+}
+
+SETTING: A fabrication shop, 4pm November, hazy and warm inside; steel bench edge in front, stock rack and a daylight bay door behind.
+query SETTING {
+  place: "fabrication shop"
+  time_of_day: "4pm, November"
+  weather: "cold outside, warm and hazy inside"
+  foreground: "steel bench edge"
+  background: "stock rack and a far bay door bleeding daylight"
+  light_available: "mixed: warm sodium overheads, cool daylight from the bay door"
+  subject_distance_m: "1.2"
+}
+
+REASON: Earned fatigue and quiet pride; the pause between passes, with her eyes and the falling sparks carrying the frame.
+query REASON {
+  feeling: "earned fatigue and quiet pride"
+  story_beat: "the pause between weld passes"
+  first_look: "her eyes, then the falling sparks"
+  emphasis: "eyes and sparks"
+}
+
+FACTS: Split-leather gloves, dark eyes with catch-light, hair pinned back with loose temple strands, pores and fine hair, scorched cotton cuff, lifted helmet and stinger, no text, rust, charcoal, sodium orange.
+query FACTS {
+  hands: "split-leather gloves, creased at the knuckles"
+  eyes: "dark, bright catch-light, narrowed"
+  hair: "pinned back, loose strands at the temple"
+  skin: "pores, fine hair, soot smudge on the jaw"
+  fabric: "heavy cotton, scorched cuff, visible weave"
+  props: "lifted welding helmet, stinger"
+  text_on_screen: "none"
+  colours: "rust, charcoal, sodium orange"
+}
+
+PHYSICS: frame_box 0.18,0.10,0.86,0.92; medium close; subject at 1.2 m, sparks at 0.9 m; covers head, shoulders, hands, spark trail; fine detail: mask hinge, glove creases, ember streaks.
+query PHYSICS {
+  frame_box: "0.18,0.10,0.86,0.92"
+  size_of_frame: "medium close"
+  depth_plane: "subject at 1.2 m, sparks at 0.9 m"
+  from: "n/a"
+  to: "n/a"
+  path: "n/a"
+  timing: "n/a"
+  covers: "head, shoulders, hands, spark trail"
+  fine_detail: "mask hinge, glove creases, ember streaks"
+}
+
+DIRECTOR: Full-frame body, 85mm prime at T2.0, near-eye focus, 1/250; softbox camera left 45 degrees, 3:1 fill, cool bay-door rim, 3800K, Portra 400 grade, fine grain, still.
+query DIRECTOR {
+  camera: "full-frame DSLR"
+  lens: "85mm prime"
+  focal_mm: "85"
+  t_stop: "2.0"
+  focus: "near eye"
+  shutter: "1/250"
+  key: "large softbox camera left at 45 degrees"
+  fill_ratio: "3:1"
+  rim: "cool kicker from the bay door"
+  white_balance_k: "3800"
+  grade: "Portra 400 emulation, lifted blacks"
+  grain: "fine"
+  movement: "none"
+  method: "still"
+  why: "shot_size and subject_distance_m call for a still portrait; REASON.emphasis on eyes and sparks sets the 85mm and 1/250"
+}
+
+OUTPUT: Still, 4:5, 4096x5120, seed 0, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "0"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, no extra fingers, no warped text, no flat or green light, no symmetrical mask-like face, no studio backdrop.
+query NEGATIVE {
+  skin: "plastic, airbrushed, waxy"
+  hands: "extra fingers, fused knuckles"
+  face: "symmetrical, mask-like, uncanny"
+  light: "flat, green, studio-perfect"
+  text: "warped text, logos, watermarks"
+  other: "duplicate sparks, warped helmet, catalogue backdrop"
+}

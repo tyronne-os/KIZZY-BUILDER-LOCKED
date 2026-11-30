@@ -7,11 +7,32 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as byo from './providers.mjs';
-import { sevenText, sevenGaps, sevenGuide, chooseLens } from './seven.mjs';
+import { sevenText, sevenGaps, sevenGuide, chooseLens, starKind } from './seven.mjs';
+import { jev, noul, score, choice, box } from './jev.mjs';
 
 const FILE = path.join(os.homedir(), '.config', 'kizzy', 'director.json');
 const DEEPSEEK = { base: 'https://api.vultrinference.com/v1', model: 'deepseek-v4.1-flash-1017:free' };
 const ITEMS = ['framing', 'environment', 'light', 'camera', 'colorist', 'texture', 'life', 'banned_words'];
+/* Jev's own wording for each standard item. THE BAR's fix rounds quote the rule an item missed, so the writer is told
+   what to change rather than only the item's name. */
+export const STANDARDS = {
+  framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
+  environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
+  light: 'Light follows the standard: diffused key with negative fill around 3:1 to 4:1 indoors; outdoors silk, open shade or golden hour, never raw overhead sun.',
+  camera: 'Camera and optics follow the standard: cinema camera, 50 to 85 mm prime at T2.0 to T2.8, 180-degree shutter.',
+  colorist: 'The finish follows the standard: print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
+  texture: 'Skin, hair and fabric look unretouched: visible pores, individual hair strands, fabric weave, no waxy or oily sheen.',
+  life: 'The person looks alive: a small involuntary movement or natural expression, nothing frozen, doll-like or uncanny.',
+  banned_words: 'The text avoids the banned words: photorealistic, 8K, hyper-detailed, masterpiece, perfect, flawless, beautiful, CGI, render.',
+};
+/* The same eight items for a star that is a place or a thing. "The person looks alive" and "skin, hair and fabric" can
+   only be failed by a cup, a watch or a poster; those two items become what is true of an object instead. The item names
+   stay the same, so THE BAR's columns and history mean the same thing for every case. */
+export const STANDARDS_OBJECT = {
+  ...STANDARDS,
+  texture: 'Materials read true: surface sheen, wear, scratches, fibres or ink at the stated scale; no decal-flat or plastic sheen.',
+  life: 'The star and its space read as real and used: believable weight, scale and imperfection; nothing frozen, toy-like or synthetic.',
+};
 
 const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { return {}; } };
 const write = (d) => { fs.mkdirSync(path.dirname(FILE), { recursive: true, mode: 0o700 }); fs.writeFileSync(FILE, JSON.stringify(d, null, 2), { mode: 0o600 }); };
@@ -21,7 +42,7 @@ export function parseJson(text) {
   try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; }
 }
 
-export function director({ root, fetchImpl = fetch } = {}) {
+export function director({ root, fetchImpl = fetch, jevClient = null } = {}) {
   const standard = () => fs.readFileSync(path.join(root, 'beryl-vanity', 'director', 'STANDARD.md'), 'utf8');
   const lensText = () => {
     try {
@@ -108,53 +129,37 @@ ${String(request).slice(0, 4000)}`;
   }
   let lastSpec = null, lastGaps = [], lastPick = null;
 
-  /* Jev (TypeSafe System One, docs.typesafe.ai, checked 2026-11-29) as governance. It answers typed questions with
-     probabilities, not text: one yes/no per standard item. It can see a rendered frame itself. */
-  const RULES = {
-    framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
-    environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
-    light: 'Light follows the standard: diffused key with negative fill around 3:1 to 4:1 indoors; outdoors silk, open shade or golden hour, never raw overhead sun.',
-    camera: 'Camera and optics follow the standard: cinema camera, 50 to 85 mm prime at T2.0 to T2.8, 180-degree shutter.',
-    colorist: 'The finish follows the standard: print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
-    texture: 'Skin, hair and fabric look unretouched: visible pores, individual hair strands, fabric weave, no waxy or oily sheen.',
-    life: 'The person looks alive: a small involuntary movement or natural expression, nothing frozen, doll-like or uncanny.',
-    banned_words: 'The text avoids the banned words: photorealistic, 8K, hyper-detailed, masterpiece, perfect, flawless, beautiful, CGI, render.',
-  };
+  /* Jev (TypeSafe System One, docs.typesafe.ai) as governance. It answers typed questions with probabilities, not text:
+     one yes/no per standard item, a score for DIRECTOR fidelity, a choice for the lens, and a box for the star. It can see
+     a rendered frame itself. The subject decides the wording of two items (see STANDARDS / STANDARDS_OBJECT): asking a
+     ceramic cup whether "the person looks alive" is a question it can only fail. */
+  const rulesFor = (kind) => (kind === 'person' || kind === 'people' ? STANDARDS : STANDARDS_OBJECT);
   async function confirm(prompt, frame) {
     const k = keys();
+    if (!k.jev.key && !jevClient) throw new Error('Jev key missing: type "direct" in the Highclere prompt box to add it');
     let lenses = [];
     try { lenses = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lenses.json'), 'utf8')).lenses.slice(0, 10); } catch {}
-    if (!k.jev.key) throw new Error('Jev key missing: type "direct" in the Highclere prompt box to add it');
-    const id = 'frame-7f3c';
-    const image = /^data:image\/(png|jpe?g);base64,/.exec(frame || '');
-    const body = {
-      model: k.jev.model || 'jev-latest',
-      state: { standard: standard(), prompt: String(prompt).slice(0, 6000), ...(image ? { rendered_frame: id } : {}) },
-      questions: {
-        ...Object.fromEntries(Object.entries(RULES).map(([name, rule]) => [name, { type: 'noul', instructions: image ? `In the rendered frame and its prompt: ${rule}` : rule }])),
-        /* Graded and lens questions (Jev score and choice). The DIRECTOR section is the answer key. */
-        prima_donna: { type: 'noul', instructions: image ? 'Is the star named in the PRIMA_DONNA section the clear subject of this frame, featured the way its purpose asks?' : 'Does the prompt name one clear star in PRIMA_DONNA, state its purpose, and make every other section serve it?' },
-        ...(image ? { star_box: { type: 'box', instructions: 'Where is the star named in the PRIMA_DONNA section of the prompt?' } } : {}),
-        director_fidelity: { type: 'score', instructions: image ? 'How faithfully does the rendered frame match the DIRECTOR section of its prompt (lens look, depth of field, light direction and ratio, grade)?' : 'How complete, exact and physically consistent is the DIRECTOR section of this prompt?',
-          criteria: ['contradicts it', 'mostly misses it', 'partly matches', 'matches most items', 'matches every item exactly'] },
-        ...(lenses.length ? { lens_seen: { type: 'choice', instructions: image ? 'Which lens does this frame look like it was shot on?' : 'Which lens does this prompt call for?', criteria: Object.fromEntries(lenses.map((l) => [l.id, `${l.name}: ${l.words}`])) } } : {}),
-      },
-      ...(image ? { assets: { [id]: { type: 'image', format: image[1], data_base64: frame.slice(image[0].length) } } } : {}),
+    const kind = starKind(prompt);
+    const rules = rulesFor(kind);
+    const image = /^data:image\/(png|jpe?g);base64,/.test(String(frame || ''));
+    const questions = {
+      ...Object.fromEntries(Object.entries(rules).map(([name, rule]) => [name, noul(image ? `In the rendered frame and its prompt: ${rule}` : rule)])),
+      /* Graded and lens questions (Jev score and choice). The DIRECTOR section is the answer key. */
+      prima_donna: noul(image ? 'Is the star named in the PRIMA_DONNA section the clear subject of this frame, featured the way its purpose asks?' : 'Does the prompt name one clear star in PRIMA_DONNA, state its purpose, and make every other section serve it?'),
+      ...(image ? { star_box: box('Where is the star named in the PRIMA_DONNA section of the prompt?') } : {}),
+      director_fidelity: score(image ? 'How faithfully does the rendered frame match the DIRECTOR section of its prompt (lens look, depth of field, light direction and ratio, grade)?' : 'How complete, exact and physically consistent is the DIRECTOR section of this prompt?',
+        ['contradicts it', 'mostly misses it', 'partly matches', 'matches most items', 'matches every item exactly']),
+      ...(lenses.length ? { lens_seen: choice(image ? 'Which lens does this frame look like it was shot on?' : 'Which lens does this prompt call for?', Object.fromEntries(lenses.map((l) => [l.id, `${l.name}: ${l.words}`]))) } : {}),
     };
-    const r = await fetchImpl(`${(k.jev.base || 'https://api.typesafe.ai').replace(/\/v1$/, '')}/v1/systemone`, {
-      method: 'POST', signal: AbortSignal.timeout(120000),
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${k.jev.key}`, ...(image ? { 'TypeSafe-Danger-Zone-Images': 'true' } : {}) },
-      body: JSON.stringify(body),
-    });
-    if (!r.ok) throw new Error(`Jev answered ${r.status}`);
-    const answers = (await r.json()).answers || {};
-    const fidelity = typeof answers.director_fidelity?.score === 'number' ? Math.round((answers.director_fidelity.score / 4) * 100) : null;
-    const box = answers.star_box?.box || null; // compared with PHYSICS.frame_box by the caller
-    const primaDonna = typeof answers.prima_donna?.noul === 'number' ? answers.prima_donna.noul >= 0.7 : null;
-    const lensSeen = answers.lens_seen ? { id: answers.lens_seen.choice, sure: answers.lens_seen.probabilities?.[answers.lens_seen.choice] ?? null } : null;
-    const items = Object.fromEntries(ITEMS.map((i) => { const p = answers[i]?.noul; return [i, { pass: typeof p === 'number' && p >= 0.7, note: typeof p === 'number' ? `${Math.round(p * 100)}% sure it meets the standard` : 'no answer' }]; }));
+    const J = jevClient ? jev({ client: jevClient }) : jev({ key: k.jev.key, base: k.jev.base, model: k.jev.model });
+    const { answers } = await J.ask({ state: String(prompt).slice(0, 6000), questions, frame: image ? frame : '' });
+    const fidelity = typeof answers.director_fidelity?.value === 'number' ? Math.round((answers.director_fidelity.value / 4) * 100) : null;
+    const starBox = answers.star_box?.box || null; // compared with PHYSICS.frame_box by the caller
+    const primaDonna = typeof answers.prima_donna?.yes === 'number' ? answers.prima_donna.yes >= 0.7 : null;
+    const lensSeen = answers.lens_seen ? { id: answers.lens_seen.label, sure: answers.lens_seen.confidence ?? null } : null;
+    const items = Object.fromEntries(ITEMS.map((i) => { const a = answers[i]; return [i, { pass: a?.pass === true, note: typeof a?.yes === 'number' ? `${Math.round(a.yes * 100)}% sure it meets the standard` : 'no answer' }]; }));
     const failed = ITEMS.filter((i) => !items[i].pass);
-    return { pass: !failed.length && primaDonna !== false && (fidelity == null || fidelity >= 70), items, fidelity, lensSeen, primaDonna, starBox: box, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : primaDonna === false ? 'The star (PRIMA_DONNA) is not featured correctly' : '' };
+    return { pass: !failed.length && primaDonna !== false && (fidelity == null || fidelity >= 70), kind, items, fidelity, lensSeen, primaDonna, starBox, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : primaDonna === false ? 'The star (PRIMA_DONNA) is not featured correctly' : '' };
   }
 
   return { status, setKeys, spec, compose, confirm, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };

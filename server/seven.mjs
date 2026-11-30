@@ -45,6 +45,12 @@ export function normalizeNine(text) {
 }
 
 const field = (spec, path) => { const [s, f] = path.split('.'); return clean(partsOf(spec?.[s]).query?.[f]); };
+/* The star's kind, read from a finished prompt (saved, streamed, or pasted). Jev's question set depends on it: asking a
+   cup whether the person looks alive is a question it can only fail. Empty when the prompt has no kind yet. */
+export function starKind(text) {
+  const m = /query PRIMA_DONNA\s*\{[\s\S]*?kind\s*:\s*"([^"]+)"/i.exec(String(text || ''));
+  return m ? m[1].trim().toLowerCase() : '';
+}
 export function sevenGaps(spec) {
   const gaps = [];
   for (const [name] of SECTIONS) { const { text, query } = partsOf(spec?.[name]); if (name !== 'NEGATIVE' && !clean(text)) gaps.push(`${name}.text`); if (!Object.keys(query || {}).length) gaps.push(`${name}.query`); }

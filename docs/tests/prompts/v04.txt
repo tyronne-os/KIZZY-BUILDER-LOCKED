@@ -1,104 +1,104 @@
-PRIMA_DONNA: A grandfather and his granddaughter, the pair carrying the whole reason for the shot: a lesson passed hand to hand at first light.
+PRIMA_DONNA: A grandfather and his seven-year-old granddaughter on a dock at first light; the shot exists to show a skill passing between generations.
 query PRIMA_DONNA {
-  star: "a grandfather and his seven-year-old granddaughter on a dock"
+  star: "grandfather and granddaughter"
   kind: "people"
-  purpose: "show a skill being handed down in one unbroken gesture"
-  must_read_as: "grandfather teaching, not posing; the child is the one casting"
-  featured_by: "his hands on her wrist, her eyes on the rod tip"
+  purpose: "show a skill passing between generations"
+  must_read_as: "a real morning, not a posed portrait"
+  featured_by: "two pairs of hands on one rod"
 }
 
-WHO: He is seventy-one, she is seven; he crouches to her height and guides her wrist through the cast, both of them mid-motion.
+WHO: She is seven, he is seventy-one; she grips the cork, he closes his hand over hers and draws the line back. Medium shot, two people.
 query WHO {
-  subject: "a grandfather teaching his granddaughter to cast a fishing line"
-  age: "71 and 7"
-  look: "he is lean and weathered, she is small and intent"
-  wardrobe: "faded red-and-black flannel over a grey tee; pilled navy fleece and rubber boots"
-  expression: "his mouth soft and patient, hers concentrated, lips parted"
-  action: "his hand closes over hers on the rod grip as the line peels off the spool"
+  subject: "grandfather teaching granddaughter to cast"
+  age: "child 7, man 71"
+  look: "child small and intent, man stooped and weathered"
+  wardrobe: "her navy wool jacket and cotton shirt; his faded olive jacket and flat cap"
+  expression: "concentration, mouths slightly open, neither looking at camera"
+  action: "he guides her hands as the rod loads behind her shoulder"
   shot_size: "medium"
   subject_count: "2"
 }
 
-SETTING: A weathered wooden dock on a small lake at sunrise, mist sitting on flat water, a far treeline soft behind them.
+SETTING: A weathered dock on a small lake at sunrise, clear and still, dew on the planks, mist on the far water below a dark treeline. The sun sits 3–5 degrees above the treeline, 2.4 m from camera.
 query SETTING {
-  place: "a plank dock on a small lake, bait tin and coil of line at their feet"
-  time_of_day: "sunrise, sun just clear of the treeline"
-  weather: "clear, still, thin mist on the water"
-  foreground: "wet planks, dew beads, a scuffed red tackle box"
-  background: "flat silver water, mist band, dark spruce treeline"
-  light_available: "low hard sunrise raking from camera-left, cool sky bounce behind"
-  subject_distance_m: "3.5"
+  place: "wooden dock, small lake"
+  time_of_day: "sunrise, first light"
+  weather: "clear, still, cold"
+  foreground: "wet planks, dew, a dented bait tin"
+  background: "mist on the water, dark treeline, low sun"
+  light_available: "low hard sun 3–5 degrees above the treeline, sky fill"
+  subject_distance_m: "2.4"
 }
 
-REASON: The shot exists for patience and tenderness, caught at the instant the line leaves her hand.
+REASON: Quiet instruction rather than sentiment; the beat is the half-second before the cast releases. Emphasis on the two pairs of hands and the low sun raking the line.
 query REASON {
-  feeling: "patient tenderness, a small proud thrill"
-  story_beat: "the cast releases and the bobber arcs out over the water"
-  first_look: "warm rim light on his shoulder and her lifted chin"
-  emphasis: "the two pairs of hands on the rod and the arc of the line"
+  feeling: "patient, unhurried"
+  story_beat: "the moment before the line goes out"
+  first_look: "the arcing line against the sun"
+  emphasis: "hands and line"
 }
 
-FACTS: His knuckles are cracked and sun-spotted, hers small with chipped polish; faded flannel, pilled fleece, a fiberglass rod and red bobber.
+FACTS: Her knuckles pale on the cork, his fingers dry and roped with veins; both watch the water, not the lens. Wool and cotton with visible weave, a red-and-white float, a dented tin.
 query FACTS {
-  hands: "his knuckles cracked and sun-spotted, tendons standing; her fingers short, one nail chipped"
-  eyes: "hers fixed on the rod tip, his on her face, both with wet catch-lights"
-  hair: "his thin grey, lifting in the breeze; hers brown, escaping a wool hat"
-  skin: "visible pores, sun spots across his cheekbones, freckles and wind flush on hers"
-  fabric: "flannel nap and frayed cuff, fleece pilling, canvas of the tackle box"
-  props: "six-foot fiberglass spinning rod, silver reel, red-and-white bobber, bait tin"
+  hands: "child's small pale hands, man's dry veined hands, both on the cork grip"
+  eyes: "both looking out at the water, catch-light from the low sun"
+  hair: "her fine hair lifting at the temple, his grey stubble"
+  skin: "pores, redness at the knuckles, sun creases, no retouching"
+  fabric: "navy wool, olive canvas, cotton weave, salt-stiff cuffs"
+  props: "fishing rod, red-and-white float, dented tin, coiled line"
   text_on_screen: "none"
-  colours: "amber sunrise, slate blue water, wet-wood brown, one red bobber"
+  colours: "amber sun, slate water, navy and olive, warm skin"
 }
 
-PHYSICS: They sit in the left two-thirds of the frame, mid-ground, as the camera drifts in along the dock axis for the full ten seconds.
+PHYSICS: They sit across the lower two-thirds, the line arcing into the top-right. The camera pushes in 0.4 m over ten seconds as the rod tip loads and springs and the line unrolls.
 query PHYSICS {
-  frame_box: "0.18,0.12,0.86,0.94"
-  size_of_frame: "medium, both figures head to boot inside frame"
-  depth_plane: "mid-ground, dock planks running to a soft far treeline"
-  from: "static start, both figures settled, rod low"
-  to: "rod sweeps forward, line loops out, bobber lands, he straightens slightly"
-  path: "dolly in 0.4 m along the dock axis, slight leftward drift"
-  timing: "0.0-2.0 s settle, 2.0-5.5 s back cast, 5.5-8.0 s forward cast and release, 8.0-10.0 s bobber lands, her shoulders drop"
-  covers: "full ten seconds, no cut"
-  fine_detail: "line peeling off the spool in a visible loop, mist drifting behind, one involuntary blink and a swallow"
+  frame_box: "0.16,0.10,0.94,0.97"
+  size_of_frame: "subjects fill 60 percent of frame height"
+  depth_plane: "midground, dock receding to water"
+  from: "camera 2.4 m back, both figures in medium shot"
+  to: "camera 2.0 m back, hands larger in frame"
+  path: "straight push-in along the dock axis, no arc"
+  timing: "0–6 s load, 6–10 s release and follow-through"
+  covers: "rod tip stays inside frame top-right"
+  fine_detail: "line quivers, dew drips from the rod, breath visible"
 }
 
-DIRECTOR: A 35mm prime at T2.8, hard low sun from camera-left at four-to-one, Portra 400 print emulation with fine grain.
+DIRECTOR: 85 mm at T2.8, focus on her hands with him soft 1.2 m behind; low hard sun from camera left at 3:1 with sky fill; Kodak 2383 print emulation.
 query DIRECTOR {
   camera: "Arri Alexa 35"
-  lens: "Zeiss Supreme Prime 35mm"
-  focal_mm: "35"
-  t_stop: "2.8"
-  focus: "her hands and the rod grip sharp, his face a half-stop soft, treeline fully soft"
-  shutter: "1/48 s, 180 degree"
-  key: "hard low sunrise sun, camera-left, 45 degrees elevation, 3200K, cutting across the planks"
-  fill_ratio: "4:1"
-  rim: "cool sky rim from camera-right rear, one stop under key"
+  lens: "Zeiss Supreme Prime, clean centre sharpness, gentle falloff"
+  focal_mm: "85"
+  t_stop: "T2.8"
+  focus: "child's hands and cork grip sharp, grandfather soft at 1.2 m behind"
+  shutter: "1/48 s, 180-degree"
+  key: "low hard sun from camera left, 3–5 degrees above the treeline, raking the planks"
+  fill_ratio: "3:1, sky and water bounce as fill"
+  rim: "thin warm rim on his shoulder and her hair from the same sun"
   white_balance_k: "4300"
-  grade: "Kodak Portra 400 print emulation, warm highlights, lifted slate shadows, gentle shoulder roll-off"
-  grain: "fine 35mm grain, 400 ISO structure, no digital noise"
-  movement: "slow dolly push plus handheld micro-drift, no whip, no zoom"
+  grade: "Kodak 2383 print emulation, soft highlight roll-off, true skin undertones"
+  grain: "fine organic 35 mm grain"
+  movement: "slow 0.4 m push-in on gimbal"
   method: "motion"
-  why: "subject_distance_m 3.5 and a medium two-shot over ten seconds fix a 35mm at T2.8; hard sunrise at 4:1 with a Portra grade holds skin true and keeps the rod arc readable"
+  why: "medium shot at 2.4 m with hard low sun and a story beat on hands picks motion; 85 mm at T2.8 separates the pair from the misted water"
 }
 
-OUTPUT: Ten seconds at 24 fps, 16:9, with dock and water sound.
+OUTPUT: Ten seconds, 24 fps, 16:9, 3840x2160, diegetic lake and reel sound only.
 query OUTPUT {
   medium: "motion"
   ratio: "16:9"
   seconds: "10"
   fps: "24"
-  resolution: "1920x1080"
-  seed: "7412"
-  audio: "water lapping pilings, reel click, line hiss through guides, his low murmur, a distant gull, no music"
+  resolution: "3840x2160"
+  seed: "41720"
+  audio: "diegetic: water lap, reel click, distant gull, no music"
 }
 
-NEGATIVE: No smoothed skin, no extra fingers, no flat flash, no on-screen text, no CGI sheen.
+NEGATIVE: No smoothed skin, no extra fingers, no flare wash, no on-screen text, no third person in frame.
 query NEGATIVE {
-  skin: "no plastic smoothing, no waxy sheen, no airbrush, no orange tan"
-  hands: "no extra or fused fingers, no six-fingered grip, no melted knuckles"
-  face: "no uncanny symmetry, no doll eyes, no frozen expression"
-  light: "no flat on-camera flash, no HDR halos, no blown sunrise clipping"
-  text: "no watermark, no captions, no logo on the tackle box"
-  other: "no CGI look, no slow-motion ramp, no lens flare wash, no third person in frame"
+  skin: "no plastic smoothing, no airbrush, no waxy sheen"
+  hands: "no extra or fused fingers, no six-finger grip"
+  face: "no symmetry correction, no doll eyes"
+  light: "no raw overhead sun, no blown highlights, no HDR halo"
+  text: "no captions, no watermark, no signage"
+  other: "no third person, no boat, no synthetic water, no lens dirt"
 }

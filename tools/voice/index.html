@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy · voice</title>
+<link rel="stylesheet" href="voice.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark">KIZZY</div>
+    <div class="meta"><span id="who">connecting…</span></div>
+  </header>
+
+  <section class="stage">
+    <button id="mic" class="mic" aria-pressed="false" title="Space to start or stop">
+      <span class="ring"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm7 9a7 7 0 0 1-6 6.93V21h-2v-2.07A7 7 0 0 1 5 12h2a5 5 0 0 0 10 0h2Z"/></svg>
+    </button>
+    <div class="status" id="status">Tap to speak</div>
+    <div class="heard" id="heard" aria-live="polite"></div>
+  </section>
+
+  <section class="turns" id="turns"></section>
+
+  <footer>
+    <div class="voicebar">
+      <label>voice
+        <select id="voice"></select>
+      </label>
+      <label>blend
+        <select id="blend"><option value="">none</option></select>
+      </label>
+      <label id="ratiowrap" hidden>mix <input id="ratio" type="range" min="0" max="100" step="5" value="50"><span id="ratioval">50%</span></label>
+      <label>speed
+        <select id="speed">
+          <option>0.9</option><option>1.0</option><option selected>1.15</option><option>1.25</option><option>1.35</option>
+        </select>
+      </label>
+      <button type="button" id="audition">AUDITION</button>
+      <button type="button" id="promote" class="primary">SET AS KIZZY</button>
+    </div>
+    <form id="type" autocomplete="off">
+      <input id="say" placeholder="or type one line and press return" />
+      <button type="submit">SEND</button>
+    </form>
+    <div class="hint" id="hint">Voice goes to this OpenCode session. Answers are read out as they arrive; <kbd>space</kbd> toggles the mic.</div>
+  </footer>
+</main>
+<script src="voice.js"></script>
+</body>
+</html>

@@ -42,7 +42,7 @@ Reply with JSON only: {"kind":"","target":"","settings":{},"why":"one line","pro
 /* A writer sometimes answers in plain text or leaves the prompt out of its JSON. Keep the Seven text only when all
    nine sections and their query blocks are there: a reply cut off mid-prompt must be retried, not scored. */
 const salvage = (t) => {
-  const s = String(t || '').replace(/<think[\s\S]*?<\/think>/g, '');
+  const s = String(t || '').replace(/\x3cthink\x3e[\s\S]*?\x3c\/think\x3e/g, '');
   const start = s.indexOf('PRIMA_DONNA');
   if (start < 0) return null;
   let body = s.slice(start).replace(/\\n/g, '\n').replace(/\\"/g, '"');

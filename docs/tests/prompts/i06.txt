@@ -1,104 +1,104 @@
-PRIMA_DONNA: Royal Street itself is the star — a place, not a backdrop — painted as the subject: a fine-art oil of the block just after rain, lit by its own gas lamps.
+PRIMA_DONNA: The star is the rain-wet French Quarter street at dusk, painted so the cobbles feel cold and the gas mantles hot. It must read as a real block, not a postcard.
 query PRIMA_DONNA {
-  star: "the 700 block of Royal Street, New Orleans"
+  star: "the rain-wet French Quarter street and its gas lamps"
   kind: "place"
-  purpose: "a fine-art oil painting of the street just after rain, gas lamps as the only warm light"
-  must_read_as: "a place with weight and weather, never a backdrop or a photo"
-  featured_by: "the lamp flame doubled in the standing puddle, and impasto ridges catching raking light"
+  purpose: "an oil painting that makes the viewer feel cold wet stone and warm gaslight"
+  must_read_as: "a real New Orleans block at blue hour, not a postcard or a film set"
+  featured_by: "low warm gaslight against cool dusk sky, and knife-thick reflections in the standing water"
 }
 
-WHO: No people. The street acts: steam lifts off the slate, the puddle goes still. Wide shot, zero figures.
+WHO: One empty block, cast-iron galleries and shutters receding; the action is the street holding still as water settles and steam thins under the lamps. Wide, no people.
 query WHO {
-  subject: "the street surface, its puddles and its three gas lamps"
-  age: "n/a"
-  look: "wet flagstone, slate roof, cast iron, peeling shutter paint"
-  wardrobe: "n/a"
-  expression: "n/a"
-  action: "steam lifting off slate while the puddle settles to a mirror"
+  subject: "one empty French Quarter street"
+  age: "none"
+  look: "narrow, cast-iron galleries, tall shutters, worn flagstones, standing water"
+  wardrobe: "none"
+  expression: "none"
+  action: "holding still as the last water settles and steam thins under the lamps"
   shot_size: "wide"
-  subject_count: "0"
+  subject_count: "one street, zero people"
 }
 
-SETTING: Royal Street, French Quarter, blue hour, rain just stopped, gutters running. Foreground flagstone banquette and puddle; background cast-iron galleries, shutters, corner grocery; three lit gas lamps plus the last cool sky; subject 12 m out.
+SETTING: A narrow French Quarter street at blue hour, minutes after rain; wet flagstones and a gutter in front, galleries and shuttered facades behind, three gas lamps lit. No raw sun, only skylight and flame.
 query SETTING {
-  place: "Royal Street, French Quarter, New Orleans"
+  place: "a narrow French Quarter street, New Orleans"
   time_of_day: "blue hour, minutes after a downpour"
-  weather: "rain stopped, gutters still running, air heavy"
-  foreground: "flagstone banquette, one wide puddle, a hitching post"
-  background: "cast-iron galleries, louvred shutters, corner grocery, slate roofs"
-  light_available: "low — three lit gas lamps plus residual cool skylight"
-  subject_distance_m: "12"
+  weather: "rain just stopped, wet surfaces, thin steam"
+  foreground: "wet flagstones and a gutter run, puddles holding lamp reflections"
+  background: "receding galleries, shuttered facades, three lit gas lamps"
+  light_available: "cool blue-hour skylight plus warm gas lamps"
+  subject_distance_m: "6"
 }
 
-REASON: The hush after weather, the beat when the quarter belongs to the lamps. First look: flame doubled in the puddle. Emphasis: impasto and reflected light.
+REASON: Warm shelter inside a cold wet evening, the pause when the street turns mirror and the lamps take over from the sky. The near lamp and its doubled reflection carry the first look.
 query REASON {
-  feeling: "hush after weather, warm lamps holding off the dark"
-  story_beat: "the street exhaling once the rain has passed"
-  first_look: "the gas flame doubled, upright and inverted, in the puddle"
-  emphasis: "paint surface and reflected light, in that order"
+  feeling: "warm shelter inside a cold, wet evening"
+  story_beat: "the pause after weather, when the street turns to mirror"
+  first_look: "the near gas lamp and its doubled reflection in the puddle"
+  emphasis: "wet stone texture and lamplight, not architectural detail"
 }
 
-FACTS: Three gas lamps, hitching post, leaning bicycle, canvas awning, faded sign reading ROYAL. Pigments: lead white, ivory black, viridian, Prussian blue, raw umber, cadmium orange.
+FACTS: No people. Keep the lamp glass, the ironwork, a bead of water on a shutter slat. Pigments: bone black, Prussian blue, yellow ochre, burnt sienna, lead white.
 query FACTS {
-  hands: "none"
-  eyes: "none"
-  hair: "none"
-  skin: "none"
-  fabric: "canvas awning, slack and rain-darkened"
-  props: "three gas lamps, hitching post, leaning bicycle, faded sign reading ROYAL"
-  text_on_screen: "ROYAL, hand-lettered, weathered, correctly spelled"
-  colours: "lead white, ivory black, viridian, Prussian blue, raw umber, cadmium orange"
+  hands: "none in frame"
+  eyes: "none in frame"
+  hair: "none in frame"
+  skin: "none in frame"
+  fabric: "none; painted surfaces only"
+  props: "three gas lamps, cast-iron galleries, shutters, a gutter"
+  text_on_screen: "none"
+  colours: "bone black, Prussian blue, yellow ochre, burnt sienna, lead white"
 }
 
-PHYSICS: Full canvas 0,0,1,1, mid-ground plane; still, so from, to and path are none. Fine detail: impasto ridges in raking light, brush hairs dragged through wet white.
+PHYSICS: Street fills the frame edge to edge: near flagstones low, lamps left and mid-right, facades closing the top; impasto thickens in the reflections and thins in the sky. Canvas weave shows through the dry scumble.
 query PHYSICS {
-  frame_box: "0.0,0.0,1.0,1.0"
-  size_of_frame: "full bleed, no border"
-  depth_plane: "mid-ground, banquette to gallery line"
-  from: "none (still frame)"
-  to: "none (still frame)"
-  path: "none (still frame)"
-  timing: "n/a (still)"
-  covers: "full canvas"
-  fine_detail: "palette-knife ridges catching raking light, single brush hairs dragged through wet white, grit of linen under thin passages"
+  frame_box: "0.00,0.00,1.00,1.00"
+  size_of_frame: "full frame, 4:5"
+  depth_plane: "foreground flagstones to far gallery, four readable planes"
+  from: "n/a, still"
+  to: "n/a, still"
+  path: "n/a, still"
+  timing: "n/a, still"
+  covers: "the whole street, near stone to far facade"
+  fine_detail: "impasto ridges thickest in the puddle reflections, scumbled thin in the sky, canvas weave visible under the dry passages, lamp glass picked out with one small bright touch"
 }
 
-DIRECTOR: Eye level 1.5 m, 35 mm, f/8, hyperfocal from 2 m. Key warm gaslight camera-left 2700 K, fill 4:1, cool skylight rim, 4200 K. Pigment-led grade, warm lamps against viridian shadow, canvas tooth, no digital grain. Still: wide shot, 12 m, low light.
+DIRECTOR: Palette knife and hog filbert, ridges standing, wet-into-wet reflections, dry scumble in the sky; lineage in Sargent's wet streets and Sickert's lamplight. Shot square-on so the paint, not the perspective, is the subject.
 query DIRECTOR {
-  camera: "eye level, 1.5 m, square to the street"
-  lens: "moderate wide"
-  focal_mm: "35"
-  t_stop: "f/8"
-  focus: "hyperfocal, sharp from 2 m to the gallery line"
-  shutter: "n/a (still)"
-  key: "warm gaslight, camera-left, 2700 K"
+  camera: "full-frame digital camera, canvas shot square-on"
+  lens: "50 mm prime"
+  focal_mm: "50"
+  t_stop: "T2.8"
+  focus: "near lamp and puddle sharp, far facades softening"
+  shutter: "1/125 s, 180-degree shutter"
+  key: "warm gaslight from camera left, 45 degrees above"
   fill_ratio: "4:1"
-  rim: "cool skylight rim on gallery edges and lamp glass"
-  white_balance_k: "4200"
-  grade: "pigment-led: warm cadmium lamp cores against viridian and Prussian shadow, no digital glow"
-  grain: "linen tooth and paint ridge, no digital grain"
+  rim: "cool blue dusk skylight rimming the wet cobbles and ironwork"
+  white_balance_k: "3800"
+  grade: "Kodak Portra 400 print-emulation, lifted shadows, no clipping"
+  grain: "fine organic grain"
   movement: "none"
   method: "still"
-  why: "wide shot_size plus 12 m subject distance plus low light_available plus emphasis on surface all resolve to a held 35 mm frame at f/8"
+  why: "wide shot_size, 6 m subject distance, mixed gas and dusk light and a texture emphasis on a still medium fix a 50 mm at T2.8, a 4:1 warm key to cool fill, and a Portra print grade"
 }
 
-OUTPUT: Still, 4:5, 4096x5120, fixed seed, no audio.
+OUTPUT: One still, 4:5, high resolution, no motion, no audio.
 query OUTPUT {
   medium: "still"
   ratio: "4:5"
   seconds: "0"
   fps: "0"
-  resolution: "4096x5120"
-  seed: "1947"
+  resolution: "high, 300 dpi at print size"
+  seed: "0"
   audio: "none"
 }
 
-NEGATIVE: No plastic skin, extra fingers, faces, flat flash, HDR glow, warped lettering, airbrush, lens flare, watermark, photo look.
+NEGATIVE: No plastic sheen, extra fingers, warped text, bicycle, shop lettering, HDR glow, clipped highlights or digital sharpening.
 query NEGATIVE {
-  skin: "no plastic skin, no visible pores, no figures at all"
-  hands: "no hands, no extra fingers"
-  face: "no faces, no silhouettes of people"
-  light: "no flat flash, no HDR bloom, no neon, no lens flare"
-  text: "no warped, gibberish or duplicated lettering"
-  other: "no digital airbrush, no watermark, no photographic realism, no clean vector edges"
+  skin: "no plastic or waxy sheen, no extra fingers"
+  hands: "no hands, no figures"
+  face: "no faces"
+  light: "no HDR glow, no clipped highlights, no raw overhead sun"
+  text: "no warped text, no shop lettering, no ROYAL sign"
+  other: "no bicycle, no added narrative props, no digital sharpening"
 }

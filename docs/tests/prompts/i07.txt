@@ -1,80 +1,103 @@
-PRIMA_DONNA
-The star is a two-colour risograph gig poster for a basement jazz night, printed on cream 160 gsm uncoated stock, and its purpose is to look like a real pulled print — the paper is the whole frame. It should feel hand-made and slightly off, never a clean digital mockup.
+PRIMA_DONNA: The star is the sheet itself — a two-ink risograph jazz-night poster, lit so the ink sits on the paper. It must read as hand-pulled, never a digital mockup.
 query PRIMA_DONNA {
-  subject: "two-colour risograph jazz-night poster"
-  purpose: "read as a physical pulled print, flat, full-frame"
-  star: "the poster itself"
+  star: "the printed risograph sheet"
+  kind: "thing"
+  purpose: "two-ink risograph poster for a jazz night"
+  must_read_as: "hand-pulled riso print, not a digital mockup"
+  featured_by: "raking tungsten light across the paper tooth"
 }
 
-WHO
-A trumpet player in tight left profile, eyes closed, cheeks full, cropped at the shoulders by the poster edge, built entirely from coarse halftone dots. At the hairline and cheek the dots stand in for fine hair and skin grain; no smooth airbrushed skin, no band, no crowd.
+WHO: A tenor player in his forties, eyes shut, cheeks full, horn lifted and head tipped back mid-phrase, printed at medium shot inside the poster.
 query WHO {
-  shot_size: "full poster; figure is a bust in profile"
-  subject: "trumpet player, left profile, eyes closed"
-  count: "one figure"
-  expression: "absorbed, mid-note"
-  skin: "halftone dots suggesting pores and fine hair at the hairline"
+  subject: "tenor saxophonist printed in the poster"
+  age: "forties"
+  look: "close-cropped hair, strong jaw, broad brow"
+  wardrobe: "dark suit, open collar, no tie"
+  expression: "eyes shut, cheeks full, mouth on the mouthpiece"
+  action: "horn lifted, head tipped back mid-phrase"
+  shot_size: "medium shot within the full sheet"
+  subject_count: "1"
 }
 
-SETTING
-The poster sits flat and square to the camera on a cream paper field with an 8% margin, no wall, no frame, no perspective. Light is even and diffuse like a flatbed scan, with a faint raking sheen that catches the ink film and paper fibre.
+SETTING: Flat on a studio table at night, no window: single raking tungsten from upper left, white bounce card lower right, dark table falling to shadow, sheet edge curling in the foreground.
 query SETTING {
-  subject_distance_m: 0.55
-  light_available: "even diffuse scan light, faint raking sheen"
-  background: "cream uncoated paper, full frame"
-  margin: "8%"
+  place: "studio table, poster flat on cream stock"
+  time_of_day: "night, no window"
+  weather: "none, indoors"
+  foreground: "trimmed sheet edge with a slight curl at lower left"
+  background: "dark neutral table falling to shadow"
+  light_available: "single raking tungsten upper left plus white bounce card lower right"
+  subject_distance_m: "0.9"
 }
 
-REASON
-Emphasis is on the physical print — misregistration, halftone rosette, ink squash, paper fibre — while the poster still has to read as a gig from across a room. Highclere realism is spent on the paper and ink, not on photoreal skin.
+REASON: It exists for the hush before the horn speaks; the first look should be the pink and teal layers sliding off register. Lineage: Reid Miles' Blue Note sleeves, riso zine culture, Swiss condensed type.
 query REASON {
-  emphasis: "print texture and deliberate misregistration"
-  readability: "legible at 3 m"
-  mood: "late-night, warm, analog"
+  feeling: "late-set hush"
+  story_beat: "the instant before the horn speaks"
+  first_look: "pink and teal layers sliding off register"
+  emphasis: "deliberate misregistration and paper tooth"
 }
 
-FACTS
-Two Riso inks only: Fluorescent Pink and Teal on cream Munken Pure 160 gsm; overprint makes a deep plum-black. Halftone is 45 lpi at 45 degrees, type is a heavy condensed grotesque in all caps with letterpress bite, and the plates are deliberately out of register — pink shifted 3 mm up and 2 mm left, teal 2 mm down and 3 mm right — leaving pink ghosts on top-left edges and teal ghosts on bottom-right. Headline JAZZ NIGHT stacked in two lines, subline THURSDAYS 9PM, small venue line THE BASEMENT, plus a registration cross in the bottom margin.
+FACTS: Halftone dots read as pores and fine hair; the suit is flat teal with pink dot shadow; type is condensed caps, 'JAZZ NIGHT' over a date line.
 query FACTS {
-  palette: "Riso Fluorescent Pink + Riso Teal, overprint plum-black"
-  paper: "cream Munken Pure 160 gsm, uncoated"
-  halftone: "45 lpi, 45 degrees, visible dot"
-  misregistration: "pink +3mm up / 2mm left; teal 2mm down / 3mm right"
-  type: "heavy condensed grotesque, all caps, letterpress bite"
-  text: "JAZZ NIGHT / THURSDAYS 9PM / THE BASEMENT"
-  marks: "registration cross, bottom margin"
+  hands: "both hands on the horn body, keys under the fingers"
+  eyes: "closed, lashes printed as single ink strokes"
+  hair: "fine strands as individual ink lines"
+  skin: "halftone dots reading as pores and fine hair"
+  fabric: "suit flat teal with pink dot shadow"
+  props: "tenor sax, brass bell catching a pink highlight"
+  text_on_screen: "'JAZZ NIGHT' condensed caps; 'FRI 14 NOV · 9PM · THE BASEMENT'"
+  colours: "Fluorescent Pink #FF48B0, Teal #00838A, overprint plum #3A1B3F, cream stock #F2EAD9"
 }
 
-PHYSICS
-The poster occupies frame_box 0.08, 0.06, 0.92, 0.94, flat and parallel to the sensor, with the paper edge just inside the frame. Fine detail: paper fibres, dot gain, darker ink at dot edges, one small unprinted hickey, a faint roller streak, no gloss and no shadow.
+PHYSICS: Full sheet in frame; the pink layer sits 1.5 mm up-left of the teal, 45 lpi dots, ink squash at the trimmed edge.
 query PHYSICS {
-  frame_box: "0.08, 0.06, 0.92, 0.94"
-  surface: "uncoated paper fibre, matte ink film"
-  detail: "dot gain, ink squash, one hickey, faint roller streak"
-  perspective: "none, flat scan"
+  frame_box: "0.06,0.05,0.94,0.95"
+  size_of_frame: "full sheet, edges visible"
+  depth_plane: "the paper surface"
+  from: "n/a — still"
+  to: "n/a — still"
+  path: "n/a — still"
+  timing: "n/a — still"
+  covers: "whole sheet"
+  fine_detail: "pink layer offset 1.5 mm up-left of teal; 45 lpi dots; ink squash at the trimmed edge"
 }
 
-DIRECTOR
-Method is still, shot on a flatbed scanner at 600 dpi equivalent, because the subject is a full poster at close distance under even light and the emphasis is texture, not depth. The answer key is a real riso pull: slightly imperfect registration, honest paper, no digital cleanliness.
+DIRECTOR: An 80 mm macro at T8 holds the whole sheet sharp; raking tungsten at 4:1 with a white bounce card; riso print-emulation grade, paper white at 92 IRE, no clipping.
 query DIRECTOR {
+  camera: "large-format repro stand, plumb to the sheet"
+  lens: "80 mm macro, flat-field"
+  focal_mm: "80"
+  t_stop: "8"
+  focus: "full sheet sharp corner to corner, deep depth of field"
+  shutter: "1/125"
+  key: "single raking tungsten 3200 K, 25° above the sheet from upper left"
+  fill_ratio: "4:1, white bounce card at lower right"
+  rim: "none"
+  white_balance_k: "3200"
+  grade: "riso print emulation: paper white held at 92 IRE, no clipping, true ink hues, fine organic grain, no synthetic sharpening"
+  movement: "none"
   method: "still"
-  lens: "flatbed scan, 600 dpi equivalent, orthographic"
-  why: "full poster + 0.55 m + even light + texture emphasis + image medium = flat scan"
-  answer_key: "real two-colour riso pull on cream stock"
+  why: "SETTING.subject_distance_m and OUTPUT.medium fix a flat still; the 4:1 raking key from SETTING.light_available is what makes ink relief and misregistration legible"
 }
 
-OUTPUT
-A 4:5 still image, 2400 x 3000, sRGB, flat scan with no frame, wall or mockup. The poster fills the frame with its margin and the ink texture is sharp enough to see individual dots.
+OUTPUT: One still, 4:5, 4096×5120, no audio.
 query OUTPUT {
-  medium: "image"
+  medium: "still"
   ratio: "4:5"
-  size: "2400x3000"
-  color: "sRGB"
-  finish: "flat scan, no mockup"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "4417"
+  audio: "none"
 }
 
-NEGATIVE
-No digital gradients, gloss, perfect registration, drop shadows, wall, frame, perspective, 3D render, neon glow, CMYK process, more than two inks, blurry or warped text, lorem ipsum, watermark, extra fingers, plastic skin.
+NEGATIVE: No plastic skin, extra fingers, warped text, four-colour CMYK look, gloss, mockup frame or watermark.
 query NEGATIVE {
-  avoid: "digital gradient, gloss, perfect registration, drop shadow, mockup, wall, frame, perspective, 3D render, neon glow, CMYK, extra inks, warped text, lorem ipsum, watermark, plastic skin, extra fingers"
+  skin: "plastic or waxy sheen, airbrushed pores, uniform digital gradient"
+  hands: "extra or fused fingers, wrong key count"
+  face: "doll-like symmetry, uncanny stare"
+  light: "flat on-camera flash, raw overhead sun, clipped highlights, blown paper white"
+  text: "warped, garbled or mis-kerned lettering, digital drop shadows"
+  other: "four-colour CMYK look, gloss stock, mockup frame, watermark, HDR glow"
 }

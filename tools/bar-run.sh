@@ -47,6 +47,7 @@ case "$ROUNDS" in ''|*[!0-9]*) echo "--rounds must be 1 to 3" >&2; exit 2 ;; esa
 [ "$ROUNDS" -ge 1 ] && [ "$ROUNDS" -le 3 ] || { echo "--rounds must be 1 to 3" >&2; exit 2; }
 
 STAMP="$(TZ=America/Chicago date +%Y%m%d-%H%M)"
+SINCE="$(date +%s%3N)"   # change is measured from here, never against this run's own rounds
 REPORT="${REPORT_AT:-$ROOT/docs/tests/reports/$STAMP.md}"
 [ -z "$REPORT_AT" ] && [ -e "$REPORT" ] && REPORT="${REPORT%.md}-$(TZ=America/Chicago date +%S).md"
 TMP="$(mktemp -d /tmp/opencode/bar.XXXXXX)" || exit 1
@@ -83,7 +84,7 @@ done
 fi
 
 [ -n "$FILES" ] || { echo "no round produced results; nothing to report" >&2; exit 1; }
-node tools/bar-report.mjs --rounds "$FILES" --out "$REPORT" --command "$CMD" || exit 1
+node tools/bar-report.mjs --rounds "$FILES" --out "$REPORT" --command "$CMD" --since "$SINCE" || exit 1
 echo "report: $REPORT"
 
 if [ "$RENDER" -eq 1 ]; then
@@ -92,7 +93,7 @@ if [ "$RENDER" -eq 1 ]; then
   [ -n "$OUTPUTS" ] && RARGS+=(--outputs "$OUTPUTS")
   [ "$YES" -eq 1 ] && RARGS+=(--yes)
   if node tools/bar-render.mjs "${RARGS[@]}"; then
-    node tools/bar-report.mjs --rounds "$FILES" --out "$REPORT" --command "$CMD" --render "$TMP/render.json"
+    node tools/bar-report.mjs --rounds "$FILES" --out "$REPORT" --command "$CMD" --since "$SINCE" --render "$TMP/render.json"
     echo "report with frames: $REPORT"
   else
     echo "render stopped (see above); the scored report stands" >&2

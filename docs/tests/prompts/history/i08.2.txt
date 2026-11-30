@@ -1,0 +1,104 @@
+PRIMA_DONNA: The star is a pastry chef's hands folding dough on a marble bench; the purpose is a macro study of craft, pressure and flour.
+query PRIMA_DONNA {
+  star: "a pastry chef's hands folding dough"
+  kind: "people"
+  purpose: "macro study of craft, pressure and flour"
+  must_read_as: "a working pastry chef's hands, not a model's"
+  featured_by: "macro framing and raking north window light"
+}
+
+WHO: A chef in their thirties, sleeves rolled, short nails, flour to the wrist, folds and turns a soft dough with both hands.
+query WHO {
+  subject: "pastry chef's hands and forearms"
+  age: "thirties"
+  look: "strong tendons, flour-dusted knuckles, short clean nails"
+  wardrobe: "rolled linen apron sleeve, visible weave"
+  expression: "none, hands only"
+  action: "folding and turning soft dough"
+  shot_size: "macro"
+  subject_count: "2 hands"
+}
+
+SETTING: A bakery kitchen at early morning, soft north window light, flour suspended above the bench, the room falling to grey behind.
+query SETTING {
+  place: "marble bench in a bakery kitchen"
+  time_of_day: "early morning"
+  weather: "indoor, none"
+  foreground: "flour dust and dough edge"
+  background: "blurred bowl and steel bench, falling to grey"
+  light_available: "soft north window, low contrast"
+  subject_distance_m: "0.35"
+}
+
+REASON: The frame should feel like held breath: the instant the dough takes the fold, flour in the air, nothing else.
+query REASON {
+  feeling: "quiet concentration, held breath"
+  story_beat: "the dough takes the fold"
+  first_look: "flour suspended mid-air above the hands"
+  emphasis: "skin and dough texture"
+}
+
+FACTS: Pores and fine forearm hair, flour in every crease, linen cuff with visible weave, pale elastic dough; cream, flour white, cool marble grey.
+query FACTS {
+  hands: "flour in creases, short nails, tendons under skin"
+  eyes: "not in frame"
+  hair: "fine forearm hair, flour-dusted"
+  skin: "pores, fine hair, true undertone, small asymmetry"
+  fabric: "linen apron cuff, visible weave"
+  props: "soft dough, marble bench, flour drift"
+  text_on_screen: "none"
+  colours: "cream, flour white, cool marble grey"
+}
+
+PHYSICS: Hands and dough fill frame_box 0.08,0.12,0.92,0.88 — dough nearest, hands mid-plane, kitchen far; a single still, no path, flour caught at the top of the fold.
+query PHYSICS {
+  frame_box: "0.08,0.12,0.92,0.88"
+  size_of_frame: "hands and dough fill 70 percent"
+  depth_plane: "dough front, hands mid, kitchen far"
+  from: "none — still frame"
+  to: "none — still frame"
+  path: "none — still frame"
+  timing: "none"
+  covers: "hands, dough, flour particles"
+  fine_detail: "flour grains catching light, gluten strands in the fold"
+}
+
+DIRECTOR: 100mm macro prime at f/5.6 on a Leica R6, focus on the fold, soft north window key camera left with 1:3 fill, Portra 400 print grade, fine grain.
+query DIRECTOR {
+  camera: "Leica R6"
+  lens: "100mm APO Macro-Elmarit"
+  focal_mm: "100"
+  t_stop: "5.6"
+  focus: "razor on the fold, soft falloff at knuckles"
+  shutter: "1/125"
+  key: "soft north window, camera left, 45 degrees"
+  fill_ratio: "1:3"
+  rim: "none, ambient bounce from marble"
+  white_balance_k: "5200"
+  grade: "Kodak Portra 400 print emulation, warm highlights, gentle contrast"
+  grain: "fine 400-speed grain"
+  movement: "none"
+  method: "still"
+  why: "macro shot_size, 0.35 m subject distance, soft window light and texture emphasis decide a 100mm macro still at f/5.6"
+}
+
+OUTPUT: One still, 4:5, 3000×3750, no motion, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "3000x3750"
+  seed: "4127"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, no extra or fused fingers, no face, no flat flash, no warped text, no CGI.
+query NEGATIVE {
+  skin: "plastic skin, waxy, airbrushed"
+  hands: "extra fingers, fused fingers, six fingers"
+  face: "no face in frame"
+  light: "flat on-camera flash, harsh specular"
+  text: "warped text, watermark"
+  other: "CGI, illustration, oversharpened"
+}
