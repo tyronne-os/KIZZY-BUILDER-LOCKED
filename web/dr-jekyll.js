@@ -3,6 +3,20 @@
 (function () {
   'use strict';
 
+  /* ── 0. Move the estate composer UP to right below the nav tabs ── */
+  (function repositionComposer() {
+    const s = document.createElement('style');
+    s.textContent = `
+      body.jekyll .center { display:flex; flex-direction:column; overflow:hidden; }
+      body.jekyll .estate { order:-1; border-bottom:1px solid #1a1a1a; border-top:none; padding:10px 14px; flex-shrink:0; }
+      body.jekyll .ctitle { order:0; flex-shrink:0; }
+      body.jekyll #v-create { order:1; flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+      body.jekyll .stage { flex:1 1 0; min-height:0; }
+    `;
+    document.head.append(s);
+    document.body.classList.add('jekyll');
+  })();
+
   /* ── 1. Gallery isolation: patch fetch so gallery.js hits /api/jekyll/gallery.
         If the server hasn't reloaded yet (404), return an empty-items response so
         the gallery shows "No renders yet" instead of an HTTP error.               ── */
@@ -269,27 +283,33 @@
   (function buildJekyllVoice() {
     const style = document.createElement('style');
     style.textContent = `
+      /* Voice orb — top-right corner, far from all other controls */
       .jk-voice-btn {
-        position:fixed; bottom:80px; left:18px; z-index:4000;
-        width:46px; height:46px; border-radius:50%;
+        position:fixed; top:52px; right:14px; z-index:4000;
+        width:40px; height:40px; border-radius:50%;
         background:#0d0d0d; border:1.5px solid #2a2a2a;
         display:flex; align-items:center; justify-content:center;
         cursor:pointer; transition:all .18s; user-select:none;
-        font-size:18px; color:#555;
+        font-size:16px; color:#555;
       }
       .jk-voice-btn:hover { border-color:var(--jk-acid,#39ff14); color:var(--jk-acid,#39ff14); }
       .jk-voice-btn.listening { border-color:var(--jk-acid,#39ff14); background:rgba(57,255,20,.14); color:var(--jk-acid,#39ff14); animation:jk-pulse 1s ease-in-out infinite; }
       .jk-voice-btn.speaking  { border-color:#a78bfa; color:#a78bfa; }
-      @keyframes jk-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.35)} 50%{box-shadow:0 0 0 8px rgba(57,255,20,0)} }
+      @keyframes jk-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.35)} 50%{box-shadow:0 0 0 10px rgba(57,255,20,0)} }
+
+      /* Voice bubble — far away land: center of screen, large */
       .jk-voice-bubble {
-        position:fixed; bottom:134px; left:14px; z-index:4000;
-        max-width:260px; padding:10px 13px;
-        background:#0d0d0d; border:1px solid #222; border-radius:12px;
-        font:11px/1.6 monospace; color:#ccc; display:none;
-        word-break:break-word;
+        position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+        z-index:5000; width:460px; max-width:90vw;
+        padding:20px 22px; background:#080808;
+        border:1px solid #2a2a2a; border-radius:18px;
+        font:13px/1.7 monospace; color:#ccc; display:none;
+        word-break:break-word; box-shadow:0 24px 80px rgba(0,0,0,.8);
       }
       .jk-voice-bubble.on { display:block; }
-      .jk-voice-label { font:600 9px/1 monospace; letter-spacing:.1em; color:var(--jk-acid,#39ff14); margin-bottom:4px; }
+      .jk-voice-label { font:700 10px/1 monospace; letter-spacing:.14em; color:var(--jk-acid,#39ff14); margin-bottom:8px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center; }
+      .jk-voice-close { cursor:pointer; color:#333; font-size:14px; line-height:1; }
+      .jk-voice-close:hover { color:#ccc; }
     `;
     document.head.append(style);
 
@@ -299,7 +319,8 @@
 
     const bubble = document.createElement('div');
     bubble.className = 'jk-voice-bubble';
-    bubble.innerHTML = '<div class="jk-voice-label">LAB ASSISTANT</div><div id="jkVoiceText">Hold to ask a lab question…</div>';
+    bubble.innerHTML = '<div class="jk-voice-label">LAB ASSISTANT <span class="jk-voice-close" id="jkVoiceClose">✕</span></div><div id="jkVoiceText">Hold the orb and ask a lab question…</div>';
+    document.getElementById('jkVoiceClose')?.addEventListener('click', () => bubble.classList.remove('on'));
 
     document.body.append(btn, bubble);
 
