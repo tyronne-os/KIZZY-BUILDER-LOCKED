@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 05:01 CST: v1.0.78
+1 file changed, 0 insertions(+), 0 deletions(-)
+- added `To`
+
 ## 2026-11-30 03:25 CST: v1.0.77
 1 file changed, 1 insertion(+), 1 deletion(-)
 - changed `data/studio.json`
