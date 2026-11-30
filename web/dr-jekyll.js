@@ -144,6 +144,7 @@
         if (!res.ok) throw new Error(data.error || res.statusText);
         jkLog(`Instance ${data.instance_id} — spinning up`);
         window._jkInstanceId = data.instance_id;
+        window._jkInstanceIp = data.ip || '127.0.0.1';
         // start session timer
         startSession();
         document.getElementById('jkLabOverlay')?.classList.remove('open');
@@ -246,5 +247,51 @@
   const gNote = document.getElementById('gNote');
   if (gNote && !gNote.textContent.trim()) {
     gNote.textContent = 'Jekyll gallery is isolated — your experiments never appear in the main Highclere portfolio.';
+  }
+
+  /* ── 10. Jekyll chat: when a local model is selected, route eText → localhost:8000
+            Container runs air-gapped (--network none); only 127.0.0.1:8000 reachable.
+            Falls back to normal Kizzy pipeline when no Jekyll model is chosen.       ── */
+  const eSend = document.getElementById('eSend');
+  const eText = document.getElementById('eText');
+
+  if (eSend && eText) {
+    eSend.addEventListener('click', async (e) => {
+      const sel = document.getElementById('jkModelSelect');
+      const modelVal = sel?.value;
+      if (!modelVal) return; // no jekyll model → let estate-bar.js handle it normally
+
+      e.stopImmediatePropagation(); // intercept before estate-bar.js
+      const prompt = eText.value.trim();
+      if (!prompt) return;
+
+      const instanceIp = window._jkInstanceIp || '127.0.0.1';
+      const url = `http://${instanceIp}:8000/completion`;
+      eText.value = '';
+      eText.disabled = true;
+      eSend.disabled = true;
+
+      const eMsg = document.getElementById('eMsg');
+      if (eMsg) eMsg.textContent = 'Sending to Jekyll model…';
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ prompt, n_predict: 512, temperature: 0.7, stream: false }),
+        });
+        if (!res.ok) throw new Error(`Model returned ${res.status}`);
+        const data = await res.json();
+        const reply = data.content || data.text || JSON.stringify(data);
+        // display in eMsg area (plain text, no voice — Jekyll chat is text-only)
+        if (eMsg) eMsg.textContent = reply;
+      } catch (err) {
+        if (eMsg) eMsg.textContent = `Jekyll model error: ${err.message}`;
+      } finally {
+        eText.disabled = false;
+        eSend.disabled = false;
+        eText.focus();
+      }
+    }, true); // capture phase so we intercept before estate-bar
   }
 })();
