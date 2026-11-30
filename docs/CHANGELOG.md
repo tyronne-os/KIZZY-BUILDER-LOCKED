@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 23:44 CST: v1.0.63
+2 files changed, 239 insertions(+), 33 deletions(-)
+- added `server/fable-weights.mjs`
+- changed `tools/bar-agent.mjs`
+
 ## 2026-11-29 22:35 CST: v1.0.62
 45 files changed, 3447 insertions(+), 306 deletions(-)
 - added `docs/KIZZY_REALNESS_THEORY.md`
