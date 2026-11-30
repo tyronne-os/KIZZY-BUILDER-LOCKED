@@ -13,40 +13,46 @@ them, or does it look like a machine?"
 
 ## Slots (fill in during the break hunt)
 
-### Designer 1 — SLOT OPEN
+### Designer 1 — PROPOSED (TJ to confirm)
 ```
-Name:         [TBD — hunting during break]
-Known for:    [one line: what makes their work unmistakably theirs]
-Portfolio:    [URL]
-Not machine-made because: [specific: texture? typography? color tension? layout rule-breaking?]
+Name:         David Carson
+Known for:    Deconstructed typography; Ray Gun magazine layouts (1992-1995); type as texture, not label.
+Portfolio:    https://www.davidcarsondesign.com/
+Not machine-made because: overlaps, cut-off baselines, deliberate illegibility; no centred grid anywhere.
 Pipeline injection point: PRIMA_DONNA display / card layout
 Reference works:
-  - [title, year, URL]
-  - [title, year, URL]
+  - Ray Gun magazine, issue 30 (1994), interview layout
+  - Beach Culture, issue 3 (1990), spread typography
 Jev check: "Does the PRIMA_DONNA render card carry the visual weight of this designer's work?"
 ```
 
-### Designer 2 — SLOT OPEN
+### Designer 2 — PROPOSED (TJ to confirm)
 ```
-Name:         [TBD]
-Known for:
-Portfolio:
-Not machine-made because:
+Name:         Erik Spiekermann
+Known for:    FF Meta and Berliner Grotesk; grids used kindly, with real optical spacing.
+Portfolio:    https://spiekermann.com/
+Not machine-made because: optical correction by eye, generous but uneven white space, restrained palette.
 Pipeline injection point: Kizzy UI chrome / overlay typography
 Reference works:
+  - FF Meta type family (1991), specimen book
+  - Berliner Verkehrsbetriebe sign system (1990s)
 Jev check: "Does the UI chrome feel designed or generated?"
 ```
 
-### Designer 3 — SLOT OPEN
+### Designer 3 — PROPOSED (TJ to confirm)
 ```
-Name:         [TBD]
-Known for:
-Portfolio:
-Not machine-made because:
+Name:         Giorgia Lupi
+Known for:    Data humanism; hand-drawn marks carry the numbers; Dear Data (2014-2015).
+Portfolio:    https://giorgialupi.com/
+Not machine-made because: texture and pencil variance in every mark, no default chart palette, annotation by hand.
 Pipeline injection point: THE BAR results display / data visualization
 Reference works:
+  - Dear Data, with Stefanie Posavec (2014-2015), postcard series
+  - Pentagram data projects (2019 onwards)
 Jev check: "Does the scoring display have editorial judgment or is it a default chart?"
 ```
+
+**Status 2026-11-30 CST:** three names proposed from published work, not from TJ's list. TJ confirms or replaces before any gate is enforced.
 
 ---
 

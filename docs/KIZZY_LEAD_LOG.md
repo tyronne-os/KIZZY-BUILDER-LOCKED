@@ -40,3 +40,9 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: server/mastergen.mjs, tools/bar-prompts.mjs
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && for i in $(seq 1 17); do sleep 10; pgrep -f 'node tools/bar-prompts.mjs' >/dev/null || brea)
+
+## 2026-11-30 02:58 CST
+- Asked: Claude was working on this and stopped at its limit. Check git status first, then continue. This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Arti
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: tools/jekyll-pull.mjs, docs/UIUX_PIPELINE.md
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && sed -n '3800,3905p' server/server.mjs)

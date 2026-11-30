@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 03:05 CST: v1.0.76
+4 files changed, 93 insertions(+), 18 deletions(-)
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/UIUX_PIPELINE.md`
+- changed `tools/jekyll-burn.sh`
+- added `tools/jekyll-pull.mjs`
+
 ## 2026-11-30 02:53 CST: v1.0.70
 4 files changed, 703 insertions(+), 444 deletions(-)
 - changed `docs/UIUX_PIPELINE.md`

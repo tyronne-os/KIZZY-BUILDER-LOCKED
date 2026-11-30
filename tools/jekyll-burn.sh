@@ -8,7 +8,7 @@
 set -euo pipefail
 
 INSTANCE_ID="${1:-}"
-SERVER="${JEKYLL_SERVER:-http://127.0.0.1:3000}"
+SERVER="${JEKYLL_SERVER:-http://127.0.0.1:8099}"
 
 if [[ -z "$INSTANCE_ID" ]]; then
   echo "Usage: jekyll-burn.sh <instance_id>"
