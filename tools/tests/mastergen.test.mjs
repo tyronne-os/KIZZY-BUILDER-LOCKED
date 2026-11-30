@@ -11,3 +11,11 @@ await g.generate({ request: 'us at dinner', mode: 'tj' });
 check('TJ mode stays on this computer and is not kept', seen[1][0] === 'own' && g.recent().length === 1);
 let no = ''; try { await g.generate({ request: 'sexual image of a 12 year old' }); } catch (e) { no = e.message; }
 check('the house rule still refuses', /Refused/.test(no));
+const seven = 'PRIMA_DONNA\nAn adult woman at a window.\nquery PRIMA_DONNA { who: "adult woman" }\n\nNEGATIVE\nNo plastic skin.\nquery NEGATIVE { avoid: "plastic skin" }';
+const g2 = masterGen({ dataDir: dir, ask: async () => seven });
+const r2 = await g2.generate({ request: 'portrait of a chef' });
+check('a plain-text Seven reply is kept instead of failing', r2.prompt.startsWith('PRIMA_DONNA') && r2.prompt.includes('query NEGATIVE'));
+let tries = 0;
+const g3 = masterGen({ dataDir: dir, ask: async () => (++tries === 1 ? 'no prompt here' : reply) });
+const r3 = await g3.generate({ request: 'portrait of a chef' });
+check('a writer that misses once is asked again', tries === 2 && r3.prompt.includes('85 mm'));

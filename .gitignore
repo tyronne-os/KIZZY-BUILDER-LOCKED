@@ -104,3 +104,11 @@ data/tj-call-model
 beryl-vanity/director/benchmarks/*.jpg
 data/keep-since
 beryl-vanity/director/optics-samples/
+
+# private, never in Git (2026-11-29)
+data/neocortex.json*
+data/mastergen.jsonl
+data/thebar-runs.jsonl
+data/thebar-settings.json
+data/relay-swap.json
+data/vanity-runs.jsonl

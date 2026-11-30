@@ -33,6 +33,16 @@ ${mode === 'task' ? '4. Task mode is safe for work: no nudity or sexual content.
 
 Reply with JSON only: {"kind":"","target":"","settings":{},"why":"one line","prompt":"","note":""}`;
 
+/* A writer sometimes answers in plain text or leaves the prompt out of its JSON. Keep the Seven text if it is there. */
+const salvage = (t) => {
+  const s = String(t || '').replace(/<think[\s\S]*?<\/think>/g, '');
+  const start = s.indexOf('PRIMA_DONNA');
+  if (start < 0) return null;
+  const end = s.lastIndexOf('query NEGATIVE');
+  const body = end > start ? s.slice(start, s.indexOf('}', end) + 1) : s.slice(start);
+  const prompt = body.replace(/\\n/g, '\n').replace(/\\"/g, '"').trim();
+  return prompt.length > 80 ? { prompt } : null;
+};
 const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); try { return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch { return null; } };
 
 async function ownModel(messages, dataDir) {
@@ -55,7 +65,10 @@ export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, 
     const given = { kind: kind || p?.kind || '', target: target || p?.target || '', settings: { ...(p?.settings || {}), ...Object.fromEntries(Object.entries(settings || {}).filter(([, v]) => v !== '' && v != null)) } };
     const user = `REQUEST: ${text}\nGIVEN (empty means you decide): ${JSON.stringify(given)}${given.kind ? `\nSTANDARD FOR THIS KIND: ${KINDS[given.kind] || ''}` : `\nSTANDARDS BY KIND: ${JSON.stringify(KINDS)}`}\nTARGETS: ${JSON.stringify(TARGETS)}`;
     const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') }, { role: 'user', content: user }];
-    const out = parse(mode === 'tj' ? await own(messages) : await ask(messages));
+    const call = () => (mode === 'tj' ? own(messages) : ask(messages));
+    const read = (t) => { const o = parse(t); return o?.prompt ? o : salvage(t); };
+    let out = read(await call());
+    if (!out?.prompt) out = read(await call());
     if (!out?.prompt) throw new Error('The writer did not return a prompt. Try once more.');
     const bad = allowed({ text: out.prompt });
     if (bad) throw new Error(bad);

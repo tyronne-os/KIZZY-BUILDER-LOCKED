@@ -2,6 +2,20 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:43 CST: v1.0.52
+11 files changed, 57 insertions(+), 3313 deletions(-)
+- changed `.gitignore`
+- removed `data/mastergen.jsonl`
+- removed `data/neocortex.json.before-harness`
+- removed `data/neocortex.json.before-highclere`
+- removed `data/thebar-runs.jsonl`
+- added `docs/tests/bar-smoke.log`
+- changed `docs/tests/bar-smoke.ndjson`
+- added `docs/tests/item-requests.txt`
+- changed `server/mastergen.mjs`
+- changed `tools/tests/mastergen.test.mjs`
+- added `tools/tmp-dbg.mjs`
+
 ## 2026-11-29 20:39 CST: v1.0.51
 1 file changed, 2 insertions(+)
 - changed `data/mastergen.jsonl`
