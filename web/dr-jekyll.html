@@ -68,6 +68,23 @@ body { background:#000 !important; }
 .jk-log-ok  { color:var(--jk-acid); }
 .jk-log-err { color:var(--jk-warn); }
 
+/* Jekyll Chat panel */
+.jk-chat { display:flex; flex-direction:column; height:100%; padding:0; }
+.jk-msgs { flex:1 1 0; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:10px; scroll-behavior:smooth; }
+.jk-msg  { max-width:80%; padding:10px 13px; border-radius:12px; font:13px/1.6 sans-serif; white-space:pre-wrap; word-break:break-word; }
+.jk-msg.you  { align-self:flex-end; background:#1a1a1a; color:#e0e0e0; border-bottom-right-radius:4px; }
+.jk-msg.kiz  { align-self:flex-start; background:#0f1a0f; border:1px solid #1e3a1e; color:#c8e6c8; border-bottom-left-radius:4px; }
+.jk-msg.kiz.streaming { opacity:.7; }
+.jk-msg-meta { font:10px/1 monospace; color:#333; margin-top:4px; }
+.jk-chat-bar { display:flex; gap:8px; padding:12px 14px; border-top:1px solid #111; flex-shrink:0; align-items:flex-end; }
+.jk-chat-input { flex:1; background:#0d0d0d; border:1px solid #1e1e1e; border-radius:10px; padding:10px 12px; color:#e0e0e0; font:13px/1.5 sans-serif; resize:none; min-height:40px; max-height:140px; overflow-y:auto; }
+.jk-chat-input:focus { outline:none; border-color:#2a3a2a; }
+.jk-chat-send { padding:9px 16px; background:var(--jk-acid,#39ff14); color:#000; border:none; border-radius:10px; font:700 11px/1 monospace; cursor:pointer; flex-shrink:0; }
+.jk-chat-send:disabled { opacity:.4; cursor:not-allowed; }
+.jk-chat-clear { padding:9px 10px; background:none; border:1px solid #222; border-radius:10px; color:#444; cursor:pointer; font:11px/1 monospace; }
+.jk-chat-clear:hover { color:#888; border-color:#444; }
+.jk-chat-model { font:10px/1 monospace; color:#333; padding:4px 14px; }
+
 /* Model picker in estate bar composer */
 .jk-model-pick { display:flex; align-items:center; gap:6px; padding:3px 0; }
 .jk-model-pick label { font:600 10px/1 monospace; color:#555; white-space:nowrap; }
@@ -88,6 +105,7 @@ body { background:#000 !important; }
     <button data-view="image">Image Edit</button>
     <button data-gallery="1">Gallery</button>
     <button data-view="code">Code</button>
+    <button data-view="jkchat" id="jkChatTab">Chat</button>
     <button data-invoices="1" id="invBtn">Invoices</button>
   </nav>
   <button type="button" class="labbtn" id="labBtn" title="⚗ Open the model launcher">⚗ LAB</button>
@@ -267,6 +285,19 @@ body { background:#000 !important; }
         </div>
       </div>
       <div class="note" id="codeNote" role="status">HTML preview is sandboxed and single-file. For a running app, use the preview address bar.</div>
+    </section>
+
+    <!-- Jekyll Chat -->
+    <section id="v-jkchat" class="view">
+      <div class="jk-chat">
+        <div class="jk-chat-model" id="jkChatModelLabel">No model running — using Kizzy relay</div>
+        <div class="jk-msgs" id="jkMsgs"></div>
+        <div class="jk-chat-bar">
+          <textarea class="jk-chat-input" id="jkChatInput" rows="1" placeholder="Ask anything… (Enter sends · Shift+Enter new line)"></textarea>
+          <button class="jk-chat-clear" id="jkChatClear" title="Clear history">🗑</button>
+          <button class="jk-chat-send" id="jkChatSend">Send</button>
+        </div>
+      </div>
     </section>
 
     <!-- estate bar with Jekyll model picker -->

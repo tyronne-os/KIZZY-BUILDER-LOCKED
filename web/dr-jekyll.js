@@ -346,7 +346,172 @@
     };
   })();
 
-  /* ── 9b. Gallery note ── */
+  /* ── 9b. Jekyll Chat panel — full history, localStorage, model routing ── */
+  (function buildJekyllChat() {
+    const STORE_KEY = 'jk_chat_history_v1';
+    let history = [];
+
+    function saveHistory() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-200))); } catch {}
+    }
+    function loadHistory() {
+      try { history = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { history = []; }
+    }
+
+    function ts() {
+      return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
+    function appendMsg(role, text, streaming) {
+      const msgs = document.getElementById('jkMsgs');
+      if (!msgs) return null;
+      const div = document.createElement('div');
+      div.className = `jk-msg ${role}${streaming ? ' streaming' : ''}`;
+      div.textContent = text;
+      const meta = document.createElement('div');
+      meta.className = 'jk-msg-meta';
+      meta.textContent = ts();
+      div.append(meta);
+      msgs.append(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      return div;
+    }
+
+    function renderHistory() {
+      const msgs = document.getElementById('jkMsgs');
+      if (!msgs) return;
+      msgs.innerHTML = '';
+      history.forEach(m => appendMsg(m.role, m.text));
+    }
+
+    function updateModelLabel() {
+      const lbl = document.getElementById('jkChatModelLabel');
+      if (!lbl) return;
+      const sel = document.getElementById('jkModelSelect');
+      const modelName = sel?.selectedOptions[0]?.textContent;
+      const ip = window._jkInstanceIp;
+      if (ip && sel?.value) lbl.textContent = `Model: ${modelName} @ ${ip}:8000`;
+      else lbl.textContent = 'No model running — using Kizzy relay';
+    }
+
+    async function sendChat(text) {
+      if (!text.trim()) return;
+      const input = document.getElementById('jkChatInput');
+      const sendBtn = document.getElementById('jkChatSend');
+      if (input) input.value = '';
+      if (sendBtn) sendBtn.disabled = true;
+
+      history.push({ role: 'you', text });
+      appendMsg('you', text);
+      saveHistory();
+
+      const ip = window._jkInstanceIp;
+      const sel = document.getElementById('jkModelSelect');
+      const hasModel = ip && sel?.value;
+
+      // placeholder bubble for streaming reply
+      const msgs = document.getElementById('jkMsgs');
+      let bubble = null;
+      let full = '';
+
+      const onChunk = (t) => {
+        full = t;
+        if (!bubble) {
+          bubble = appendMsg('kiz', t, true);
+        } else {
+          // update text node only (keep meta child)
+          const nodes = Array.from(bubble.childNodes);
+          const textNode = nodes.find(n => n.nodeType === Node.TEXT_NODE);
+          if (textNode) textNode.textContent = t;
+          else bubble.insertBefore(document.createTextNode(t), bubble.firstChild);
+          if (msgs) msgs.scrollTop = msgs.scrollHeight;
+        }
+      };
+
+      try {
+        if (hasModel) {
+          await jkStreamCompletion(ip, text, 1024, onChunk);
+        } else {
+          // Kizzy relay — not streaming, single response
+          onChunk('…');
+          const r = await fetch('/api/tj', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ message: text, mode: 'task' }),
+          });
+          const d = await r.json().catch(() => ({}));
+          full = d.reply || d.text || d.content || '(no reply)';
+          onChunk(full);
+        }
+      } catch (e) {
+        full = `Error: ${e.message}`;
+        onChunk(full);
+      }
+
+      if (bubble) bubble.classList.remove('streaming');
+      history.push({ role: 'kiz', text: full });
+      saveHistory();
+      if (sendBtn) sendBtn.disabled = false;
+      if (input) input.focus();
+    }
+
+    // wire up after DOM is ready
+    function init() {
+      loadHistory();
+      renderHistory();
+      updateModelLabel();
+
+      const input = document.getElementById('jkChatInput');
+      const sendBtn = document.getElementById('jkChatSend');
+      const clearBtn = document.getElementById('jkChatClear');
+
+      if (input) {
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendChat(input.value);
+          }
+          // auto-grow
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+        });
+        input.addEventListener('input', () => {
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+        });
+      }
+      if (sendBtn) sendBtn.addEventListener('click', () => sendChat(input?.value || ''));
+      if (clearBtn) clearBtn.addEventListener('click', () => {
+        if (!confirm('Clear all Jekyll chat history?')) return;
+        history = [];
+        saveHistory();
+        const msgs = document.getElementById('jkMsgs');
+        if (msgs) msgs.innerHTML = '';
+      });
+
+      // switch to Chat tab handler — hook into studio.js show() if available
+      const chatTab = document.getElementById('jkChatTab');
+      if (chatTab) {
+        chatTab.addEventListener('click', () => {
+          // studio.js handles data-view switching; we just need to scroll to bottom
+          setTimeout(() => {
+            const msgs = document.getElementById('jkMsgs');
+            if (msgs) msgs.scrollTop = msgs.scrollHeight;
+            if (input) input.focus();
+          }, 50);
+        });
+      }
+
+      // update model label when selection changes
+      const modelSel = document.getElementById('jkModelSelect');
+      if (modelSel) modelSel.addEventListener('change', updateModelLabel);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+
+  /* ── 9d. Gallery note ── */
   const gNote = document.getElementById('gNote');
   if (gNote && !gNote.textContent.trim()) {
     gNote.textContent = 'Jekyll gallery is isolated — your experiments never appear in the main Highclere portfolio.';
