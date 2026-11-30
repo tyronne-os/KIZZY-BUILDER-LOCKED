@@ -1106,3 +1106,46 @@ Actually the manual is for the owner; AGENTS.md is owner-facing enough (it recor
 Cost note for mastergen retry: "at most two writer calls per request; no price is stated in the given material." Good.
 
 Write the final answer. Use ### headings throughout. Part
+
+---
+
+## 2026-11-30 CST: v1.0.69–71 — Graph conditioning, item numbers, lens-driven framework, context refs
+
+### What shipped
+
+**v1.0.69 — Symbolic knowledge graph injected into all nodes**
+- `web/kv-graph-conditioning.json`: the full symbolic graph (9 lanes, invariant nodes, edges ENFORCES_INVARIANT / GOVERNED_BY / ISOLATED_FROM, finetuning_config). Every node now has an item_no.
+- `server/graph-conditioning.mjs`: exports `graphConditioningBlock()`, `getItem()`, `getItems()`. Returns typed ROUTING_POLICY, ITEM_CATALOG and GRAPH_EDGES query blocks.
+- Injected into: mastergen (SYSTEM prompt), consensus (DIRECTOR_SYSTEM), thebar (judge system prompt).
+- `web/kv-master-index.json`: 25 canonical item numbers — KZ-L001–L006 (lenses), KZ-LN01–LN09 (lanes), KZ-INV01–INV10 (invariants).
+- `server/thebar.mjs`: `barLaneStandards()` — one test standard per lane with test_brief and pass_requires citing KZ-INV numbers.
+
+**v1.0.70 — Lens-driven framework (upgrade, not a pivot)**
+- `server/mastergen.mjs`: `LENS_FIRST` constant — 4 rules injected into the writer's SYSTEM prompt.
+  1. Lock the lens first (from CONSENSUS_LOCKED or inventory by generation_type): name, item_no, focal_mm, t_stop.
+  2. PRIMA_DONNA's first sentence opens with that lens and what it does to the star.
+  3. Every later section is written as seen through that lens.
+  4. DIRECTOR repeats the same lens exactly. A prompt whose lens drifts fails.
+- `server/server.mjs` (berylFlagship): when `reqBody.lens` is a string ID, the render prompt sent to Highclere is prefixed: `"Shot through [lens name] ([item_no]), [prompt_words]. [prompt]"`.
+- Both changes are static (no model call). Restart Kizzy to load.
+
+**v1.0.71 — Context-ref training data (5 lens lakes)**
+- `tools/context-ref-collector.mjs`: add ref packs, fetch YouTube transcripts via yt-dlp.
+- `tools/context-ref-lake.mjs`: concat packs into `docs/training/lake/` keyed by `"[Lens Name] Context Ref"`.
+- `docs/training/context-refs/ref-001.json`: 5 DP breakdown videos + 4 official image galleries.
+  - CTX-V01: Deakins on Cooke S4 / lens choice as storytelling intent (StudioBinder)
+  - CTX-V02: Why ARRI looks different — far-red physics + REVEAL color science (Wade Films)
+  - CTX-V03: The Cooke Look perceptual test — bokeh, mid-tone warmth, contrast roll-off (Nick Salazar)
+  - CTX-V04: ARRI ALEXA 35 REVEAL Color Science DP analysis (ARRIChannel)
+  - CTX-V05: Hasselblad medium format vs full-frame portraits (James Reader)
+- `docs/training/lake/`: 5 entries — Cooke S4 FF/i, Anamorphic/i, Master Prime, Hasselblad XCD 80, MF-110. Each has: lens metadata, video list, image refs, and full concatenated transcript text.
+- To add more: `node tools/context-ref-collector.mjs add <pack.json>` then `node tools/context-ref-lake.mjs`.
+
+### Index page (published artifact)
+- 25 items in a card grid: lenses → lanes → invariants.
+- Each card links to its official manual page and chapter.
+- GraphQL query blocks shown per item.
+- Published at: https://claude.ai/artifact/Rx9THpsWTYD8mmsfVZnwdf (version 2).
+
+### Restart required
+None of v1.0.69–71 touched the running server. After restarting Kizzy, the first master-gen call will use the graph conditioning block and lens-first rules.
