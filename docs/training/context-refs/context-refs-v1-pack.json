@@ -1,0 +1,87 @@
+{
+  "lens_coverage": ["cooke-s4-ffi", "cooke-anamorphic-i", "arri-alexa35", "hasselblad-h6d-100c", "cooke-s7i"],
+  "generation_types": ["portrait_intimate", "wide_cinematic", "night_thriller", "outdoor", "editorial_still", "beauty_cover"],
+  "training_note": "5 DP breakdown videos + 4 reference image galleries. Ground-truth optics reasoning for the LENS_FIRST framework upgrade. Each video confirms why a KZ-INV or KZ-L item exists.",
+  "videos": [
+    {
+      "item_no": "CTX-V01",
+      "url": "https://www.youtube.com/watch?v=2h4MQ8zA_Vg",
+      "title": "Roger Deakins on How to Choose a Camera Lens — Cinematography Techniques Ep. 8",
+      "channel": "StudioBinder",
+      "lens_camera_topic": "Cooke S4 / spherical primes — lens choice as storytelling intent",
+      "summary": "Deakins explains why he favors spherical primes (Cooke S4s on most features) and how focal length shapes emotional distance from subject. His sections on 'Lensing With Intention' and 'Experimenting With Light' are the clearest DP-level explanation of why PRIMA_DONNA must be written through the lens — the optic decides the emotional register before anything else does.",
+      "framework_relevance": "Directly supports LENS_FIRST upgrade: confirms the render model's first decision is the glass, not the subject.",
+      "transcript": ""
+    },
+    {
+      "item_no": "CTX-V02",
+      "url": "https://www.youtube.com/watch?v=wNEEqDvFH2k",
+      "title": "Why Your Camera Will Never Look Like ARRI — And How to Get Close",
+      "channel": "Wade Films (TOMONOMA)",
+      "lens_camera_topic": "ARRI Alexa 35 — skin tone physics, far-red sensitivity, REVEAL color science, highlight roll-off",
+      "summary": "Wade dissects why ARRI skin tones are distinct: ARRI sensors sample far-red spectral energy that Sony/Canon miss, producing warm undertones without saturation boost. Covers highlight roll-off (film-like shoulder vs hard clip), split-tone behavior, and ARRI's color science pipeline. Maps directly to KZ-INV01 (CAM_ALEXA35).",
+      "framework_relevance": "Empirical proof of why KZ-INV01 specifies ALEXA 35 — not marketing, physics.",
+      "transcript": ""
+    },
+    {
+      "item_no": "CTX-V03",
+      "url": "https://www.youtube.com/watch?v=ERdO_zQvz_c",
+      "title": "The \"Cooke Look\" - REAL or just HYPE?",
+      "channel": "Nick Salazar",
+      "lens_camera_topic": "Cooke S4 / SP3 / AP3 — bokeh character, skin tone warmth, contrast roll-off",
+      "summary": "Tests Cooke lenses against modern cine glass: gentle mid-tone warmth, smooth center-to-bokeh transition (no hard donut rings), contrast sitting a stop softer than Master Primes. Exactly the visual properties KZ-L001 and KZ-L002 describe as their grade_match and bokeh characteristics.",
+      "framework_relevance": "Ground-truth perceptual reference for the 'Cooke Look' that the prompt writer must capture in PRIMA_DONNA.",
+      "transcript": ""
+    },
+    {
+      "item_no": "CTX-V04",
+      "url": "https://www.youtube.com/watch?v=s_RXjVeC_7s",
+      "title": "ARRI Tech Talk: A DP's Analysis of the new REVEAL Color Science",
+      "channel": "ARRIChannel",
+      "lens_camera_topic": "ARRI Alexa 35 REVEAL Color Science — DP analysis of skin, highlights, LogC4",
+      "summary": "ASC-caliber DP walks through ALEXA 35's REVEAL Color Science frame by frame: skin tone rendering, highlight shoulder, shadow detail vs LogC3. First-party technical reference for why DIRECTOR must specify 'DI_35MM_PRINT' as grade_match — REVEAL was designed to emulate the analog color-science properties that make 35mm print grades work.",
+      "framework_relevance": "Technical backing for KZ-INV07 (DI_35MM_PRINT grade) and the consensus pre-step's grade_match lock.",
+      "transcript": ""
+    },
+    {
+      "item_no": "CTX-V05",
+      "url": "https://www.youtube.com/watch?v=fKCdBuXycrI",
+      "title": "Is Medium Format Even Worth It For Portraits?",
+      "channel": "James Reader",
+      "lens_camera_topic": "Hasselblad X2D II 100C — skin tones, bokeh, lens sharpness, colour science vs full-frame",
+      "summary": "Full studio editorial session on Hasselblad X2D II. Dedicated chapters on skin tone rendering (warmer, more luminous than FF), bokeh character (larger circles, smoother transition), lens sharpness (razor center, clean fall-off). The 'Colour Science' chapter explains why medium format reproduces fine texture differently — basis for KZ-INV02 (CAM_MEDIUM_FORMAT).",
+      "framework_relevance": "Portrait-specific proof of why KZ-INV02 locks medium format for the editorial_still lane.",
+      "transcript": ""
+    }
+  ],
+  "images": [
+    {
+      "item_no": "CTX-I01",
+      "url": "https://www.arri.com/en/camera-system/cameras/alexa-35",
+      "source": "ARRI official",
+      "description": "ARRI ALEXA 35 official sample gallery — night exterior and portrait stills showing high dynamic range, minimal grain, warm skin roll-off and controlled highlights.",
+      "lens_ref": "arri-alexa35"
+    },
+    {
+      "item_no": "CTX-I02",
+      "url": "https://www.hasselblad.com/inspiration/",
+      "source": "Hasselblad official",
+      "description": "Hasselblad X-System editorial and beauty portraits — razor-sharp center with gentle fall-off, V-flat or parabolic lit, controlled specular, skin at center resolution.",
+      "lens_ref": "hasselblad-h6d-100c"
+    },
+    {
+      "item_no": "CTX-I03",
+      "url": "https://cookeoptics.com/shot-on-cooke/",
+      "source": "Cooke Optics official",
+      "description": "Cooke 'Shot on Cooke' gallery — film stills and commercial portraiture showing gentle fall-off in flat field, warm mid-tone skin, smooth bokeh transition. DPs credited per still.",
+      "lens_ref": "cooke-s4-ffi"
+    },
+    {
+      "item_no": "CTX-I04",
+      "url": "https://www.bhphotovideo.com/explora/videos/video/lighting-filming-darker-skin-tones-with-arri-signature-primes",
+      "source": "B&H / ARRI",
+      "description": "Side-by-side lighting stills from Michelle Clementine's session — 3:1 key-to-fill (maps to KZ-INV04), outdoor open-shade (maps to KZ-INV06). Setup diagrams included.",
+      "lens_ref": "arri-alexa35"
+    }
+  ]
+}
