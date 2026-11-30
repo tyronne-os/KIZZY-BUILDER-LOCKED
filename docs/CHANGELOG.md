@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 18:34 CST: v1.0.42
+3 files changed, 66 insertions(+), 37 deletions(-)
+- changed `web/app.js`
+- changed `web/kizzy-follow.js`
+- changed `web/kizzy-gen.js`
+
 ## 2026-11-29 18:30 CST: v1.0.41
 8 files changed, 163 insertions(+)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

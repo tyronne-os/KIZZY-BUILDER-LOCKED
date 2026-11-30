@@ -318,6 +318,20 @@ async function showModeChat() {
   } finally { switchingChat = false; }
 }
 setTimeout(() => { setInterval(() => { if (modeNow() !== shownMode) showModeChat(); }, 400); }, 1500);
+/* A finished master prompt lands in this mode's chat. */
+window.addEventListener('kizzy-prompt', async (e) => {
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
+  S.view = 'thread';
+  S.messages.push({ role: 'assistant', content: e.detail.text, lane: modeNow() });
+  renderMessages(); persistActiveChat();
+});
+/* A finished master prompt lands in the open chat of this mode. */
+window.addEventListener('kizzy-prompt', async (e) => {
+  const r = e.detail, lane = modeNow();
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
+  S.messages.push({ role: 'user', content: `✦ Prompt: ${r.request}`, lane }, { role: 'assistant', content: `✦ ${r.kind} · ${r.target}${r.why ? ` · ${r.why}` : ''}\n\n${r.prompt}${r.note ? `\n\n${r.note}` : ''}`, lane });
+  S.view = 'thread'; renderMessages(); persistActiveChat();
+});
 
 async function loadChatStore() {
   try {

@@ -231,6 +231,19 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   addEventListener('resize', place);
   $('.face').style.cursor = 'grab'; $('.face').style.touchAction = 'none'; $('.head').style.cursor = 'move';
 
+  window.addEventListener('kizzy-prompt', async (e) => {
+    const r = e.detail;
+    await load();
+    if (!S.chat) S.chat = (await api('/api/chats', 'POST', { title: 'With Kizzy', mode: S.mode })).chat.id;
+    S.messages.push({ role: 'user', content: `✦ Prompt: ${r.request}`, lane: S.mode }, { role: 'assistant', content: `✦ ${r.kind} · ${r.target}${r.why ? ` · ${r.why}` : ''}\n\n${r.prompt}`, lane: S.mode });
+    S.open = true; draw(); drawLog(); save();
+  });
+  window.addEventListener('kizzy-prompt', async (e) => {
+    await load();
+    if (!S.chat) S.chat = (await api('/api/chats', 'POST', { title: 'With Kizzy', mode: S.mode })).chat.id;
+    S.messages.push({ role: 'assistant', content: e.detail.text, lane: S.mode });
+    S.open = true; draw(); drawLog(); save();
+  });
   draw(); place(); refresh().then(load);
   setInterval(refresh, 5000);
 })();
