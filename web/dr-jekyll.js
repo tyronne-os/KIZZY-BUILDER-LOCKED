@@ -269,7 +269,95 @@
     });
   }
 
-  /* ── 9. Gallery note ── */
+  /* ── 9. GPU Speed Meter — tokens/sec after first warmup token ── */
+  (function buildSpeedMeter() {
+    const css = document.createElement('style');
+    css.textContent = `
+      .jk-meter {
+        position:fixed; bottom:18px; right:14px; z-index:4000;
+        width:200px; background:#080808; border:1px solid #1e1e1e;
+        border-radius:14px; padding:12px 14px; display:none;
+        font:11px/1 monospace;
+      }
+      .jk-meter.on { display:block; }
+      .jk-meter-title { font:700 9px/1 monospace; letter-spacing:.14em; color:#444; text-transform:uppercase; margin-bottom:10px; }
+      .jk-meter-tps { font:900 28px/1 monospace; color:#fff; margin-bottom:2px; }
+      .jk-meter-unit { font:600 10px/1 monospace; color:#444; margin-bottom:10px; }
+      .jk-meter-bar { height:6px; background:#111; border-radius:99px; overflow:hidden; margin-bottom:10px; }
+      .jk-meter-fill { height:100%; border-radius:99px; width:0%; transition:width .4s ease, background .4s ease; }
+      .jk-meter-label { font:700 11px/1 monospace; letter-spacing:.06em; }
+      .jk-meter-ttft { font:10px/1 monospace; color:#333; margin-top:8px; }
+
+      /* rating colors */
+      .jk-r1 .jk-meter-fill  { background:#333; }
+      .jk-r1 .jk-meter-label { color:#555; }
+      .jk-r2 .jk-meter-fill  { background:#663300; }
+      .jk-r2 .jk-meter-label { color:#c0601a; }
+      .jk-r3 .jk-meter-fill  { background:#2a4a2a; }
+      .jk-r3 .jk-meter-label { color:#6abf6a; }
+      .jk-r4 .jk-meter-fill  { background:#1a3a5c; }
+      .jk-r4 .jk-meter-label { color:#5ba3f5; }
+      .jk-r5 .jk-meter-fill  { background:var(--jk-acid,#39ff14); }
+      .jk-r5 .jk-meter-label { color:var(--jk-acid,#39ff14); text-shadow:0 0 10px rgba(57,255,20,.5); }
+    `;
+    document.head.append(css);
+
+    const el = document.createElement('div');
+    el.className = 'jk-meter';
+    el.id = 'jkMeter';
+    el.innerHTML = `
+      <div class="jk-meter-title">GPU Speed</div>
+      <div class="jk-meter-tps" id="jkMtrTps">—</div>
+      <div class="jk-meter-unit">tok / sec</div>
+      <div class="jk-meter-bar"><div class="jk-meter-fill" id="jkMtrFill"></div></div>
+      <div class="jk-meter-label" id="jkMtrLabel">waiting…</div>
+      <div class="jk-meter-ttft" id="jkMtrTtft"></div>
+    `;
+    document.body.append(el);
+
+    // thresholds (tok/s): <3, <8, <20, <40, 40+
+    const TIERS = [
+      { max:3,   cls:'jk-r1', pct:8,   label:'⚰️ FUNERAL HOME' },
+      { max:8,   cls:'jk-r2', pct:22,  label:'🚽 GO PISS'       },
+      { max:20,  cls:'jk-r3', pct:52,  label:'😐 NOT BAD'        },
+      { max:40,  cls:'jk-r4', pct:78,  label:'⚡ FAST'            },
+      { max:Infinity, cls:'jk-r5', pct:100, label:'🔥 HOT PUSSY ENJOY' },
+    ];
+
+    function rate(tps) {
+      return TIERS.find(t => tps < t.max) || TIERS[TIERS.length - 1];
+    }
+
+    window.jkMeterStart = function () {
+      const m = document.getElementById('jkMeter');
+      if (!m) return;
+      m.className = 'jk-meter on';
+      document.getElementById('jkMtrTps').textContent = '—';
+      document.getElementById('jkMtrLabel').textContent = 'warming up…';
+      document.getElementById('jkMtrFill').style.width = '0%';
+      document.getElementById('jkMtrTtft').textContent = '';
+    };
+
+    window.jkMeterUpdate = function (tps, ttftMs) {
+      const m = document.getElementById('jkMeter');
+      if (!m) return;
+      const tier = rate(tps);
+      m.className = 'jk-meter on ' + tier.cls;
+      document.getElementById('jkMtrTps').textContent = tps.toFixed(1);
+      document.getElementById('jkMtrFill').style.width = tier.pct + '%';
+      document.getElementById('jkMtrLabel').textContent = tier.label;
+      if (ttftMs != null) document.getElementById('jkMtrTtft').textContent = `First token: ${ttftMs}ms`;
+    };
+
+    window.jkMeterDone = function () {
+      setTimeout(() => {
+        const m = document.getElementById('jkMeter');
+        if (m) m.classList.remove('on');
+      }, 6000); // linger 6s then fade
+    };
+  })();
+
+  /* ── 9b. Gallery note ── */
   const gNote = document.getElementById('gNote');
   if (gNote && !gNote.textContent.trim()) {
     gNote.textContent = 'Jekyll gallery is isolated — your experiments never appear in the main Highclere portfolio.';
@@ -354,15 +442,11 @@
 
       let reply = '';
       if (instanceIp && jkSel?.value) {
-        // Local model is running — ask it
+        // Local model — stream so the speed meter gets live data
         try {
-          const r = await fetch(`http://${instanceIp}:8000/completion`, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ prompt: transcript, n_predict: 200, temperature: 0.6, stream: false }),
+          reply = await jkStreamCompletion(instanceIp, transcript, 200, t => {
+            if (jkVoiceText) jkVoiceText.textContent = t;
           });
-          const d = await r.json();
-          reply = (d.content || d.text || '').trim().slice(0, 400);
         } catch (e) { reply = 'Model unreachable: ' + e.message; }
       } else {
         // Fall back to Kizzy relay (TJ-only task channel, no voice agent in front)
@@ -399,6 +483,64 @@
     btn.addEventListener('touchend',   e => { e.preventDefault(); holding = false; rec.stop(); }, { passive: false });
   })();
 
+  /* ── 11. jkStreamCompletion — stream from llama.cpp, drive the speed meter ── */
+  async function jkStreamCompletion(ip, prompt, nPredict, onChunk) {
+    const url = `http://${ip}:8000/completion`;
+    if (window.jkMeterStart) window.jkMeterStart();
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt, n_predict: nPredict || 512, temperature: 0.7, stream: true }),
+    });
+    if (!res.ok) throw new Error(`Model ${res.status}`);
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let full = '';
+    let tokenCount = 0;
+    let startMs = null;      // set after first token (warmup excluded)
+    let ttftMs = null;
+    const reqStart = Date.now();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const lines = dec.decode(value, { stream: true }).split('\n');
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        let d;
+        try { d = JSON.parse(line.slice(6)); } catch { continue; }
+        if (!d || d.stop) {
+          // final token or stop — compute final TPS
+          if (startMs && tokenCount > 1) {
+            const tps = (tokenCount - 1) / ((Date.now() - startMs) / 1000);
+            if (window.jkMeterUpdate) window.jkMeterUpdate(tps, ttftMs);
+          }
+          if (window.jkMeterDone) window.jkMeterDone();
+          break;
+        }
+        const chunk = d.content || '';
+        if (!chunk) continue;
+
+        if (ttftMs === null) {
+          ttftMs = Date.now() - reqStart; // time-to-first-token
+          startMs = Date.now();           // TPS clock starts AFTER warmup
+        } else {
+          tokenCount++;
+          // update meter every 5 tokens
+          if (tokenCount % 5 === 0 && startMs) {
+            const tps = tokenCount / ((Date.now() - startMs) / 1000);
+            if (window.jkMeterUpdate) window.jkMeterUpdate(tps, ttftMs);
+          }
+        }
+        full += chunk;
+        if (onChunk) onChunk(full);
+      }
+    }
+    return full;
+  }
+
   /* ── 12. Jekyll chat: when a local model is selected, route eText → localhost:8000
             Container runs air-gapped (--network none); only 127.0.0.1:8000 reachable.
             Falls back to normal Kizzy pipeline when no Jekyll model is chosen.       ── */
@@ -425,16 +567,10 @@
       if (eMsg) eMsg.textContent = 'Sending to Jekyll model…';
 
       try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ prompt, n_predict: 512, temperature: 0.7, stream: false }),
+        if (eMsg) eMsg.textContent = '…';
+        await jkStreamCompletion(instanceIp, prompt, 512, t => {
+          if (eMsg) eMsg.textContent = t;
         });
-        if (!res.ok) throw new Error(`Model returned ${res.status}`);
-        const data = await res.json();
-        const reply = data.content || data.text || JSON.stringify(data);
-        // display in eMsg area (plain text, no voice — Jekyll chat is text-only)
-        if (eMsg) eMsg.textContent = reply;
       } catch (err) {
         if (eMsg) eMsg.textContent = `Jekyll model error: ${err.message}`;
       } finally {
