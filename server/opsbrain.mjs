@@ -13,6 +13,7 @@ export const MANUALS = [
   ['KIZZY STEALTH', 'docs/KIZZY_STEALTH.md'],
   ['Storyville security', 'docs/STORYVILLE_SECURITY.md'],
   ['Highclere quick card', 'beryl-vanity/KIZZY_QUICKCARD.md'],
+  ['Kizzy Seven prompt format', 'docs/KIZZY_SEVEN.md'],
   ['Current state', 'beryl-vanity/HANDOFF.md'],
 ];
 

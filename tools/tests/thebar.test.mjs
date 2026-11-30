@@ -16,3 +16,6 @@ score = 6; const r3 = await b.run({ only: ['i01', 'v01'] });
 check('a low item fails and the drop is shown', r3.passed === 0 && r3.change < 0);
 b.save({ Scoring: { passMark: 5, itemPass: 5 } });
 check('settings are saved', b.settings().Scoring.passMark === 5);
+const lensBar = theBar({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'bar3-')), writer: async (b) => ({ prompt: JSON.stringify(b.settings.director_answer_key) }), judge, jev: async () => ({ pass: true, fidelity: 90, lensSeen: { id: 'cooke_s4' } }) });
+score = 9; const lr = await lensBar.run({ only: ['i01'], lens: 'cooke_s4' });
+check('a lens run carries its recipe as the answer key and checks the lens Jev saw', lr.lens === 'cooke_s4' && lr.results[0].prompt.includes('T2.0') && lr.results[0].lensSeen === true && lr.results[0].fidelity === 90);

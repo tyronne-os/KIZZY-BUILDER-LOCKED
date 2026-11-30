@@ -5006,13 +5006,13 @@ if (req.method === 'POST' && p === '/api/experts') {
       const B = (theBarInst ||= theBar({ dataDir: DATA, writer: (b) => (masterGenInst ||= masterGen({ dataDir: DATA })).generate({ ...b, mode: 'task' }),
         jev: async (prompt) => { const D = director({ root: ROOT }); if (!D.status().jev) throw new Error('no Jev key'); return D.confirm(prompt); } }));
       try {
-        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), last: B.history()[0] || null });
+        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), lenses: (() => { try { const l = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lenses.json'), 'utf8')).lenses; const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-recipes.json'), 'utf8')).recipes; return l.filter((x) => r[x.id]).map((x) => ({ id: x.id, name: x.name })); } catch { return []; } })(), last: B.history()[0] || null });
         const b = await body(req);
         if (p === '/api/thebar/settings') return json(res, 200, { ok: true, settings: B.save(b.settings) });
         if (p === '/api/thebar/run') {
           res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
           const send = (o) => { if (!res.writableEnded) res.write(JSON.stringify(o) + '\n'); };
-          try { send({ done: await B.run({ only: Array.isArray(b.only) ? b.only : [] }, (r) => send({ case: r })) }); } catch (e) { send({ error: String(e.message || e) }); }
+          try { send({ done: await B.run({ only: Array.isArray(b.only) ? b.only : [], lens: String(b.lens || '') }, (r) => send({ case: r })) }); } catch (e) { send({ error: String(e.message || e) }); }
           return res.end();
         }
         return json(res, 404, { ok: false, error: 'not found' });

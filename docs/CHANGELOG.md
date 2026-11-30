@@ -2,6 +2,22 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 19:50 CST: v1.0.45
+13 files changed, 184 insertions(+), 25 deletions(-)
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `docs/KIZZY_SEVEN.md`
+- changed `server/director.mjs`
+- changed `server/mastergen.mjs`
+- changed `server/opsbrain.mjs`
+- changed `server/server.mjs`
+- added `server/seven.mjs`
+- changed `server/thebar.mjs`
+- added `tools/tests/seven.test.mjs`
+- changed `tools/tests/thebar.test.mjs`
+- added `web/assets/kizzy-seven-map.svg`
+- changed `web/kizzy-gen.js`
+- added `web/kv-lens-recipes.json`
+
 ## 2026-11-29 18:54 CST: v1.0.44
 5 files changed, 178 insertions(+), 2 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

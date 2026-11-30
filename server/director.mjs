@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as byo from './providers.mjs';
+import { sevenText, sevenGaps, sevenGuide } from './seven.mjs';
 
 const FILE = path.join(os.homedir(), '.config', 'kizzy', 'director.json');
 const DEEPSEEK = { base: 'https://api.vultrinference.com/v1', model: 'deepseek-v4.1-flash-1017:free' };
@@ -60,7 +61,7 @@ export function director({ root, fetchImpl = fetch } = {}) {
     const r = await fetchImpl(`${brain.base}/chat/completions`, {
       method: 'POST', signal: AbortSignal.timeout(180000),
       headers: { 'content-type': 'application/json', authorization: `Bearer ${brain.key}` },
-      body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0.2, reasoning_effort: 'low' }),
+      body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0, reasoning_effort: 'low' }), // TJ: zero, no drift
     });
     if (!r.ok) throw new Error(`${brain === keys().jev ? 'JEV' : 'DeepSeek'} answered ${r.status}`);
     return (await r.json()).choices?.[0]?.message?.content || '';
@@ -91,11 +92,15 @@ ${String(request).slice(0, 4000)}`;
   async function compose(request, estate = 'highclere', settings = null, fix = '') {
     const k = keys();
     const out = await ask(k.deepseek, [
-      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly:\n\n${standard()}\n\nReply with the finished prompt only: one paragraph, five blocks in order, under 180 words, no headings. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
+      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide()}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
       { role: 'user', content: String(request).slice(0, 4000) },
     ]);
+    /* KIZZY SEVEN when the reply is the JSON; plain text (an older or failing model) passes through as it was. */
+    const spec = parseJson(out);
+    if (spec?.WHO && spec?.DIRECTOR) { lastSpec = spec; lastGaps = sevenGaps(spec); return sevenText(spec); }
     return out.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   }
+  let lastSpec = null, lastGaps = [];
 
   /* Jev (TypeSafe System One, docs.typesafe.ai, checked 2026-11-29) as governance. It answers typed questions with
      probabilities, not text: one yes/no per standard item. It can see a rendered frame itself. */
@@ -111,13 +116,21 @@ ${String(request).slice(0, 4000)}`;
   };
   async function confirm(prompt, frame) {
     const k = keys();
+    let lenses = [];
+    try { lenses = JSON.parse(fs.readFileSync(path.join(root, 'web', 'kv-lenses.json'), 'utf8')).lenses.slice(0, 10); } catch {}
     if (!k.jev.key) throw new Error('Jev key missing: type "direct" in the Highclere prompt box to add it');
     const id = 'frame-7f3c';
     const image = /^data:image\/(png|jpe?g);base64,/.exec(frame || '');
     const body = {
       model: k.jev.model || 'jev-latest',
       state: { standard: standard(), prompt: String(prompt).slice(0, 6000), ...(image ? { rendered_frame: id } : {}) },
-      questions: Object.fromEntries(Object.entries(RULES).map(([name, rule]) => [name, { type: 'noul', instructions: image ? `In the rendered frame and its prompt: ${rule}` : rule }])),
+      questions: {
+        ...Object.fromEntries(Object.entries(RULES).map(([name, rule]) => [name, { type: 'noul', instructions: image ? `In the rendered frame and its prompt: ${rule}` : rule }])),
+        /* Graded and lens questions (Jev score and choice). The DIRECTOR section is the answer key. */
+        director_fidelity: { type: 'score', instructions: image ? 'How faithfully does the rendered frame match the DIRECTOR section of its prompt (lens look, depth of field, light direction and ratio, grade)?' : 'How complete, exact and physically consistent is the DIRECTOR section of this prompt?',
+          criteria: ['contradicts it', 'mostly misses it', 'partly matches', 'matches most items', 'matches every item exactly'] },
+        ...(lenses.length ? { lens_seen: { type: 'choice', instructions: image ? 'Which lens does this frame look like it was shot on?' : 'Which lens does this prompt call for?', criteria: Object.fromEntries(lenses.map((l) => [l.id, `${l.name}: ${l.words}`])) } } : {}),
+      },
       ...(image ? { assets: { [id]: { type: 'image', format: image[1], data_base64: frame.slice(image[0].length) } } } : {}),
     };
     const r = await fetchImpl(`${(k.jev.base || 'https://api.typesafe.ai').replace(/\/v1$/, '')}/v1/systemone`, {
@@ -127,10 +140,12 @@ ${String(request).slice(0, 4000)}`;
     });
     if (!r.ok) throw new Error(`Jev answered ${r.status}`);
     const answers = (await r.json()).answers || {};
+    const fidelity = typeof answers.director_fidelity?.score === 'number' ? Math.round((answers.director_fidelity.score / 4) * 100) : null;
+    const lensSeen = answers.lens_seen ? { id: answers.lens_seen.choice, sure: answers.lens_seen.probabilities?.[answers.lens_seen.choice] ?? null } : null;
     const items = Object.fromEntries(ITEMS.map((i) => { const p = answers[i]?.noul; return [i, { pass: typeof p === 'number' && p >= 0.7, note: typeof p === 'number' ? `${Math.round(p * 100)}% sure it meets the standard` : 'no answer' }]; }));
     const failed = ITEMS.filter((i) => !items[i].pass);
-    return { pass: !failed.length, items, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : '' };
+    return { pass: !failed.length && (fidelity == null || fidelity >= 70), items, fidelity, lensSeen, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : '' };
   }
 
-  return { status, setKeys, spec, compose, confirm };
+  return { status, setKeys, spec, compose, confirm, seven: () => ({ spec: lastSpec, gaps: lastGaps }) };
 }

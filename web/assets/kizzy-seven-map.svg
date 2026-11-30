@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="system-ui,sans-serif">
+<rect width="1200" height="640" fill="#0d0618"/>
+<text x="40" y="52" fill="#f6d77a" font-size="30" font-weight="800" letter-spacing="3">KIZZY SEVEN · HIGHCLERE PROMPT MAP</text>
+<g font-size="16">
+<rect x="40" y="90" width="240" height="70" rx="12" fill="#1d1230" stroke="#c9a5ff"/><text x="60" y="122" fill="#fff" font-weight="700">1 WHO</text><text x="60" y="146" fill="#b9a8dd">prose · subject + action</text>
+<rect x="40" y="180" width="240" height="70" rx="12" fill="#1d1230" stroke="#c9a5ff"/><text x="60" y="212" fill="#fff" font-weight="700">2 SETTING</text><text x="60" y="236" fill="#b9a8dd">prose · place, time, depth</text>
+<rect x="40" y="270" width="240" height="70" rx="12" fill="#1d1230" stroke="#c9a5ff"/><text x="60" y="302" fill="#fff" font-weight="700">3 REASON</text><text x="60" y="326" fill="#b9a8dd">prose · feeling, first look</text>
+<rect x="340" y="90" width="260" height="120" rx="12" fill="#14213a" stroke="#7dd3fc"/><text x="360" y="122" fill="#fff" font-weight="700">4 FACTS { }</text><text x="360" y="148" fill="#b9e6ff">one fact per line</text><text x="360" y="172" fill="#b9e6ff">hands · eyes · skin · fabric</text><text x="360" y="196" fill="#b9e6ff">props · text · colours</text>
+<rect x="340" y="230" width="260" height="190" rx="12" fill="#3a2a08" stroke="#f6d77a" stroke-width="3"/><text x="360" y="262" fill="#f6d77a" font-weight="800">5 DIRECTOR { }</text><text x="360" y="288" fill="#ffe9a8">THE ANSWER KEY</text><text x="360" y="314" fill="#ffe9a8">camera · lens · focal_mm</text><text x="360" y="338" fill="#ffe9a8">t_stop · focus · key</text><text x="360" y="362" fill="#ffe9a8">fill_ratio · rim · K</text><text x="360" y="386" fill="#ffe9a8">grade · grain · movement</text>
+<rect x="340" y="440" width="260" height="70" rx="12" fill="#14213a" stroke="#7dd3fc"/><text x="360" y="472" fill="#fff" font-weight="700">6 OUTPUT { }</text><text x="360" y="496" fill="#b9e6ff">ratio · seconds · 2d | 3d (Trellis)</text>
+<rect x="340" y="530" width="260" height="70" rx="12" fill="#3a0a14" stroke="#ff7a8e"/><text x="360" y="562" fill="#fff" font-weight="700">7 NEGATIVE { }</text><text x="360" y="586" fill="#ffc2cc">what must not appear</text>
+<rect x="680" y="200" width="200" height="80" rx="12" fill="#1d1230" stroke="#c9a5ff"/><text x="700" y="234" fill="#fff" font-weight="700">Highclere Core</text><text x="700" y="258" fill="#b9a8dd">renders the Seven</text>
+<rect x="680" y="320" width="200" height="110" rx="12" fill="#4a0712" stroke="#ff7a8e" stroke-width="3"/><text x="700" y="352" fill="#fff" font-weight="800">Jev</text><text x="700" y="376" fill="#ffd0d8">8 yes/no items</text><text x="700" y="398" fill="#ffd0d8">director_fidelity</text><text x="700" y="420" fill="#ffd0d8">lens_seen</text>
+<rect x="940" y="320" width="220" height="110" rx="12" fill="#14213a" stroke="#7dd3fc"/><text x="960" y="352" fill="#fff" font-weight="800">DeepSeek</text><text x="960" y="376" fill="#b9e6ff">scores 8 rules</text><text x="960" y="398" fill="#b9e6ff">writes the fix</text>
+<rect x="800" y="480" width="260" height="80" rx="12" fill="#3a2a08" stroke="#f6d77a"/><text x="820" y="514" fill="#f6d77a" font-weight="800">THE BAR</text><text x="820" y="538" fill="#ffe9a8">20 fixed cases · per lens · trend</text>
+</g>
+<g stroke="#f6d77a" stroke-width="2" fill="none"><path d="M280 125 H340"/><path d="M280 215 H310 V160 H340"/><path d="M600 325 H640 V240 H680"/><path d="M600 340 H640 V375 H680"/><path d="M880 375 H940"/><path d="M780 430 V520 H800"/><path d="M1050 430 V480"/><path d="M780 280 V320"/></g>
+<text x="40" y="625" fill="#8f82ad" font-size="14">Prose tells the story; braces keep every fact on its own line; DIRECTOR is what the frame is judged against.</text>
+</svg>

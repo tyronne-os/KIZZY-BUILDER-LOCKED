@@ -27,7 +27,7 @@ const SYSTEM = (mode) => `You are Kizzy's master prompt writer. You write the si
 
 How you work:
 1. Decide the kind (${Object.keys(KINDS).join(', ')}) and the target (${Object.keys(TARGETS).join(', ')}) unless they are given. Then fill every setting the request leaves open with the strongest choice, and say in one line why.
-2. Write the prompt for that target. For image and video: one dense paragraph, ordered subject and action, setting and depth, light, camera and optics, finish; for video add camera movement and timing. For fable: a structured spec with short headed sections.
+2. Write the prompt for that target. For image and video use KIZZY SEVEN, seven sections in this order: WHO, SETTING, REASON (short prose); FACTS {field: value lines}, DIRECTOR {camera, lens, focal_mm, t_stop, focus, key, fill_ratio, rim, white_balance_k, grade, movement} as the answer key, OUTPUT {ratio, seconds, asset}, NEGATIVE {one item per line}. For fable: a structured spec with short headed sections.
 3. Never pad. Every phrase must change the output. Keep everything TJ asked for; add only what raises the quality.
 ${mode === 'task' ? '4. Task mode is safe for work: no nudity or sexual content. If the request asks for it, write the closest safe-for-work version and say so in "note".' : '4. TJ mode: adults only.'}
 
@@ -39,12 +39,12 @@ async function ownModel(messages, dataDir) {
   let model = 'phi-4-mini-heretic';
   try { model = fs.readFileSync(path.join(dataDir, 'tj-call-model'), 'utf8').trim() || model; } catch {}
   const r = await fetch('http://127.0.0.1:11434/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(240000),
-    body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 1800 }) });
+    body: JSON.stringify({ model, messages, temperature: 0, max_tokens: 1800 }) });
   if (!r.ok) throw new Error(`her own model answered ${r.status}`);
   return (await r.json()).choices?.[0]?.message?.content || '';
 }
 
-export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 6000, temperature: 0.3, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
+export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 6000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
   const file = path.join(dataDir, 'mastergen.jsonl');
   async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {} }) {
     const text = String(request || '').trim().slice(0, 4000);

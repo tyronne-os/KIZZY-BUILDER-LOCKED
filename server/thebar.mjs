@@ -40,11 +40,11 @@ export const RUBRIC = {
   realism: 'People: skin, hair, eyes, hands and fabric described as unretouched and alive. Others: true materials and surfaces.',
   motion: 'Video only: subject action, camera movement and timing across the 10 seconds. Stills: composition and depth.',
   banned: 'Avoids photorealistic, 8K, masterpiece, perfect, flawless, CGI, render.',
-  structure: 'Ordered the way the target model reads best; one take could be the keeper.',
+  structure: 'Follows KIZZY SEVEN in order (WHO, SETTING, REASON, FACTS, DIRECTOR, OUTPUT, NEGATIVE), with an exact DIRECTOR answer key.',
 };
 /* 20 advanced settings, grouped. Defaults are the strict ones. */
 export const SETTINGS = {
-  'Scoring': { passMark: 8, itemPass: 7, judgeTemperature: 0.1, requireBoth: true, sameSeeds: true, runsPerCase: 1 },
+  'Scoring': { passMark: 8, itemPass: 7, judgeTemperature: 0, requireBoth: true, sameSeeds: true, runsPerCase: 1 },
   'Prompt writing': { maxWords: 180, fiveBlocks: true, bannedWordsCheck: true, writerTemperature: 0.3, mustNameLens: true, mustNameLight: true },
   'Image': { ratio: '4:5', realismRules: 'Highclere', skinDetail: 'pores and fine hair', negativePrompt: 'plastic skin, extra fingers, warped text' },
   'Video': { seconds: 10, cameraMoveRequired: true, microMovement: true, fps: 24 },
@@ -62,34 +62,39 @@ export function theBar({ dataDir, writer, jev = null, judge = (m, t) => byo.comp
     fs.writeFileSync(sFile, JSON.stringify(cur, null, 2), { mode: 0o600 });
     return cur;
   }
-  async function score(c, prompt, st) {
+  async function score(c, prompt, st, key = null) {
     const items = Object.keys(RUBRIC);
     const out = parse(await judge([{ role: 'system', content: `You are the official judge of THE BAR. Score the prompt against each item 0 to 10. Be strict: 10 is rare. Reply JSON only: {"items":{${items.map((k) => `"${k}":0`).join(',')}},"fix":"the one change that would raise the score most"}` },
-      { role: 'user', content: `CASE (${c.type}${c.seconds ? `, ${c.seconds} s` : ''}, ${c.kind}): ${c.request}\nRULES: ${JSON.stringify(RUBRIC)}\nSETTINGS: ${JSON.stringify(st)}\nPROMPT:\n${prompt}` }], st.Scoring.judgeTemperature));
+      { role: 'user', content: `CASE (${c.type}${c.seconds ? `, ${c.seconds} s` : ''}, ${c.kind}): ${c.request}\nRULES: ${JSON.stringify(RUBRIC)}${key ? `\nDIRECTOR ANSWER KEY (the prompt's DIRECTOR section must match it): ${JSON.stringify(key)}` : ''}\nSETTINGS: ${JSON.stringify(st)}\nPROMPT:\n${prompt}` }], st.Scoring.judgeTemperature));
     if (!out?.items) throw new Error('the judge did not return scores');
     const vals = items.map((k) => Math.max(0, Math.min(10, Number(out.items[k]) || 0)));
     const mean = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
     let jv = null;
     if (jev) jv = await jev(prompt).catch((e) => ({ error: e.message }));
+    const fidelity = jv?.fidelity ?? null, lensSeen = jv?.lensSeen ?? null;
     const deepseekPass = mean >= st.Scoring.passMark && vals.every((v) => v >= st.Scoring.itemPass);
     const jevPass = jv && !jv.error ? jv.pass : null;
     /* Jev missing or down: with requireBoth on, the case cannot pass; that is shown, never hidden. */
     const pass = deepseekPass && (st.Scoring.requireBoth ? jevPass === true : jevPass !== false);
-    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
+    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), fidelity, lensSeen: key && lensSeen ? lensSeen.id === key.lens : null, deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
   }
-  async function run({ only = [] } = {}, emit = () => {}) {
+  /* A lens run: every case is written and judged with that lens's recipe as the DIRECTOR answer key. */
+  const recipe = (id) => { try { const r = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'web', 'kv-lens-recipes.json'), 'utf8')).recipes[id]; return r ? { lens: id, ...r } : null; } catch { return null; } };
+  async function run({ only = [], lens = '' } = {}, emit = () => {}) {
     const st = settings(), cases = only.length ? SUITE.filter((c) => only.includes(c.id)) : SUITE, results = [];
+    const key = lens ? recipe(lens) : null;
+    if (lens && !key) throw new Error(`no recipe for lens ${lens}`);
     for (const c of cases) {
       try {
-        const w = await writer({ request: c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords } });
-        const s = await score(c, w.prompt, st);
+        const w = await writer({ request: c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords, ...(key ? { director_answer_key: key } : {}) } });
+        const s = await score(c, w.prompt, st, key);
         results.push({ id: c.id, type: c.type, prompt: w.prompt, ...s });
       } catch (e) { results.push({ id: c.id, type: c.type, error: String(e.message || e), pass: false, mean: 0 }); }
       emit(results.at(-1));
     }
     const passed = results.filter((r) => r.pass).length, mean = Math.round((results.reduce((a, r) => a + (r.mean || 0), 0) / results.length) * 10) / 10;
-    const prev = history()[0];
-    const record = { at: Date.now(), version: VERSION, cases: results.length, passed, mean, change: prev && prev.cases === results.length ? Math.round((mean - prev.mean) * 10) / 10 : null, results };
+    const prev = history().find((h) => (h.lens || null) === (lens || null));
+    const record = { at: Date.now(), version: VERSION, lens: lens || null, cases: results.length, passed, mean, change: prev && prev.cases === results.length ? Math.round((mean - prev.mean) * 10) / 10 : null, results };
     fs.appendFileSync(hFile, JSON.stringify(record) + '\n', { mode: 0o600 });
     return record;
   }

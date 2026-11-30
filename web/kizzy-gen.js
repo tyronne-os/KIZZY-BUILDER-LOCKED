@@ -75,13 +75,13 @@
   let B = null;
   function drawBar(live = []) {
     const last = live.length ? null : B.last;
-    const rows = (live.length ? live : last?.results || []).map((r) => `<tr><td>${r.id}</td><td>${r.type}</td><td>${r.error ? esc(r.error) : r.mean}</td><td>${r.deepseekPass ? '✓' : '✗'}</td><td>${esc(r.jev)}</td><td style="color:${r.pass ? '#34d399' : '#f87171'}">${r.pass ? 'PASS' : 'FAIL'}</td><td>${esc(r.fix || '')}</td></tr>`).join('');
+    const rows = (live.length ? live : last?.results || []).map((r) => `<tr><td>${r.id}</td><td>${r.type}</td><td>${r.error ? esc(r.error) : r.mean}</td><td>${r.deepseekPass ? '✓' : '✗'}</td><td>${esc(r.jev)}</td><td>${r.fidelity ?? '—'}${r.lensSeen === true ? ' · lens ✓' : r.lensSeen === false ? ' · lens ✗' : ''}</td><td style="color:${r.pass ? '#34d399' : '#f87171'}">${r.pass ? 'PASS' : 'FAIL'}</td><td>${esc(r.fix || '')}</td></tr>`).join('');
     bar.innerHTML = `<button data-b="x" style="position:absolute;top:10px;right:18px;border:0;background:none;color:#f6d77a;font-size:38px;cursor:pointer">×</button>
 <h2 style="margin:0;color:#f6d77a;letter-spacing:.08em;font-size:30px">THE BAR · ${B.version}</h2>
 <div style="color:#b9a8dd">${B.suite.length} fixed cases (10 stills, 10 ten-second videos). Officials: DeepSeek scores, Jev confirms. Writes and scores prompts only: no render, no GPU.</div>
-<div style="margin:14px 0">${B.history.map((h) => `<span style="display:inline-block;margin:0 8px 6px 0;padding:4px 10px;border:1px solid #6a5390;border-radius:99px">${new Date(h.at).toLocaleString()} · ${h.passed}/${h.cases} pass · mean ${h.mean}${h.change != null ? ` (${h.change >= 0 ? '+' : ''}${h.change})` : ''}</span>`).join('') || 'No runs yet.'}</div>
-<button data-b="run" style="padding:12px 22px;border:0;border-radius:12px;background:#f6d77a;color:#2a1a02;font:800 16px system-ui;letter-spacing:.1em;cursor:pointer">RUN THE BAR</button> <span id="kzbSay" style="color:#ffb0be"></span>
-<table style="width:100%;margin-top:16px;border-collapse:collapse;font-size:14px"><tr style="color:#f6d77a;text-align:left"><th>Case</th><th>Type</th><th>Score</th><th>DeepSeek</th><th>Jev</th><th>Result</th><th>Fix</th></tr>${rows}</table>
+<div style="margin:14px 0">${B.history.map((h) => `<span style="display:inline-block;margin:0 8px 6px 0;padding:4px 10px;border:1px solid #6a5390;border-radius:99px">${new Date(h.at).toLocaleString()} · ${h.lens ? `${h.lens} · ` : ''}${h.passed}/${h.cases} pass · mean ${h.mean}${h.change != null ? ` (${h.change >= 0 ? '+' : ''}${h.change})` : ''}</span>`).join('') || 'No runs yet.'}</div>
+<select id="kzbLens" style="padding:10px;border-radius:10px;background:#160b2a;color:#fff;border:1px solid #6a5390;margin-right:8px"><option value="">No lens key</option>${(B.lenses || []).map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select><button data-b="run" style="padding:12px 22px;border:0;border-radius:12px;background:#f6d77a;color:#2a1a02;font:800 16px system-ui;letter-spacing:.1em;cursor:pointer">RUN THE BAR</button> <span id="kzbSay" style="color:#ffb0be"></span>
+<table style="width:100%;margin-top:16px;border-collapse:collapse;font-size:14px"><tr style="color:#f6d77a;text-align:left"><th>Case</th><th>Type</th><th>Score</th><th>DeepSeek</th><th>Jev</th><th>Fidelity</th><th>Result</th><th>Fix</th></tr>${rows}</table>
 <h3 style="color:#f6d77a;margin-top:22px">ADVANCED SETTINGS</h3>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${Object.entries(B.settings).map(([g, v]) => `<div><b style="color:#c9a5ff">${g}</b>${Object.entries(v).map(([k, x]) => `<label style="display:flex;flex-direction:column;font-size:13px;margin-top:6px">${k}<input data-g="${g}" data-k="${k}" value="${esc(x)}" style="padding:6px;border-radius:8px;border:1px solid #6a5390;background:#160b2a;color:#fff"></label>`).join('')}</div>`).join('')}</div>
 <button data-b="save" style="margin-top:14px;padding:10px 18px;border:1px solid #f6d77a;border-radius:10px;background:none;color:#f6d77a;cursor:pointer">Save settings</button>
@@ -95,7 +95,7 @@
     if (a === 'save') { const s = {}; bar.querySelectorAll('[data-g]').forEach((i) => { (s[i.dataset.g] ||= {})[i.dataset.k] = i.value; }); await fetch('/api/thebar/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: s }) }); await loadBar(); }
     if (a === 'run') {
       const live = []; bar.querySelector('#kzbSay').textContent = 'Running 20 cases: a few minutes…';
-      const r = await fetch('/api/thebar/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      const r = await fetch('/api/thebar/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lens: bar.querySelector('#kzbLens')?.value || '' }) });
       const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
       for (;;) { const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true }); const parts = buf.split('\n'); buf = parts.pop();
         for (const p of parts.filter(Boolean)) { const o = JSON.parse(p); if (o.case) { live.push(o.case); drawBar(live); bar.querySelector('#kzbSay').textContent = `${live.length} of 20…`; } if (o.error) bar.querySelector('#kzbSay').textContent = o.error; } }

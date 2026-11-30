@@ -1046,3 +1046,6 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 18:53 CST: THE BAR
 - In the prompt generator: THE BAR, 20 fixed cases (10 stills, 10 ten-second videos) written for Kizzy, scored by DeepSeek with Jev as second official; pass needs both. 20 advanced settings. Scores prompts only, never renders. Restart to load.
+
+## 2026-11-29 19:48 CST: Kizzy Seven, lens runs, Jev graded
+- Prompts use KIZZY SEVEN (docs/KIZZY_SEVEN.md, map web/assets/kizzy-seven-map.svg). Director and writers at temperature 0. Jev adds director_fidelity (score) and lens_seen (choice) in the same call. THE BAR can run per lens with recipes in web/kv-lens-recipes.json (7 lenses). Rentals approved by TJ this evening. Restart to load.
