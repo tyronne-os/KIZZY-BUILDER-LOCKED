@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:38 CST: v1.0.50
+5 files changed, 48 insertions(+), 3 deletions(-)
+- added `data/mastergen.jsonl`
+- added `data/thebar-runs.jsonl`
+- changed `docs/RELAY_TASK_THEBAR.md`
+- added `docs/tests/bar-smoke.err`
+- added `docs/tests/bar-smoke.ndjson`
+
 ## 2026-11-29 20:36 CST: v1.0.49
 1 file changed, 49 insertions(+)
 - added `docs/RELAY_TASK_THEBAR.md`
