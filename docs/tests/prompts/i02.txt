@@ -1,88 +1,104 @@
-PRIMA_DONNA
-Two friends in their mid-twenties, a woman window-side and a man aisle-side, sharing one pair of wired earbuds; the purpose is a quiet, unposed portrait of platonic intimacy on a city bus at dusk.
+PRIMA_DONNA: Two friends share wired earbuds on a dusk bus; the shot catches the last quiet minute before one gets off, and the window reflection must read first.
 query PRIMA_DONNA {
-  star: "Two friends in their mid-twenties sharing one pair of wired earbuds"
-  purpose: "quiet, unposed portrait of platonic intimacy on a city bus at dusk"
+  star: "two friends sharing earbuds"
+  kind: "people"
+  purpose: "catch the last quiet minute of closeness before one gets off the bus"
+  must_read_as: "an unposed documentary photograph, not a staged portrait"
+  featured_by: "the shared earbud cable and the doubled reflection in the window glass"
 }
 
-WHO
-Medium close two-shot: the woman has a dark wool coat, loose strands escaping a low bun, a small mole under her left eye; the man has a faded olive parka, close-cropped hair, a faint scar on his right eyebrow. Skin is unretouched with visible pores and fine cheek hair, one eyelid slightly lower than the other, eyes carrying a single window catch-light.
+WHO: A nineteen-year-old with coiled hair and freckles leans into a twenty-year-old with dark hair tucked behind one ear; one bud each, both looking down at the phone.
 query WHO {
+  subject: "two friends listening to one song together"
+  age: "19 and 20"
+  look: "short coiled hair and freckles; straight dark hair tucked behind one ear"
+  wardrobe: "oversized thrifted fleece; worn denim jacket"
+  expression: "half-smile, eyes down at the phone"
+  action: "sharing one pair of wired earbuds, one bud each, thumb mid-scroll"
   shot_size: "medium close two-shot"
-  subjects: "woman window-side, man aisle-side, mid-twenties"
-  wardrobe: "dark wool coat and low bun; faded olive parka and close-cropped hair"
-  skin_detail: "unretouched pores, fine cheek hair, true undertones"
-  asymmetry: "one eyelid slightly lower; faint scar on his right eyebrow; small mole under her left eye"
-  gaze: "both looking toward the window reflection, not at camera"
+  subject_count: "2"
 }
 
-SETTING
-Interior of a city bus at dusk, the window glass behind them holding a dimmer double reflection of both faces and the passing street; the aisle recedes to a blurred route map and handrail. Light is low and mixed: cool dusk through the glass from camera left, warm overhead fluorescents, 3:1 ratio.
+SETTING: Upper deck of a city bus at dusk, rain beading the glass; scuffed seat back and hanging strap in front, sodium streetlights sliding past behind. Subjects at 1.2 m.
 query SETTING {
-  location: "city bus interior, window seat and aisle seat"
-  time: "dusk"
-  light_available: "low mixed: cool dusk 5600K from camera left through glass, warm 3200K overhead fluorescents, 3:1 ratio"
-  subject_distance_m: 1.8
-  window: "glass with dimmer double reflection, faint condensation ring on ledge"
-  background: "blurred route map, handrail, empty aisle"
+  place: "upper deck of a city bus"
+  time_of_day: "dusk"
+  weather: "light rain"
+  foreground: "scuffed seat back and a hanging strap"
+  background: "rain-beaded window, sodium streetlights and wet blue evening sliding past"
+  light_available: "low mixed tungsten ceiling practical plus cold dusk through glass"
+  subject_distance_m: "1.2"
 }
 
-REASON
-The frame is built around the shared cable and the glass reflection, so the intimacy reads without performance; the bus stays specific but secondary. The mood is tired, warm, and private.
+REASON: Warm, ordinary intimacy with no drama; the eye lands on the doubled reflection, then resolves to the two heads leaning together.
 query REASON {
-  emphasis: "intimacy and reflection"
-  story_beat: "two friends sharing one pair of earbuds in a quiet pause"
-  mood: "tired, warm, private"
+  feeling: "warm, ordinary intimacy, no drama"
+  story_beat: "the last quiet minute before one of them pulls the cord"
+  first_look: "the reflection in the glass reads before the faces do"
+  emphasis: "the doubled image in the window"
 }
 
-FACTS
-One white wired earbud sits in each outer ear, the cable splitting at the sternum; a scuffed phone lies face-down on the woman's thigh, a paper transfer ticket is tucked in the man's parka pocket, and a condensation ring sits on the window ledge. The woman's left temple is close to the glass; the man's shoulder overlaps hers by a few centimeters.
+FACTS: Pores, fine forearm hair, faint cheek flush; one thumb mid-scroll, one hand on a knee. Fleece pilling, denim twill, cracked phone corner, paper ticket; sodium amber, dusk blue, faded red seat fabric; no legible text.
 query FACTS {
-  props: "scuffed phone face-down on her thigh; paper transfer ticket in his parka pocket; condensation ring on window ledge"
-  cable: "white wired earbuds, one in each outer ear, split at the sternum"
-  wardrobe_details: "dark wool coat with visible weave; faded olive parka with softened seams"
-  hands: "her hand resting loose on the phone; his hand tucked into parka pocket"
-  window_details: "faint condensation ring, fine dust at the lower edge, dimmer double reflection"
+  hands: "one hand holding the phone, thumb mid-scroll; the other resting on a knee"
+  eyes: "downcast, catch-light from the phone screen"
+  hair: "individual strands, one flyaway at the temple"
+  skin: "pores, fine forearm hair, faint flush on the cheeks"
+  fabric: "fleece pilling, denim twill weave"
+  props: "wired earbuds, phone with a cracked corner, paper bus ticket"
+  text_on_screen: "none legible"
+  colours: "sodium amber, dusk blue, faded red seat fabric"
 }
 
-PHYSICS
-The pair occupies frame_box 0.16,0.18,0.88,0.94, with the woman's face at 0.22,0.30,0.48,0.62 and the man's at 0.52,0.28,0.78,0.60; the reflection sits in 0.05,0.10,0.55,0.70, 12 cm behind the glass plane, dimmer and slightly soft. The cable makes a shallow V from her right ear to his left ear, and the focus plane is the woman's near eye at 1.8 m, falling off to f/2 on the man's far ear.
+PHYSICS: The pair fills 0.08,0.06 to 0.94,0.96 in the mid-ground at 1.2 m, window at 1.6 m behind. Reflection offset a few pixels by parallax, rain beads refracting streetlights, condensation at the frame edge; locked single exposure.
 query PHYSICS {
-  frame_box: "0.16,0.18,0.88,0.94"
-  subject_positions: "woman face 0.22,0.30,0.48,0.62; man face 0.52,0.28,0.78,0.60"
-  reflection_box: "0.05,0.10,0.55,0.70"
-  cable_path: "shallow V from her right ear at 0.44,0.52 to his left ear at 0.56,0.50, dipping to 0.50,0.66 at the split"
-  focus_plane: "woman's near eye at 1.8 m; f/2 falloff to man's far ear"
-  light_geometry: "cool dusk 5600K from camera left through glass, warm 3200K overhead, 3:1 ratio, soft window edge on her cheek"
+  frame_box: "0.08,0.06,0.94,0.96"
+  size_of_frame: "two heads and shoulders filling about 70% of the frame"
+  depth_plane: "mid-ground, subjects at 1.2 m, window at 1.6 m"
+  from: "0.0 s — single still frame"
+  to: "0.0 s — same frame, no change"
+  path: "none; locked camera, no motion"
+  timing: "single exposure"
+  covers: "the whole 4:5 frame, no crop in post"
+  fine_detail: "reflection offset a few pixels by parallax, rain beads refracting streetlights, condensation softening the frame edge"
 }
 
-DIRECTOR
-Shoot still with a Leica M11 and Summilux-M 35mm f/1.4 ASPH at T2.0, 1/125 s, ISO 800, focused on the woman's near eye; grade to Kodak Portra 400 print emulation with gentle highlight roll-off and true skin undertones. The medium close two-shot at 1.8 m in low mixed dusk light, with intimacy and reflection as the emphasis and a still medium, fixes the 35 mm prime and the still method.
+DIRECTOR: 35mm prime at T2 on a full-frame body holds both heads and the reflection in one plane; warm ceiling practical keyed at 3:1 with a cool dusk rim through the glass. Portra 400 emulation, fine grain, no movement.
 query DIRECTOR {
-  camera: "Leica M11"
-  lens: "Summilux-M 35mm f/1.4 ASPH"
+  camera: "full-frame mirrorless body"
+  lens: "35mm prime"
+  focal_mm: "35"
   t_stop: "T2.0"
-  shutter: "1/125 s"
-  iso: "800"
-  focus: "woman's near eye"
+  focus: "near eye of the leaning friend, reflection soft by one stop"
+  shutter: "1/60"
+  key: "warm tungsten ceiling practical, 3200K, 45 degrees camera-left above"
+  fill_ratio: "3:1"
+  rim: "cool dusk through the window, 5600K, camera-right behind"
+  white_balance_k: "3800"
+  grade: "Kodak Portra 400 print emulation, gentle highlight rolloff"
+  grain: "fine 400-speed grain"
+  movement: "none"
   method: "still"
-  grade: "Kodak Portra 400 print emulation, gentle highlight roll-off, true skin undertones"
-  why: "medium close two-shot at 1.8 m, low mixed dusk light, intimacy/reflection emphasis, still medium"
+  why: "medium close two-shot at 1.2 m in low mixed light with the reflection as emphasis calls for 35mm at T2 and a locked still frame"
 }
 
-OUTPUT
-Deliver a 4:5 still at 4096 x 5120, sRGB, unretouched documentary finish with fine grain and no text. Highclere realism rules apply: pores, fine hair, fabric weave, true undertones, small natural asymmetry.
+OUTPUT: One still frame, 4:5, 3000x3750, seed 77412, silent.
 query OUTPUT {
-  medium: "still photograph"
-  aspect_ratio: "4:5"
-  resolution: "4096 x 5120"
-  color_profile: "sRGB"
-  finish: "unretouched documentary still, fine grain, no text"
-  realism_rules: "Highclere"
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "3000x3750"
+  seed: "77412"
+  audio: "none"
 }
 
-NEGATIVE
-Avoid plastic skin, extra fingers, warped text, over-smoothing, HDR halos, beauty retouching, synthetic bokeh, duplicated earbuds, and any legible brand or route text.
+NEGATIVE: No plastic or airbrushed skin, extra or fused fingers, doll-symmetry faces, on-camera flash, HDR halo, legible or warped text, CGI, illustration, watermark.
 query NEGATIVE {
-  avoid: "plastic skin, extra fingers, warped text, over-smoothing, HDR halos, beauty retouching, synthetic bokeh, duplicated earbuds, legible brand or route text"
+  skin: "plastic skin, waxy smoothing, airbrushed pores"
+  hands: "extra fingers, fused knuckles, six fingers"
+  face: "doll symmetry, dead eyes, no catch-light"
+  light: "on-camera flash, HDR halo, flat even lighting"
+  text: "legible signage, warped text, gibberish lettering"
+  other: "CGI, illustration, watermark, logo, plastic skin, extra fingers, warped text"
 }

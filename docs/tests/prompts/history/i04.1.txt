@@ -1,0 +1,100 @@
+PRIMA_DONNA
+The star is a single matte ceramic coffee cup with a chipped rim, standing on a walnut table in low morning side light; it is the hero of a 4:5 editorial product still for a specialty coffee brand, shot to sell material honesty rather than gloss.
+
+query PRIMA_DONNA {
+  subject: "matte ceramic coffee cup, chipped rim"
+  role: "hero product"
+  purpose: "editorial product still for specialty coffee brand"
+  count: "1"
+}
+
+WHO
+One cup, medium close shot, three-quarter front-left angle with the camera 12 degrees above the rim plane so the chip reads in silhouette; the cup fills roughly 55% of frame height, with a small brass teaspoon at the lower-left edge, out of focus, as a scale cue.
+
+query WHO {
+  shot_size: "medium close"
+  angle: "three-quarter front-left, 12 degrees above rim plane"
+  subject_fill: "0.55 of frame height"
+  scale_cue: "out-of-focus brass teaspoon at lower-left edge"
+  focus: "front rim and chip"
+}
+
+SETTING
+A walnut table with open grain and an oil finish, lit by a low morning window from the left at about 15 degrees elevation and 4800K; a white wall bounces a 1:4 fill from the right, and the background falls into soft dark walnut shadow within 40 cm.
+
+query SETTING {
+  location: "walnut table, interior"
+  subject_distance_m: 0.45
+  light_available: "low morning window side light, 4800K, 15 degrees elevation"
+  key: "window left, soft"
+  fill: "white wall bounce right, 1:4"
+  rim: "none"
+  background: "dark walnut falloff, 40 cm behind subject"
+}
+
+REASON
+The emphasis is material truth: matte glaze micro-texture, the raw biscuit exposed at the chip, and the walnut's open grain, all read through raking side light that makes every 0.2 mm surface change visible.
+
+query REASON {
+  emphasis: "material texture and honest wear"
+  mood: "quiet, warm, unhurried morning"
+  story: "a cup used daily and kept"
+}
+
+FACTS
+The cup is 85 mm tall and 78 mm across the rim, with a satin matte glaze over a speckled stoneware body, a 2 mm chip at the 10 o'clock rim exposing terracotta biscuit, and fine glaze crackle on the interior; it holds black coffee 15 mm below the rim with a thin crema edge and no steam.
+
+query FACTS {
+  height_mm: 85
+  rim_diameter_mm: 78
+  glaze: "satin matte, speckled stoneware"
+  chip: "2 mm at 10 o'clock rim, terracotta biscuit exposed"
+  interior: "fine glaze crackle"
+  contents: "black coffee 15 mm below rim, thin crema edge, no steam"
+  table: "walnut, open grain, oil finish"
+}
+
+PHYSICS
+Place the cup in the frame at left 0.26, top 0.30, right 0.82, bottom 0.90, leaving the upper-left 30% as clean negative space for type; the key light from the left throws a soft-edged shadow to the right with a tight contact shadow under the foot, and the only specular is a broad low sheen along the glaze shoulder, never a hot spot.
+
+query PHYSICS {
+  frame_box: "0.26, 0.30, 0.82, 0.90"
+  light_direction: "from left, 15 degrees elevation"
+  shadow: "soft-edged to the right, tight contact shadow under foot"
+  specular: "broad low sheen on glaze shoulder, no hot spot"
+  reflection: "faint table reflection under foot only"
+  depth_of_field: "front rim and chip sharp, back rim and teaspoon soft"
+  negative_space: "upper-left 30% clean for type"
+}
+
+DIRECTOR
+Still, 100 mm macro at f/5.6 on a full-frame sensor, because the medium close shot size, 0.45 m subject distance, soft window light and texture-first emphasis all point to a macro still rather than motion or turntable.
+
+query DIRECTOR {
+  method: "still"
+  lens: "100mm macro"
+  aperture: "f/5.6"
+  shutter: "1/125"
+  iso: "100"
+  why: "medium close + 0.45 m distance + soft window light + texture emphasis + image medium = macro still"
+}
+
+OUTPUT
+4:5 vertical at 3072x3840, Highclere realism, warm neutral Portra-like color, fine 35 mm grain, no HDR halo, and a clean upper-left field that accepts a headline without a scrim.
+
+query OUTPUT {
+  ratio: "4:5"
+  resolution: "3072x3840"
+  realism: "Highclere"
+  color: "warm neutral, Portra-like"
+  grain: "fine 35mm"
+  type_space: "upper-left 30%, no scrim needed"
+  medium: "image"
+}
+
+NEGATIVE
+No glossy glaze, no CGI sheen, no floating cup, no duplicate cups, no spilled liquid, no harsh flash, no HDR halo, no oversaturation, no watermark, no logo, no warped text, no plastic skin, no extra fingers.
+
+query NEGATIVE {
+  exclude: "glossy glaze, CGI sheen, floating cup, duplicate cups, spilled liquid, harsh flash, HDR halo, oversaturation, watermark, logo, warped text, plastic skin, extra fingers, melted edges, flat lighting"
+}

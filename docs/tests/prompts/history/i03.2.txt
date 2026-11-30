@@ -1,0 +1,104 @@
+PRIMA_DONNA: A welder in her late thirties, caught the second the arc stops, reading as a tradeswoman mid-shift, not a model. The lifted shield and falling sparks carry her.
+query PRIMA_DONNA {
+  star: "welder, late thirties"
+  kind: "person"
+  purpose: "a still frame of the second after the arc stops"
+  must_read_as: "a working tradeswoman mid-shift, not a model"
+  featured_by: "the lifted face shield and the falling sparks"
+}
+
+WHO: She lifts the face shield with her right hand, eyes narrowed against the afterglow, mouth set. Medium close-up, one subject, no makeup, faint burn scar on the left wrist.
+query WHO {
+  subject: "welder"
+  age: "late thirties"
+  look: "strong forearms, faint burn scar on the left wrist, no makeup"
+  wardrobe: "heavy leather welding jacket, gauntlet cuffs, cotton bandana at the throat"
+  expression: "eyes narrowed against the afterglow, mouth set, breath just released"
+  action: "lifting the face shield with her right hand"
+  shot_size: "medium close-up"
+  subject_count: "1"
+}
+
+SETTING: A fabrication bay at late afternoon: steel bench and MIG coil in front, stock rack and fume haze behind. Cool fluorescents mix with warm arc afterglow at 1.2 m.
+query SETTING {
+  place: "fabrication shop bay"
+  time_of_day: "late afternoon"
+  weather: "indoor, none"
+  foreground: "steel bench edge, coil of MIG wire"
+  background: "rack of steel stock, suspended fume haze"
+  light_available: "cool overhead fluorescents plus warm arc afterglow"
+  subject_distance_m: "1.2"
+}
+
+REASON: For earned fatigue and quiet competence, the beat between work and breath. The eyes are the first look; the shield hinge and sparks hold emphasis.
+query REASON {
+  feeling: "earned fatigue and quiet competence"
+  story_beat: "the second after the arc stops"
+  first_look: "the eyes"
+  emphasis: "the shield hinge and the falling sparks"
+}
+
+FACTS: Right glove on the shield pivot, left hand low on the stinger; dark wet eyes with arc catch-light; hair pinned back, damp at the temples. Pores, fine jaw hair, leather grain, salt stains; soot, leather, sodium orange, cool grey.
+query FACTS {
+  hands: "right glove on the shield pivot, left hand low on the stinger"
+  eyes: "dark, wet, arc catch-light in both"
+  hair: "dark, pinned back, damp at the temples"
+  skin: "pores, fine jaw hair, heat flush on the cheeks"
+  fabric: "leather grain, salt stains, scuffed glove seams"
+  props: "face shield with a cracked clear lens, MIG torch"
+  text_on_screen: "none"
+  colours: "soot black, leather brown, sodium orange, cool grey"
+}
+
+PHYSICS: Medium close-up box, bench at 0.6 m, rack at 4 m. Sparks are short streaks with bright cores and dimming tails; fume haze catches the arc.
+query PHYSICS {
+  frame_box: "0.18,0.10,0.86,0.92"
+  size_of_frame: "medium close-up"
+  depth_plane: "subject 1.2 m, bench 0.6 m, rack 4 m"
+  from: "n/a — single still frame"
+  to: "n/a — single still frame"
+  path: "n/a — single still frame"
+  timing: "n/a — single still frame"
+  covers: "n/a — single still frame"
+  fine_detail: "sparks as short streaks with bright cores and dimming tails, fume haze catching the arc light, the shield hinge pin"
+}
+
+DIRECTOR: Mamiya RZ67, 110mm at f/4, focus on the eyes, 1/125. 3:1 key from camera left, cool rim behind right, Portra 400 grade, fine grain.
+query DIRECTOR {
+  camera: "Mamiya RZ67 Pro II, 6x7"
+  lens: "110mm f/2.8"
+  focal_mm: "110"
+  t_stop: "4.0"
+  focus: "eyes"
+  shutter: "1/125"
+  key: "large soft source camera left at 45°, warm 3200K, bounced"
+  fill_ratio: "3:1"
+  rim: "cool 5600K kicker from behind right"
+  white_balance_k: "4000"
+  grade: "Portra 400 print emulation, slight halation in the sparks"
+  grain: "fine"
+  movement: "none"
+  method: "still"
+  why: "medium close-up at 1.2 m with skin emphasis and mixed light → still, 110mm on 6x7"
+}
+
+OUTPUT: One still frame, 4:5, 4096x5120, seed 41729, silent.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "n/a"
+  fps: "n/a"
+  resolution: "4096x5120"
+  seed: "41729"
+  audio: "none"
+}
+
+NEGATIVE: No plastic or waxy skin, no extra or fused fingers, no doll symmetry, no flat flash, no warped text or watermarks, no CGI look.
+query NEGATIVE {
+  skin: "plastic, waxy, airbrushed, no pores"
+  hands: "extra fingers, fused fingers, wrong knuckle count"
+  face: "doll-like symmetry, painted-on features"
+  light: "flat on-camera flash, blown highlights, green cast"
+  text: "warped text, watermarks, logos"
+  other: "CGI, 3D render, illustration, pristine clean clothing"
+}

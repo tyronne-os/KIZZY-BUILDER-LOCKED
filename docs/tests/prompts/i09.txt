@@ -1,81 +1,104 @@
-PRIMA_DONNA
-A single cream leather low-top sneaker floats a hand's width above a wind-rippled dune crest at golden hour, the hero of a footwear campaign key visual. Its long shadow rakes across the sand to the right, and nothing else competes for attention.
+PRIMA_DONNA: A single cream leather low-top sneaker is the star, shot as the hero image for a premium footwear campaign.
 query PRIMA_DONNA {
-  star: "one cream leather low-top sneaker, gum cupsole, sand suede heel tab"
-  purpose: "hero campaign key visual for a footwear launch"
-  count: "1"
+  star: "one cream leather low-top sneaker with gum sole"
+  kind: "thing"
+  purpose: "hero product image for a premium footwear campaign"
+  must_read_as: "a real, premium, lightly worn-in sneaker, not a 3D render"
+  featured_by: "low three-quarter hero angle, floating above a dune crest"
 }
 
-WHO
-Full shoe in frame, three-quarter front hero angle from slightly below the shoe's waistline so the sole profile and toe box both read. The shoe is the only subject; no feet, no hands, no second shoe.
+WHO: One new, uncreased sneaker hangs mid-air, toe tipped down twelve degrees, lace tips lifting a few millimetres.
 query WHO {
-  subject: "single sneaker, three-quarter front view, toe pointing camera-left"
-  shot_size: "product hero, full shoe with 15% breathing room on all sides"
-  angle: "low three-quarter, camera 12 cm below shoe midsole, 35 degrees off the toe axis"
-  count: "1"
+  subject: "low-top sneaker"
+  age: "new, uncreased"
+  look: "cream full-grain leather upper, bone midsole, honey gum outsole, flat waxed cotton laces"
+  wardrobe: "none"
+  expression: "none"
+  action: "suspended mid-air, toe angled down 12 degrees, lace tips lifting"
+  shot_size: "full product, filling about 55% of frame height"
+  subject_count: "1"
 }
 
-SETTING
-A clean dune field at golden hour, low sun about 8 degrees above the horizon behind camera-right, clear sky, no vegetation, no footprints except the wind ripples. Subject distance 1.2 m; the nearest dune fills the lower third and soft dune ridges fall away out of focus behind.
+SETTING: It floats over a rippled dune crest at golden hour, sharp ripples in the foreground, soft ridges fading into warm haze behind.
 query SETTING {
-  location: "open sand dune field, wind-rippled crest, no vegetation, no footprints"
-  time: "golden hour, sun 8 degrees above horizon"
+  place: "crest of a rippled sand dune"
+  time_of_day: "golden hour, sun 8 degrees above horizon"
+  weather: "clear, dry, still"
+  foreground: "sharp wind ripples in the lower third"
+  background: "soft-focus dune ridges fading to warm haze"
+  light_available: "strong low warm sun from camera-left rear, open sky fill"
   subject_distance_m: "1.2"
-  light_available: "low warm direct sun from camera-right rear, clear sky fill, no modifiers"
-  background: "soft out-of-focus dune ridges, warm sand gradient"
 }
 
-REASON
-The emphasis is material truth plus the long shadow: the low backlight rims the leather and lace texture while the shadow does the composition work. The low three-quarter angle keeps the sole and toe box legible at a glance.
+REASON: The image sells quiet luxury and heat: one object alone in a vast landscape, its long shadow doing the storytelling.
 query REASON {
-  emphasis: "material truth of leather, suede and gum rubber; the long cast shadow as compositional line"
-  why_this_angle: "low three-quarter shows sole profile and toe box in one read, and lets the shadow run clear of the shoe"
+  feeling: "quiet luxury, heat, stillness"
+  story_beat: "the product as the only object in a vast landscape"
+  first_look: "crisp sneaker silhouette against glowing sand and a long shadow"
+  emphasis: "leather texture and the stretched shadow"
 }
 
-FACTS
-Full-grain cream leather upper with tonal double stitching, perforated toe box, sand-coloured suede heel tab, flat waxed cotton laces in ecru, gum rubber cupsole with a fine herringbone tread. Scale cues: sand ripples about 2 cm apart, laces 5 mm wide, midsole 22 mm thick.
+FACTS: Keep the leather grain, eight-stitches-per-inch stitching, waxed lace texture and honey gum outsole exactly; palette is cream, bone, honey and burnt sienna.
 query FACTS {
-  materials: "full-grain cream leather upper, tonal stitching, perforated toe box, sand suede heel tab, ecru waxed cotton laces, gum rubber cupsole"
-  scale_cues: "sand ripples 2 cm apart, lace 5 mm wide, midsole 22 mm thick"
-  condition: "new, unworn, faint dusting of sand at the sole edge only"
+  hands: "none"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "full-grain leather grain, 8 stitches per inch, waxed cotton laces"
+  props: "none"
+  text_on_screen: "none"
+  colours: "cream, bone, honey gum, burnt sienna sand, pale gold sky"
 }
 
-PHYSICS
-The shoe sits in frame from 0.18 to 0.72 horizontally and 0.22 to 0.68 vertically, floating 12 cm above the crest with no contact shadow beneath it. Its shadow starts at the sole and stretches to the right frame edge, roughly 2.5 shoe-lengths long, soft-edged at the far end; a few dust motes catch the backlight.
+PHYSICS: The shoe sits in the mid-ground at 1.2 m, shadow raking to the lower right; sand grains catch light on the toe cap and the gum sole edge shows micro-scuffs.
 query PHYSICS {
-  frame_box: "0.18,0.22,0.72,0.68"
-  float_height_cm: "12"
-  shadow_direction: "camera-right, slightly toward camera"
-  shadow_length: "2.5 shoe lengths, soft far edge"
-  detail: "sand grain resolved at the crest, dust motes in the backlight, no contact shadow"
+  frame_box: "0.22,0.18,0.78,0.72"
+  size_of_frame: "about 56% width, 54% height"
+  depth_plane: "mid-ground, 1.2 m from lens, shadow to lower right"
+  from: "n/a, still image"
+  to: "n/a, still image"
+  path: "n/a, still image"
+  timing: "n/a, still image"
+  covers: "n/a, still image"
+  fine_detail: "sand grains lit on the toe cap, micro-scuffs on the gum sole edge, lace tips lifted 3 mm"
 }
 
-DIRECTOR
-100 mm macro at f/8, still, from 1.2 m: the distance and the emphasis on material truth plus a long shadow need compression and deep focus, and the medium is a still image. Key is the low golden sun from camera-right rear, fill is open sky at 1:4, rim is the same sun grazing the leather edge; background is the dune gradient, no added light.
+DIRECTOR: An 85 mm lens at f/5.6 from a low 0.35 m angle holds the whole shoe sharp while the dunes fall away; warm 5200 K grade, 3:1 sky-only fill, sun rim on the heel.
 query DIRECTOR {
-  lens: "100mm macro"
-  aperture: "f/8"
+  camera: "full-frame mirrorless, low angle at 0.35 m"
+  lens: "85 mm prime"
+  focal_mm: "85"
+  t_stop: "f/5.6"
+  focus: "single-point on the toe box, shoe sharp front to back"
+  shutter: "1/1000 s"
+  key: "low warm sun from camera-left rear, 8 degrees above horizon"
+  fill_ratio: "3:1, sky bounce only"
+  rim: "sun grazing the heel counter, 1 stop over key"
+  white_balance_k: "5200"
+  grade: "warm golden-hour grade, lifted shadows with a hint of magenta, sand saturation +8, no cyan in shadows"
+  grain: "fine 35 mm grain, ISO 200 look"
+  movement: "none"
   method: "still"
-  why: "1.2 m subject distance and material-truth emphasis need compression and deep focus; medium is a still image"
-  key: "low golden sun, camera-right rear, 3200K"
-  fill: "open sky bounce, 1:4 ratio"
-  rim: "same sun grazing leather and lace edges"
-  shutter: "1/500"
-  iso: "100"
+  why: "full-product shot size, 1.2 m distance, strong low light and texture emphasis → still, 85 mm at f/5.6 keeps the shoe sharp and the dunes soft"
 }
 
-OUTPUT
-A 4:5 still, 4096 px on the long edge, warm neutral grade with true cream and gum tones, clean sand highlights that hold detail, no text or graphics in frame.
+OUTPUT: A single 4:5 still at 4096x5120, no audio.
 query OUTPUT {
-  medium: "image"
+  medium: "still"
   ratio: "4:5"
-  resolution: "4096 px long edge"
-  color: "warm neutral, true cream and gum, sand highlights retained"
-  text: "none"
+  seconds: "n/a"
+  fps: "n/a"
+  resolution: "4096x5120"
+  seed: "77413"
+  audio: "none"
 }
 
-NEGATIVE
-No plastic sheen, no extra laces or eyelets, no warped stitching, no double sole, no floating debris, no HDR halo, no clipped highlights, no watermark, no text.
+NEGATIVE: No plastic leather, no second shoe, no studio backdrop, no flat flash, no logos or warped text.
 query NEGATIVE {
-  avoid: "plastic skin, extra fingers, warped text, plastic sheen, extra laces, warped stitching, double sole, floating debris, HDR halo, clipped highlights, watermark"
+  skin: "none"
+  hands: "none"
+  face: "none"
+  light: "no flat on-camera flash, no double shadows, no cool blue cast"
+  text: "no logos, no brand marks, no watermarks, no warped text"
+  other: "no plastic-looking leather, no extra laces, no floating debris, no second shoe, no visible studio backdrop, no HDR halos"
 }

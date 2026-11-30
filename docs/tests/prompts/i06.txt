@@ -1,62 +1,104 @@
-KIZZY NINE
-PRIMA_DONNA: The star is the rain-slicked New Orleans street at blue hour, a vertical corridor of wet flagstone, asphalt, and cast-iron gas lamps; its purpose is to make the viewer feel humid after-storm air and the physical drag of thick oil paint.
+PRIMA_DONNA: Royal Street itself is the star — a place, not a backdrop — painted as the subject: a fine-art oil of the block just after rain, lit by its own gas lamps.
 query PRIMA_DONNA {
-  star: "rain-slicked New Orleans street at blue hour"
-  purpose: "humid after-storm air and physical thick oil paint"
+  star: "the 700 block of Royal Street, New Orleans"
+  kind: "place"
+  purpose: "a fine-art oil painting of the street just after rain, gas lamps as the only warm light"
+  must_read_as: "a place with weight and weather, never a backdrop or a photo"
+  featured_by: "the lamp flame doubled in the standing puddle, and impasto ridges catching raking light"
 }
-WHO: A single oil painting of the street, with two gas lamps and one distant figure under an umbrella; no close portrait, so skin detail stays subordinate.
+
+WHO: No people. The street acts: steam lifts off the slate, the puddle goes still. Wide shot, zero figures.
 query WHO {
-  subject: "New Orleans street after rain with gas lamps"
-  shot_size: "wide establishing"
-  figure: "one distant figure under umbrella, face not readable"
+  subject: "the street surface, its puddles and its three gas lamps"
+  age: "n/a"
+  look: "wet flagstone, slate roof, cast iron, peeling shutter paint"
+  wardrobe: "n/a"
+  expression: "n/a"
+  action: "steam lifting off slate while the puddle settles to a mirror"
+  shot_size: "wide"
+  subject_count: "0"
 }
-SETTING: French Quarter side street just after a summer storm, blue-hour sky, wet flagstones and asphalt, warm gas lamps, steam from a grate; subject distance about 12 m to the nearest lamp.
+
+SETTING: Royal Street, French Quarter, blue hour, rain just stopped, gutters running. Foreground flagstone banquette and puddle; background cast-iron galleries, shutters, corner grocery; three lit gas lamps plus the last cool sky; subject 12 m out.
 query SETTING {
-  place: "French Quarter side street, New Orleans"
-  time: "blue hour just after summer storm"
+  place: "Royal Street, French Quarter, New Orleans"
+  time_of_day: "blue hour, minutes after a downpour"
+  weather: "rain stopped, gutters still running, air heavy"
+  foreground: "flagstone banquette, one wide puddle, a hitching post"
+  background: "cast-iron galleries, louvred shutters, corner grocery, slate roofs"
+  light_available: "low — three lit gas lamps plus residual cool skylight"
   subject_distance_m: "12"
-  light_available: "low blue-hour sky, warm gas lamps, wet specular reflections"
-  weather: "rain just stopped, humid, puddles and steam"
 }
-REASON: Emphasis on wet impasto relief and the amber-to-blue color clash of gaslight on water; mood is quiet, gritty, lived-in, not nostalgic postcard.
+
+REASON: The hush after weather, the beat when the quarter belongs to the lamps. First look: flame doubled in the puddle. Emphasis: impasto and reflected light.
 query REASON {
-  emphasis: "wet impasto relief and amber gaslight on blue wet street"
-  mood: "quiet, gritty, lived-in"
+  feeling: "hush after weather, warm lamps holding off the dark"
+  story_beat: "the street exhaling once the rain has passed"
+  first_look: "the gas flame doubled, upright and inverted, in the puddle"
+  emphasis: "paint surface and reflected light, in that order"
 }
-FACTS: Oil on stretched linen primed with warm ochre ground; thick impasto applied with hog-bristle brush and palette knife, ridges and scumbles left visible. Palette by pigment: lead white, ivory black, yellow ochre, burnt sienna, viridian, ultramarine blue, small cadmium red; composition is 4:5 vertical with street receding to a vanishing point slightly left of center, gas lamps flanking, wet reflection band across lower third. Lineage: American Impressionist street scenes crossed with Ashcan School grit, not photoreal; texture should read as touchable ridges, buttery lamp glass, smooth glaze puddles. Any visible skin, if present, has pores and fine hair under paint, never plastic.
+
+FACTS: Three gas lamps, hitching post, leaning bicycle, canvas awning, faded sign reading ROYAL. Pigments: lead white, ivory black, viridian, Prussian blue, raw umber, cadmium orange.
 query FACTS {
-  medium: "oil on stretched linen"
-  surface: "warm ochre-primed linen"
-  tools: "hog-bristle brush, palette knife, scumble"
-  palette: "lead white, ivory black, yellow ochre, burnt sienna, viridian, ultramarine blue, cadmium red"
-  composition: "4:5 vertical, street recedes to vanishing point slightly left of center, two flanking gas lamps, reflection band lower third"
-  lineage: "American Impressionist street scene crossed with Ashcan School grit"
-  texture: "touchable impasto ridges, buttery lamp glass, smooth glaze puddles"
-  skin_detail: "pores and fine hair if skin appears, subordinate to impasto"
+  hands: "none"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "canvas awning, slack and rain-darkened"
+  props: "three gas lamps, hitching post, leaning bicycle, faded sign reading ROYAL"
+  text_on_screen: "ROYAL, hand-lettered, weathered, correctly spelled"
+  colours: "lead white, ivory black, viridian, Prussian blue, raw umber, cadmium orange"
 }
-PHYSICS: Frame the whole street edge to edge; nearest left gas lamp occupies left midground, right lamp balances, vanishing point at 0.46,0.58, wet reflection band fills lower third, distant figure small at 0.52,0.50,0.58,0.66.
+
+PHYSICS: Full canvas 0,0,1,1, mid-ground plane; still, so from, to and path are none. Fine detail: impasto ridges in raking light, brush hairs dragged through wet white.
 query PHYSICS {
-  frame_box: "0.00,0.00,1.00,1.00"
-  vanishing_point: "0.46,0.58"
-  left_gas_lamp: "0.18,0.22,0.30,0.78"
-  right_gas_lamp: "0.72,0.18,0.84,0.74"
-  wet_reflection_band: "0.00,0.62,1.00,1.00"
-  distant_figure: "0.52,0.50,0.58,0.66"
+  frame_box: "0.0,0.0,1.0,1.0"
+  size_of_frame: "full bleed, no border"
+  depth_plane: "mid-ground, banquette to gallery line"
+  from: "none (still frame)"
+  to: "none (still frame)"
+  path: "none (still frame)"
+  timing: "n/a (still)"
+  covers: "full canvas"
+  fine_detail: "palette-knife ridges catching raking light, single brush hairs dragged through wet white, grit of linen under thin passages"
 }
-DIRECTOR: Method still, 35mm-equivalent lens at slight low angle, deep focus; chosen because WHO.shot_size is wide establishing, SETTING.subject_distance_m is 12, light is low blue-hour plus gas lamps, REASON.emphasis is wet impasto texture, and OUTPUT.medium is oil painting.
+
+DIRECTOR: Eye level 1.5 m, 35 mm, f/8, hyperfocal from 2 m. Key warm gaslight camera-left 2700 K, fill 4:1, cool skylight rim, 4200 K. Pigment-led grade, warm lamps against viridian shadow, canvas tooth, no digital grain. Still: wide shot, 12 m, low light.
 query DIRECTOR {
+  camera: "eye level, 1.5 m, square to the street"
+  lens: "moderate wide"
+  focal_mm: "35"
+  t_stop: "f/8"
+  focus: "hyperfocal, sharp from 2 m to the gallery line"
+  shutter: "n/a (still)"
+  key: "warm gaslight, camera-left, 2700 K"
+  fill_ratio: "4:1"
+  rim: "cool skylight rim on gallery edges and lamp glass"
+  white_balance_k: "4200"
+  grade: "pigment-led: warm cadmium lamp cores against viridian and Prussian shadow, no digital glow"
+  grain: "linen tooth and paint ridge, no digital grain"
+  movement: "none"
   method: "still"
-  lens: "35mm equivalent, slight low angle, deep focus"
-  why: "wide establishing shot at 12 m in low mixed light needs deep focus and a slightly low angle to hold street, lamps, and reflections; oil-painting medium favors still texture over motion"
+  why: "wide shot_size plus 12 m subject distance plus low light_available plus emphasis on surface all resolve to a held 35 mm frame at f/8"
 }
-OUTPUT: One finished oil painting, 4:5 portrait, full-bleed, no border, no text, no signature; Highclere realism rules apply only to material truth, not photographic skin.
+
+OUTPUT: Still, 4:5, 4096x5120, fixed seed, no audio.
 query OUTPUT {
-  medium: "image"
+  medium: "still"
   ratio: "4:5"
-  finish: "single finished oil painting, full-bleed, no border, no text, no signature"
-  realism: "Highclere material truth, not photographic"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "1947"
+  audio: "none"
 }
-NEGATIVE: Avoid photographic realism, digital airbrush, plastic skin, extra fingers, warped text, watermark, signature, frame, cartoon, 3D render, smooth gradients, muddy color, flat lighting, overexposed gas lamps, dry brush, and any readable signage.
+
+NEGATIVE: No plastic skin, extra fingers, faces, flat flash, HDR glow, warped lettering, airbrush, lens flare, watermark, photo look.
 query NEGATIVE {
-  avoid: "photographic realism, digital airbrush, plastic skin, extra fingers, warped text, watermark, signature, frame, cartoon, 3D render, smooth gradients, muddy color, flat lighting, overexposed gas lamps, dry brush, readable signage"
+  skin: "no plastic skin, no visible pores, no figures at all"
+  hands: "no hands, no extra fingers"
+  face: "no faces, no silhouettes of people"
+  light: "no flat flash, no HDR bloom, no neon, no lens flare"
+  text: "no warped, gibberish or duplicated lettering"
+  other: "no digital airbrush, no watermark, no photographic realism, no clean vector edges"
 }

@@ -2,6 +2,31 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:57 CST: v1.0.60
+22 files changed, 1429 insertions(+), 408 deletions(-)
+- changed `docs/tests/prompts-fix.log`
+- added `docs/tests/prompts/history/i02.1.txt`
+- added `docs/tests/prompts/history/i03.2.txt`
+- added `docs/tests/prompts/history/i04.1.txt`
+- added `docs/tests/prompts/history/i05.1.txt`
+- added `docs/tests/prompts/history/i06.1.txt`
+- added `docs/tests/prompts/history/i08.1.txt`
+- added `docs/tests/prompts/history/i09.1.txt`
+- changed `docs/tests/prompts/i02.txt`
+- changed `docs/tests/prompts/i03.txt`
+- changed `docs/tests/prompts/i04.txt`
+- changed `docs/tests/prompts/i05.txt`
+- changed `docs/tests/prompts/i06.txt`
+- changed `docs/tests/prompts/i08.txt`
+- changed `docs/tests/prompts/i09.txt`
+- changed `tools/bar-lint.mjs`
+- changed `tools/bar-prompts.mjs`
+- added `tools/bar-render.mjs`
+- changed `tools/bar-report.mjs`
+- added `tools/bar-run.sh`
+- changed `tools/bar-score.mjs`
+- added `tools/tests/bar-run.test.mjs`
+
 ## 2026-11-29 20:56 CST: v1.0.59
 12 files changed, 671 insertions(+), 148 deletions(-)
 - added `docs/tests/prompts-fix.log`

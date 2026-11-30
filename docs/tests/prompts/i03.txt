@@ -1,104 +1,104 @@
-PRIMA_DONNA: A welder in her late thirties, caught the second the arc stops, reading as a tradeswoman mid-shift, not a model. The lifted shield and falling sparks carry her.
+PRIMA_DONNA: A welder in her thirties, caught the second her helmet flips up: a working tradeswoman mid-shift, not a model.
 query PRIMA_DONNA {
-  star: "welder, late thirties"
+  star: "a welder in her thirties"
   kind: "person"
-  purpose: "a still frame of the second after the arc stops"
+  purpose: "show the second after she lifts her helmet, sparks still falling"
   must_read_as: "a working tradeswoman mid-shift, not a model"
-  featured_by: "the lifted face shield and the falling sparks"
+  featured_by: "medium close shot, low angle, sparks as the only motion"
 }
 
-WHO: She lifts the face shield with her right hand, eyes narrowed against the afterglow, mouth set. Medium close-up, one subject, no makeup, faint burn scar on the left wrist.
+WHO: She is 34, soot-smudged, a scar through one eyebrow, half-smiling; left hand lifts the mask, right holds the stinger.
 query WHO {
-  subject: "welder"
-  age: "late thirties"
-  look: "strong forearms, faint burn scar on the left wrist, no makeup"
-  wardrobe: "heavy leather welding jacket, gauntlet cuffs, cotton bandana at the throat"
-  expression: "eyes narrowed against the afterglow, mouth set, breath just released"
-  action: "lifting the face shield with her right hand"
-  shot_size: "medium close-up"
+  subject: "welder lifting her welding mask"
+  age: "34"
+  look: "broad-shouldered, soot-smudged jaw, small scar through one eyebrow"
+  wardrobe: "heavy cotton work shirt with scorched cuff, split-leather welding gloves"
+  expression: "tired half-smile, eyes narrowed against the light"
+  action: "left hand flips the helmet up, right hand still holds the stinger"
+  shot_size: "medium close"
   subject_count: "1"
 }
 
-SETTING: A fabrication bay at late afternoon: steel bench and MIG coil in front, stock rack and fume haze behind. Cool fluorescents mix with warm arc afterglow at 1.2 m.
+SETTING: A fabrication shop, 4pm November, hazy and warm inside; steel bench edge in front, stock rack and a daylight bay door behind.
 query SETTING {
-  place: "fabrication shop bay"
-  time_of_day: "late afternoon"
-  weather: "indoor, none"
-  foreground: "steel bench edge, coil of MIG wire"
-  background: "rack of steel stock, suspended fume haze"
-  light_available: "cool overhead fluorescents plus warm arc afterglow"
+  place: "fabrication shop"
+  time_of_day: "4pm, November"
+  weather: "cold outside, warm and hazy inside"
+  foreground: "steel bench edge"
+  background: "stock rack and a far bay door bleeding daylight"
+  light_available: "mixed: warm sodium overheads, cool daylight from the bay door"
   subject_distance_m: "1.2"
 }
 
-REASON: For earned fatigue and quiet competence, the beat between work and breath. The eyes are the first look; the shield hinge and sparks hold emphasis.
+REASON: Earned fatigue and quiet pride; the pause between passes, with her eyes and the falling sparks carrying the frame.
 query REASON {
-  feeling: "earned fatigue and quiet competence"
-  story_beat: "the second after the arc stops"
-  first_look: "the eyes"
-  emphasis: "the shield hinge and the falling sparks"
+  feeling: "earned fatigue and quiet pride"
+  story_beat: "the pause between weld passes"
+  first_look: "her eyes, then the falling sparks"
+  emphasis: "eyes and sparks"
 }
 
-FACTS: Right glove on the shield pivot, left hand low on the stinger; dark wet eyes with arc catch-light; hair pinned back, damp at the temples. Pores, fine jaw hair, leather grain, salt stains; soot, leather, sodium orange, cool grey.
+FACTS: Split-leather gloves, dark eyes with catch-light, hair pinned back with loose temple strands, pores and fine hair, scorched cotton cuff, lifted helmet and stinger, no text, rust, charcoal, sodium orange.
 query FACTS {
-  hands: "right glove on the shield pivot, left hand low on the stinger"
-  eyes: "dark, wet, arc catch-light in both"
-  hair: "dark, pinned back, damp at the temples"
-  skin: "pores, fine jaw hair, heat flush on the cheeks"
-  fabric: "leather grain, salt stains, scuffed glove seams"
-  props: "face shield with a cracked clear lens, MIG torch"
+  hands: "split-leather gloves, creased at the knuckles"
+  eyes: "dark, bright catch-light, narrowed"
+  hair: "pinned back, loose strands at the temple"
+  skin: "pores, fine hair, soot smudge on the jaw"
+  fabric: "heavy cotton, scorched cuff, visible weave"
+  props: "lifted welding helmet, stinger"
   text_on_screen: "none"
-  colours: "soot black, leather brown, sodium orange, cool grey"
+  colours: "rust, charcoal, sodium orange"
 }
 
-PHYSICS: Medium close-up box, bench at 0.6 m, rack at 4 m. Sparks are short streaks with bright cores and dimming tails; fume haze catches the arc.
+PHYSICS: frame_box 0.18,0.10,0.86,0.92; medium close; subject at 1.2 m, sparks at 0.9 m; covers head, shoulders, hands, spark trail; fine detail: mask hinge, glove creases, ember streaks.
 query PHYSICS {
   frame_box: "0.18,0.10,0.86,0.92"
-  size_of_frame: "medium close-up"
-  depth_plane: "subject 1.2 m, bench 0.6 m, rack 4 m"
-  from: "n/a — single still frame"
-  to: "n/a — single still frame"
-  path: "n/a — single still frame"
-  timing: "n/a — single still frame"
-  covers: "n/a — single still frame"
-  fine_detail: "sparks as short streaks with bright cores and dimming tails, fume haze catching the arc light, the shield hinge pin"
+  size_of_frame: "medium close"
+  depth_plane: "subject at 1.2 m, sparks at 0.9 m"
+  from: "n/a"
+  to: "n/a"
+  path: "n/a"
+  timing: "n/a"
+  covers: "head, shoulders, hands, spark trail"
+  fine_detail: "mask hinge, glove creases, ember streaks"
 }
 
-DIRECTOR: Mamiya RZ67, 110mm at f/4, focus on the eyes, 1/125. 3:1 key from camera left, cool rim behind right, Portra 400 grade, fine grain.
+DIRECTOR: Full-frame body, 85mm prime at T2.0, near-eye focus, 1/250; softbox camera left 45 degrees, 3:1 fill, cool bay-door rim, 3800K, Portra 400 grade, fine grain, still.
 query DIRECTOR {
-  camera: "Mamiya RZ67 Pro II, 6x7"
-  lens: "110mm f/2.8"
-  focal_mm: "110"
-  t_stop: "4.0"
-  focus: "eyes"
-  shutter: "1/125"
-  key: "large soft source camera left at 45°, warm 3200K, bounced"
+  camera: "full-frame DSLR"
+  lens: "85mm prime"
+  focal_mm: "85"
+  t_stop: "2.0"
+  focus: "near eye"
+  shutter: "1/250"
+  key: "large softbox camera left at 45 degrees"
   fill_ratio: "3:1"
-  rim: "cool 5600K kicker from behind right"
-  white_balance_k: "4000"
-  grade: "Portra 400 print emulation, slight halation in the sparks"
+  rim: "cool kicker from the bay door"
+  white_balance_k: "3800"
+  grade: "Portra 400 emulation, lifted blacks"
   grain: "fine"
   movement: "none"
   method: "still"
-  why: "medium close-up at 1.2 m with skin emphasis and mixed light → still, 110mm on 6x7"
+  why: "shot_size and subject_distance_m call for a still portrait; REASON.emphasis on eyes and sparks sets the 85mm and 1/250"
 }
 
-OUTPUT: One still frame, 4:5, 4096x5120, seed 41729, silent.
+OUTPUT: Still, 4:5, 4096x5120, seed 0, no audio.
 query OUTPUT {
   medium: "still"
   ratio: "4:5"
-  seconds: "n/a"
-  fps: "n/a"
+  seconds: "0"
+  fps: "0"
   resolution: "4096x5120"
-  seed: "41729"
+  seed: "0"
   audio: "none"
 }
 
-NEGATIVE: No plastic or waxy skin, no extra or fused fingers, no doll symmetry, no flat flash, no warped text or watermarks, no CGI look.
+NEGATIVE: No plastic skin, no extra fingers, no warped text, no flat or green light, no symmetrical mask-like face, no studio backdrop.
 query NEGATIVE {
-  skin: "plastic, waxy, airbrushed, no pores"
-  hands: "extra fingers, fused fingers, wrong knuckle count"
-  face: "doll-like symmetry, painted-on features"
-  light: "flat on-camera flash, blown highlights, green cast"
-  text: "warped text, watermarks, logos"
-  other: "CGI, 3D render, illustration, pristine clean clothing"
+  skin: "plastic, airbrushed, waxy"
+  hands: "extra fingers, fused knuckles"
+  face: "symmetrical, mask-like, uncanny"
+  light: "flat, green, studio-perfect"
+  text: "warped text, logos, watermarks"
+  other: "duplicate sparks, warped helmet, catalogue backdrop"
 }
