@@ -1149,3 +1149,79 @@ Write the final answer. Use ### headings throughout. Part
 
 ### Restart required
 None of v1.0.69–71 touched the running server. After restarting Kizzy, the first master-gen call will use the graph conditioning block and lens-first rules.
+
+---
+
+## 2026-11-30 CST: v1.0.72–83 — Dr. Jekyll Private Lab + THE BEAUTICIAN pipeline node
+
+### What shipped
+
+**v1.0.72–76 — Dr. Jekyll private uncensored model lab**
+- `web/dr-jekyll.html`: full clone of `studio.html` with Jekyll overrides. Black background, acid-green brand, isolated from the main Highclere gallery. Not listed in public nav.
+- `web/dr-jekyll.js`: all Jekyll behaviour — fetch interceptor (redirects `/api/beryl/gallery` → `/api/jekyll/gallery`, returns empty-but-valid response on 404), session timer, VPN pill, burn button.
+- `server/server.mjs`: `/api/jekyll/gallery` (reads `diffusion/jekyll-outputs/`), `/api/jekyll/burn` (wipes that folder), `/diffusion/jekyll-outputs/` static serving with Range headers. **Requires server restart to activate.**
+- `tools/jekyll-cage.sh`: drops any file into an air-gapped Podman container (`--network none`, `--read-only`, `--tmpfs /tmp`, file bind ro). Detects .py/.js/.mjs/.sh/.rb by extension. No internet, no host FS, auto-destroyed on exit.
+- `tools/jekyll-burn.sh`: wipes `diffusion/jekyll-outputs/`.
+- Access: `http://127.0.0.1:8099/dr-jekyll.html` (served by Kizzy, not opened as a file).
+
+**v1.0.77 — studio.json + cage**
+- `studio.json`: model picker config for Dr. Jekyll (Qwen3.5-9B + Flux2-klein encoder).
+
+**v1.0.78–80 — Voice orb, composer layout, LAB tool**
+- Voice orb: top-right, far from other controls, push-to-talk, reply in large centered floating panel.
+- Composer reposition removed (TJ: keep original layout).
+- ⚗ LAB tool: paste IP → query Vultr for cheapest GPU → spin up 2-hour air-gapped Podman inference test.
+
+**v1.0.79 — GPU speed meter**
+- DOM: `.jk-meter` fixed bottom-right. Displays TPS + bar + label + TTFT.
+- First token excluded from TPS (warmup). Clock starts after token 1, updates every 5 tokens.
+- 5-tier TJ scale:
+  - < 3 tok/s: ⚰️ FUNERAL HOME (grey)
+  - < 8: 🚽 GO PISS (orange)
+  - < 20: 😐 NOT BAD (green)
+  - < 40: ⚡ FAST (blue)
+  - 40+: 🔥 HOT PUSSY ENJOY (acid-green glow)
+
+**v1.0.81 — Jekyll Chat tab**
+- Full scrollable history, localStorage persistence (`jk_chat_history_v1`, last 200 messages).
+- NVIDIA NIM fallback: model picker with Nemotron 3.5 Lightning 30B (default), Nemotron 3 Ultra 550B, Kimi K3.1 Pro, Mistral Large 4 1T, Gemma 3 12B, GLM-5.3 Flash.
+- System prompt: direct, technical, no moralizing.
+
+**v1.0.82 — Right panel auto-collapsed**
+- Right history panel collapses on load via rAF loop clicking the `hideHist` button, giving more room to the chat area.
+
+**v1.0.83 — THE BEAUTICIAN pipeline node**
+- `server/beautician.mjs`: skin/hair/nails realism KB.
+  - `SKIN_KB`: base microstructure (pores, vellus hair, sebum sheen), subsurface scattering, surface variation (expression lines, asymmetry), lighting interaction, moisture modes (dewy/matte/natural), ethnicity modulation (east_asian, south_asian, black, caucasian, latina).
+  - `HAIR_KB`: individual strands, flyaways, natural roots, scalp visible.
+  - `NAILS_KB`: cuticle, ridge, skin around nail bed.
+  - `buildBeauticianBlock(context)`: context-aware (shot_type close-up detection). Returns `{positive, negative}`.
+  - `beauticianPrompt()`: strips plastic/airbrushed defaults from positive, extends negative.
+  - `BEAUTICIAN_SYSTEM_BLOCK`: system prompt text for Director injection.
+- `server/kvpipeline.mjs`: BEAUTICIAN fires after Jev Governance, before Orchestrator. Appends positive texture language to DIRECTOR block; extends/creates NEGATIVE section. STAGES entry added for UI.
+- `.claude/skills/kizzy-beautician/SKILL.md`: full KB locked as a callable pillar skill (not in git — local only like all skills). Triggers on: skin, hair, nails, pores, SSS, beautician, lived-in, natural skin.
+- **Pipeline order:** PRIMA_DONNA → WHO → SETTING → REASON → FACTS → PHYSICS → DIRECTOR → Jev Governance → **THE BEAUTICIAN** → OUTPUT → NEGATIVE.
+
+### Models downloaded to `~/jekyll-models/`
+- `qwen3.5-9b/`: manifest + README only — **GGUF not yet downloaded**. Correct repo: `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF`. Download command: `~/llama-env/bin/python3 -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF', filename='Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-Q4_K_M.gguf', local_dir='/home/nola2027/jekyll-models/qwen3.5-9b'); print('done')"`
+- `flux2-klein-encoder/`: ✅ 26.2GB, fully downloaded (`ponpoke/flux2-klein-4b-uncensored-text-encoder`).
+
+### Runtime: llama-cpp-python server (for Jekyll local inference)
+- Venv at `~/llama-env/` with `llama-cpp-python[server]` installed.
+- Launch after GGUF is on disk: `~/llama-env/bin/python3 -m llama_cpp.server --model ~/jekyll-models/qwen3.5-9b/<filename>.gguf --host 127.0.0.1 --port 8000 --n_ctx 4096`
+- Jekyll chat routes to `http://127.0.0.1:8000/completion` (stream: true). Speed meter lights up after first token.
+
+### Not yet tested
+- Jekyll server endpoints (`/api/jekyll/gallery`, `/api/jekyll/burn`) — server not restarted since commit. **Requires Kizzy restart.**
+- Jekyll local inference (no GGUF on disk yet).
+- THE BEAUTICIAN in a live pipeline run — logic is in place, no render recorded.
+- Voice orb in Dr. Jekyll — wired but not tested on a real push-to-talk session.
+- Jekyll cage (`tools/jekyll-cage.sh`) — created and committed; no live Podman run recorded.
+
+### Open items for today
+1. Download Qwen GGUF (see command above) — ~5.7GB, ~8 min.
+2. Restart Kizzy server to activate Jekyll endpoints.
+3. Test Jekyll page end-to-end: gallery, burn, chat (NVIDIA fallback), speed meter.
+4. First live Jekyll inference run once GGUF lands.
+5. Wire `BEAUTICIAN_SYSTEM_BLOCK` into Director's system prompt (currently only injected post-Jev, not pre-write).
+6. Consider moving BEAUTICIAN injection point to after OUTPUT, before NEGATIVE (TJ's preferred order).
