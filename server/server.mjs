@@ -2344,10 +2344,16 @@ const server = http.createServer(async (req, res) => {
     /* Runs beryl-vanity/flagship_local.py: uploads the reference, starts the H200 job, waits, downloads the clip. */
     /* Flagship runs on the Top tier's card from beryl-vanity/tiers.json, within its cap; every run is logged. */
     const vanityTiers = () => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'beryl-vanity', 'tiers.json'), 'utf8')); } catch { return { capHourlyUsd: 0.8, tiers: {} }; } };
-    const lensProfileById = (id) => { try { const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')); return inv.lenses.find((l) => l.id === id)?.optics || null; } catch { return null; } };
+    const lensById = (id) => { try { const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')); return inv.lenses.find((l) => l.id === id) || null; } catch { return null; } };
+    const lensProfileById = (id) => lensById(id)?.optics || null;
     const berylFlagship = async (reqBody) => {
       /* Resolve lens: a string ID looks up the optics profile from the canonical inventory. */
       const lensProfile = typeof reqBody.lens === 'string' && reqBody.lens ? (lensProfileById(reqBody.lens) || {}) : (reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : {});
+      /* Lens-driven: the render prompt opens with the lens, so the model sees through it before it sees the subject. */
+      const lensRec = typeof reqBody.lens === 'string' ? lensById(reqBody.lens) : null;
+      if (lensRec && reqBody.prompt && !String(reqBody.prompt).startsWith('Shot through')) {
+        reqBody = { ...reqBody, prompt: `Shot through ${lensRec.name} (${lensRec.item_no}), ${lensRec.prompt_words.slice(0, 3).join(', ')}. ${reqBody.prompt}` };
+      }
       /* Our own Highclere server wins while it is up; otherwise the Hugging Face job. */
       const own = highclereGpuInst?.target();
       if (own) {
