@@ -4,6 +4,8 @@
 (() => {
   if (window !== window.top || document.getElementById('kzCpu') || window.kizzyFollow) return;
   window.kizzyFollow = true;
+  /* The Relay button goes wherever she goes. */
+  if (!window.kizzyRelayOn) { const s = document.createElement('script'); s.src = '/kizzy-relay.js'; setTimeout(() => document.body.append(s), 0); }
   const $ = (s) => box.querySelector(s);
   const json = { 'content-type': 'application/json' };
   const api = async (url, method = 'GET', data) => (await fetch(url, { method, headers: json, body: data ? JSON.stringify(data) : undefined })).json();
@@ -50,7 +52,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   }
   function drawLog() {
     const log = $('.log');
-    log.replaceChildren(...S.messages.slice(-30).filter((m) => (S.mode === 'tj' ? true : m.lane === 'task')).map((m) => {
+    log.replaceChildren(...S.messages.filter((m) => (S.mode === 'tj' ? true : m.lane === 'task')).slice(-30).map((m) => {
       const d = document.createElement('div'); d.className = `m ${m.role}`; d.textContent = m.content;
       if (m.role === 'assistant' && m.content.length > 40) { const b = document.createElement('button'); b.className = 'toKv'; b.textContent = '→ Cluster'; b.title = 'Put this in the Highclere cluster\'s gold node'; b.onclick = () => toCluster(m.content); d.append(b); }
       return d;
@@ -63,24 +65,24 @@ html.kz-shot #kzf .log{visibility:hidden}`;
       const [r, t] = await Promise.all([api('/api/rhythm'), api('/api/tj-cpu')]);
       const changed = r.mode !== S.mode;
       S.mode = r.mode === 'tj' ? 'tj' : 'task'; S.server = t;
-      draw(); if (changed) drawLog();
+      draw(); if (changed && !S.busy) await load();
     } catch {}
   }
   async function load() {
     try {
-      let list = (await api('/api/chats')).chats || [];
-      if (!list.length) list = [(await api('/api/chats', 'POST', { title: 'With Kizzy' })).chat];
-      S.chat = list[0].id;
-      S.messages = (await api(`/api/chats/${S.chat}`)).chat.messages || [];
+      /* Only this mode's chat. Task shows nothing until a chat is made for it. */
+      const mine = ((await api('/api/chats')).chats || []).find((c) => c.mode === S.mode && (S.mode === 'tj' || c.split));
+      S.chat = mine?.id || null;
+      S.messages = mine ? (await api(`/api/chats/${S.chat}`)).chat.messages || [] : [];
     } catch {}
     drawLog();
   }
-  const save = () => api(`/api/chats/${S.chat}`, 'PUT', { messages: S.messages.filter((m) => m.content) }).catch(() => {});
+  const save = () => S.chat && api(`/api/chats/${S.chat}`, 'PUT', { messages: S.messages.filter((m) => m.content) }).catch(() => {});
 
   async function setMode(mode) {
     await api('/api/rhythm/mode', 'POST', { mode });
     await api('/api/experts', 'POST', { expert: mode });
-    await refresh(); drawLog();
+    await refresh(); await load();
   }
   async function bebe(start) {
     if (start) { await setMode('tj'); await api('/api/tj-cpu', 'POST', { action: 'start', confirm: true, hours: 2 }); }
@@ -105,7 +107,17 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     });
   }
 
-  const pageText = () => [...document.body.children].filter((n) => n !== box && n.tagName !== 'SCRIPT').map((n) => n.innerText || '').join('\n').replace(/\n{2,}/g, '\n').slice(0, 1500);
+  /* What the page shows right now, read each time TJ speaks to her: the words on screen, what is typed in big text
+     boxes, and the same inside our own frames. Never password or other single-line fields; long key-like strings hidden. */
+  function pageText() {
+    const read = (doc) => {
+      const shown = [...doc.body.children].filter((n) => n !== box && n.tagName !== 'SCRIPT' && !n.querySelector?.('#kzrPop')).map((n) => n.innerText || '').join('\n');
+      const typed = [...doc.querySelectorAll('textarea')].filter((n) => !box.contains(n) && n.offsetParent && n.value && n.id !== 'kzrTask').map((n) => `Typed in a box: ${n.value}`);
+      const framed = [...doc.querySelectorAll('iframe')].filter((n) => n.offsetParent).map((n) => { try { return read(n.contentDocument); } catch { return ''; } });
+      return [shown, ...typed, ...framed].join('\n');
+    };
+    return read(document).replace(/[A-Za-z0-9_\-]{28,}/g, '[hidden]').replace(/\n{2,}/g, '\n').slice(0, 3500);
+  }
   function frame() {
     const shown = (n) => n.getBoundingClientRect().width * n.getBoundingClientRect().height;
     const best = [...document.querySelectorAll('video, img')].filter((n) => !box.contains(n) && shown(n) > 20000).sort((a, b) => shown(b) - shown(a))[0];
@@ -129,6 +141,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     if (/^(hi|hey|hello) (bebe|baby)$/.test(t) && !S.server?.up) return bebe(true);
     if (/^(bye )?bye (bebe|baby|babe|bibi)$/.test(t)) return bebe(false);
     await load();
+    if (!S.chat) S.chat = (await api('/api/chats', 'POST', { title: 'With Kizzy', mode: S.mode })).chat.id;
     const lane = S.mode;
     S.messages.push({ role: 'user', content: words, lane });
     const reply = { role: 'assistant', content: '', lane };
@@ -139,7 +152,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     }
     S.busy = true;
     const history = S.messages.slice(0, -1).filter((m) => (lane === 'task' ? m.lane === 'task' : true) && m.content).slice(-12).map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
-    const about = `TJ is on the page "${document.title}" (${location.pathname}).${lane === 'tj' ? `\nWhat the page shows:\n${pageText()}` : ''}`;
+    const about = `TJ is on the page "${document.title}" (${location.pathname}).\n${lane === 'task' && location.pathname === '/tj-team.html' ? 'This page is private to TJ mode, so its words are not included.' : `What the page shows right now:\n${pageText()}`}`;
     const files = [{ name: 'where-tj-is.txt', type: 'text/plain', isText: true, data: about, size: about.length }];
     if (picture) files.push({ name: 'on-screen.jpg', type: 'image/jpeg', isText: false, data: picture, size: picture.length });
     let spoken = 0;
@@ -173,7 +186,8 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   const input = () => box.querySelector('textarea');
   const take = () => { const v = input().value.trim(); input().value = ''; return v; };
   box.addEventListener('click', async (e) => {
-    if (e.target.classList.contains('face')) { S.open = !S.open; localStorage.setItem(`kzfOpen:${location.pathname}`, S.open ? '1' : '0'); draw(); drawLog(); return; }
+    if (e.target.classList.contains('face') && dragged) { dragged = false; return; }
+    if (e.target.classList.contains('face')) { S.open = !S.open; localStorage.setItem(`kzfOpen:${location.pathname}`, S.open ? '1' : '0'); draw(); drawLog(); place(); return; }
     const a = e.target.closest('button')?.dataset.a;
     if (a === 'mode') await setMode(S.mode === 'tj' ? 'task' : 'tj');
     if (a === 'bebe') await bebe(!S.server?.up).catch((x) => { $('.state').textContent = x.message; });
@@ -182,6 +196,39 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   });
   box.addEventListener('keydown', (e) => { if (e.target.tagName === 'TEXTAREA' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(take()); } e.stopPropagation(); });
 
-  draw(); load().then(refresh);
+  /* Drag her by the face or the top of her panel, to anywhere. The spot is the same on every page she follows to. */
+  let spot = null, drag = null, dragged = false;
+  try { spot = JSON.parse(localStorage.getItem('kzfPos') || 'null'); } catch {}
+  function place() {
+    if (!spot) return;
+    const face = $('.face'), size = 64;
+    const x = Math.max(4, Math.min(innerWidth - size - 4, spot.x)), y = Math.max(4, Math.min(innerHeight - size - 4, spot.y));
+    const below = y < 420 && y < innerHeight / 2;         // near the top: her panel opens under her face
+    const leftSide = x < 300 && x < innerWidth / 2;       // near the left: her panel opens to the right
+    Object.assign(box.style, { right: leftSide ? 'auto' : `${innerWidth - x - size}px`, left: leftSide ? `${x}px` : 'auto',
+      bottom: below ? 'auto' : `${innerHeight - y - size}px`, top: below ? `${y}px` : 'auto', display: 'flex', flexDirection: below ? 'column-reverse' : 'column' });
+    face.style.margin = leftSide ? '0 auto 0 0' : '0 0 0 auto';
+    $('.panel').style.margin = below ? '8px 0 0' : '0 0 8px';
+    $('.log').style.height = `${Math.max(90, Math.min(260, (below ? innerHeight - y - size : y) - 150))}px`;
+  }
+  $('.face').draggable = false;
+  box.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest('.face, .head') || e.target.closest('button')) return;
+    const r = $('.face').getBoundingClientRect();
+    drag = { px: e.clientX, py: e.clientY, x: r.left, y: r.top }; dragged = false;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    dragged = true; e.preventDefault();
+    spot = { x: drag.x + dx, y: drag.y + dy };
+    place();
+  });
+  addEventListener('pointerup', () => { if (drag && dragged) localStorage.setItem('kzfPos', JSON.stringify(spot)); drag = null; });
+  addEventListener('resize', place);
+  $('.face').style.cursor = 'grab'; $('.face').style.touchAction = 'none'; $('.head').style.cursor = 'move';
+
+  draw(); place(); refresh().then(load);
   setInterval(refresh, 5000);
 })();

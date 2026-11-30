@@ -1016,3 +1016,27 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 17:36 CST: renamed to Highclere
 - "Vanity" is now "Highclere" on screen, in docs and in the Neocortex (backup data/neocortex.json.before-highclere). Green indicator and extra studio button removed; menu reads HIGHCLERE. File names, folders and web addresses still say vanity.
+
+## 2026-11-29 17:40 CST: Kizzy Harness
+- "Kizzy Builder" is now "Kizzy Harness" on screen, in docs and Neocortex (backup data/neocortex.json.before-harness); woman added after the logo; HIGHCLERE is the first button. Folder and repository keep the old name.
+
+## 2026-11-29 17:42 CST: Kizzy Harness
+- "Kizzy Builder" is now "Kizzy Harness" on screen, in docs and Neocortex (backup data/neocortex.json.before-harness); woman added after the logo; HIGHCLERE is the first button. Folder and repository keep the old name.
+
+## 2026-11-29 17:46 CST: nothing covers her face
+- Relay and Clear TJ now sit inside her bar (Relay on every page she follows to); the Relay popup opens above her.
+
+## 2026-11-29 17:52 CST: she moves, remembers and sees
+- Drag her by the face or panel top on every page (spot remembered). Each message includes the words on the page as it is then (not password fields; TJ Team page excluded in Task mode). Same saved conversation on every page. In Task mode those words go to NVIDIA.
+
+## 2026-11-29 18:01 CST: one menu
+- Every page now has the same menu: Highclere, Holla, Krewe, Utilities, Home (web/kizzy-nav.js). Standalone HIGHCLERE button and the duplicate Krewe, Holla and Utilities buttons on the home page are gone.
+
+## 2026-11-29 18:07 CST: separate TJ and Task chats
+- Each chat has a mode. The chat that held TJ talk is now a TJ chat (backup data/chats/index.json.before-mode-split). Task mode lists only Task chats and stays empty until a new one is made. Restart to load.
+
+## 2026-11-29 18:09 CST: Highclere drop-down
+- Highclere in the menu drops down to Diffusion studio and Backend cluster on every page.
+
+## 2026-11-29 18:12 CST: older chats moved to TJ
+- TJ said the 7 older chats belong to TJ mode. They become TJ chats at the next restart (data/chats/move-to-tj.json); nothing deleted.

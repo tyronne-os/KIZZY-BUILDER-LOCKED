@@ -1,11 +1,12 @@
 /* The Relay button above Kizzy: set the swap, then she asks 5 minutes before Claude is back (server/relayswap.mjs). */
 (() => {
-  if (window.parent !== window) return;
+  if (window.parent !== window || window.kizzyRelayOn) return;
+  window.kizzyRelayOn = true;
   const box = document.createElement('div');
   box.innerHTML = `<style>
-#kzrBtn,#kzrPop{position:fixed;right:16px;z-index:2147483000;font:14px/1.4 system-ui,sans-serif}
-#kzrBtn{bottom:16px;border:1px solid #f6d77a;border-radius:99px;background:#160b2a;color:#f6d77a;padding:8px 16px;font-weight:700;cursor:pointer}
-#kzrPop{bottom:62px;width:330px;box-sizing:border-box;background:#0d0618;color:#eee;border:1px solid #f6d77a;border-radius:14px;padding:14px;box-shadow:0 12px 40px #000a}
+#kzrPop{position:fixed;z-index:2147483000;overflow:auto;font:14px/1.4 system-ui,sans-serif}
+#kzrBtn{border:1px solid #f6d77a;border-radius:99px;background:#160b2a;color:#f6d77a;padding:1px 8px;font:700 11px/1.6 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#kzrPop{width:330px;box-sizing:border-box;background:#0d0618;color:#eee;border:1px solid #f6d77a;border-radius:14px;padding:14px;box-shadow:0 12px 40px #000a}
 #kzrPop[hidden]{display:none}#kzrPop input,#kzrPop textarea{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:7px;border-radius:8px;border:1px solid #6a5390;background:#160b2a;color:#fff;font:inherit}
 #kzrPop button{margin:4px 6px 0 0;padding:7px 12px;border-radius:8px;border:1px solid #f6d77a;background:#f6d77a;color:#2a1a02;font-weight:700;cursor:pointer}
 #kzrPop pre{max-height:130px;overflow:auto;white-space:pre-wrap;font-size:11px;color:#b9a8dd}#kzrSay{color:#ffb0be}#kzrPop #kzrClose{position:absolute;top:4px;right:8px;margin:0;padding:0 6px;border:0;background:none;color:#f6d77a;font-size:22px;line-height:1.2}#kzrHead{padding-right:26px}</style>
@@ -17,9 +18,26 @@
 <div id="kzrSay" role="status"></div></div>`;
   document.body.appendChild(box);
   const $ = (id) => box.querySelector(`#${id}`);
+  /* The button lives inside her own panel and the popup opens above all of it: nothing ever covers her face. */
+  const btn = $('kzrBtn');
+  btn.remove();
+  const her = () => document.getElementById('kzAgent') || document.getElementById('kzf');
+  function place() {
+    const home = document.querySelector('#kzAgent .kzBar') || document.querySelector('#kzf .head');
+    if (home && btn.parentElement !== home) home.appendChild(btn);
+    const pop = $('kzrPop'), r = her()?.getBoundingClientRect();
+    if (!r) return;
+    const room = r.top - 16;
+    pop.style.bottom = `${innerHeight - r.top + 8}px`;
+    pop.style.maxHeight = `${Math.max(120, room)}px`;
+    pop.style.left = `${Math.max(8, Math.min(r.right - 330, innerWidth - 338))}px`;
+  }
+  for (const ev of ['pointerdown', 'pointerup']) btn.addEventListener(ev, (e) => e.stopPropagation());
+  addEventListener('resize', place);
   let asked = false;
   const clock = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   function draw(d) {
+    place();
     const on = d.phase && d.phase !== 'off';
     $('kzrSet').hidden = on; $('kzrOn').hidden = !on; $('kzrMore').hidden = d.phase !== 'relay';
     box.querySelector('[data-a="keep"]').hidden = d.phase !== 'relay' || d.choice === 'keep';
@@ -30,7 +48,7 @@
       : d.phase === 'relay' ? (d.choice === 'keep' ? 'Staying on DeepSeek until you tag in Claude.' : `DeepSeek has the work until ${clock(d.resetAt)}.`) + (d.running ? ' Working…' : ' Idle.')
       : d.said || 'Rate relay';
     $('kzrLog').textContent = [d.said, d.log].filter(Boolean).join('\n');
-    $('kzrBtn').textContent = d.phase === 'armed' ? `⇄ Swap ${clock(d.swapAt)}` : d.phase === 'relay' ? '⇄ DeepSeek' : '⇄ Relay';
+    btn.textContent = d.phase === 'armed' ? `⇄ Swap ${clock(d.swapAt)}` : d.phase === 'relay' ? '⇄ DeepSeek' : '⇄ Relay';
     if (d.ask && !asked) { $('kzrPop').hidden = false; window.speak?.('In 5 minutes the rate limit ends. Tag in Claude, or keep Deep Seek?'); }
     asked = !!d.ask;
   }
@@ -44,7 +62,7 @@
       draw(d);
     } catch (e) { if (body) $('kzrSay').textContent = e.message; }
   }
-  $('kzrBtn').addEventListener('click', () => { $('kzrPop').hidden = !$('kzrPop').hidden; call(); });
+  btn.addEventListener('click', () => { $('kzrPop').hidden = !$('kzrPop').hidden; place(); call(); });
   $('kzrPop').addEventListener('click', (e) => { const action = e.target.dataset?.a; if (action) call({ action, resetAt: $('kzrReset').value, swapAt: $('kzrSwap').value, text: $('kzrTask').value }); });
   draw({ phase: 'off' });
   call();

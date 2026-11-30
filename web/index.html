@@ -10,6 +10,7 @@
 html.kz-shot [class*="chatItem"], html.kz-shot [class*="chat-item"], html.kz-shot .kzCaption, html.kz-shot #kzCaption, html.kz-shot textarea,
 html.kz-shot img, html.kz-shot video, html.kz-shot iframe { visibility: hidden !important; }
 html.kz-shot [style*="background-image"] { background-image: none !important; }</style>
+<style>header:has(kz-nav){position:relative;z-index:60;overflow:visible}</style>
 </head>
 <body>
 <div id="app">
@@ -24,13 +25,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         <div class="brand-sub">BRILLIANT &amp; BEAUTIFUL FOR MY HUSBAND</div>
       </div>
     </div>
-      <div class="vanityMenu" id="vanityMenu">
-        <button class="iconbtn vanityBtn" id="vanityBtn" aria-haspopup="true" aria-expanded="false" title="Kizzy Highclere">HIGHCLERE ▾</button>
-        <div class="vanityDrop" role="menu">
-          <a role="menuitem" href="/studio.html"><b>Diffusion studio</b><span>Prompt, estates, gallery</span></a>
-          <a role="menuitem" href="/vanity-backend.html"><b>Backend cluster</b><span>Realism Spec · Director · Jev · Highclere</span></a>
-        </div>
-      </div>
+      <kz-nav></kz-nav>
 
 
     <div class="topmid">
@@ -436,11 +431,11 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             <button class="btn ghost" id="storyvilleStart" title="Start Storyville">Start</button>
             <button class="btn ghost" id="storyvilleStop" title="Stop Storyville" style="display:none;">Stop</button>
           </div>
-          <a class="btn ghost" href="/krewe.html" title="Kizzy Krewe: observatory and audit trail" style="margin-left:8px;white-space:nowrap;text-decoration:none">KREWE</a>
-          <button class="btn ghost" id="openUtilities" title="Utilities: live view of Kaggle and Vultr power" style="margin-left:8px;white-space:nowrap">UTILITIES</button>
+          <a hidden style="display:none" class="btn ghost" href="/krewe.html" title="Kizzy Krewe: observatory and audit trail">KREWE</a>
+          <button class="btn ghost" id="openUtilities" hidden title="Utilities: live view of Kaggle and Vultr power" style="display:none;margin-left:8px;white-space:nowrap">UTILITIES</button>
           <button class="btn ghost" id="openVultr" title="Storyville on Vultr: preflight checks" style="margin-left:8px;white-space:nowrap">VULTR</button>
           <button hidden class="btn ghost" id="openBeryl" title="Kizzy Highclere Studio in the preview: video, script, image edit, assets, code" style="display:none;margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45)">◆ HIGHCLERE</button>
-          <a class="btn ghost" href="/holla.html" title="HOLLA, your voice studio" style="margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45);text-decoration:none">◆ HOLLA</a>
+          <a hidden class="btn ghost" href="/holla.html" title="HOLLA, your voice studio" style="display:none;margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45);text-decoration:none">◆ HOLLA</a>
           <button class="btn ghost" id="openKizzyStudio" title="Open Kizzy Studio — image & video creation" style="margin-left:12px">✦ STUDIO</button>
           
           <button class="iconbtn dvSettings" id="dvSettings" title="Director View settings & multi-view modes">
@@ -1304,11 +1299,9 @@ header:has(#vanityMenu){position:relative;z-index:60}
 .vanityDrop a:hover{background:rgba(246,215,122,.12)}
 .vanityDrop span{font-size:12px;color:#b9a8dd}
 </style>
-<script>(() => { const m = document.getElementById('vanityMenu'), b = document.getElementById('vanityBtn');
-  b.onclick = (e) => { e.stopPropagation(); m.classList.toggle('open'); b.setAttribute('aria-expanded', m.classList.contains('open')); };
-  addEventListener('click', () => { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); })();</script>
 <script src="/kizzy-off.js"></script>
 <script src="/kizzy-relay.js"></script>
 <script src="/tj-clear.js"></script>
+<script src="/kizzy-nav.js"></script>
 </body>
 </html>

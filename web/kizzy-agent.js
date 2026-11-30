@@ -610,7 +610,7 @@
   /* Every section has a name Kizzy (and her team) can open. Add new pages here. */
   const SECTIONS = {
     holla: 'page:/holla.html', 'voice studio': 'page:/holla.html', 'mixing room': 'page:/holla-mix.html', 'studio team': 'page:/tj-team.html', 'studio krewe': 'page:/tj-team.html',
-    home: 'home', 'kizzy builder': 'home',
+    home: 'home', 'kizzy harness': 'home', 'kizzy builder': 'home',
     chat: '[data-chat-tab="chat"]', projects: '[data-chat-tab="projects"]', brain: '[data-chat-tab="brain"]', staff: '[data-chat-tab="staff"]', chats: '#chatsBtn',
     live: '[data-tab="dv"]', 'directors view': '[data-tab="dv"]', browser: '[data-tab="browser"]', files: '[data-tab="files"]', builder: '[data-tab="builder"]',
     'voice studio': '[data-tab="studio"]', diffusion: '[data-tab="outputs"]', outputs: '[data-tab="outputs"]', voice: '[data-tab="voicechat"]',

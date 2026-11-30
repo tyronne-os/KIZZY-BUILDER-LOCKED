@@ -586,6 +586,18 @@ function loadChatStore() {
   } catch { return blankChatStore(); }
 }
 let chatStore = loadChatStore();
+/* Every chat belongs to one mode (TJ, 2026-11-29). A chat that ever held TJ talk is a TJ chat. */
+const chatMode = (c) => c.mode || ((c.messages || []).some((m) => m.lane === 'tj') ? 'tj' : 'task');
+for (const c of chatStore.chats) if (!c.mode && chatMode(c) === 'tj') c.mode = 'tj';
+/* One-time moves TJ asked for: chat ids listed in data/chats/move-to-tj.json become TJ chats at the next start. */
+try {
+  const list = path.join(CHATS_DIR, 'move-to-tj.json');
+  const ids = new Set(JSON.parse(fs.readFileSync(list, 'utf8')));
+  for (const c of chatStore.chats) if (ids.has(c.id)) c.mode = 'tj';
+  fs.writeFileSync(`${CHATS_DIR}/index.json.tmp`, JSON.stringify(chatStore, null, 2), { mode: 0o600 });
+  fs.renameSync(`${CHATS_DIR}/index.json.tmp`, path.join(CHATS_DIR, 'index.json'));
+  fs.renameSync(list, `${list}.done`);
+} catch (e) { if (e.code !== 'ENOENT') console.warn(`[chats] move to TJ: ${e.message}`); }
 function saveChatStore() {
   const tmp = `${CHATS_FILE}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(chatStore, null, 2), { mode: 0o600 });
@@ -604,6 +616,7 @@ function chatSummary(c) {
     id: c.id, projectId: c.projectId, title: c.title,
     createdAt: c.createdAt, updatedAt: c.updatedAt,
     count: (c.messages || []).length, tokens: c.tokens || 0,
+    mode: chatMode(c), split: c.split === true,
   };
 }
 function builderAudit(entry) {
@@ -4346,6 +4359,7 @@ if (req.method === 'POST' && p === '/api/experts') {
       const chat = {
         id: newId('chat'), projectId,
         title: String(b.title || 'New chat').slice(0, 120),
+        mode: b.mode === 'tj' ? 'tj' : 'task', split: true,
         createdAt: now, updatedAt: now, messages: [], tokens: 0,
       };
       chatStore.chats.push(chat);
@@ -4360,10 +4374,11 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (req.method === 'POST' && p === '/api/chats/clear-tj') {
       let removed = 0;
       for (const c of chatStore.chats) {
-        const kept = (c.messages || []).filter((x) => x.lane !== 'tj' && !/^♥ TJ mode\./.test(x.content || ''));
+        const kept = chatMode(c) === 'tj' ? [] : (c.messages || []).filter((x) => x.lane !== 'tj' && !/^♥ TJ mode\./.test(x.content || ''));
         const gone = (c.messages || []).length - kept.length;
         if (!gone) continue;
         removed += gone;
+        c.mode = chatMode(c);
         c.messages = kept;
         if (c.title !== 'New chat') c.title = 'Chat';
       }

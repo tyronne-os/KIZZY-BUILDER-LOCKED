@@ -387,8 +387,7 @@
       const menu = document.getElementById('composerExpertSelect');
       if ([...menu.options].some((o) => o.value === mode)) menu.value = mode;
       saveSession();
-      S.messages.push({ role: 'assistant', content: mode === 'tj' ? '♥ TJ mode. Work is put away.' : '▪ Task mode. Let’s build.' });
-      renderMessages();
+      await showModeChat();
       window.KizzyLive?.switchMode(mode);
     } finally { switching = false; }
   }

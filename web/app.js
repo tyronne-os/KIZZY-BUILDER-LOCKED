@@ -75,7 +75,7 @@ function loadSession(){
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return;
     const data = JSON.parse(raw);
-    if(Array.isArray(data.messages)) S.messages = data.messages;
+    /* Messages come from the saved chat for the current mode, never from the browser's own copy. */
     if(data.mode) S.mode = data.mode;
     if(data.projectId) S.projectId = data.projectId;
     if(data.activeChatId) S.activeChatId = data.activeChatId;
@@ -300,11 +300,30 @@ function initDivider() {
 }
 
 /* ── chat / project manager ───────────────────────────────── */
+/* TJ chats and Task chats are separate: each mode lists and opens only its own (TJ, 2026-11-29). */
+const modeNow = () => (S.expert === 'tj' ? 'tj' : 'task');
+let shownMode = null, switchingChat = false;
+async function showModeChat() {
+  if (switchingChat || S.streaming) return;
+  switchingChat = true;
+  try {
+    const mode = modeNow();
+    await loadChatStore();
+    /* TJ carries on in its latest chat. Task opens only a chat made since the split, otherwise it is empty. */
+    const mine = S.chats.find((c) => c.id === S.activeChatId) || S.chats.find((c) => mode === 'tj' || c.split);
+    S.activeChatId = null; S.messages = []; S.tokens = 0; S.view = 'thread';
+    if (mine) await openChat(mine.id); else renderMessages();
+    shownMode = mode;
+    saveSession();
+  } finally { switchingChat = false; }
+}
+setTimeout(() => { setInterval(() => { if (modeNow() !== shownMode) showModeChat(); }, 400); }, 1500);
+
 async function loadChatStore() {
   try {
     const d = await api('/api/chats');
     S.projects = d.projects || [];
-    S.chats = d.chats || [];
+    S.chats = (d.chats || []).filter((c) => !c.mode || c.mode === modeNow()); // no mode: an older server still running
     if (d.clock) S.clock = d.clock;
     if (S.activeChatId && !S.chats.find((c) => c.id === S.activeChatId)) S.activeChatId = null;
   } catch (e) {
@@ -464,6 +483,7 @@ function persistActiveChat() {
 async function openChat(id) {
   try {
     const d = await api('/api/chats/' + encodeURIComponent(id));
+    if (d.chat.mode && d.chat.mode !== modeNow()) { S.activeChatId = null; S.messages = []; renderMessages(); return; }
     S.activeChatId = id;
     S.messages = d.chat.messages || [];
     S.tokens = d.chat.tokens || 0;
@@ -477,7 +497,7 @@ async function openChat(id) {
 
 async function newChat(projectId = S.projectId || 'default') {
   try {
-    const d = await api('/api/chats', { method: 'POST', body: { projectId, title: 'New chat' } });
+    const d = await api('/api/chats', { method: 'POST', body: { projectId, title: 'New chat', mode: modeNow() } });
     S.chats.unshift(d.chat);
     S.activeChatId = d.chat.id;
     S.projectId = d.chat.projectId;
@@ -999,7 +1019,8 @@ document.getElementById('cFps')?.addEventListener('change', updateLenLabel);
 async function createFromComposer(text, kind) {
   const input = $('#input');
   input.value = ''; autosize();
-  if (!S.activeChatId) await newChat(S.projectId || 'default');
+  if (shownMode !== modeNow()) await showModeChat();
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
   S.view = 'thread';
   window.stage?.work();
   S.messages.push({ role: 'user', content: `${kind === 'video' ? '🎬' : '🖼'} ${text}` });
@@ -1113,7 +1134,8 @@ async function send() {
   /* "hi bebe" / "bye bebe" typed on their own make or destroy her server instead of going to a model. */
   if (window.kizzyBebe?.(text)) { const box = $('#input'); if (box) box.value = ''; return; }
 
-  if (!S.activeChatId) await newChat(S.projectId || 'default');
+  if (shownMode !== modeNow()) await showModeChat();
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
   const active = S.chats.find((c) => c.id === S.activeChatId);
   if (active && active.title === 'New chat') active.title = localTitle(text);
   S.view = 'thread';
@@ -1812,7 +1834,7 @@ function setTab(name) {
   $$('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === name));
   $$('.panel').forEach((p) => p.classList.toggle('on', p.id === 'panel-' + name));
   const centerMode = $('#centerMode');
-  if (centerMode) centerMode.textContent = ({dv:'DIRECTORS VIEW',browser:'BROWSER',files:'FILES',builder:'BUILDER',studio:'VOICE STUDIO',outputs:'DIFFUSION'})[name] || name.toUpperCase();
+  if (centerMode) centerMode.textContent = ({dv:'DIRECTORS VIEW',browser:'BROWSER',files:'FILES',builder:'HARNESS',studio:'VOICE STUDIO',outputs:'DIFFUSION'})[name] || name.toUpperCase();
   if (name === 'files') loadFiles($('#filePath').value);
   if (name === 'browser') refreshBrowserShot();
   if (name === 'builder') loadBuilderStatus();
