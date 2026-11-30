@@ -3,15 +3,27 @@
 (function () {
   'use strict';
 
-  /* ── 1. Gallery isolation: patch fetch so gallery.js hits /api/jekyll/gallery ── */
+  /* ── 1. Gallery isolation: patch fetch so gallery.js hits /api/jekyll/gallery.
+        If the server hasn't reloaded yet (404), return an empty-items response so
+        the gallery shows "No renders yet" instead of an HTTP error.               ── */
   const _origFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
-    if (typeof input === 'string' && input.includes('/api/beryl/gallery')) {
-      input = input.replace('/api/beryl/gallery', '/api/jekyll/gallery');
-    } else if (input instanceof Request && input.url.includes('/api/beryl/gallery')) {
-      input = new Request(input.url.replace('/api/beryl/gallery', '/api/jekyll/gallery'), input);
+    let url = typeof input === 'string' ? input : (input instanceof Request ? input.url : '');
+    if (url.includes('/api/beryl/gallery')) {
+      const newUrl = url.replace('/api/beryl/gallery', '/api/jekyll/gallery');
+      input = typeof input === 'string' ? newUrl : new Request(newUrl, input);
     }
-    return _origFetch(input, init);
+    const p = _origFetch(input, init);
+    // If jekyll gallery returns 404 (server not yet reloaded), fake empty response
+    if (typeof input === 'string' && input.includes('/api/jekyll/gallery')) {
+      return p.then(r => {
+        if (r.status === 404) {
+          return new Response(JSON.stringify({ ok: true, items: [], page: 1, pages: 1, total: 0, backup: {} }), { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        return r;
+      });
+    }
+    return p;
   };
 
   /* ── 2. Lab panel toggle ── */
@@ -249,7 +261,124 @@
     gNote.textContent = 'Jekyll gallery is isolated — your experiments never appear in the main Highclere portfolio.';
   }
 
-  /* ── 10. Jekyll chat: when a local model is selected, route eText → localhost:8000
+  /* ── 10. Jekyll Voice Agent (separate from Kizzy UI voice)
+        - Smaller floating orb, bottom-left corner
+        - Uses Web Speech API (SpeechRecognition → SpeechSynthesis) + jekyll model or Kizzy relay
+        - Can help with lab questions without touching Kizzy's conversation
+        - Push-to-talk: hold the orb button ── */
+  (function buildJekyllVoice() {
+    const style = document.createElement('style');
+    style.textContent = `
+      .jk-voice-btn {
+        position:fixed; bottom:80px; left:18px; z-index:4000;
+        width:46px; height:46px; border-radius:50%;
+        background:#0d0d0d; border:1.5px solid #2a2a2a;
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; transition:all .18s; user-select:none;
+        font-size:18px; color:#555;
+      }
+      .jk-voice-btn:hover { border-color:var(--jk-acid,#39ff14); color:var(--jk-acid,#39ff14); }
+      .jk-voice-btn.listening { border-color:var(--jk-acid,#39ff14); background:rgba(57,255,20,.14); color:var(--jk-acid,#39ff14); animation:jk-pulse 1s ease-in-out infinite; }
+      .jk-voice-btn.speaking  { border-color:#a78bfa; color:#a78bfa; }
+      @keyframes jk-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.35)} 50%{box-shadow:0 0 0 8px rgba(57,255,20,0)} }
+      .jk-voice-bubble {
+        position:fixed; bottom:134px; left:14px; z-index:4000;
+        max-width:260px; padding:10px 13px;
+        background:#0d0d0d; border:1px solid #222; border-radius:12px;
+        font:11px/1.6 monospace; color:#ccc; display:none;
+        word-break:break-word;
+      }
+      .jk-voice-bubble.on { display:block; }
+      .jk-voice-label { font:600 9px/1 monospace; letter-spacing:.1em; color:var(--jk-acid,#39ff14); margin-bottom:4px; }
+    `;
+    document.head.append(style);
+
+    const btn = document.createElement('button');
+    btn.className = 'jk-voice-btn'; btn.title = 'Jekyll lab assistant (hold to talk)';
+    btn.textContent = '🎙';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'jk-voice-bubble';
+    bubble.innerHTML = '<div class="jk-voice-label">LAB ASSISTANT</div><div id="jkVoiceText">Hold to ask a lab question…</div>';
+
+    document.body.append(btn, bubble);
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { btn.title = 'SpeechRecognition not available in this browser'; return; }
+
+    const rec = new SR();
+    rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+
+    let holding = false;
+
+    function speak(text) {
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.rate = 1.05; utt.pitch = 1.05;
+      // prefer a female voice
+      const voices = window.speechSynthesis.getVoices();
+      const fem = voices.find(v => /female|zira|aria|samantha|victoria|karen/i.test(v.name));
+      if (fem) utt.voice = fem;
+      btn.classList.add('speaking');
+      utt.onend = () => btn.classList.remove('speaking');
+      window.speechSynthesis.speak(utt);
+    }
+
+    async function askModel(transcript) {
+      const jkSel = document.getElementById('jkModelSelect');
+      const instanceIp = window._jkInstanceIp || null;
+      const jkVoiceText = document.getElementById('jkVoiceText');
+      if (jkVoiceText) jkVoiceText.textContent = `You: ${transcript}`;
+      bubble.classList.add('on');
+
+      let reply = '';
+      if (instanceIp && jkSel?.value) {
+        // Local model is running — ask it
+        try {
+          const r = await fetch(`http://${instanceIp}:8000/completion`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ prompt: transcript, n_predict: 200, temperature: 0.6, stream: false }),
+          });
+          const d = await r.json();
+          reply = (d.content || d.text || '').trim().slice(0, 400);
+        } catch (e) { reply = 'Model unreachable: ' + e.message; }
+      } else {
+        // Fall back to Kizzy relay (TJ-only task channel, no voice agent in front)
+        try {
+          const r = await fetch('/api/tj', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ message: `[Jekyll lab] ${transcript}`, mode: 'task' }),
+          });
+          const d = await r.json();
+          reply = (d.reply || d.text || d.content || '').trim().slice(0, 400);
+        } catch (e) { reply = 'Relay unavailable.'; }
+      }
+
+      if (jkVoiceText) jkVoiceText.textContent = reply || '(no reply)';
+      if (reply) speak(reply);
+    }
+
+    rec.onresult = e => {
+      const t = e.results[0][0].transcript;
+      askModel(t);
+    };
+    rec.onerror = e => {
+      btn.classList.remove('listening');
+      const jkVoiceText = document.getElementById('jkVoiceText');
+      if (jkVoiceText) jkVoiceText.textContent = 'Mic error: ' + e.error;
+    };
+    rec.onend = () => btn.classList.remove('listening');
+
+    btn.addEventListener('mousedown', () => { holding = true; rec.start(); btn.classList.add('listening'); });
+    btn.addEventListener('mouseup',   () => { holding = false; rec.stop(); });
+    btn.addEventListener('mouseleave',() => { if (holding) { holding = false; rec.stop(); } });
+    btn.addEventListener('touchstart', e => { e.preventDefault(); holding = true; rec.start(); btn.classList.add('listening'); }, { passive: false });
+    btn.addEventListener('touchend',   e => { e.preventDefault(); holding = false; rec.stop(); }, { passive: false });
+  })();
+
+  /* ── 12. Jekyll chat: when a local model is selected, route eText → localhost:8000
             Container runs air-gapped (--network none); only 127.0.0.1:8000 reachable.
             Falls back to normal Kizzy pipeline when no Jekyll model is chosen.       ── */
   const eSend = document.getElementById('eSend');
