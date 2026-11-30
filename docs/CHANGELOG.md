@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 17:07 CST: v1.0.82
+2 files changed, 140 insertions(+), 5 deletions(-)
+- added `docs/tests/director-jev-2026-11-30.json`
+- changed `server/director.mjs`
+
 ## 2026-11-30 16:57 CST: v1.0.81
 1 file changed, 1 insertion(+), 1 deletion(-)
 - changed `server/director.mjs`

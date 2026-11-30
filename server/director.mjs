@@ -80,13 +80,25 @@ export function director({ root, fetchImpl = fetch, jevClient = null } = {}) {
   }
 
   async function ask(brain, messages, maxTokens = 3000) {
-    if (!brain.key) throw new Error('key missing: type "direct" in the Highclere prompt box to add it');
-    const r = await fetchImpl(`${brain.base}/chat/completions`, {
+    const nvKey = byo.keyOf('nvidia-nim');
+    if (!brain.key && !nvKey) throw new Error('key missing: type "direct" in the Highclere prompt box to add it');
+    if (brain.key) {
+      const r = await fetchImpl(`${brain.base}/chat/completions`, {
+        method: 'POST', signal: AbortSignal.timeout(180000),
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${brain.key}` },
+        body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0, reasoning_effort: 'low' }), // TJ: zero, no drift
+      });
+      if (r.ok) return (await r.json()).choices?.[0]?.message?.content || '';
+      /* A refused key or an outage falls through to NVIDIA; a bad request does not. */
+      if (!nvKey || ![401, 403, 429, 500, 502, 503, 504].includes(r.status)) throw new Error(`DeepSeek answered ${r.status}`);
+    }
+    /* Thinking off: with it on, this model can spend the whole budget thinking and return no prompt. */
+    const r = await fetchImpl('https://integrate.api.nvidia.com/v1/chat/completions', {
       method: 'POST', signal: AbortSignal.timeout(180000),
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${brain.key}` },
-      body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0, reasoning_effort: 'low' }), // TJ: zero, no drift
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${nvKey}` },
+      body: JSON.stringify({ model: byo.NVIDIA[1], messages, max_tokens: maxTokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }),
     });
-    if (!r.ok) throw new Error(`${brain === keys().jev ? 'JEV' : 'DeepSeek'} answered ${r.status}`);
+    if (!r.ok) throw new Error(`NVIDIA answered ${r.status}`);
     return (await r.json()).choices?.[0]?.message?.content || '';
   }
 
