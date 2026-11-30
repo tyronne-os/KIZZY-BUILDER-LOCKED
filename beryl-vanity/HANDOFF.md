@@ -795,3 +795,88 @@ The `--set-reset` path in `relay.mjs` uses `spawnSync` with `stdio: 'inherit'`, 
 **The director read the wrong engine.** Symptom: `estate()` returned `highclere` regardless of which mode button was pressed. Cause: it queried `.ecard.on, .ecard.active, .ecard[aria-pressed="true"]`, which no longer matched the mode buttons. Fix: read `aria-pressed` on `#mLite`, `#mStandard`, `#mFlagship` directly, then fall back to `S.engine`. How to avoid: when a selector is the only link between markup and logic, add a check that fails loudly instead of a silent default.
 
 **Work stopped at the step limit twice.** Symptom: the lead log shows two entries ending "I used all 60 steps." Cause: the turn budget ran out mid-task. Fix: the log records what was asked, what changed and what was last checked, so "carry on" resumes. How to avoid: write the log entry before starting a long edit, not after.
+
+## 2026-11-29 20:23 CST: change notes up to 169bd86
+
+## Part 1 — Handoff
+
+### What changed and why
+
+This batch is two things at once: a rename pass across the whole repository, and a set of real behaviour changes in the render pipeline and the Director.
+
+**The rename.** Two names changed everywhere they appeared in prose, titles, comments, error messages and documentation:
+
+- `Kizzy Builder` became `Kizzy Harness`. This touches `README.md`, `Kizzy.Modelfile`, `server/lead.mjs`, `docs/KIZZY_FRAMEWORK_V1.md`, `docs/KIZZY_PROTOCOL_AND_STANDARD.md`, `docs/VULTR_STORYVILLE_PLAN.md`, `hf-space/README.md`, `image-space/README.md`, `kizzy_voice/README.md`, and the `beryl-vanity/` docs.
+- `Beryl Vanity` became `Kizzy Highclere`. This touches `beryl-vanity/README.md`, `RELEASE.md`, `RELEASE-v1.1.0.md`, `KIZZY_QUICKCARD.md`, `app.py` (including the Gradio `title=` and the brand block in the sidebar), `flagship_job.py`, `flagship_local.py`, `requirements.txt`, `test_api.sh`, `tiers.json`, `docs/BERYL_LABS_MASTER_PLAN.md`, `docs/BERYL_STRATEGY_2026-11-27.md`, `docs/KIZZY_GPU_STRATEGY.md`, `docs/KIZZY_HOLLA.md`, `docs/KIZZY_VANITY_MODELS.md`, `docs/FACTORY.md`, `docs/KIZZY_DIRECTOR_NODE_PLAN.md`, `server/kvpipeline.mjs`, `server/hfvideo.mjs`, `server/gpuagent.mjs`, `server/director.mjs`, and `.gitignore` (the comment only; the ignored paths `data/vanity.json` and `data/vanity-refs/` are unchanged).
+
+The folder `beryl-vanity/` and the file names inside it were not renamed. Only the display names changed. The code keeps the name `seven.mjs` even though the format is now nine sections; the document says so explicitly.
+
+**The prompt format.** `docs/KIZZY_SEVEN.md` is new and describes a nine-section prompt format, titled KIZZY NINE (was KIZZY SEVEN). The order is PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE. Each section is one or two plain sentences followed by a GraphQL-style query holding the diffusion spec, one field per line. The Director reads specific fields to choose the lens and the method: `WHO.shot_size`, `WHO.action`, `SETTING.subject_distance_m`, `SETTING.light_available`, `REASON.emphasis`, `REASON.feeling`, `OUTPUT.medium`, `OUTPUT.seconds`, plus `PRIMA_DONNA.kind`, `PRIMA_DONNA.purpose`, `PHYSICS.size_of_frame` and `PHYSICS.path`. `DIRECTOR` is the answer key the rendered frame is judged against. The document states plainly that nothing is proven on renders yet and that the format is a hypothesis to be tested with THE BAR and Jev's fidelity score.
+
+**The Director.** `server/director.mjs` now imports `sevenText`, `sevenGaps`, `sevenGuide` and `chooseLens` from `./seven.mjs`. The compose call asks for JSON instead of a paragraph. If the reply parses and contains both `WHO` and `DIRECTOR`, the Director stores the spec, computes the gaps, reads `web/kv-lens-recipes.json` for recipes, picks a lens with `chooseLens`, and returns the nine-section text. If the reply is not that JSON, the old plain-text path is kept unchanged. Temperature went from `0.2` to `0`, with the comment "zero, no drift". The `seven()` method on the returned object exposes `{ spec, gaps, pick }`.
+
+**Jev.** The governance call now asks four extra questions. `prima_donna` is a yes/no on whether the named star is the clear subject and is featured as its purpose asks. `star_box` is asked only when a frame image is supplied, and returns where Jev found the star. `director_fidelity` is a five-level score on how faithfully the frame matches the DIRECTOR section, or, without an image, how complete and physically consistent that section is. `lens_seen` is a choice over up to ten lenses read from `web/kv-lenses.json`, and is only asked when that file loads. The pass rule is now: every existing item passes, `prima_donna` is not false, and fidelity is at least 70 when a score came back. The returned object carries `fidelity`, `lensSeen`, `primaDonna` and `starBox`, and the `fix` string names whichever of the three new conditions failed.
+
+**The pipeline.** `server/kvpipeline.mjs` gained an `override` flag, a Director failure path, a cancel on abort, and number normalisation in `lensProfile`. Details are in the lessons below.
+
+**Smaller changes.** `server/magpie.mjs` changes the default voice from `Magpie-Multilingual.EN-US.Mia` to `Magpie-Multilingual.EN-US.Aria`. `server/audit.mjs` relabels three routes: `/api/render-gpu` and `/api/highclere-gpu` both now log as `Render GPU`, and `/api/kv/run` logs as `Highclere render`. `server/mastergen.mjs` is new.
+
+### How to continue
+
+1. **Confirm the two imports resolve before running anything.** `server/director.mjs` imports from `./seven.mjs`, which is present. `server/mastergen.mjs` imports `{ allowed }` from `./hollavoice.mjs`, and that file does not appear in the file list I was given. Check it exists at `server/hollavoice.mjs` before starting the server, or the module will fail to load.
+2. **Confirm `web/kv-lenses.json` exists.** The Jev `lens_seen` question is built from it inside a `try`/`catch`, so a missing file silently drops the question rather than failing. If you expect lens answers and get none, look there first.
+3. **Check the two table-of-contents anchors that were left behind by the rename.** In `docs/KIZZY_FRAMEWORK_V1.md` the entry reads `[5.1 Studio and Highclere](#51-studio-and-vanity)` while the heading is now `### 5.1 Studio and Highclere`. In `docs/KIZZY_PROTOCOL_AND_STANDARD.md` the entry reads `[3.3 Kizzy Harness today](#33-kizzy-builder-today)` while the heading is `### 3.3 Kizzy Harness today`. Both links will miss their target.
+4. **Decide whether the two audit labels should stay merged.** `/api/render-gpu` and `/api/highclere-gpu` now both report as `Render GPU`. If you read the audit log to tell those two routes apart, they are no longer distinguishable by label.
+5. **Finish `server/mastergen.mjs`.** The diff I was given cuts off inside the `app` entry of `KINDS`, at the words "acceptance checks the result m". The rest of the file, including the request handler and the house-rule check on request and result, is not visible here.
+6. **Run the test files that exist for the changed modules**: `tools/tests/seven.test.mjs`, `tools/tests/kvpipeline.test.mjs`, `tools/tests/tjcall.test.mjs`, `tools/tests/magpie.test.mjs`, `tools/tests/thebar.test.mjs`, `tools/tests/relayswap.test.mjs`, `tools/tests/vanity.test.mjs`, `tools/tests/vultr-live.test.mjs`, `tools/tests/gpuagent.test.mjs`, `tools/tests/mastergen.test.mjs`, `tools/tests/kvcanvas.test.mjs`, `tools/tests/follow.test.mjs`, `tools/tests/chatmode.test.mjs`.
+7. **Treat the nine-section format as unproven.** The document says to compare a lens run of THE BAR with the format against one without before adopting it as the standard. Do that before wiring anything else to it.
+
+### Error loops, debugging and lessons
+
+**1. The private-run guard never fired.**
+
+- *Symptom:* a run marked private still performed retrieval over your own work and still ran the realness check on the finished frame.
+- *Cause:* `run()` takes the flag as `privateRun`, but two places tested `if (own) throw new Error('private run')`. `own` is a different parameter, so the condition was never true on the private path.
+- *Fix:* both checks now test `privateRun`.
+- *How to avoid:* when a guard is a single line inside a `try`, write a test that asserts the guarded step is skipped, not just that the run completes.
+
+**2. A failed Director produced an empty prompt instead of stopping.**
+
+- *Symptom:* the pipeline carried on with no prompt, or with whatever was left over, and the failure was invisible.
+- *Cause:* the call was written as `directed = await director.compose(...).catch(() => directed)`. On the first round `directed` had no value yet, so the fallback returned nothing. An empty reply that did not throw was also accepted.
+- *Fix:* the reply is captured into `written` and trimmed; an empty string is treated as a failure with the reason `empty reply`. On the first round the pipeline falls back to your own words plus the look words, reports `Director failed (<reason>): using your words and look`, and breaks out of the revision loop. On a later round it keeps the last good version and says so.
+- *How to avoid:* never use the variable you are assigning to as its own fallback. Check for an empty result explicitly, separately from checking for a thrown error.
+
+**3. Governance said no and the render went ahead anyway.**
+
+- *Symptom:* Jev returned NOT CONFIRMED and the pipeline continued to render.
+- *Cause:* the verdict was reported in the step log but never gated the next stage.
+- *Fix:* after the step is logged, if the verdict exists, has no error, and did not pass, the pipeline throws: `Jev did not confirm (<fix>). Nothing rendered: tick "Render even if Jev says no" to override.` The new `override` flag, when exactly `true`, lets it through.
+- *How to avoid:* when a check is added, decide in the same change whether it blocks or only reports, and make that explicit in the code rather than implied by the log line.
+
+**4. Stopping a render did not stop the remote job.**
+
+- *Symptom:* you stopped the run and the job kept going on the far side, still billing.
+- *Cause:* the polling loop waited and polled but never looked at the abort signal.
+- *Fix:* each pass of the loop now checks `signal?.aborted`, posts to `/api/diffusion/long/<job>/cancel`, and throws `stopped`.
+- *How to avoid:* any long poll loop needs the cancel path written at the same time as the poll, not after.
+
+**5. Lens values written as ranges became `NaN`.**
+
+- *Symptom:* the optics engine received a non-number when the Director wrote something like `T2.0-T2.8` or `65mm`.
+- *Cause:* the values were passed through `Number()` directly. The Director is free to write a range or a unit, so this was reachable in normal use.
+- *Fix:* a `first()` helper pulls the first number out of each candidate in order, and the stop is rebuilt with a `T` or `f/` prefix depending on what was written.
+- *How to avoid:* normalise at the boundary where free text from a model meets a numeric engine, and accept the forms the writer is actually allowed to produce.
+
+**6. Renaming headings broke the table-of-contents links.**
+
+- *Symptom:* two contents entries point at anchors that no longer exist.
+- *Cause:* the heading text was renamed but the `#anchor` in the link was left as it was.
+- *Fix:* not yet applied. Change `#51-studio-and-vanity` to `#51-studio-and-highclere` and `#33-kizzy-builder-today` to `#33-kizzy-harness-today`.
+- *How to avoid:* when a rename pass touches headings, grep the same commit for the old anchor text.
+
+**7. The Director drifted between runs.**
+
+- *Symptom:* the same request produced different prompts on different runs.
+- *Cause:* the compose call ran at temperature `0.2`.
+- *Fix:* temperature is now `0`, with the comment "zero
