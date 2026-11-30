@@ -115,7 +115,7 @@ ${String(request).slice(0, 4000)}`;
   async function compose(request, estate = 'highclere', settings = null, fix = '') {
     const k = keys();
     const out = await ask(k.deepseek, [
-      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
+      { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\n${graphConditioningBlock(root)}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
       { role: 'user', content: String(request).slice(0, 4000) },
     ]);
     /* KIZZY SEVEN when the reply is the JSON; plain text (an older or failing model) passes through as it was. */

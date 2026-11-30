@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 16:57 CST: v1.0.81
+1 file changed, 1 insertion(+), 1 deletion(-)
+- changed `server/director.mjs`
+
 ## 2026-11-30 16:56 CST: v1.0.80
 1 file changed, 14 insertions(+)
 - added `tools/more-memory.sh`
