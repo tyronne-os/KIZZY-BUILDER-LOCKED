@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 00:10 CST: v1.0.65
+1 file changed, 10 insertions(+), 21 deletions(-)
+- changed `server/fable-weights.mjs`
+
 ## 2026-11-29 23:53 CST: v1.0.64
 2 files changed, 55 insertions(+), 1 deletion(-)
 - changed `server/fable-weights.mjs`
