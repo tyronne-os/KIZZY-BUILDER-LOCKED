@@ -77,6 +77,8 @@ function note(d, id, event) { d._log = [...(d._log || []), { at: new Date().toIS
 export const keyOf = (id) => load()[id]?.key || '';
 /* TJ's pick for building work: DeepSeek 1017 on Vultr's no-charge tier. Callers fall through when it is not connected. */
 export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
+/* NVIDIA NIM fallback when Vultr Inference key is unavailable. */
+export const NVIDIA = ['nvidia-nim', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
 
 export const history = () => (load()._log || []).slice().reverse();
 

@@ -94,7 +94,7 @@ async function ownModel(messages, dataDir) {
   return (await r.json()).choices?.[0]?.message?.content || '';
 }
 
-export function masterGen({ dataDir, root = path.join(path.dirname(new URL(import.meta.url).pathname), '..'), ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 9000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
+export function masterGen({ dataDir, root = path.join(path.dirname(new URL(import.meta.url).pathname), '..'), ask = (m) => byo.complete(...byo.NVIDIA, m, { maxTokens: 9000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
   const file = path.join(dataDir, 'mastergen.jsonl');
   async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {}, fix = '' }) {
     const text = String(request || '').trim().slice(0, 4000);
@@ -111,7 +111,7 @@ export function masterGen({ dataDir, root = path.join(path.dirname(new URL(impor
     let resolvedLaneId = null;
     if (!fix) {
       try {
-        const { lane_id, lane, why: laneWhy } = await classifyLane({ brief: text, root, ask: (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 200, temperature: 0, signal: AbortSignal.timeout(30000) }) });
+        const { lane_id, lane, why: laneWhy } = await classifyLane({ brief: text, root, ask: (m) => byo.complete(...byo.NVIDIA, m, { maxTokens: 200, temperature: 0, signal: AbortSignal.timeout(30000) }) });
         resolvedLaneId = lane_id;
         laneMandate = `\n\nLANE_MANDATE — LOCKED (classified before this call; do not override):\n${mandateBlock(root, lane_id)}\nLane ${lane_id}: ${lane?.domain || ''} (why: ${laneWhy})`;
       } catch (e) {
@@ -127,7 +127,7 @@ export function masterGen({ dataDir, root = path.join(path.dirname(new URL(impor
     const isVisualLane = resolvedLaneId === null || [1, 2, 3, 4].includes(resolvedLaneId);
     if (isVisual && isPeople && isVisualLane && !fix) {
       try {
-        const { queryBlock } = await consensus({ brief: text, root, ask: (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 1200, temperature: 0, signal: AbortSignal.timeout(60000) }) });
+        const { queryBlock } = await consensus({ brief: text, root, ask: (m) => byo.complete(...byo.NVIDIA, m, { maxTokens: 1200, temperature: 0, signal: AbortSignal.timeout(60000) }) });
         consensusBlock = `\n\nCONSENSUS — LOCKED (Director + Highclere have agreed; do not override these fields):\n${queryBlock}\nThe DIRECTOR section must use exactly the lens, focal_mm, t_stop, grade_match, light_match, and subject_distance_m from CONSENSUS_LOCKED. dp_voice_philosophy is the DP's mandate for how this image must feel.`;
       } catch (e) {
         console.warn('[mastergen] consensus pre-step failed, continuing without it:', e.message);
