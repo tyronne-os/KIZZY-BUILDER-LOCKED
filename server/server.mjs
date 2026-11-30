@@ -3804,6 +3804,46 @@ if (req.method === 'POST' && p === '/api/experts') {
       } catch (e) { send({ type: 'error', text: String(e.message || e) }); }
       return res.end();
     }
+    /* ── Dr. Jekyll: private uncensored inference lab ── */
+    if (req.method === 'GET' && p === '/api/jekyll/gpu-plans') {
+      const key = byo.keyOf('vultr');
+      try {
+        const r = await fetch('https://api.vultr.com/v2/plans?type=vcg&per_page=50', { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw new Error('vultr ' + r.status);
+        const d = await r.json();
+        const plans = (d.plans || []).map(p => ({ id: p.id, label: `${p.gpu_type || p.id} · ${p.gpu_vram_gb || '?'} GB VRAM`, vram: p.gpu_vram_gb || 0, price_hour: (p.monthly_cost || 0) / 720, ram_gb: Math.round((p.ram || 0) / 1024), vcpu: p.vcpu_count || 0 })).sort((a, b) => a.price_hour - b.price_hour);
+        return json(res, 200, { ok: true, plans });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'POST' && p === '/api/jekyll/launch') {
+      const key = byo.keyOf('vultr');
+      try {
+        const b = await body(req);
+        const script = `#!/bin/bash\nset -e\napt-get install -y docker.io 2>/dev/null || true\ndocker run -d --gpus all -p 8000:8000 --name jekyll-inference ghcr.io/ggerganov/llama.cpp:server-cuda -m /models/model.gguf --host 0.0.0.0 --port 8000 &\necho "READY"`;
+        const r = await fetch('https://api.vultr.com/v2/instances', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' }, signal: AbortSignal.timeout(30000),
+          body: JSON.stringify({ region: 'ewr', plan: b.plan_id, os_id: 1743, label: 'jekyll-' + Date.now(), user_data: Buffer.from(script).toString('base64'), backups: 'disabled', ddos_protection: false, activation_email: false }) });
+        if (!r.ok) { const t = await r.text(); throw new Error(t.slice(0, 200)); }
+        const { instance } = await r.json();
+        log(`[jekyll] launched ${instance.id} plan=${b.plan_id} model=${b.model_slug}`);
+        return json(res, 200, { ok: true, instance_id: instance.id, ip: instance.main_ip || 'pending', port: 8000 });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'POST' && p === '/api/jekyll/burn') {
+      const key = byo.keyOf('vultr');
+      try {
+        const { instance_id } = await body(req);
+        if (instance_id) {
+          await fetch(`https://api.vultr.com/v2/instances/${instance_id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) });
+          log(`[jekyll] burned instance ${instance_id}`);
+        }
+        return json(res, 200, { ok: true });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'POST' && p === '/api/jekyll/add-model') {
+      const { instance_id, model_url, model_slug } = await body(req);
+      log(`[jekyll] add-model ${model_slug} to ${instance_id} (manual SSH pull — not automated yet)`);
+      return json(res, 200, { ok: true, note: 'Model swap requires SSH into the instance; full automation coming in v2.' });
+    }
     if (req.method === 'GET' && p === '/api/vultr/preflight') {
       const q = new URL(req.url, 'http://127.0.0.1').searchParams;
       return json(res, 200, { ok: true, ...(await vultrPreflight({ key: byo.keyOf('vultr'), plan: q.get('plan'), hours: q.get('hours') })) });

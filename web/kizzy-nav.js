@@ -30,7 +30,7 @@ kz-nav a[aria-current="page"]{color:#f6d77a!important;border-color:rgba(246,215,
         menu.className = 'kzn-menu'; drop.className = 'kzn-drop';
         a.textContent = 'Highclere ▾'; a.setAttribute('aria-haspopup', 'true');
         a.addEventListener('click', (e) => { e.preventDefault(); menu.classList.toggle('open'); });
-        for (const [label, to] of [['Diffusion studio', '/studio.html'], ['Backend cluster', '/vanity-backend.html']]) {
+        for (const [label, to] of [['Diffusion studio', '/studio.html'], ['Backend cluster', '/vanity-backend.html'], ['Dr. Jekyll', '/dr-jekyll.html']]) {
           const d = document.createElement('a');
           d.textContent = label; d.href = to; d.target = '_top';
           if (to === here) d.setAttribute('aria-current', 'page');
