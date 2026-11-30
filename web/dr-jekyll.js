@@ -3,19 +3,8 @@
 (function () {
   'use strict';
 
-  /* ── 0. Move the estate composer UP to right below the nav tabs ── */
-  (function repositionComposer() {
-    const s = document.createElement('style');
-    s.textContent = `
-      body.jekyll .center { display:flex; flex-direction:column; overflow:hidden; }
-      body.jekyll .estate { order:-1; border-bottom:1px solid #1a1a1a; border-top:none; padding:10px 14px; flex-shrink:0; }
-      body.jekyll .ctitle { order:0; flex-shrink:0; }
-      body.jekyll #v-create { order:1; flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
-      body.jekyll .stage { flex:1 1 0; min-height:0; }
-    `;
-    document.head.append(s);
-    document.body.classList.add('jekyll');
-  })();
+  /* jekyll body class for scoped styles */
+  document.body.classList.add('jekyll');
 
   /* ── 1. Gallery isolation: patch fetch so gallery.js hits /api/jekyll/gallery.
         If the server hasn't reloaded yet (404), return an empty-items response so
