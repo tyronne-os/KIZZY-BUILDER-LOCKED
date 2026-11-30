@@ -126,11 +126,49 @@ The prompt is finished when NEGATIVE.query closes with }.
 7. PHYSICS.frame_box: four decimals — left,top,right,bottom — each between 0.0 and 1.0
 8. OUTPUT.medium: exactly one of — still, motion, 3d_turntable, 4d
 
+# Investigating a failed item
+Before rewriting a section, name three physical reasons the item could have failed.
+Pick the one best supported by what the other sections already say.
+Then ask: which section upstream is physically inconsistent with what this item requires?
+Fix the upstream inconsistency first. Then fix the item.
+The most visible symptom is not necessarily the root cause.
+
 # Communicating clearly
 Write each field value as one or two short sentences.
 Put the most important fact first.
 Name specific materials, distances in metres, and colour temperatures in Kelvin.
 No "quality" language. No compliments. Physical facts only.`;
+
+/* ── Fablize protocol (from fivetaku/fablize, used under free release) ──── */
+/* Core principle: "a harness cannot raise the model's ceiling — it makes the
+   model go all the way to its own ceiling by enforcing verification, completion,
+   and investigation as procedure." Applied to Kizzy Nine prompt revision:        */
+export const FABLIZE_PROTOCOL = {
+  /* Investigation: before fixing, form 3 competing hypotheses about WHY the item
+     failed. The most visible symptom is not necessarily the root cause. */
+  investigation: `Before fixing a failed item, name three physical reasons it could fail.
+Pick the one best supported by the other sections already written.
+Fix that cause, not the symptom.`,
+
+  /* Completion gate: a revision is not done until all nine sections are present
+     and NEGATIVE.query closes with }. This is the verification gate. */
+  completion: `The revision is complete only when:
+1. All nine sections have both a prose line and a query block.
+2. NEGATIVE.query closes with }.
+3. No banned words appear anywhere.
+Any revision that stops before this is incomplete — continue.`,
+
+  /* Ceiling signal: if the same item fails 3+ rounds with no score change,
+     that is a ceiling hit. Add more physical specificity, not more adjectives. */
+  ceiling: `If the same item fails three rounds in a row:
+Add one new physical fact that is currently missing (a measurement, a surface name,
+a colour temperature, a distance in metres). Adjectives do not move the score. Facts do.`,
+
+  /* Causal chain: removing the visible trigger is not removing the defect.
+     Ask: what in the other sections allowed this section to fail? */
+  causalChain: `For each failed item, ask: which section upstream is physically
+inconsistent with what this item requires? Fix the inconsistency, not just the item.`,
+};
 
 /* ── Composite score ───────────────────────────────────────────────────── */
 /* Takes a director.confirm() result and returns a 0–100 weighted score.

@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 23:53 CST: v1.0.64
+2 files changed, 55 insertions(+), 1 deletion(-)
+- changed `server/fable-weights.mjs`
+- changed `tools/bar-agent.mjs`
+
 ## 2026-11-29 23:44 CST: v1.0.63
 2 files changed, 239 insertions(+), 33 deletions(-)
 - added `server/fable-weights.mjs`

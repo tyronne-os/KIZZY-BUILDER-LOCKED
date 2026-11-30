@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { SUITE, PROMPTS_DIR, savedPrompt } from '../server/thebar.mjs';
 import { director, STANDARDS, STANDARDS_OBJECT } from '../server/director.mjs';
 import { lintPrompt, BANNED } from './bar-lint.mjs';
-import { FABLE_API, FABLE_REVISE_SYSTEM, FABLE_NOTES, compositeScore, FIX_PRIORITY } from '../server/fable-weights.mjs';
+import { FABLE_API, FABLE_REVISE_SYSTEM, FABLE_NOTES, FABLIZE_PROTOCOL, compositeScore, FIX_PRIORITY } from '../server/fable-weights.mjs';
 import * as byo from '../server/providers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -149,6 +149,8 @@ async function runItem(c, promptsDir, dir, maxRounds, dry, useDeepSeek = false) 
   }
 
   const d = director({ root: ROOT });
+  let prevFailedItems = null; // fablize ceiling detection
+  let ceilingRounds = 0;
 
   for (let round = 1; round <= maxRounds; round++) {
     const lint = lintPrompt(prompt, c);
@@ -190,6 +192,20 @@ async function runItem(c, promptsDir, dir, maxRounds, dry, useDeepSeek = false) 
       console.log(`${prefix}  GAVE UP after ${maxRounds} rounds`);
       return { id, pass: false, rounds: maxRounds, fidelity: fid };
     }
+
+    /* Fablize ceiling detection: same failed items 2+ rounds = ceiling hit */
+    const currentFailed = Object.entries(jev.items || {})
+      .filter(([, v]) => !v.pass).map(([k]) => k).sort().join(',');
+    if (prevFailedItems !== null && prevFailedItems === currentFailed && currentFailed) {
+      ceilingRounds++;
+      if (ceilingRounds >= 2) {
+        console.log(`${prefix}  CEILING  same items failed ${ceilingRounds + 1} rounds: ${currentFailed}`);
+        console.log(`${prefix}  CEILING  ${FABLIZE_PROTOCOL.ceiling.split('\n')[0]}`);
+      }
+    } else {
+      ceilingRounds = 0;
+    }
+    prevFailedItems = currentFailed;
 
     /* Build targeted fix instructions and revise */
     const fixes = fixBrief(prompt, lint, jev, jev?.kind);
