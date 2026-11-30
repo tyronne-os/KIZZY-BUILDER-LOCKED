@@ -54,7 +54,11 @@ export const settingCount = () => Object.values(SETTINGS).reduce((n, g) => n + O
 
 const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); try { return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch { return null; } };
 
-export function theBar({ dataDir, writer, jev = null, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 3000, temperature: t, signal: AbortSignal.timeout(180000) }) }) {
+/* Saved prompts, one per item, in docs/tests/prompts/. Item numbers never change, so improvement is tracked by id. */
+export const PROMPTS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'docs', 'tests', 'prompts');
+export const savedPrompt = (dir, id) => { try { const t = fs.readFileSync(path.join(dir, `${id}.txt`), 'utf8').trim(); return t || null; } catch { return null; } };
+
+export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 3000, temperature: t, signal: AbortSignal.timeout(180000) }) }) {
   const sFile = path.join(dataDir, 'thebar-settings.json'), hFile = path.join(dataDir, 'thebar-runs.jsonl');
   const settings = () => { try { const saved = JSON.parse(fs.readFileSync(sFile, 'utf8')); return Object.fromEntries(Object.entries(SETTINGS).map(([g, v]) => [g, { ...v, ...(saved[g] || {}) }])); } catch { return structuredClone(SETTINGS); } };
   function save(next) {
@@ -81,16 +85,19 @@ export function theBar({ dataDir, writer, jev = null, judge = (m, t) => byo.comp
   }
   /* A lens run: every case is written and judged with that lens's recipe as the DIRECTOR answer key. */
   const recipe = (id) => { try { const r = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'web', 'kv-lens-recipes.json'), 'utf8')).recipes[id]; return r ? { lens: id, ...r } : null; } catch { return null; } };
-  async function run({ only = [], lens = '' } = {}, emit = () => {}) {
+  /* `saved: true` scores the saved prompt for each item; the writer is not asked, so a run changes nothing. */
+  async function run({ only = [], lens = '', saved = false } = {}, emit = () => {}) {
     const st = settings(), cases = only.length ? SUITE.filter((c) => only.includes(c.id)) : SUITE, results = [];
     const key = lens ? recipe(lens) : null;
     if (lens && !key) throw new Error(`no recipe for lens ${lens}`);
     for (const c of cases) {
       try {
-        const w = await writer({ request: c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords, ...(key ? { director_answer_key: key } : {}) } });
+        const w = saved
+          ? (() => { const p = savedPrompt(promptsDir, c.id); if (!p) throw new Error(`no saved prompt for ${c.id} in docs/tests/prompts`); return { prompt: p }; })()
+          : await writer({ id: c.id, request: c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords, ...(key ? { director_answer_key: key } : {}) } });
         const s = await score(c, w.prompt, st, key);
-        results.push({ id: c.id, type: c.type, prompt: w.prompt, ...s });
-      } catch (e) { results.push({ id: c.id, type: c.type, error: String(e.message || e), pass: false, mean: 0 }); }
+        results.push({ id: c.id, type: c.type, source: saved ? 'saved' : 'writer', prompt: w.prompt, ...s });
+      } catch (e) { results.push({ id: c.id, type: c.type, source: saved ? 'saved' : 'writer', error: String(e.message || e), pass: false, mean: 0 }); }
       emit(results.at(-1));
     }
     const passed = results.filter((r) => r.pass).length, mean = Math.round((results.reduce((a, r) => a + (r.mean || 0), 0) / results.length) * 10) / 10;

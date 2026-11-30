@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:44 CST: v1.0.53
+6 files changed, 139 insertions(+), 11 deletions(-)
+- added `AGENTS.md`
+- added `docs/tests/bar-prompts.log`
+- changed `server/thebar.mjs`
+- added `tools/bar-prompts.mjs`
+- added `tools/bar-score.mjs`
+- removed `tools/tmp-dbg.mjs`
+
 ## 2026-11-29 20:43 CST: v1.0.52
 11 files changed, 57 insertions(+), 3313 deletions(-)
 - changed `.gitignore`
