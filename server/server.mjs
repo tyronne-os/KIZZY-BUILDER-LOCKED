@@ -23,7 +23,7 @@ import { throatRelay } from './throat-relay.mjs';
 import { lead as kizzyLead } from './lead.mjs';
 import { magpie } from './magpie.mjs';
 import { relaySwap } from './relayswap.mjs';
-import { theBar, SUITE as BAR_SUITE, RUBRIC as BAR_RUBRIC, VERSION as BAR_VERSION } from './thebar.mjs';
+import { theBar, SUITE as BAR_SUITE, RUBRIC as BAR_RUBRIC, VERSION as BAR_VERSION, savedPrompt, PROMPTS_DIR } from './thebar.mjs';
 import { masterGen, PRESETS as GEN_PRESETS, KINDS as GEN_KINDS, TARGETS as GEN_TARGETS } from './mastergen.mjs';
 import { holla } from './holla.mjs';
 import { hollaVoice, SPEAKERS, allowed } from './hollavoice.mjs';
@@ -4994,10 +4994,19 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
-    /* Master prompt generator (server/mastergen.mjs). */
-    if (p === '/api/mastergen') {
+    /* Master prompt generator (server/mastergen.mjs). GET also lists the saved THE BAR prompts by item. */
+    if (p === '/api/mastergen' || p === '/api/mastergen/saved') {
       try {
-        if (req.method === 'GET') return json(res, 200, { ok: true, presets: GEN_PRESETS, kinds: Object.keys(GEN_KINDS), targets: Object.keys(GEN_TARGETS) });
+        if (req.method === 'GET' && p === '/api/mastergen/saved') {
+          const id = String(url.searchParams.get('id') || '');
+          const c = BAR_SUITE.find((x) => x.id === id);
+          if (!c) return json(res, 404, { ok: false, error: `no such item: ${id}` });
+          const prompt = savedPrompt(PROMPTS_DIR, id);
+          if (!prompt) return json(res, 404, { ok: false, error: `no saved prompt for ${id} yet` });
+          return json(res, 200, { ok: true, id, type: c.type, kind: c.kind, request: c.request, prompt });
+        }
+        if (req.method === 'GET') return json(res, 200, { ok: true, presets: GEN_PRESETS, kinds: Object.keys(GEN_KINDS), targets: Object.keys(GEN_TARGETS),
+          saved: BAR_SUITE.map((c) => ({ id: c.id, type: c.type, kind: c.kind, request: c.request, saved: !!savedPrompt(PROMPTS_DIR, c.id) })) });
         return json(res, 200, { ok: true, result: await (masterGenInst ||= masterGen({ dataDir: DATA })).generate(await body(req)) });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
@@ -5006,13 +5015,13 @@ if (req.method === 'POST' && p === '/api/experts') {
       const B = (theBarInst ||= theBar({ dataDir: DATA, writer: (b) => (masterGenInst ||= masterGen({ dataDir: DATA })).generate({ ...b, mode: 'task' }),
         jev: async (prompt) => { const D = director({ root: ROOT }); if (!D.status().jev) throw new Error('no Jev key'); return D.confirm(prompt); } }));
       try {
-        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), lenses: (() => { try { const l = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lenses.json'), 'utf8')).lenses; const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-recipes.json'), 'utf8')).recipes; return l.filter((x) => r[x.id]).map((x) => ({ id: x.id, name: x.name })); } catch { return []; } })(), last: B.history()[0] || null });
+        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), saved: BAR_SUITE.filter((c) => savedPrompt(PROMPTS_DIR, c.id)).map((c) => c.id), lenses: (() => { try { const l = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lenses.json'), 'utf8')).lenses; const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-recipes.json'), 'utf8')).recipes; return l.filter((x) => r[x.id]).map((x) => ({ id: x.id, name: x.name })); } catch { return []; } })(), last: B.history()[0] || null });
         const b = await body(req);
         if (p === '/api/thebar/settings') return json(res, 200, { ok: true, settings: B.save(b.settings) });
         if (p === '/api/thebar/run') {
           res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
           const send = (o) => { if (!res.writableEnded) res.write(JSON.stringify(o) + '\n'); };
-          try { send({ done: await B.run({ only: Array.isArray(b.only) ? b.only : [], lens: String(b.lens || '') }, (r) => send({ case: r })) }); } catch (e) { send({ error: String(e.message || e) }); }
+          try { send({ done: await B.run({ only: Array.isArray(b.only) ? b.only : [], lens: String(b.lens || ''), saved: b.saved === true }, (r) => send({ case: r })) }); } catch (e) { send({ error: String(e.message || e) }); }
           return res.end();
         }
         return json(res, 404, { ok: false, error: 'not found' });

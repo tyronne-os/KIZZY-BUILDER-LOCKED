@@ -1,89 +1,81 @@
 PRIMA_DONNA
-The star is a pastry chef's hands — a working pair in their mid-thirties, right hand leading, left thumb carrying a small healed burn scar and a nail cut shorter than the others — and the purpose is to show craft through touch alone.
+The star is a pastry chef's two hands folding a mass of dough on a worn maple bench; the purpose is to show craft as touch, not as performance.
 query PRIMA_DONNA {
-  subject: "pastry chef's hands"
-  age: "mid-thirties"
-  handedness: "right-handed"
-  distinguishing_marks: "healed burn scar on left thumb; left thumbnail cut shorter; faint flour in knuckle creases"
-  purpose: "show craft through touch, no face"
+  star: "pastry chef's hands, mid-fold"
+  purpose: "craft as touch"
+  kind: "people"
 }
 
 WHO
-Extreme close-up macro of both hands and forearms, no face, no head; sleeves of a worn white chef's jacket rolled to mid-forearm, twill weave visible, a faint blue ink stain at the right cuff.
+Macro framing of both hands and forearms to just below the elbow, no face in frame; short unpolished nails, a healed nick on the left index finger, right thumbnail cut shorter than the rest, one thin plain band on the left ring finger.
 query WHO {
-  shot_size: "extreme close-up macro"
-  framing: "hands and forearms only; no face or head"
-  wardrobe: "worn white chef's jacket, sleeves rolled to mid-forearm, visible twill weave, faint blue ink stain on right cuff"
-  visible_body: "hands, wrists, forearms"
-  skin: "unretouched, pores, fine hairs, true undertones, small asymmetry"
+  shot_size: "macro"
+  subject: "two hands and forearms of a pastry chef"
+  face_visibility: "none"
+  skin_detail: "pores, fine forearm hair, knuckle creases, faint flour dust in the lines of the palm"
+  asymmetry: "left index finger healed nick, right thumbnail shorter"
+  wardrobe: "rolled linen sleeve, unbleached, visible weave"
 }
 
 SETTING
-A marble pastry slab in a working bakery at 6:40 a.m., cool north window light from camera left, a warm 40 W bulb deep in the background, a thin haze of flour in the air.
+A working bakery bench of scarred maple at 22C, a light drift of bench flour, a steel dough scraper just out of focus at the frame edge; soft north window light from the left with a white bounce card filling the right.
 query SETTING {
-  location: "working bakery, marble pastry slab"
-  time: "6:40 a.m."
-  subject_distance_m: "0.32"
-  light_available: "soft north window from camera left, white bounce card right, low warm backlight from background bulb"
-  atmosphere: "thin flour haze, cool ambient with warm background pocket"
-  props: "marble slab, bench scraper just out of focus, small bowl of T55 flour"
+  location: "bakery bench, worn maple"
+  subject_distance_m: 0.35
+  light_available: "soft north window, 3:1 ratio, white bounce right"
+  props: "bench flour, steel scraper out of focus"
+  temperature_c: 22
 }
 
 REASON
-The emphasis is on skin texture, dough elasticity and suspended flour motes; the mood is quiet concentration before service.
+The emphasis is the instant the dough turns from shaggy to smooth under the heel of the hand, so the frame must make gluten, flour and skin equally legible.
 query REASON {
-  emphasis: "skin texture, dough elasticity, suspended flour motes"
-  mood: "quiet concentration before service"
-  story: "the fold is the moment the dough comes together"
+  emphasis: "tactile realism of the fold"
+  mood: "quiet, absorbed, unhurried"
+  story: "the moment dough comes together"
 }
 
 FACTS
-The dough is a 68% hydration brioche, cold butter flecks still visible, resting at 16°C on the marble; the room is 22°C and the flour is T55, dusted lightly, not caked.
+The dough is 62% hydration, still slightly tacky, with visible gluten strands stretching at the fold; flour motes hang in the air because they were just lifted, not thrown.
 query FACTS {
-  dough: "68% hydration brioche with cold butter flecks"
-  dough_temp_c: "16"
-  ambient_temp_c: "22"
-  flour: "T55, lightly dusted"
-  skin_details: "pores, fine hairs, flour in creases, cuticle, one small scar"
-  surface: "cold marble with faint knife scratches"
+  dough_hydration: "62%"
+  dough_state: "shaggy turning smooth, tacky, gluten strands visible"
+  flour: "suspended motes, backlit, settling"
+  hands_state: "floured palms, dough on the knuckles"
 }
 
 PHYSICS
-Frame the hands from just above the left wrist to the right fingertips, with the fold centered low; focus on the thumb pressing into the dough, depth of field about 8 mm at T/5.6, flour motes sharp near the focus plane and soft elsewhere.
+Hands occupy the centre of the frame, dough mass fills the lower band, flour motes drift through the upper right; focus sits on the left knuckles and the fold, falling off softly to the right wrist and the bench behind.
 query PHYSICS {
-  frame_box: "0.06,0.14,0.94,0.90"
-  focus_plane: "thumb pressing into the fold, lower center"
-  dof_mm: "8"
-  motion: "still; flour motes suspended, a few falling"
-  material_response: "dough deforms and recoils under thumb; skin compresses at knuckle; flour dusts the crease"
-  light_ratio: "3:1"
-  backlight: "low warm bulb rims flour motes and forearm hair"
+  frame_box: "0.14,0.26,0.86,0.88"
+  dough_box: "0.10,0.55,0.90,0.98"
+  flour_motes_box: "0.30,0.05,0.95,0.55"
+  focus_plane: "left knuckles and the fold"
+  dof: "shallow, f/4.0 at 0.35 m"
+  motion_blur: "none"
 }
 
 DIRECTOR
-Shoot still on a full-frame Sony A7R V with a 100mm macro prime at T/5.6, 1/250 s, ISO 400; the macro shot size at 0.32 m with controlled window light and texture emphasis decides the lens and aperture.
+100mm macro at T4.0 on a full-frame body, camera at bench height, slight downward tilt, handheld-still; the macro shot size, 0.35 m distance, soft window light, tactile emphasis and still medium all point to a still macro frame rather than motion or turntable.
 query DIRECTOR {
+  lens: "100mm f/2.8 Macro"
+  t_stop: "T4.0"
+  camera_height: "bench level, 10 degrees down"
   method: "still"
-  camera: "Sony A7R V"
-  lens: "100mm macro prime"
-  t_stop: "T/5.6"
-  shutter: "1/250 s"
-  iso: "400"
-  why: "macro shot size at 0.32 m, controlled window light and texture emphasis decide 100mm macro at T/5.6"
+  why: "macro shot size + 0.35 m distance + soft window light + tactile emphasis + still medium"
 }
 
 OUTPUT
-A 3:2 still image, 6000 x 4000 px, graded to Portra 400 print emulation with warm neutral skin, slight halation in the backlight and fine grain.
+A single 4:5 still, 3200x4000, graded to Portra 400 print emulation with warm neutral skin and a matte flour-white highlight roll-off.
 query OUTPUT {
-  medium: "still image"
-  aspect_ratio: "3:2"
-  long_edge_px: "6000"
-  grade: "Portra 400 print emulation, warm neutral skin, slight halation, fine grain"
-  crop: "none"
+  medium: "image"
+  ratio: "4:5"
+  resolution: "3200x4000"
+  grade: "Portra 400 print emulation, warm neutral"
 }
 
 NEGATIVE
-No face, no extra fingers, no plastic skin, no symmetry correction, no rendered look, no text, no watermark, no oversharpening, no HDR, no white studio void, no clean unused hands, no clay-like dough, no floating flour clumps.
+No plastic skin, extra fingers, warped text, waxy or over-smooth hands, mannequin joints, merged or six fingers, AI gloss, HDR halo, watermark, logo, oversharpening, or studio strobe flatness.
 query NEGATIVE {
-  avoid: "face, extra fingers, plastic skin, symmetry correction, rendered look, text, watermark, oversharpening, HDR, white studio void, clean unused hands, clay-like dough, floating flour clumps"
+  avoid: "plastic skin, extra fingers, warped text, waxy hands, mannequin joints, merged fingers, six fingers, AI gloss, HDR halo, watermark, logo, oversharpening, studio strobe flatness"
 }

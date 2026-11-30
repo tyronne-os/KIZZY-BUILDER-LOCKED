@@ -2,6 +2,24 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:52 CST: v1.0.57
+15 files changed, 954 insertions(+), 200 deletions(-)
+- changed `docs/tests/prompts-draft.log`
+- changed `docs/tests/prompts/i08.txt`
+- changed `docs/tests/prompts/i09.txt`
+- changed `docs/tests/prompts/i10.txt`
+- added `docs/tests/prompts/v03.txt`
+- changed `docs/tests/prompts/v04.txt`
+- added `docs/tests/prompts/v05.txt`
+- added `docs/tests/prompts/v06.txt`
+- changed `docs/tests/prompts/v07.txt`
+- added `docs/tests/prompts/v08.txt`
+- changed `docs/tests/prompts/v09.txt`
+- added `docs/tests/prompts/v10.txt`
+- changed `server/server.mjs`
+- changed `server/thebar.mjs`
+- changed `web/kizzy-gen.js`
+
 ## 2026-11-29 20:50 CST: v1.0.56
 27 files changed, 1269 insertions(+), 258 deletions(-)
 - changed `AGENTS.md`

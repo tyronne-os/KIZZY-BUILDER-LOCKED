@@ -102,7 +102,7 @@ export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, 
     }
     const passed = results.filter((r) => r.pass).length, mean = Math.round((results.reduce((a, r) => a + (r.mean || 0), 0) / results.length) * 10) / 10;
     const prev = history().find((h) => (h.lens || null) === (lens || null));
-    const record = { at: Date.now(), version: VERSION, lens: lens || null, cases: results.length, passed, mean, change: prev && prev.cases === results.length ? Math.round((mean - prev.mean) * 10) / 10 : null, results };
+    const record = { at: Date.now(), version: VERSION, lens: lens || null, saved, cases: results.length, passed, mean, change: prev && prev.cases === results.length ? Math.round((mean - prev.mean) * 10) / 10 : null, results };
     fs.appendFileSync(hFile, JSON.stringify(record) + '\n', { mode: 0o600 });
     return record;
   }

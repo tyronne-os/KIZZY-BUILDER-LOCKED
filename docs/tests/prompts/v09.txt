@@ -1,55 +1,80 @@
-PRIMA_DONNA: Cream cardstock paper city self-folds on oak desk; purpose continuous transformation.
+PRIMA_DONNA
+A self-folding origami city, about 18 cm across, rising from a single sheet of cream cotton-rag paper on a walnut desk. It is the star and the only thing that moves; the camera orbits it like a documentary crew filming a tabletop miracle.
 query PRIMA_DONNA {
-  subject: "paper city"
-  purpose: "self-folding"
+  star: "origami paper city, 18 cm across, folded from one uncut sheet"
+  purpose: "to be filmed folding itself up out of a flat sheet in a single 10-second orbit"
 }
 
-WHO: Miniature paper city, macro_close, scored cardstock, visible creases.
+WHO
+Macro close shot: the city occupies roughly 70% of frame width, shot near tabletop height so the towers stand against the lamp glow and the desk grain runs out of focus behind them. No hands, no tools, no operator in frame.
 query WHO {
-  shot_size: "macro_close"
+  shot_size: "macro close, city fills 70% of frame width"
+  subject: "paper city only, no human presence"
+  camera_height: "0.12 m rising to 0.20 m, near tabletop"
 }
 
-SETTING: Oak desk, warm low lamp, subject_distance_m 0.35.
+SETTING
+A dark study desk at night, lens 0.34 m from the city, lit by a green-glass banker's lamp at camera-left throwing warm 2700K tungsten across the paper, with a faint 5600K window fill from behind to separate the towers from the shadow. Low-key, deep raw-umber shadows, one soft highlight along each crease.
 query SETTING {
-  subject_distance_m: 0.35
-  light_available: "warm low key"
+  subject_distance_m: "0.34"
+  light_available: "warm 2700K banker's lamp key at camera-left, cool 5600K window fill behind, low-key"
+  surface: "oiled walnut desk, visible open grain, faint dust"
+  background: "unlit study falling to near-black beyond 0.6 m"
 }
 
-REASON: Emphasis transformation; orbit reveals fold mechanics.
+REASON
+Emphasis on the fold transformation and the tooth of the paper: every crease must read as a physical crease with a bright edge and a soft shadow, and the sheet must visibly resist before it snaps into place.
 query REASON {
-  emphasis: "transformation"
+  emphasis: "fold transformation and paper surface texture"
+  secondary: "scale illusion — a city small enough to hold"
 }
 
-FACTS: Papercraft, bone/ochre/ink palette, score lines, knife marks, Bauhaus pop-up lineage.
+FACTS
+One uncut 24 × 24 cm sheet of 160 gsm cotton rag, pre-creased on a 1 cm grid; palette is cream, Prussian blue, vermilion, cadmium yellow and viridian, with the desk in raw umber. The paper holds a crease, springs back slightly, casts a soft-edged shadow, and shows visible fibre tooth and a few stray fibres at every torn edge. Nothing is CGI, nothing is plastic, nothing glows from within.
 query FACTS {
-  medium: "papercraft"
-  palette: "bone, ochre, ink"
+  material: "160 gsm cotton-rag paper, uncut, pre-creased on 1 cm grid"
+  palette: "cream, Prussian blue, vermilion, cadmium yellow, viridian, raw umber desk"
+  texture: "visible fibre tooth, stray fibres at edges, matte, no sheen"
+  physics_note: "paper holds creases, springs slightly, casts soft shadows"
 }
 
-PHYSICS: From low-left to high-right, 120° arc, 0-10s, covers full city, micro paper flex.
+PHYSICS
+Shot 1 (0.0–5.0 s): the sheet lies flat, first creases snap at 0.4 s, towers rise and lock between 1.2 s and 4.0 s, bridges fold down and click at 4.6 s. Shot 2 (5.0–10.0 s): the orbit continues on the same arc, the last spire unfolds at 6.2 s, the city settles with a single tremor at 8.0 s, and a small paper bird lifts off the tallest roof at 8.6 s and drifts out of frame. Camera travels a constant-radius 120° arc from azimuth −60° to +70°, rising 8 cm, no zoom, no handheld shake. Micro-movement throughout: fibres twitch, dust motes drift through the lamp beam, the filament flickers once at 3.1 s, one loose corner flutters at 7.4 s.
 query PHYSICS {
-  from: "low-left"
-  to: "high-right"
-  path: "120° arc"
-  timing: "0-10s"
-  covers: "full city"
+  from: "azimuth -60°, height 0.12 m, distance 0.34 m"
+  to: "azimuth +70°, height 0.20 m, distance 0.30 m"
+  path: "constant-radius orbital arc, smooth rise, no zoom, no shake"
+  timing: "0.0-5.0 s shot 1 fold-rise; 5.0-10.0 s shot 2 orbit continues, city settles, bird lifts at 8.6 s"
+  covers: "full city footprint inside frame at all times; desk edge never enters frame"
+  micro: "fibre twitch, dust motes in beam, lamp filament flicker at 3.1 s, corner flutter at 7.4 s"
 }
 
-DIRECTOR: 100mm macro, method motion; why cameraMoveRequired and microMovement.
+DIRECTOR
+60mm macro cine lens at T2.8, motion method, shallow depth of field with focus held on the nearest tower face and the far towers falling soft. Chosen because WHO.shot_size is macro, SETTING.subject_distance_m is 0.34, REASON.emphasis is fold detail and OUTPUT.medium is live-action-feeling video — a long macro lens is the only glass that renders paper tooth and crease shadow at this scale, and the orbit is the only camera move.
 query DIRECTOR {
-  lens: "100mm macro"
+  lens: "60mm macro cine, T2.8"
   method: "motion"
-  why: "cameraMoveRequired+microMovement"
+  focus: "nearest tower face sharp, far towers soft, no focus hunting"
+  why: "macro shot size + 0.34 m distance + fold-detail emphasis + video medium force a long macro lens and a single orbital move"
 }
 
-OUTPUT: 10s, 24fps, 16:9.
+OUTPUT
+10 seconds, 24 fps, two 5-second shots joined on a matched orbit so the arc reads as continuous, 16:9, 1920×1080. Sound on: close paper-crease foley timed to each fold, low room tone, faint lamp hum, one soft paper-thin chime when the bridges lock at 4.6 s.
 query OUTPUT {
-  seconds: 10
-  fps: 24
-  aspect: "16:9"
+  duration_s: "10"
+  fps: "24"
+  shots: "2 x 5 s, matched orbit, continuous arc"
+  aspect_ratio: "16:9"
+  resolution: "1920x1080"
+  sound: "paper crease foley, room tone, lamp hum, single soft chime at 4.6 s"
 }
 
-NEGATIVE: No text, hands, plastic, seams.
+NEGATIVE
+No hands, no tools, no faces, no text, no logos, no watermarks. No plastic sheen, no CGI gloss, no liquid morphing, no glowing seams, no fire, no smoke, no sparks, no confetti. No fast cuts, no whip pans, no zoom, no handheld shake, no lens flare, no depth-of-field breathing. No cartoon physics — the paper must never stretch, melt or float without a crease driving it.
 query NEGATIVE {
-  avoid: "text, hands, plastic, seams"
+  exclude: "hands, tools, faces, text, logos, watermarks"
+  exclude_material: "plastic sheen, CGI gloss, liquid morphing, glowing seams"
+  exclude_fx: "fire, smoke, sparks, confetti, lens flare"
+  exclude_camera: "fast cuts, whip pans, zoom, handheld shake, focus hunting"
+  exclude_physics: "stretching, melting, floating without a crease"
 }

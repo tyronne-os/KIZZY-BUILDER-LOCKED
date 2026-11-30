@@ -6,3 +6,17 @@ i05 ok 5373 chars
 i04 ok 4508 chars
 i06 ok 4706 chars
 i07 ok 4538 chars
+i09 ok 4626 chars
+i10 ok 5331 chars
+i08 ok 3635 chars
+v01 FAIL draft misses NEGATIVE
+v02 FAIL draft misses NEGATIVE
+v03 ok 5612 chars
+v04 ok 6107 chars
+v05 ok 4818 chars
+v06 ok 5501 chars
+v07 ok 5977 chars
+v08 ok 6776 chars
+v09 ok 5602 chars
+v10 ok 5897 chars
+wrote 18, failed 2: v01,v02

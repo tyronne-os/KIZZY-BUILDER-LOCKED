@@ -1,54 +1,93 @@
-PRIMA_DONNA: Teen chess player mid-thought, tournament table; portrait of concentration.
+PRIMA_DONNA
+Nadia, sixteen, a tournament chess player in the half-second before she commits to a move. The star is her face and the hand held above the board; the purpose is a portrait of concentration under crowd pressure, not a picture of chess.
+
 query PRIMA_DONNA {
-  name: "teen chess player"
-  purpose: "concentration"
+  star: "Nadia, 16, tournament chess player"
+  purpose: "portrait of concentration, crowd as pressure"
 }
 
-WHO: Medium close-up, one girl, hand hovering over knight.
+WHO
+Sixteen years old, dark brown hair pulled back with two loose strands at the left temple, faint texture across the jaw and chin, one eyebrow a few millimetres higher than the other, lower lip slightly chapped, a small pale scar on the right index knuckle. Navy tournament polo with a softened, slightly frayed collar, a cheap resin digital watch on the left wrist, no jewellery.
+
 query WHO {
-  shot_size: "medium close-up"
-  subject: "one girl"
-  action: "hand over knight"
+  subject: "16-year-old girl, dark brown hair pulled back, loose strands at left temple"
+  skin: "visible pores, fine vellus hair on cheek and upper lip, faint jaw texture, slight redness at the nose"
+  asymmetry: "left eyebrow higher, right mouth corner 2 mm lower"
+  wardrobe: "navy tournament polo, frayed collar, resin digital watch"
+  eyes: "dark brown, looking down-left at the board, single window catch-light"
 }
 
-SETTING: Tournament hall, 1.2 m, soft window light left, crowd bokeh.
+SETTING
+A scholastic tournament hall at four in the afternoon: long folding tables, a high north-facing window at camera left, rows of players and standing parents three to six metres behind her, all of it falling into soft bokeh. Subject distance 1.6 m; the board sits just below the frame.
+
 query SETTING {
-  place: "tournament hall"
-  distance_m: "1.2"
-  light: "soft window left"
+  location: "scholastic chess tournament hall, folding tables"
+  subject_distance_m: "1.6"
+  light_available: "soft north window light from camera left, 3:1 key-to-fill, background 1.5 stops under"
+  background: "rows of out-of-focus players and parents 3-6 m behind, no faces readable"
+  time: "late afternoon"
 }
 
-REASON: Emphasis eyes and hand; tension.
+REASON
+The emphasis is the interior pause, the half-second where she has seen the move and has not played it. The crowd exists only as weight on her shoulders, never as a subject.
+
 query REASON {
-  emphasis: "eyes, hand"
+  emphasis: "interior thought, the pause before the move"
+  crowd_role: "pressure and depth, never a subject"
+  mood: "quiet, held breath, unglamorous"
 }
 
-FACTS: Staunton knight, clock, scoresheet, faint acne, chapped lip, uneven collar.
+FACTS
+Her right hand hovers four centimetres above the board, fingers curled, index finger extended toward a piece just out of frame; her left forearm rests on the table edge and her chin does not touch it. A pencil and a half-filled scoresheet sit at the table edge, and the near edge of the board cuts the bottom of the frame in soft focus.
+
 query FACTS {
-  props: "knight, clock, scoresheet"
+  hands: "right hand hovering 4 cm above board, fingers curled, index extended; left forearm on table edge"
+  props: "pencil, half-filled scoresheet, near edge of board in soft foreground"
+  gaze: "down-left, off the lens, fixed on a square"
+  posture: "leaning in 10 degrees, shoulders raised 1 cm"
 }
 
-PHYSICS: Face upper third, hand lower right; shallow DOF, crowd soft bokeh.
+PHYSICS
+Her face occupies left 0.30 to right 0.72, top 0.16 to bottom 0.60; the hovering hand sits 0.40 to 0.80 across and 0.58 to 0.94 down; the board edge crosses the bottom 0.06. Depth of field is 9 cm at 1.6 m, so the near eyelashes and the right index knuckle are sharp while the crowd dissolves into 85mm bokeh with cat's-eye vignetting at the corners.
+
 query PHYSICS {
-  frame_box: "0.18,0.12,0.82,0.78"
-  focus: "near eye"
-  dof: "shallow"
+  frame_box_face: "0.30,0.16,0.72,0.60"
+  frame_box_hand: "0.40,0.58,0.80,0.94"
+  frame_box_board_edge: "0.00,0.94,1.00,1.00"
+  dof_cm: "9"
+  focus_plane: "near eyelash and right index knuckle"
+  bokeh: "85mm, cat's-eye at corners, crowd reduced to soft navy and grey shapes"
+  light_falloff: "key drops 1.5 stops from her left cheek to the right side of her neck"
 }
 
-DIRECTOR: 85mm T1.8; still; why: medium close-up at 1.2 m, soft side light, eye/hand emphasis.
+DIRECTOR
+Medium close-up at 1.6 m, soft available window light, emphasis on interior thought, shot on a still camera: 85mm prime at T1.8 on a full-frame body, handheld at 1/250, ISO 800, no flash. The lens and aperture are chosen because the shot size and distance need compression and a 9 cm focus plane to keep the crowd as texture rather than subject.
+
 query DIRECTOR {
-  lens: "85mm"
-  t_stop: "T1.8"
   method: "still"
-  grade: "Portra 400"
+  lens: "85mm prime"
+  camera: "full-frame mirrorless, handheld"
+  t_stop: "T1.8"
+  shutter: "1/250"
+  iso: "800"
+  light_geometry: "key 45 degrees camera left, 30 degrees above, soft; table bounce as fill; no rim"
+  why: "medium close-up at 1.6 m plus soft window light plus interior emphasis plus still medium -> 85mm at T1.8"
 }
 
-OUTPUT: Still, 4:5, pores and fine hair.
+OUTPUT
+A single 4:5 vertical still, 3200 px on the long edge, graded to Kodak Portra 400 print emulation: warm highlights, green-leaning shadows, gentle halation at the window edge, fine grain. Highclere realism rules apply, with unretouched skin and no beauty retouching or frequency separation.
+
 query OUTPUT {
+  medium: "still"
   ratio: "4:5"
+  resolution: "3200 px long edge"
+  grade: "Kodak Portra 400 print emulation, warm highlights, green-leaning shadows, fine grain"
+  realism: "Highclere, unretouched, no beauty retouch"
 }
 
-NEGATIVE: No plastic skin, extra fingers, warped text.
+NEGATIVE
+No plastic skin, no waxy smoothing, no extra or fused fingers, no warped text on the scoresheet, no readable logos, no symmetric face, no dead or glassy eyes, no direct eye contact with the lens, no HDR halo, no over-sharpening, no in-focus chessboard, no watermark.
+
 query NEGATIVE {
-  avoid: "plastic skin, extra fingers, warped text"
+  exclude: "plastic skin, waxy smoothing, extra fingers, fused fingers, warped text, readable logos, symmetric face, dead eyes, direct eye contact, HDR halo, over-sharpening, in-focus chessboard, watermark"
 }
