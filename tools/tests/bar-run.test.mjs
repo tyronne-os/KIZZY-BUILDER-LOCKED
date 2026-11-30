@@ -66,7 +66,7 @@ check('the stand-in run finishes', rA.code === 0);
 check('the report exists and keeps the scored row', /THE BAR/.test(md) && /\| i01 \| 1 \| 9 \|/.test(md));
 check('a rendered clip and three judged frames reach the report', /standin\.mp4/.test(md) && ['start', 'middle', 'end'].every((f) => new RegExp(`\\| i01 \\| standin\\.mp4 \\| ${f} \\|`).test(md)));
 check('the render used privateRun and confirm, and Jev saw a PNG', a.hits.includes('privateRun=true confirm=true') && a.hits.filter((h) => h === 'POST /api/director/confirm').length === 3);
-check('the script never asks the stand-in to start or stop a server', !a.hits.some((h) => /\/api\/highclere-gpu`?$/.test(h) && !h.startsWith('GET')) && a.hits.filter((h) => h === 'GET /api/highclere-gpu').length === 1);
+check('the script never asks the stand-in to start or stop a server', a.hits.filter((h) => h.startsWith('POST /api/highclere-gpu')).length === 0 && a.hits.filter((h) => h === 'GET /api/highclere-gpu').length === 1);
 a.s.close();
 
 /* The guard: not ready means no render at all. */

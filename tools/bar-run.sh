@@ -21,6 +21,9 @@ bash tools/bar-run.sh [--items i01,v03|all] [--lens cooke_s4] [--rounds 1-3] [--
   --render  after scoring, render each item and have Jev judge a start, middle and end frame
   --api     Kizzy's address (default http://127.0.0.1:8099); the stand-in test uses another port
   --yes     skip the typed YES (stand-in tests only)
+  --results reuse a scored .ndjson instead of calling the models
+  --report  write the report somewhere else (default docs/tests/reports/<date>-<time>.md)
+  --outputs where rendered clips live (default diffusion/outputs)
 EOF
 }
 
@@ -86,6 +89,7 @@ echo "report: $REPORT"
 if [ "$RENDER" -eq 1 ]; then
   echo "— render"
   RARGS=(--items "$ITEMS" --out "$TMP/render.json" --api "$API")
+  [ -n "$OUTPUTS" ] && RARGS+=(--outputs "$OUTPUTS")
   [ "$YES" -eq 1 ] && RARGS+=(--yes)
   if node tools/bar-render.mjs "${RARGS[@]}"; then
     node tools/bar-report.mjs --rounds "$FILES" --out "$REPORT" --command "$CMD" --render "$TMP/render.json"

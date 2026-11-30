@@ -1,107 +1,104 @@
-PRIMA_DONNA
-Diane, 58, and Marcus, 61, friends since university who have not seen each other in four years, meet at an airport arrivals gate. The film is about the half-second where they are still strangers and the half-second after, when they are not.
-
+PRIMA_DONNA: Two old friends, one arriving, one waiting, at the arrivals barrier; the shot exists for the second after contact. The greeter's face over the traveller's shoulder carries it.
 query PRIMA_DONNA {
-  star: "Diane, 58, and Marcus, 61"
-  relationship: "old friends, four years apart"
-  purpose: "the recognition beat collapsing into a hug"
-  emotional_target: "recognition, then relief"
+  star: "two old friends, one arriving, one waiting"
+  kind: "people"
+  purpose: "show the second after contact at an airport arrivals gate"
+  must_read_as: "a real reunion between two people who have not met in years"
+  featured_by: "the greeter's face over the traveller's shoulder"
 }
 
-WHO
-Diane: 5'4", dark hair gone grey at the temples and pulled back in a loose knot, no makeup beyond a worn lipstick, olive wool coat belted once, a small hard-shell rolling case, a paper coffee cup gone cold. Marcus: 6'1", close-cropped grey beard, deep laugh lines, navy peacoat with a missing button, canvas duffel on one shoulder, reading glasses pushed up on his forehead. Both look like the flight was long.
-
+WHO: Two women, late thirties, friends since school, first meeting in four years. Traveller in creased linen, greeter in a wool coat, mid-embrace, eyes shut, half-laughing.
 query WHO {
-  subject_a: "Diane, 58, 5'4\", grey-streaked dark hair in a loose knot, olive belted wool coat, small rolling case, cold coffee cup"
-  subject_b: "Marcus, 61, 6'1\", close-cropped grey beard, navy peacoat missing a button, canvas duffel, glasses on forehead"
-  shot_size: "medium two-shot opening to a tight two-shot"
-  wardrobe_truth: "worn, travelled-in, one missing button, creased sleeves"
-  casting_note: "real faces, visible pores, no cosmetic symmetry"
+  subject: "two women reuniting at an arrivals barrier"
+  age: "38 and 41"
+  look: "unretouched, freckles and sun lines on one, a small scar through the other's left eyebrow"
+  wardrobe: "traveller in a creased linen shirt, greeter in a charcoal wool coat"
+  expression: "traveller's eyes shut, greeter's open and wet, mouth open in a half-laugh"
+  action: "arms closing into a full embrace"
+  shot_size: "medium close two-shot"
+  subject_count: "2"
 }
 
-SETTING
-An international arrivals hall at mid-morning: polished terrazzo floor, a glass wall behind camera-left letting in flat cool daylight, overhead fluorescent panels, a scrum of strangers with luggage and phone screens held up. The greeting crowd is soft and out of focus; only Diane and Marcus are sharp.
-
+SETTING: Airport arrivals hall, late afternoon, chrome barrier rail in the foreground, blurred arrivals board behind. Cool glazing daylight mixed with warm tungsten overhead, subjects at 1.6 m.
 query SETTING {
-  location: "airport arrivals hall, greeting crowd behind a low barrier"
-  subject_distance_m: "4.0 opening, 1.2 at the hug"
-  light_available: "daylight through glass wall camera-left at 5600K plus overhead fluorescent at 4000K"
-  light_ratio: "3:1, soft wrap, cool rim from the glass"
-  background: "out-of-focus travellers, luggage, a smeared arrivals board"
-  floor: "polished terrazzo with soft reflections"
+  place: "airport arrivals hall at the barrier gate"
+  time_of_day: "late afternoon"
+  weather: "overcast daylight through glazing, indoors"
+  foreground: "top of a luggage trolley and the chrome barrier rail, soft"
+  background: "blurred arrivals board and other travellers, 6 m back"
+  light_available: "mixed cool daylight from glazing plus warm tungsten ceiling fixtures"
+  subject_distance_m: "1.6"
 }
 
-REASON
-The whole piece lives on the two seconds before contact: the freeze, the dropped bag, the step. Everything else in the frame exists to make that hesitation read.
-
+REASON: Relief, the beat just after contact. First look on the traveller's face; emphasis on hands and crushed fabric at the shoulder.
 query REASON {
-  emphasis: "the hesitation before the hug, then the collapse into it"
-  secondary: "the physical weight of two bodies meeting"
-  avoid: "slow motion, swelling music, staged reunion choreography"
+  feeling: "relief"
+  story_beat: "the second after contact, before either speaks"
+  first_look: "the traveller's face"
+  emphasis: "hands and the fabric crush at the shoulder"
 }
 
-FACTS
-Marcus sees her first and stops mid-stride; the duffel slides off his shoulder and hits the floor and he does not pick it up. Diane's hand leaves the case handle and the case tips and settles against her leg. The hug is not symmetrical: his chin lands on the top of her head, her face turns into his shoulder, one of her hands is flat and still on his back, the other gathers a fistful of peacoat. They rock once, twice, then pull back to arm's length with hands still on each other's shoulders and laugh at how old they both look.
-
+FACTS: Short unpainted nails, one hand flat and fingers spread on the back. Traveller's eyes closed, greeter's open and wet; hair flattened by a headrest. Pores, nose shine, linen crease at the elbow, wool nap.
 query FACTS {
-  beat_1: "Marcus stops, duffel drops, he does not retrieve it"
-  beat_2: "Diane releases the case handle, case tips against her leg"
-  beat_3: "asymmetric hug, chin on head, face in shoulder, fist in coat"
-  beat_4: "two small rocks, then pull back to arm's length, laughter"
-  micro_movement: "one involuntary swallow, a blink held a beat too long, a tremor in her hand on his back, coat fabric settling after the release"
-  skin_truth: "pores, fine lines at the eyes, broken capillaries, no retouching"
-  hair_truth: "individual strands escaping the knot, static lift on the wool"
+  hands: "greeter's hand flat on the traveller's back, fingers spread, short unpainted nails"
+  eyes: "traveller's closed, greeter's open and wet with a catch-light"
+  hair: "traveller's flattened by a headrest, greeter's greying at the temple"
+  skin: "pores, faint shine on the nose, true undertone, one cheek redder than the other"
+  fabric: "linen weave creased at the elbow, wool coat nap catching the rim light"
+  props: "rolling case handle, paper arrivals slip in the greeter's coat pocket"
+  text_on_screen: "arrivals board legible only as blurred glyphs, no readable words"
+  colours: "cool grey-green hall, warm skin, one red coat in the background"
 }
 
-PHYSICS
-Shot A holds at chest height, 4 metres out, and pushes in slowly to 2.5 metres as Marcus stops and the bag falls. Shot B cuts to 1.2 metres at shoulder height, handheld, and drifts a hand's width left as the hug lands and holds through the pull-back.
-
+PHYSICS: Medium close two-shot, box 0.18,0.12,0.86,0.92, subject plane 1.6 m against 6 m. Hands apart at 0.0 s, contact 3.2 s, second squeeze 8.0 s, full embrace by 10.0 s; camera pushes 0.35 m in, drifting 4 cm left.
 query PHYSICS {
-  shot_a_from: "medium two-shot, 4.0m, chest height, both figures full in frame with crowd behind"
-  shot_a_to: "2.5m, tighter two-shot, Diane left of frame, Marcus right, duffel on floor between them"
-  shot_a_path: "slow steady push-in along the sightline, no arc, 0.3 m/s"
-  shot_a_timing: "0.0-1.5s Marcus stops and bag drops; 1.5-3.0s Diane turns; 3.0-5.0s they close the distance"
-  shot_b_from: "tight two-shot at 1.2m, shoulder height, faces at frame left and right thirds"
-  shot_b_to: "same framing, drifted 0.1m left, hug landed, hands visible on his back"
-  shot_b_path: "handheld micro-sway, 2-3cm drift, no deliberate move"
-  shot_b_timing: "0.0-1.0s contact; 1.0-3.0s two rocks and the held breath; 3.0-5.0s pull back to arm's length and laughter"
-  covers: "Diane's face, Marcus's face, the hands on the back, the dropped duffel, the tipped case"
+  frame_box: "0.18,0.12,0.86,0.92"
+  size_of_frame: "medium close two-shot"
+  depth_plane: "subject plane 1.6 m, background 6 m"
+  from: "hands still apart, 0.0 s"
+  to: "full embrace, faces over shoulders, 10.0 s"
+  path: "slow push in along the lens axis, 0.35 m over the shot, drifting 4 cm left"
+  timing: "contact at 3.2 s, hold, second squeeze at 8.0 s"
+  covers: "both faces from 3.2 s onward"
+  fine_detail: "fabric compressing at the shoulder, the greeter's fingers pressing then relaxing"
 }
 
-DIRECTOR
-35mm prime at T2.0 for shot A and 50mm at T2.0 for shot B, on a full-frame body, handheld with a light shoulder rig, no gimbal. Method is motion: the push-in carries the recognition, the handheld carries the contact.
-
+DIRECTOR: Large-format body handheld on a shoulder rig, 50 mm prime at T2.0, continuous eye focus, 1/48. Soft north daylight key 45 degrees camera left, 3:1 fill, warm tungsten rim, 4300 K, print-emulation grade, fine grain.
 query DIRECTOR {
+  camera: "large-format digital body, handheld on a shoulder rig"
+  lens: "50 mm prime"
+  focal_mm: "50"
+  t_stop: "2.0"
+  focus: "continuous eye AF on the traveller, drifting to the greeter at 6 s"
+  shutter: "1/48"
+  key: "soft north daylight through glazing, 45 degrees camera left"
+  fill_ratio: "3:1"
+  rim: "warm tungsten top-back from ceiling fixtures"
+  white_balance_k: "4300"
+  grade: "print emulation, slight halation in highlights, cool shadows"
+  grain: "fine, 400-speed feel"
+  movement: "slow push in with a small left drift, handheld breath"
   method: "motion"
-  lens: "35mm T2.0 shot A, 50mm T2.0 shot B"
-  body: "full-frame digital cinema body, handheld shoulder rig"
-  focus: "eyes sharp, background crowd at f/2 falloff"
-  grade: "Kodak 2383 print emulation, gentle halation on the glass wall highlights, muted teal shadows, true skin undertone preserved"
-  why: "cameraMoveRequired plus a 4m-to-1.2m subject distance and an emphasis on hesitation decide a two-stage handheld push-in over any locked or crane move"
+  why: "medium close two-shot at 1.6 m with mixed light and emphasis on hands gives 50 mm at T2.0 handheld push; motion because OUTPUT.medium is video"
 }
 
-OUTPUT
-10 seconds, two 5-second shots at 24fps, 2.39:1, sound on. Sound is arrivals-hall room tone, a muffled PA announcement, suitcase wheels, the duffel hitting terrazzo, one wet laugh near the end.
-
+OUTPUT: Motion, 16:9, 10 seconds, 24 fps, 3840x2160, seed 41720, hall ambience, muffled PA, fabric rustle, one wet laugh.
 query OUTPUT {
-  medium: "video"
-  duration_seconds: 10
-  shots: 2
-  shot_length_seconds: 5
-  fps: 24
-  aspect_ratio: "2.39:1"
-  sound: "room tone, muffled PA, suitcase wheels, duffel impact, one wet laugh"
-  ending: "held on both faces at arm's length, laughing, cut before it resolves"
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "41720"
+  audio: "hall ambience, muffled PA announcement, fabric rustle, one wet laugh"
 }
 
-NEGATIVE
-No slow motion, no speed ramps, no lens flares, no teal-orange wash, no staged reunion choreography, no smiling at camera, no airbrushed or waxy skin, no plastic hair, no floating luggage, no crowd looking at the lens, no text overlays, no score. Never use the words photorealistic, 8K, masterpiece, perfect, flawless or CGI.
-
+NEGATIVE: No plastic skin or orange tone, no fused fingers, no symmetry mask or dead eyes, no on-camera flash, no readable signage, no logos, no slow motion.
 query NEGATIVE {
-  motion: "no slow motion, no speed ramps, no whip pans"
-  look: "no lens flare, no teal-orange grade, no HDR crunch, no vignette"
-  performance: "no staged choreography, no camera awareness, no theatrical crying"
-  skin: "no airbrushing, no waxy texture, no plastic hair, no beauty retouch"
-  physics: "no floating luggage, no clipping coats, no duplicated limbs"
-  banned_words: "photorealistic, 8K, masterpiece, perfect, flawless, CGI"
+  skin: "no plastic smoothing, no waxy sheen, no orange tone"
+  hands: "no fused fingers, no six fingers, no clawed grip"
+  face: "no symmetry-perfect mask, no dead or glassy eyes"
+  light: "no flat on-camera flash, no HDR halo, no green cast"
+  text: "no readable signage, no watermark, no captions"
+  other: "no logos, no crowd looking at lens, no slow motion, no lens flare"
 }

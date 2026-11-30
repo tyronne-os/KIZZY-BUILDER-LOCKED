@@ -1,4 +1,4 @@
-import { sevenText, sevenGaps, chooseLens, SECTIONS } from '../../server/seven.mjs';
+import { sevenText, sevenGaps, chooseLens, SECTIONS, normalizeNine } from '../../server/seven.mjs';
 const check = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) process.exitCode = 1; };
 const q = (text, query) => ({ text, query });
 const spec = { PRIMA_DONNA: q('The welder is the star: her pride after the job.', { star: 'the welder', kind: 'person', purpose: 'pride after the last weld' }),
@@ -16,3 +16,11 @@ check('a still needs a frame box', sevenGaps({ ...spec, OUTPUT: q('x', { medium:
 check('close-up motion picks Cooke S4', chooseLens(spec).id === 'cooke_s4');
 check('a place as the star goes wide', chooseLens({ ...spec, PRIMA_DONNA: q('x', { star: 'the harbour', kind: 'place', purpose: 'scale' }), WHO: q('x', {}) }).id === 'anamorphic');
 check('night picks the Master Prime', chooseLens({ ...spec, SETTING: q('x', { light_available: 'neon at night' }) }).id === 'master_prime');
+/* Saved prompts: one canonical shape, whatever the writer did with the colon or a stray heading. */
+const plain = 'KIZZY NINE\nPRIMA_DONNA\nA woman in her sixties.\nquery PRIMA_DONNA {\n  kind: "person"\n}\n\nNEGATIVE: nothing synthetic.\nquery NEGATIVE {\n  skin: "plastic"\n}\n';
+const fixed = normalizeNine(plain);
+check('a section heading without its colon is made canonical', fixed.startsWith('PRIMA_DONNA: A woman in her sixties.') && !/KIZZY NINE/.test(fixed));
+check('an already canonical prompt is left alone', normalizeNine(sevenText(spec)) === sevenText(spec).trim());
+check('the colon is not doubled', !/:{2,}/.test(normalizeNine('WHO:  A face.\n')));
+check('a writer\'s synonym for the medium becomes the format word', normalizeNine('OUTPUT: x\nquery OUTPUT {\n  medium: "photograph"\n}').includes('medium: "still"') && normalizeNine('OUTPUT: x\nquery OUTPUT {\n  medium: "clip"\n}').includes('medium: "motion"'));
+check('an already valid medium is untouched', normalizeNine('OUTPUT: x\nquery OUTPUT {\n  medium: "3d_turntable"\n}').includes('medium: "3d_turntable"'));

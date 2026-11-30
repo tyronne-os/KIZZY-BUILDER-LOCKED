@@ -1,106 +1,104 @@
-PRIMA_DONNA
-A tenor saxophonist, a Black man in his late fifties, plays alone under a city bridge at one in the morning. The star of the frame is the breath leaving the mouthpiece and the bell, and the purpose is a working musician mid-phrase, unperformed, unaware of the camera.
-
+PRIMA_DONNA: A late-fifties street saxophonist is the star; purpose is breath made visible in cold night air.
 query PRIMA_DONNA {
-  subject: one tenor saxophonist, Black man, late fifties, close-cropped grey beard
-  purpose: breath made visible as the true subject of the shot
-  performance: mid-phrase, eyes down the bell, not acknowledging camera
+  star: "late-fifties street saxophonist"
+  kind: "person"
+  purpose: "show breath made visible in cold night air under a bridge"
+  must_read_as: "a working musician, not a model"
+  featured_by: "medium close-up on face, hands and breath plume"
 }
 
-WHO
-Medium close-up, three-quarter left profile, the saxophone body crossing the lower third and the face above it, subject filling about 55 percent of frame height. Shot two tightens to the mouthpiece, lower lip, reed and the first inch of the breath plume.
-
+WHO: He plays one slow phrase and lets it fade, breath pluming; medium close-up, one subject.
 query WHO {
-  shot_size: medium close-up, three-quarter left profile
-  shot_2_shot_size: tight close-up on mouthpiece, lower lip, reed
-  subject_fill_of_frame: 0.55
-  eyeline: down the bell, away from lens
-  framing: saxophone body lower third, face upper third
+  subject: "street saxophonist"
+  age: "late fifties"
+  look: "weathered, grey stubble, knit cap"
+  wardrobe: "wool coat, scarf, fingerless gloves"
+  expression: "absorbed, eyes down then up"
+  action: "plays one slow phrase and lets it fade, breath pluming"
+  shot_size: "medium close-up"
+  subject_count: "1"
 }
 
-SETTING
-Under a concrete bridge soffit at night, wet asphalt, river fog drifting through at knee height, a tangle of cable and a stencilled tag on the pier behind him. One sodium practical overhead, cool ambient off the water, distant traffic spill from the far end of the underpass.
-
+SETTING: Under a concrete road bridge at night, cold, still, mist; wet asphalt and cable case foreground, sodium lamps and traffic streaks behind; sodium plus cool LED at 2.2 m.
 query SETTING {
-  subject_distance_m: 2.4
-  light_available: low, one 70W sodium practical overhead at 4.5 m, cool 5600K fog ambient at one eighth, distant traffic spill
-  light_ratio: 6:1
-  atmosphere: river fog at knee height, wet asphalt, visible moisture in air
-  background: concrete pier, cable, stencilled tag, out of focus
+  place: "under a concrete road bridge on a river embankment"
+  time_of_day: "night"
+  weather: "cold, still, light mist"
+  foreground: "wet asphalt, open cable case"
+  background: "sodium lamps, traffic streaks on the bridge deck"
+  light_available: "mixed sodium streetlamp and one cool LED worklight"
+  subject_distance_m: "2.2"
 }
 
-REASON
-Emphasis is the breath first, the worn brass second, the man third. Everything in the frame is arranged so the plume reads against the dark pier, and the light is placed to catch it side-on rather than from behind.
-
+REASON: For solitary warmth: the phrase ends, breath hangs in lamp light; emphasis on breath and hands.
 query REASON {
-  emphasis: breath plume, then worn brass, then the man
-  plume_contrast: side-lit against dark pier, never backlit into silhouette
-  depth_of_field: shallow, pier falls to soft bokeh
+  feeling: "solitary warmth"
+  story_beat: "the phrase ends and breath hangs in the lamp light"
+  first_look: "breath cloud catching sodium light"
+  emphasis: "breath and hands"
 }
 
-FACTS
-Selmer Mark VI tenor, lacquer worn to bare brass at the thumb hook and the bow, a dent in the bell flare, reed slightly off-centre in the ligature. Heavy wool overcoat with a missing button, scarf wound twice, fingerless wool gloves, knit cap pulled to the ears. Open case at his feet with coins, a folded note and a paper cup. Breath plume is dense at the mouthpiece and feathers out at 30 cm.
-
+FACTS: Worn hands, eyes down then up, grey stubble under a knit cap, cold-flushed skin with pores, wool coat and scarf, worn-lacquer tenor sax; no text; amber, blue-grey, brass.
 query FACTS {
-  instrument: Selmer Mark VI tenor, lacquer worn to brass at thumb hook and bow, dented bell flare
-  wardrobe: heavy wool overcoat, missing button, scarf wound twice, fingerless gloves, knit cap
-  props: open case with coins, folded note, paper cup
-  breath: dense at mouthpiece, feathering out at 30 cm
-  skin: unretouched, pores, broken capillaries on the cheekbones, true undertone, one asymmetric eyebrow
+  hands: "worn, left on pearls, right fingers on keys"
+  eyes: "downcast then lifted, catch-light"
+  hair: "grey stubble under a knit cap"
+  skin: "cold-flushed, pores, true undertones, small asymmetry"
+  fabric: "wool coat weave, scarf rib"
+  props: "tenor sax with worn lacquer, neck strap, reed"
+  text_on_screen: "none"
+  colours: "sodium amber, blue-grey, brass"
 }
 
-PHYSICS
-Shot one holds the still-equivalent frame box and drifts in 12 cm over five seconds; shot two starts closer and pushes 3 cm with a faint handheld float. The plume moves with each phrase, thickening on the attack and thinning on the release, and the fog drifts left to right across the pier.
-
+PHYSICS: Frame 0.18,0.12,0.86,0.92; subject 2.2 m, pier 6 m; chest-height 30° off-axis to a 20 cm push-in and slight rise over 10 s in two 5 s beats; breath plume and valve condensation.
 query PHYSICS {
-  frame_box: 0.18, 0.10, 0.86, 0.94
-  from: medium close-up, 2.4 m, saxophone body lower third
-  to: medium close-up 12 cm closer, subject fill 0.62
-  path: straight dolly in, no arc, no rack focus
-  timing: 0 to 5 s, constant slow speed, ease at the end
-  covers: face, mouthpiece, bell, breath plume, upper torso
-  shot_2_from: tight close-up, mouthpiece and lower lip, 1.1 m
-  shot_2_to: 3 cm closer, reed and first inch of plume
-  shot_2_path: micro push with faint handheld float, 2 degrees of drift
-  shot_2_timing: 5 to 10 s, push completes at 9 s, hold to 10
-  shot_2_covers: mouthpiece, reed, lower lip, chin, plume origin
-  micro_movement: one involuntary swallow at 3.2 s, a single blink at 7.4 s, coat collar shifting with the shoulder
-  plume_physics: turbulent, thickens on attack, thins on release, never static, never a solid cone
+  frame_box: "0.18,0.12,0.86,0.92"
+  size_of_frame: "medium close-up"
+  depth_plane: "subject at 2.2 m, bridge pier at 6 m"
+  from: "chest height, 30° off axis"
+  to: "20 cm closer, 5 cm higher"
+  path: "slow arc push-in"
+  timing: "10 s, two 5 s beats"
+  covers: "full frame"
+  fine_detail: "breath plume density, valve condensation, coat weave"
 }
 
-DIRECTOR
-Motion. WHO.shot_size medium close-up with SETTING.subject_distance_m at 2.4 m and REASON.emphasis on the breath plume in a video medium means the camera must move slowly enough to keep the plume legible and the man unaware. ARRI Alexa 35, Cooke S4 50mm at T2.0, 24 fps, 2.39:1, Kodak 5219 print emulation with halation blooming off the sodium lamp and grain held in the shadows.
-
+DIRECTOR: Full-frame body, 85 mm at T1.8, eye focus, 1/48 s; sodium key 45° left at 3200 K, 4:1 fill, cool LED rim behind right, 3800 K; Portra 400 grade, fine grain; slow push-in with micro drift.
 query DIRECTOR {
-  method: motion
-  why: medium close-up at 2.4 m with breath as emphasis in a video medium requires a slow dolly, not a still or a turntable
-  camera: ARRI Alexa 35
-  lens: Cooke S4 50mm
-  t_stop: 2.0
-  fps: 24
-  shutter: 1/48
-  grade: Kodak 5219 print emulation, halation on sodium lamp, grain retained in shadows
-  sound: saxophone phrase live and unquantised, room tone, water under the bridge, one distant car
+  camera: "full-frame mirrorless body"
+  lens: "85 mm prime"
+  focal_mm: "85"
+  t_stop: "T1.8"
+  focus: "eye AF on near eye, breath in focus"
+  shutter: "1/48 s"
+  key: "sodium streetlamp 45° camera left, 3200 K"
+  fill_ratio: "4:1"
+  rim: "cool LED behind right, 3800 K"
+  white_balance_k: "3800"
+  grade: "Portra 400 print emulation, lifted shadows"
+  grain: "fine 400-speed"
+  movement: "slow push-in with micro handheld drift"
+  method: "motion"
+  why: "medium close-up at 2.2 m in low light with breath emphasis → 85 mm at T1.8, motion"
 }
 
-OUTPUT
-Ten seconds in two five-second shots, 2.39:1, 24 fps, sound on. Shot one is the medium close-up dolly; shot two is the tight close-up push. No cut back, no third angle.
-
+OUTPUT: Video, 16:9, 10 s, 24 fps, 1920×1080, seed 47, audio: saxophone, breath, traffic, river.
 query OUTPUT {
-  medium: video
-  duration_s: 10
-  shots: 2
-  shot_length_s: 5
-  aspect_ratio: 2.39:1
-  fps: 24
-  sound: on
-  cut: hard cut at 5 s from medium close-up to tight close-up
+  medium: "video"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "1920x1080"
+  seed: "47"
+  audio: "saxophone phrase, breath, distant traffic, river"
 }
 
-NEGATIVE
-No clean or airbrushed skin, no studio key light, no smiling at camera, no lip-sync to a pre-recorded track, no extra fingers on the keys, no floating or solid breath, no lens flare wash, no teal-and-orange grade, no slow motion, no drone move, no text or watermark. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.
-
+NEGATIVE: No plastic skin, extra or fused fingers, symmetry-perfect face, flat flash, neon spill, watermark, captions, CGI look, crowd, rain.
 query NEGATIVE {
-  avoid: airbrushed skin, studio lighting, eye contact with lens, lip-sync, extra fingers, solid breath cone, flare wash, teal-orange grade, slow motion, drone move, text, watermark
-  banned_words: photorealistic, 8K, masterpiece, perfect, flawless, CGI
+  skin: "no plastic smoothing, no waxy sheen"
+  hands: "no extra or fused fingers"
+  face: "no symmetry-perfect face, no uncanny stare"
+  light: "no flat on-camera flash, no neon spill"
+  text: "no watermark, no captions"
+  other: "no CGI look, no crowd, no rain"
 }

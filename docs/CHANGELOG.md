@@ -2,6 +2,38 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 21:00 CST: v1.0.61
+29 files changed, 1904 insertions(+), 740 deletions(-)
+- changed `AGENTS.md`
+- added `docs/tests/PROGRESS.md`
+- changed `docs/tests/prompts-fix.log`
+- added `docs/tests/prompts/history/i10.1.txt`
+- added `docs/tests/prompts/history/v01.1.txt`
+- added `docs/tests/prompts/history/v02.1.txt`
+- added `docs/tests/prompts/history/v03.1.txt`
+- added `docs/tests/prompts/history/v04.1.txt`
+- added `docs/tests/prompts/history/v05.1.txt`
+- added `docs/tests/prompts/history/v06.1.txt`
+- added `docs/tests/prompts/history/v07.1.txt`
+- added `docs/tests/prompts/history/v08.1.txt`
+- added `docs/tests/prompts/history/v10.1.txt`
+- changed `docs/tests/prompts/i10.txt`
+- changed `docs/tests/prompts/v01.txt`
+- changed `docs/tests/prompts/v02.txt`
+- changed `docs/tests/prompts/v03.txt`
+- changed `docs/tests/prompts/v04.txt`
+- changed `docs/tests/prompts/v05.txt`
+- changed `docs/tests/prompts/v06.txt`
+- changed `docs/tests/prompts/v07.txt`
+- changed `docs/tests/prompts/v08.txt`
+- changed `docs/tests/prompts/v10.txt`
+- changed `server/seven.mjs`
+- changed `tools/bar-run.sh`
+- changed `tools/tests/bar-run.test.mjs`
+- added `tools/tests/barlint.test.mjs`
+- changed `tools/tests/seven.test.mjs`
+- changed `tools/tests/thebar.test.mjs`
+
 ## 2026-11-29 20:57 CST: v1.0.60
 22 files changed, 1429 insertions(+), 408 deletions(-)
 - changed `docs/tests/prompts-fix.log`

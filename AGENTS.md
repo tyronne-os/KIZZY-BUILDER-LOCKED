@@ -43,3 +43,6 @@ Claude was due back at 11:00 PM CST on 2026-11-29 to check the work. Leave notes
 - Reading is free (`git log`, `gh repo view`). Pushing needs TJ's word: `kizzy-version --push`.
 - Older history on other branches and tags still holds private data files; do not copy anything out of history.
 - Clean repository (private): https://github.com/tyronne-os/KIZZY-HIGHCLERE, snapshots only via `bash tools/push-highclere.sh`.
+
+## Review (TJ, 2026-11-29)
+Make changes and improvements freely. Claude reviews everything since the Git tag `deepseek-start`, certifies it and saves it. Commit locally in small steps with clear messages; leave notes in the handoff. Do not push.

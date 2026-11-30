@@ -1,113 +1,104 @@
-PRIMA_DONNA
-A grandfather, 68, and his granddaughter, 7, stand at the end of a weathered wooden dock at sunrise, his hand over hers on the rod grip, teaching a side-arm cast. The purpose is the transfer of a skill between two pairs of hands, not a scenic sunrise.
-
+PRIMA_DONNA: A grandfather and his granddaughter, the pair carrying the whole reason for the shot: a lesson passed hand to hand at first light.
 query PRIMA_DONNA {
-  star: grandfather, 68, retired carpenter
-  second_lead: granddaughter, 7
-  purpose: skill passing from one pair of hands to another
-  register: quiet, unhurried, unperformed
+  star: "a grandfather and his seven-year-old granddaughter on a dock"
+  kind: "people"
+  purpose: "show a skill being handed down in one unbroken gesture"
+  must_read_as: "grandfather teaching, not posing; the child is the one casting"
+  featured_by: "his hands on her wrist, her eyes on the rod tip"
 }
 
-WHO
-He is 1.78 m, lean, sun-weathered forearms, chapped knuckles, three-day grey stubble, deep smile lines, faded olive flannel over a grey t-shirt, brown felt cap. She is 1.22 m, fine flyaway hair escaping a red knit hat, oversized navy fleece, scuffed rubber boots, missing front tooth, and she is concentrating hard enough to frown.
-
+WHO: He is seventy-one, she is seven; he crouches to her height and guides her wrist through the cast, both of them mid-motion.
 query WHO {
-  shot_size: medium two-shot opening to medium close
-  grandfather: 68, 1.78 m, weathered forearms, grey stubble, olive flannel, felt cap
-  child: 7, 1.22 m, red knit hat, navy fleece, rubber boots, frowning with effort
-  skin: unretouched, pores, sun damage, true undertones, small natural asymmetry
-  hair: individual strands, flyaway wisps at her temples, grey stubble catching backlight
-  eyes: wet, alive, catch-light from the sun behind camera-left
+  subject: "a grandfather teaching his granddaughter to cast a fishing line"
+  age: "71 and 7"
+  look: "he is lean and weathered, she is small and intent"
+  wardrobe: "faded red-and-black flannel over a grey tee; pilled navy fleece and rubber boots"
+  expression: "his mouth soft and patient, hers concentrated, lips parted"
+  action: "his hand closes over hers on the rod grip as the line peels off the spool"
+  shot_size: "medium"
+  subject_count: "2"
 }
 
-SETTING
-A small freshwater lake at first light, a dock 1.2 m wide with silvered cupped planks, an iron cleat, coiled rope and a tin bait bucket. The sun sits 8 degrees above the far treeline, direct and backlit through thin mist, water flat with a light ripple, air 9 C.
-
+SETTING: A weathered wooden dock on a small lake at sunrise, mist sitting on flat water, a far treeline soft behind them.
 query SETTING {
-  location: small freshwater lake, wooden dock, far treeline
-  dock: 1.2 m wide, silvered cupped planks, iron cleat, coiled rope, tin bait bucket
-  time: sunrise, sun 8 degrees above treeline
-  subject_distance_m: 6.0 opening, 1.4 at the end
-  light_available: single hard sun, backlit through thin mist
-  light_ratio: 4:1 with water bounce fill
-  air_temp_c: 9
-  water_state: flat with light ripple, mist layer 0.4 m deep
+  place: "a plank dock on a small lake, bait tin and coil of line at their feet"
+  time_of_day: "sunrise, sun just clear of the treeline"
+  weather: "clear, still, thin mist on the water"
+  foreground: "wet planks, dew beads, a scuffed red tackle box"
+  background: "flat silver water, mist band, dark spruce treeline"
+  light_available: "low hard sunrise raking from camera-left, cool sky bounce behind"
+  subject_distance_m: "3.5"
 }
 
-REASON
-The emphasis is on the hands and the arc of the line, then her face at the moment it lands. Nothing is performed for the camera; they are not aware of it.
-
+REASON: The shot exists for patience and tenderness, caught at the instant the line leaves her hand.
 query REASON {
-  emphasis: hands on the grip, the line arc, her face on landing
-  register: patient, absorbed, ordinary morning
-  avoid: sentimentality, posed smiles, eye contact with lens
+  feeling: "patient tenderness, a small proud thrill"
+  story_beat: "the cast releases and the bobber arcs out over the water"
+  first_look: "warm rim light on his shoulder and her lifted chin"
+  emphasis: "the two pairs of hands on the rod and the arc of the line"
 }
 
-FACTS
-A 1.8 m spinning rod with a closed-face reel, 6 lb mono, a red-and-white bobber. The cast is a simple side-arm lob, not a whip. His hand stays over hers until 7.2 s, the line travels 9 m and the bobber lands at 8.4 s with a visible splash ring.
-
+FACTS: His knuckles are cracked and sun-spotted, hers small with chipped polish; faded flannel, pilled fleece, a fiberglass rod and red bobber.
 query FACTS {
-  rod: 1.8 m spinning rod, cork grip
-  reel: closed-face, 6 lb mono
-  terminal_tackle: red-and-white bobber
-  cast_type: side-arm lob, no whip, no wrist snap
-  handover_time_s: 7.2
-  line_travel_m: 9
-  splash_time_s: 8.4
+  hands: "his knuckles cracked and sun-spotted, tendons standing; her fingers short, one nail chipped"
+  eyes: "hers fixed on the rod tip, his on her face, both with wet catch-lights"
+  hair: "his thin grey, lifting in the breeze; hers brown, escaping a wool hat"
+  skin: "visible pores, sun spots across his cheekbones, freckles and wind flush on hers"
+  fabric: "flannel nap and frayed cuff, fleece pilling, canvas of the tackle box"
+  props: "six-foot fiberglass spinning rod, silver reel, red-and-white bobber, bait tin"
+  text_on_screen: "none"
+  colours: "amber sunrise, slate blue water, wet-wood brown, one red bobber"
 }
 
-PHYSICS
-Shot 1 runs 0.0 to 5.0 s: camera at 1.1 m height, 6 m out, dollying 0.6 m right to left along the planks and closing to 4.5 m, holding both bodies and the rod. Shot 2 runs 5.0 to 10.0 s: camera at 1.3 m, 1.4 m out on the hands and rod tip, drifting handheld 3 cm and tilting up 2 degrees to catch her face as the line releases.
-
+PHYSICS: They sit in the left two-thirds of the frame, mid-ground, as the camera drifts in along the dock axis for the full ten seconds.
 query PHYSICS {
-  shot_1_from: 0.0 s, 1.1 m height, 6.0 m out, both bodies and rod in frame
-  shot_1_to: 5.0 s, 1.1 m height, 4.5 m out, 0.6 m lateral
-  shot_1_path: slow dolly right to left parallel to the dock edge
-  shot_1_timing: constant speed, no ease, 0.0 to 5.0 s
-  shot_1_covers: his hand over hers, the rod grip, her boots on the planks
-  shot_2_from: 5.0 s, 1.3 m height, 1.4 m out on hands and rod tip
-  shot_2_to: 10.0 s, tilt up 2 degrees to her face, 3 cm handheld drift
-  shot_2_path: handheld micro-drift, tilt up on the release
-  shot_2_timing: release at 7.2 s, line leaves frame at 7.6 s, splash at 8.4 s, she reacts at 8.9 s
-  shot_2_covers: his fingers lifting away, the line peeling off the spool, the bobber ring, her mouth opening
-  micro_movements: she blinks at 2.1 s and 4.6 s, his jaw tightens, breath visible in the cold air, flannel cuff shifts, line quivers, water laps the pilings, hat brim lifts in the breeze
-  gravity: line sags in a catenary before it straightens, bobber settles upright
+  frame_box: "0.18,0.12,0.86,0.94"
+  size_of_frame: "medium, both figures head to boot inside frame"
+  depth_plane: "mid-ground, dock planks running to a soft far treeline"
+  from: "static start, both figures settled, rod low"
+  to: "rod sweeps forward, line loops out, bobber lands, he straightens slightly"
+  path: "dolly in 0.4 m along the dock axis, slight leftward drift"
+  timing: "0.0-2.0 s settle, 2.0-5.5 s back cast, 5.5-8.0 s forward cast and release, 8.0-10.0 s bobber lands, her shoulders drop"
+  covers: "full ten seconds, no cut"
+  fine_detail: "line peeling off the spool in a visible loop, mist drifting behind, one involuntary blink and a swallow"
 }
 
-DIRECTOR
-40 mm prime at T2.8 on an ARRI Alexa 35, motion method, because a medium two-shot at 6 m closing to 1.4 m with a single hard backlight needs a normal-wide prime to hold both bodies and the hands without distortion, and the emphasis on the handover needs a move that arrives rather than observes.
-
+DIRECTOR: A 35mm prime at T2.8, hard low sun from camera-left at four-to-one, Portra 400 print emulation with fine grain.
 query DIRECTOR {
-  body: ARRI Alexa 35
-  lens: 40 mm prime
-  t_stop: T2.8
-  method: motion
-  why: medium two-shot at 6 m to 1.4 m plus backlight plus handover emphasis decides a normal-wide prime and a closing move
-  height_m: 1.1 shot 1, 1.3 shot 2
-  movement: dolly then handheld drift with tilt up
-  focus: on the hands in shot 1, on her eyes in shot 2, shallow but both faces readable
-  frame_rate: 24 fps, 180 degree shutter
+  camera: "Arri Alexa 35"
+  lens: "Zeiss Supreme Prime 35mm"
+  focal_mm: "35"
+  t_stop: "2.8"
+  focus: "her hands and the rod grip sharp, his face a half-stop soft, treeline fully soft"
+  shutter: "1/48 s, 180 degree"
+  key: "hard low sunrise sun, camera-left, 45 degrees elevation, 3200K, cutting across the planks"
+  fill_ratio: "4:1"
+  rim: "cool sky rim from camera-right rear, one stop under key"
+  white_balance_k: "4300"
+  grade: "Kodak Portra 400 print emulation, warm highlights, lifted slate shadows, gentle shoulder roll-off"
+  grain: "fine 35mm grain, 400 ISO structure, no digital noise"
+  movement: "slow dolly push plus handheld micro-drift, no whip, no zoom"
+  method: "motion"
+  why: "subject_distance_m 3.5 and a medium two-shot over ten seconds fix a 35mm at T2.8; hard sunrise at 4:1 with a Portra grade holds skin true and keeps the rod arc readable"
 }
 
-OUTPUT
-10 seconds, two 5 s shots, 2.39:1, 24 fps, Kodak 2383 print emulation with warm highlights and cool shadow, natural grain. Sound is diegetic only: water lapping pilings, reel click, line hiss off the spool, bobber splash, one distant gull, no music.
-
+OUTPUT: Ten seconds at 24 fps, 16:9, with dock and water sound.
 query OUTPUT {
-  aspect_ratio: 2.39:1
-  fps: 24
-  duration_s: 10
-  shots: 2 x 5 s
-  grade: Kodak 2383 print emulation, warm highlights, cool shadows, natural grain
-  sound: water lap, reel click, line hiss, bobber splash, one distant gull, no music
-  delivery: clean, no titles, no letterbox burn-in
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "1920x1080"
+  seed: "7412"
+  audio: "water lapping pilings, reel click, line hiss through guides, his low murmur, a distant gull, no music"
 }
 
-NEGATIVE
-No plastic skin, no smoothed faces, no extra or fused fingers, no warped rod, no floating or duplicated line, no HDR halos, no lens flare wash, no slow motion, no drone move, no text or watermark, no eye contact with the lens, no smiling at camera.
-
+NEGATIVE: No smoothed skin, no extra fingers, no flat flash, no on-screen text, no CGI sheen.
 query NEGATIVE {
-  banned_words: photorealistic, 8K, masterpiece, perfect, flawless, CGI
-  banned_looks: plastic skin, smoothed faces, HDR halos, teal-orange wash, heavy vignette
-  banned_motion: slow motion, drone move, whip pan, speed ramp
-  banned_artifacts: extra fingers, fused hands, warped rod, floating line, duplicated bobber, text, watermark
+  skin: "no plastic smoothing, no waxy sheen, no airbrush, no orange tan"
+  hands: "no extra or fused fingers, no six-fingered grip, no melted knuckles"
+  face: "no uncanny symmetry, no doll eyes, no frozen expression"
+  light: "no flat on-camera flash, no HDR halos, no blown sunrise clipping"
+  text: "no watermark, no captions, no logo on the tackle box"
+  other: "no CGI look, no slow-motion ramp, no lens flare wash, no third person in frame"
 }

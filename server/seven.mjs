@@ -38,6 +38,9 @@ export function sevenText(spec) {
 export function normalizeNine(text) {
   let s = String(text || '').replace(/\r/g, '').replace(/^KIZZY NINE\s*$/gim, '').trim();
   for (const [n] of SECTIONS) s = s.replace(new RegExp(`^${n}[ \\t]*\\n(?=\\S)`, 'gm'), `${n}: `);
+  /* A writer's near-synonym for the medium becomes the one word the format and the judge use. */
+  const medium = (v) => (/^(still|photo|photograph|image|picture|frame)$/i.test(v.trim()) ? 'still' : /^(motion|video|footage|clip|film)$/i.test(v.trim()) ? 'motion' : v);
+  s = s.replace(/(medium\s*:\s*")([^"]*)(")/g, (m, a, v, b) => a + medium(v) + b);
   return s.replace(/\n{3,}/g, '\n\n').trim();
 }
 

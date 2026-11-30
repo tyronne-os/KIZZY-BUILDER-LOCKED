@@ -1,5 +1,5 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { theBar, SUITE, settingCount } from '../../server/thebar.mjs';
+import { theBar, SUITE, settingCount, savedPrompt } from '../../server/thebar.mjs';
 const check = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) process.exitCode = 1; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-'));
 let score = 9;
@@ -19,3 +19,15 @@ check('settings are saved', b.settings().Scoring.passMark === 5);
 const lensBar = theBar({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'bar3-')), writer: async (b) => ({ prompt: JSON.stringify(b.settings.director_answer_key) }), judge, jev: async () => ({ pass: true, fidelity: 90, lensSeen: { id: 'cooke_s4' } }) });
 score = 9; const lr = await lensBar.run({ only: ['i01'], lens: 'cooke_s4' });
 check('a lens run carries its recipe as the answer key and checks the lens Jev saw', lr.lens === 'cooke_s4' && lr.results[0].prompt.includes('T2.0') && lr.results[0].lensSeen === true && lr.results[0].fidelity === 90);
+/* A saved-prompt run: the file is the prompt, the writer is never asked, and a missing file says so per case. */
+const dir4 = fs.mkdtempSync(path.join(os.tmpdir(), 'bar4-'));
+const prompts4 = path.join(dir4, 'prompts'); fs.mkdirSync(prompts4);
+fs.writeFileSync(path.join(prompts4, 'i01.txt'), 'PRIMA_DONNA: the star\nquery PRIMA_DONNA {\n  kind: "person"\n}\n');
+let writerAsked = 0;
+const savedBar = theBar({ dataDir: dir4, promptsDir: prompts4, writer: async () => { writerAsked++; throw new Error('the writer must not be asked'); }, judge, jev: async () => ({ pass: true, fidelity: 88, primaDonna: true, lensSeen: null }) });
+score = 9;
+const sr = await savedBar.run({ only: ['i01', 'i02'], saved: true });
+check('a saved run uses the file and never the writer', writerAsked === 0 && sr.results[0].prompt.startsWith('PRIMA_DONNA') && sr.results[0].source === 'saved');
+check('a missing saved prompt fails that case alone', /no saved prompt for i02/.test(sr.results[1].error || '') && sr.results[0].pass === true);
+check('the run records that it scored saved prompts', sr.saved === true && savedBar.history()[0].saved === true);
+check('the saved prompt loader is exported for the route', savedPrompt(prompts4, 'i01').startsWith('PRIMA_DONNA') && savedPrompt(prompts4, 'zzz') === null);
