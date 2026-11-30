@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 16:56 CST: v1.0.80
+1 file changed, 14 insertions(+)
+- added `tools/more-memory.sh`
+
 ## 2026-11-30 16:37 CST: v1.0.79
 1 file changed, 26 insertions(+), 3 deletions(-)
 - changed `add-key.sh`
