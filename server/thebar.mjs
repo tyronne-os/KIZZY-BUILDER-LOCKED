@@ -40,7 +40,8 @@ export const RUBRIC = {
   realism: 'People: skin, hair, eyes, hands and fabric described as unretouched and alive. Others: true materials and surfaces.',
   motion: 'Video only: subject action, camera movement and timing across the 10 seconds. Stills: composition and depth.',
   banned: 'Avoids photorealistic, 8K, masterpiece, perfect, flawless, CGI, render.',
-  structure: 'Follows KIZZY SEVEN in order (WHO, SETTING, REASON, FACTS, DIRECTOR, OUTPUT, NEGATIVE); every section ends with its query block; DIRECTOR states lens and method and which query fields chose them.',
+  star: 'PRIMA_DONNA names one star (person, people, place or thing) and its purpose; PHYSICS places it exactly on the canvas or along its path.',
+  structure: 'Follows the template in order (PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE); every section ends with its query block; DIRECTOR states lens and method and which query fields chose them.',
 };
 /* 20 advanced settings, grouped. Defaults are the strict ones. */
 export const SETTINGS = {

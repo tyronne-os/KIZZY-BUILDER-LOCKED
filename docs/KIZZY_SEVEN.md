@@ -1,4 +1,4 @@
-# KIZZY SEVEN: the Highclere prompt format
+# KIZZY NINE (was KIZZY SEVEN): the Highclere prompt format
 2026-11-29 CST. Owner: TJ. Code: `server/seven.mjs`. Map: `web/assets/kizzy-seven-map.svg`.
 
 ## Why seven sections, each ending in a query (revised 2026-11-29)
@@ -70,6 +70,37 @@ NEGATIVE: Nothing synthetic.
 query NEGATIVE {
   skin: "plastic or waxy"
   hands: "extra fingers"
+}
+```
+
+## Two more sections (TJ, 2026-11-29): PRIMA_DONNA and PHYSICS
+Nine sections now, in this order: PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE.
+The code keeps the name `seven.mjs`.
+
+- **PRIMA_DONNA** (opera's "first lady"; TJ's "pre-Madonna"): the star of the shot and the purpose of the prompt.
+  Query: star, kind (person, people, place or thing), purpose, must_read_as, featured_by. Everything else serves it.
+  Jev asks whether the star was featured correctly; a no fails the shot.
+- **PHYSICS**: exactly where the star sits. Still: `frame_box` as left,top,right,bottom fractions of the frame
+  (0 top-left, 1 bottom-right). Video: from, to, path, timing, and the space it covers. Plus fine_detail.
+  On a rendered frame Jev's Box question returns where it found the star, to compare with frame_box.
+- The Director also reads PRIMA_DONNA.kind, PRIMA_DONNA.purpose, PHYSICS.size_of_frame and PHYSICS.path when it
+  picks the lens and method. A place as the star goes wide.
+
+```
+PRIMA_DONNA: The welder is the star: her pride after the last weld.
+query PRIMA_DONNA {
+  star: "the welder"
+  kind: "person"
+  purpose: "pride after a long job"
+}
+
+PHYSICS: She rises from the lower third into the centre as she stands.
+query PHYSICS {
+  from: "lower third, left of centre"
+  to: "centre"
+  path: "rises as she stands"
+  timing: "0-6 s"
+  covers: "left half of the frame"
 }
 ```
 

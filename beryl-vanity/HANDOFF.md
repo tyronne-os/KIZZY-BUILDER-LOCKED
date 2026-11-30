@@ -18,6 +18,17 @@ Read this section first, then the newest entries at the end of `docs/KIZZY_OWNER
 - Also fixed: Kizzy repeating herself (`server/local-memory.mjs`, `server/server.mjs`, `server/tjcall.mjs`, test `tools/tests/repeat.test.mjs`). Not yet confirmed by TJ in a live chat.
 - Open: snapshot backup to /media/kizzy-memory fails (permission denied).
 
+**Version 1 complete, 2026-11-29 20:22 CST. New features go in version 2 (TJ).**
+Built this evening (all tested with stand-ins; restart Kizzy to load; nothing yet run on real renders):
+- Renames: Vanity is Highclere; Kizzy Builder is Kizzy Harness. One menu on every page (`web/kizzy-nav.js`): Highclere ▾ (Diffusion studio, Backend cluster), Holla, Krewe, Utilities, Home.
+- Kizzy UI: draggable on every page, same conversation across pages, reads the page text on each message; nothing may cover her face. Her bar holds ⇄ Relay, ✕ TJ, ✦ Prompt.
+- TJ and Task chats are separate (each chat has a mode). Task mode voice is Aria. Voice commands "Kizzy, take a break" / "Welcome back sweetie".
+- Rate relay: ⇄ Relay button (`server/relayswap.mjs`), plus typing `swap 4:30 pm` in Claude (`~/.claude/hooks/kizzy-swap.py`).
+- Master prompt generator (`server/mastergen.mjs`, `web/kizzy-gen.js`): full overlay, result lands in her chat. THE BAR (`server/thebar.mjs`): 20 fixed cases, 20 settings, DeepSeek and Jev judge, per-lens runs with `web/kv-lens-recipes.json`.
+- Prompt template KIZZY NINE (`server/seven.mjs`, `docs/KIZZY_SEVEN.md`): PRIMA_DONNA, WHO, SETTING, REASON, FACTS, PHYSICS, DIRECTOR, OUTPUT, NEGATIVE; each section prose then a query. Director, writers and judge at temperature 0. Jev: 8 yes/no, prima_donna, director_fidelity (score), lens_seen (choice), star_box (Box, frames only).
+- Highclere review fixes (10). Jev key saved. Rentals approved by TJ this evening; each start still confirms the price.
+**Next (version 2):** first real THE BAR run with a lens; render THE BAR cases and send frames to Jev; a Kizzy Nine node on the cluster canvas; TRELLIS 3D.
+
 **TJ's standing rules:** no GPU (Vultr or Hugging Face) until TJ says. Nothing points at Hugging Face from this computer. Never write the two-letter word. No unrequested policies, checks or lectures. Date and Central time on every entry.
 
 **Where things stand**

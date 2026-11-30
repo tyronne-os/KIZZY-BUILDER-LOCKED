@@ -1052,3 +1052,7 @@ Expected result: she no longer echoes the same sentence back at you, and a reply
 
 ## 2026-11-29 20:08 CST: Kizzy Seven revised
 - Each section is prose then a query block (the diffusion spec). DIRECTOR picks lens and method (still, motion, 3D, 4D) from the other queries (chooseLens in server/seven.mjs). Restart to load.
+
+## 2026-11-29 20:22 CST: Kizzy Nine (version 1 complete)
+- Template now nine sections: PRIMA_DONNA (the star: person, people, place or thing, and the purpose) and PHYSICS (exact placement: frame box for stills; from, to, path, timing for video) added. Jev checks the star was featured and, on frames, where it is (Box). THE BAR adds a "star" rule. Docs: docs/KIZZY_SEVEN.md.
+- TJ: this concludes version 1 features; new features go in version 2.

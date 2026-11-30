@@ -133,6 +133,8 @@ ${String(request).slice(0, 4000)}`;
       questions: {
         ...Object.fromEntries(Object.entries(RULES).map(([name, rule]) => [name, { type: 'noul', instructions: image ? `In the rendered frame and its prompt: ${rule}` : rule }])),
         /* Graded and lens questions (Jev score and choice). The DIRECTOR section is the answer key. */
+        prima_donna: { type: 'noul', instructions: image ? 'Is the star named in the PRIMA_DONNA section the clear subject of this frame, featured the way its purpose asks?' : 'Does the prompt name one clear star in PRIMA_DONNA, state its purpose, and make every other section serve it?' },
+        ...(image ? { star_box: { type: 'box', instructions: 'Where is the star named in the PRIMA_DONNA section of the prompt?' } } : {}),
         director_fidelity: { type: 'score', instructions: image ? 'How faithfully does the rendered frame match the DIRECTOR section of its prompt (lens look, depth of field, light direction and ratio, grade)?' : 'How complete, exact and physically consistent is the DIRECTOR section of this prompt?',
           criteria: ['contradicts it', 'mostly misses it', 'partly matches', 'matches most items', 'matches every item exactly'] },
         ...(lenses.length ? { lens_seen: { type: 'choice', instructions: image ? 'Which lens does this frame look like it was shot on?' : 'Which lens does this prompt call for?', criteria: Object.fromEntries(lenses.map((l) => [l.id, `${l.name}: ${l.words}`])) } } : {}),
@@ -147,10 +149,12 @@ ${String(request).slice(0, 4000)}`;
     if (!r.ok) throw new Error(`Jev answered ${r.status}`);
     const answers = (await r.json()).answers || {};
     const fidelity = typeof answers.director_fidelity?.score === 'number' ? Math.round((answers.director_fidelity.score / 4) * 100) : null;
+    const box = answers.star_box?.box || null; // compared with PHYSICS.frame_box by the caller
+    const primaDonna = typeof answers.prima_donna?.noul === 'number' ? answers.prima_donna.noul >= 0.7 : null;
     const lensSeen = answers.lens_seen ? { id: answers.lens_seen.choice, sure: answers.lens_seen.probabilities?.[answers.lens_seen.choice] ?? null } : null;
     const items = Object.fromEntries(ITEMS.map((i) => { const p = answers[i]?.noul; return [i, { pass: typeof p === 'number' && p >= 0.7, note: typeof p === 'number' ? `${Math.round(p * 100)}% sure it meets the standard` : 'no answer' }]; }));
     const failed = ITEMS.filter((i) => !items[i].pass);
-    return { pass: !failed.length && (fidelity == null || fidelity >= 70), items, fidelity, lensSeen, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : '' };
+    return { pass: !failed.length && primaDonna !== false && (fidelity == null || fidelity >= 70), items, fidelity, lensSeen, primaDonna, starBox: box, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : primaDonna === false ? 'The star (PRIMA_DONNA) is not featured correctly' : '' };
   }
 
   return { status, setKeys, spec, compose, confirm, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };

@@ -2,6 +2,18 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:22 CST: v1.0.47
+9 files changed, 80 insertions(+), 17 deletions(-)
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `docs/KIZZY_SEVEN.md`
+- changed `server/director.mjs`
+- changed `server/mastergen.mjs`
+- changed `server/seven.mjs`
+- changed `server/thebar.mjs`
+- changed `tools/tests/seven.test.mjs`
+- changed `tools/tests/thebar.test.mjs`
+
 ## 2026-11-29 20:08 CST: v1.0.46
 8 files changed, 147 insertions(+), 79 deletions(-)
 - changed `docs/KIZZY_OWNERS_MANUAL.md`

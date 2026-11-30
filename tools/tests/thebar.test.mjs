@@ -3,7 +3,7 @@ import { theBar, SUITE, settingCount } from '../../server/thebar.mjs';
 const check = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) process.exitCode = 1; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-'));
 let score = 9;
-const judge = async () => JSON.stringify({ items: { intent: score, specificity: score, light: score, camera: score, realism: score, motion: score, banned: score, structure: score }, fix: 'x' });
+const judge = async () => JSON.stringify({ items: { intent: score, specificity: score, light: score, camera: score, realism: score, motion: score, banned: score, star: score, structure: score }, fix: 'x' });
 const writer = async (b) => ({ prompt: `P:${b.request}` });
 check('the suite is fixed: 10 stills, 10 ten-second videos', SUITE.length === 20 && SUITE.filter((c) => c.type === 'video' && c.seconds === 10).length === 10);
 check('20 advanced settings', settingCount() === 20);
