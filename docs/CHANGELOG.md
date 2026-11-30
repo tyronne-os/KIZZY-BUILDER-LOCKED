@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 01:46 CST: v1.0.69
+2 files changed, 250 insertions(+)
+- added `tools/context-ref-collector.mjs`
+- added `tools/context-ref-lake.mjs`
+
 ## 2026-11-30 01:22 CST: v1.0.68
 5 files changed, 598 insertions(+), 21 deletions(-)
 - added `server/lanes.mjs`
