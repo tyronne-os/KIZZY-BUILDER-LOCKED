@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-29 20:52 CST: v1.0.58
+3 files changed, 100 insertions(+), 1 deletion(-)
+- changed `server/mastergen.mjs`
+- changed `server/seven.mjs`
+- added `tools/bar-lint.mjs`
+
 ## 2026-11-29 20:52 CST: v1.0.57
 15 files changed, 954 insertions(+), 200 deletions(-)
 - changed `docs/tests/prompts-draft.log`

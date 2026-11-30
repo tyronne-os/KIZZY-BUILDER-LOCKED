@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as byo from './providers.mjs';
 import { allowed } from './hollavoice.mjs';
-import { SECTIONS } from './seven.mjs';
+import { SECTIONS, normalizeNine } from './seven.mjs';
 
 export const KINDS = {
   people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
@@ -75,6 +75,7 @@ export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, 
     let out = read(await call());
     if (!out?.prompt) out = read(await call());
     if (!out?.prompt) throw new Error('The writer did not return a prompt. Try once more.');
+    out = { ...out, prompt: normalizeNine(out.prompt) };
     const bad = allowed({ text: out.prompt });
     if (bad) throw new Error(bad);
     const record = { at: Date.now(), mode: mode === 'tj' ? 'tj' : 'task', request: text, ...out };

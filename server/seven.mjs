@@ -33,6 +33,14 @@ export function sevenText(spec) {
     return `${name}: ${clean(text)}\nquery ${name} {\n${rows.map(([k, x]) => `  ${clean(k)}: "${clean(x)}"`).join('\n')}\n}`;
   }).join('\n\n');
 }
+/* A written or saved prompt in canonical shape: no stray heading, and every section opens with "NAME: ". sevenText
+   already writes that; a writer answering in plain text often drops the colon, and THE BAR should judge one format. */
+export function normalizeNine(text) {
+  let s = String(text || '').replace(/\r/g, '').replace(/^KIZZY NINE\s*$/gim, '').trim();
+  for (const [n] of SECTIONS) s = s.replace(new RegExp(`^${n}[ \\t]*\\n(?=\\S)`, 'gm'), `${n}: `);
+  return s.replace(/\n{3,}/g, '\n\n').trim();
+}
+
 const field = (spec, path) => { const [s, f] = path.split('.'); return clean(partsOf(spec?.[s]).query?.[f]); };
 export function sevenGaps(spec) {
   const gaps = [];
