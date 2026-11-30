@@ -1,12 +1,17 @@
 /* Kizzy's master prompt generator (TJ, 2026-11-29). One request in, one finished prompt out, written so the first
    take is the keeper. Task mode: DeepSeek on Vultr, safe for work. TJ mode: TJ's own model on this computer.
-   Both: the house rule (nothing sexual involving a minor) is checked on the request and on the result. */
+   Both: the house rule (nothing sexual involving a minor) is checked on the request and on the result.
+
+   Consensus pre-step (2026-11-30): Director + Highclere agree on generation_type + lens + DP voice BEFORE
+   the writer runs. The locked ConsensusSpec is injected as a typed query block into the system prompt.
+   The writer resolves every downstream field from the locked spec — no guessing, no praying. */
 import fs from 'node:fs';
 import path from 'node:path';
 import * as byo from './providers.mjs';
 import { allowed } from './hollavoice.mjs';
 import { SECTIONS, normalizeNine, sevenText, sevenGaps } from './seven.mjs';
 import { parsePrompt, validateFields, MEDIA } from './nine-schema.mjs';
+import { consensus, specAsQueryBlock } from './consensus.mjs';
 
 export const KINDS = {
   people: 'Photographic people. Maximum human realism: unretouched skin with pores, individual hair strands, fabric weave, true skin undertones, a small natural asymmetry, eyes with life and catch-light, one involuntary micro-movement for video. Real camera body, prime lens, T-stop, light geometry and ratio, print-emulation grade. Never the words photorealistic, 8K, masterpiece, perfect, flawless, CGI.',
@@ -65,7 +70,7 @@ async function ownModel(messages, dataDir) {
   return (await r.json()).choices?.[0]?.message?.content || '';
 }
 
-export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 9000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
+export function masterGen({ dataDir, root = path.join(path.dirname(new URL(import.meta.url).pathname), '..'), ask = (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 9000, temperature: 0, signal: AbortSignal.timeout(180000) }), own = (m) => ownModel(m, dataDir) }) {
   const file = path.join(dataDir, 'mastergen.jsonl');
   async function generate({ request, mode = 'task', preset = '', kind = '', target = '', settings = {}, fix = '' }) {
     const text = String(request || '').trim().slice(0, 4000);
@@ -74,8 +79,24 @@ export function masterGen({ dataDir, ask = (m) => byo.complete(...byo.DEEPSEEK, 
     if (no) throw new Error(no);
     const p = PRESETS.find((x) => x.id === preset);
     const given = { kind: kind || p?.kind || '', target: target || p?.target || '', settings: { ...(p?.settings || {}), ...Object.fromEntries(Object.entries(settings || {}).filter(([, v]) => v !== '' && v != null)) } };
+
+    /* Consensus pre-step: Director + Highclere agree on generation_type + lens + DP voice.
+       Only runs for image/video targets where a people/product kind is likely — skips app/llm targets.
+       If consensus fails (bad brief, model error), log and continue without it rather than blocking. */
+    let consensusBlock = '';
+    const isVisual = !given.target || given.target === 'image' || given.target === 'video';
+    const isPeople = !given.kind || given.kind === 'people' || given.kind === 'product' || given.kind === 'art';
+    if (isVisual && isPeople && !fix) {
+      try {
+        const { queryBlock } = await consensus({ brief: text, root, ask: (m) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 1200, temperature: 0, signal: AbortSignal.timeout(60000) }) });
+        consensusBlock = `\n\nCONSENSUS — LOCKED (Director + Highclere have agreed; do not override these fields):\n${queryBlock}\nThe DIRECTOR section must use exactly the lens, focal_mm, t_stop, grade_match, light_match, and subject_distance_m from CONSENSUS_LOCKED. dp_voice_philosophy is the DP's mandate for how this image must feel.`;
+      } catch (e) {
+        console.warn('[mastergen] consensus pre-step failed, continuing without it:', e.message);
+      }
+    }
+
     const user = `REQUEST: ${text}\nGIVEN (empty means you decide): ${JSON.stringify(given)}${given.kind ? `\nSTANDARD FOR THIS KIND: ${KINDS[given.kind] || ''}` : `\nSTANDARDS BY KIND: ${JSON.stringify(KINDS)}`}\nTARGETS: ${JSON.stringify(TARGETS)}${fix ? `\nFIX THE DRAFT: ${String(fix).slice(0, 1500)}` : ''}`;
-    const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') }, { role: 'user', content: user }];
+    const messages = [{ role: 'system', content: SYSTEM(mode === 'tj' ? 'tj' : 'task') + consensusBlock }, { role: 'user', content: user }];
     const call = () => (mode === 'tj' ? own(messages) : ask(messages));
     const read = (t) => { const o = parse(t); return o?.prompt ? o : salvage(t); };
     let out = read(await call());

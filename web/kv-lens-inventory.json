@@ -43,6 +43,11 @@
         "focus": "at minimum focus: almost circular distortion, halo around centre subject, dream-like; at portrait distance: gentle, never harsh",
         "colour": "measured yellow bias on vector scope; colour-matched across all focal lengths; warmth is in the colour science not just the grade"
       },
+      "dp_voice": {
+        "name": "Rodrigo Prieto ASC AMC",
+        "philosophy": "Light that wraps, never light that hits. The face must feel inhabited, not lit. The warmth is in the science — the lens colour, the grade, the ratio together.",
+        "known_for": "Silence (Scorsese), Brokeback Mountain, Argo, Frida"
+      },
       "character": "warm, gentle, kind to skin; 9-blade curved iris; gentle contrast fall-off; dimensional; sharpness holds edge to edge",
       "skin_rendering": "natural skin tones with gentleness akin to very light filtration; detail resolves with gentle clarity, not brittle or clinical",
       "bokeh_character": "smooth and extremely circular wide open; gently defined edges; cat's-eye at frame edges; consistent across the set",
@@ -88,6 +93,11 @@
         "colour": "natural skin tones matched to Panchro/i Classic series; soft vintage treatment of colour; gentle period warmth",
         "focus": "gentle focus fall-off; soft vintage out-of-focus rendering; less circular than S4 at minimum focus",
         "contrast": "lower contrast than S4 FF/i; lifted shadow quality; period-feel tonal range"
+      },
+      "dp_voice": {
+        "name": "Adriano Goldman BSC",
+        "philosophy": "Romantic, filmic look. Fight against ultra-sharpness. Beautiful highlights and detail on shadows. The lens gives you the past — the grade only finishes it.",
+        "known_for": "The Crown (Netflix), The Two Faces of January, Sin City: A Dame to Kill For"
       },
       "character": "compact and lightweight; matched to large-format 65mm sensors; soft vintage; natural aberrations present but gentle",
       "production_note": "Adriano Goldman on The Crown: 'romantic, filmic look; fight against ultra-sharpness; beautiful highlights and detail on shadows'",
@@ -137,6 +147,11 @@
         "clean": "clean images — Emmanuel Lubezki ASC (The Revenant, Gravity, Birdman)",
         "balance": "sharp without feeling clinical and neutral in tone — Roberto Schaefer ASC (The Kite Runner)"
       },
+      "dp_voice": {
+        "name": "Emmanuel Lubezki ASC AMC",
+        "philosophy": "Clean images. The Master Prime does not interpret — it records. You bring the emotion through light geometry and movement. The lens stays out of the way.",
+        "known_for": "The Revenant, Gravity, Birdman, Children of Men, The Tree of Life"
+      },
       "character": "clean, sharp, controlled; no warmth; clinical precision; no breathing; no distortion; dramatically reduced flare",
       "prompt_words": [
         "Master Prime rendering",
@@ -172,6 +187,11 @@
       "t_stop_max": "T2.3",
       "aperture_range": "T2.3–T22",
       "output_ratio": "2.39:1",
+      "dp_voice": {
+        "name": "Diana Olifirova DP",
+        "philosophy": "The lens choice was always going to be Anamorphic. Cooke is one of my main go-to options. The squeeze earns the width — it separates the subject from the world in a way spherical never does.",
+        "known_for": "We Are Lady Parts (Channel 4), editorial and commercial work"
+      },
       "character": "oval bokeh from 2x anamorphic squeeze; horizontal flare streaks from point light sources; Cooke-character source-coloured flare with horizontal spread; widescreen separation",
       "production_note": "Diana Olifirova DP on We Are Lady Parts (Channel 4): 'The lens choice was always going to be Anamorphic. Cooke is one of my main go-to options.'",
       "prompt_words": [
@@ -210,6 +230,11 @@
       "front_diameter_mm": 77,
       "shutter": "integral central shutter; 60 min to 1/2000 s; full flash synchronisation at all speeds",
       "autofocus": "twin AF motors",
+      "dp_voice": {
+        "name": "Solve Sundsbo",
+        "philosophy": "Medium format is not about more resolution — it is about tonal depth. The gradation between shadow and light on skin, on fabric, on a surface. That is what separates editorial from commercial.",
+        "known_for": "Vogue Italia, Vogue Paris, V Magazine; Hasselblad ambassador"
+      },
       "character": "largest aperture of any Hasselblad lens; strong subject isolation; smooth medium-format bokeh; very fine tonal gradation; crisp textile weave and pores; clean, modern, not vintage",
       "prompt_words": [
         "medium-format 80 mm portrait rendering",
@@ -243,6 +268,11 @@
       "focal_mm": [110, 135],
       "t_stop_max": "f/2.8",
       "aperture_range": "f/2.8–f/32",
+      "dp_voice": {
+        "name": "Nick Knight OBE",
+        "philosophy": "The compression at 110 mm takes the face out of space and turns it into a surface. Pores, fabric, expression — the medium format holds all of it at once. A cover is a confrontation, not a document.",
+        "known_for": "Dior, Yohji Yamamoto, Alexander McQueen; SHOWstudio founder"
+      },
       "character": "flattened flattering perspective; cover-shoot compression; maximum facial geometry flattery; crisp textile weave and pores; creamy fall-off; maximum subject-to-background separation",
       "prompt_words": [
         "medium-format 110 mm portrait compression",
