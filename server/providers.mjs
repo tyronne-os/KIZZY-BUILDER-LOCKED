@@ -77,8 +77,10 @@ function note(d, id, event) { d._log = [...(d._log || []), { at: new Date().toIS
 export const keyOf = (id) => load()[id]?.key || '';
 /* TJ's pick for building work: DeepSeek 1017 on Vultr's no-charge tier. Callers fall through when it is not connected. */
 export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
-/* NVIDIA NIM fallback when Vultr Inference key is unavailable. */
-export const NVIDIA = ['nvidia-nim', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
+/* Crew — four roles, all on NVIDIA NIM (free tier). */
+export const NVIDIA        = ['nvidia-nim', 'nvidia/nemotron-3-ultra-550b-a55b'];       // DIRECTOR
+export const NVIDIA_STYLIST = ['nvidia-nim', 'mistralai/mistral-large-4-1t-a52b'];     // STYLIST
+export const NVIDIA_CAMERA  = ['nvidia-nim', 'nvidia/nemotron-3.5-super-vl-120b-a12b']; // CAMERA (vision)
 
 export const history = () => (load()._log || []).slice().reverse();
 

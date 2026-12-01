@@ -4887,16 +4887,46 @@ if (req.method === 'POST' && p === '/api/experts') {
       try { const b = await body(req); return json(res, 200, { ok: true, rates: ledger.setRate(String(b.service || '').slice(0, 60), b) }); }
       catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
-    /* Kizzy Director: DP + DI colorist (DeepSeek) and governance (JEV). server/director.mjs */
+    /* Kizzy Director: four-member crew (DIRECTOR · STYLIST · CAMERA · JEV). server/director.mjs */
     if (p.startsWith('/api/director/')) {
       try {
-        const D = director({ root: ROOT });
+        /* SSE helper: flushes crew events to the client as the pipeline runs. */
+        const wantsStream = req.headers.accept?.includes('text/event-stream');
+        const crewEvents = [];
+        const onCrew = wantsStream ? null : (step, status) => crewEvents.push({ step, status, t: Date.now() });
+        let sseRes = null;
+        const sseOnCrew = wantsStream ? (step, status) => {
+          try { sseRes?.write(`data: ${JSON.stringify({ crew: step, status })}\n\n`); } catch {}
+        } : null;
+        const D = director({ root: ROOT, onCrew: wantsStream ? sseOnCrew : onCrew });
+
         if (req.method === 'GET' && p === '/api/director/status') return json(res, 200, { ok: true, ...D.status() });
         if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
         const b = await body(req);
         if (p === '/api/director/keys') return json(res, 200, { ok: true, ...D.setKeys(b) });
-        if (p === '/api/director/compose') return json(res, 200, { ok: true, prompt: await D.compose(b.request, b.estate) });
-        if (p === '/api/director/confirm') return json(res, 200, { ok: true, ...(await D.confirm(b.prompt, b.frame)) });
+
+        if (p === '/api/director/compose') {
+          if (wantsStream) {
+            res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
+            sseRes = res;
+            const prompt = await D.compose(b.request, b.estate);
+            res.write(`data: ${JSON.stringify({ ok: true, prompt })}\n\n`);
+            return res.end();
+          }
+          return json(res, 200, { ok: true, prompt: await D.compose(b.request, b.estate), crew: crewEvents });
+        }
+
+        if (p === '/api/director/confirm') {
+          if (wantsStream) {
+            res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
+            sseRes = res;
+            const result = await D.confirm(b.prompt, b.frame);
+            res.write(`data: ${JSON.stringify({ ok: true, ...result })}\n\n`);
+            return res.end();
+          }
+          return json(res, 200, { ok: true, ...(await D.confirm(b.prompt, b.frame)), crew: crewEvents });
+        }
+
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
