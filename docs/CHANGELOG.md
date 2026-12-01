@@ -2,6 +2,19 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 21:35 CST: v1.0.102
+10 files changed, 162 insertions(+), 22 deletions(-)
+- changed `.gitignore`
+- changed `data/studio.json`
+- added `docs/GEMINI_MODEL_RESEARCH.md`
+- changed `docs/THE_BAR_WORKFLOW.md`
+- changed `server/bar-gates.mjs`
+- changed `server/director.mjs`
+- changed `server/server.mjs`
+- changed `tools/tests/bar-gates.test.mjs`
+- changed `tools/tests/director.test.mjs`
+- changed `web/kizzy-nav.js`
+
 ## 2026-11-30 21:10 CST: v1.0.101
 1 file changed, 51 insertions(+)
 - added `docs/LULU_BASE_STAFF_25.md`

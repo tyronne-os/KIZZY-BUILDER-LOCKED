@@ -1,5 +1,7 @@
 /* THE BAR mandatory gates (2026-11-30 CST): each gate on its own, with the case that should fail it. */
+import fs from 'node:fs';
 import { gates, carried } from '../../server/bar-gates.mjs';
+import { standardRules, STANDARD_FILE } from '../../server/director.mjs';
 import { SECTIONS } from '../../server/nine-schema.mjs';
 let failed = 0; const check = (n, ok) => { console.log(`${ok ? 'pass' : 'FAIL'}  ${n}`); if (!ok) failed++; };
 /* `extra` goes into WHO: text after NEGATIVE: is skipped by the gates on purpose. */
@@ -22,4 +24,8 @@ check('G5 fails when a crew member never answered', !gates({ prompt: nine(), cre
 check('G5 passes a fallback but names it', (() => { const g = gates({ prompt: nine(), crew: [{ ...crew[0], model: 'vl-120b', fallback: true }], requireIntake: false }).gates.find((x) => x.id === 'G5'); return g.pass && g.why.includes('vl-120b'); })());
 check('G6 fails when Jev fails', !gates({ prompt: nine(), jev: { pass: false, fix: 'light' }, requireIntake: false }).pass);
 check('carried() accepts plural and order changes', carried('grey wool sweaters', 'a sweater of grey wool'));
+check('G3 fails a section that is only a query', (() => { const g = gates({ prompt: nine().replace(/^SETTING: text$/m, 'SETTING: '), requireIntake: false }).gates.find((x) => x.id === 'G3'); return !g.pass && g.why === 'no prose: SETTING'; })());
+const rules = standardRules(fs.readFileSync(STANDARD_FILE, 'utf8'));
+check('Jev camera and light rules carry the words of STANDARD.md', /Alexa 35/.test(rules.camera) && /Cooke S4/.test(rules.camera) && /never raw overhead sun/.test(rules.light));
+check('a standard with a missing invariant is refused, not silently weakened', (() => { try { standardRules('## Invariants\n- **Camera:** x\n'); return false; } catch { return true; } })());
 process.exit(failed ? 1 : 0);

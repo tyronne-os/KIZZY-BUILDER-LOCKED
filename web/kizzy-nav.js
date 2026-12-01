@@ -42,4 +42,15 @@ kz-nav a[aria-current="page"]{color:#f6d77a!important;border-color:rgba(246,215,
       }
     }
   });
+
+  /* A rejected key shows on every page that has the menu (checked at most every ten minutes by the server). */
+  if (window === window.top) fetch('/api/director/health').then((r) => r.json()).then((h) => {
+    if (!h?.bad?.length || document.getElementById('kz-keywarn')) return;
+    const bar = document.createElement('button');
+    bar.id = 'kz-keywarn';
+    bar.textContent = `Key problem: ${h.bad.map((b) => `${b.name} ${b.why}`).join(' · ')} — crew is on backups (click to hide)`;
+    bar.style.cssText = 'position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:100000;max-width:94vw;padding:8px 14px;border-radius:99px;border:1px solid #e57373;background:#3a1114;color:#ffd7d7;font:600 12px system-ui,sans-serif;cursor:pointer';
+    bar.onclick = () => bar.remove();
+    document.body.append(bar);
+  }).catch(() => {});
 })();

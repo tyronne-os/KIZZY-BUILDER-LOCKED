@@ -82,3 +82,10 @@ Each one came from something seen while building or testing v2.
 10. **Photo repair seat.** When the Art Director marks a photo unusable, send it to qwen-image-2.1 once, then re-read it. This waits on a price per image from Vultr.
 11. **Faster intake.** Start the Stylist on the request and references while the Art Director reads the photo, then reconcile. Cache intake by request and photo hash, so a revision costs one call.
 12. **Revision rounds inside THE BAR.** The page now revises once. Do the same in the 20-case suite, and record first-pass and after-revision scores separately, so you can see how much the revision round adds.
+
+## Done 2026-11-30 21:35 CST
+- Upgrade 1: Jev's rules are read from `beryl-vanity/director/STANDARD.md` (`standardRules()`); a missing invariant stops the load.
+- Upgrade 2: `GET /api/director/health` pings each provider; a rejected key shows a banner on every page with the menu.
+- Upgrade 5: G3 requires prose in every section (NEGATIVE exempt). The Director is told the banned words.
+- Upgrade 8 (first half): every confirm is logged to `data/crew-runs.jsonl` (models, gates, pass; no prompt text).
+- First live run in the page with all six gates passing.

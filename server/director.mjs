@@ -16,23 +16,30 @@ import { sevenText, sevenGaps, sevenGuide, chooseLens, starKind } from './seven.
 import { jev, noul, score, choice, box } from './jev.mjs';
 import { graphConditioningBlock } from './graph-conditioning.mjs';
 import { library, refsText } from './refs.mjs';
-import { gates } from './bar-gates.mjs';
+import { gates, BANNED } from './bar-gates.mjs';
 
 const FILE = path.join(os.homedir(), '.config', 'kizzy', 'director.json');
 const DEEPSEEK = { base: 'https://api.vultrinference.com/v1', model: 'deepseek-v4.1-flash-1017:free' };
 const ITEMS = ['framing', 'environment', 'light', 'camera', 'colorist', 'texture', 'life', 'banned_words'];
-/* Jev's own wording for each standard item. THE BAR's fix rounds quote the rule an item missed, so the writer is told
-   what to change rather than only the item's name. */
-export const STANDARDS = {
-  framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
-  environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
-  light: 'Light follows the standard: diffused key with negative fill around 3:1 to 4:1 indoors; outdoors silk, open shade or golden hour, never raw overhead sun.',
-  camera: 'Camera and optics follow the standard: an ARRI Alexa 35 look (stills or motion) with a Cooke S4/i or Panchro/i 50, 65 or 85 mm prime at T2.0 to T2.8, or for editorial stills 150 MP medium format with an 80 to 110 mm lens. A 180-degree shutter applies to motion and outdoor work.',
-  colorist: 'The finish follows the standard: print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
-  texture: 'Skin, hair and fabric look unretouched: visible pores, individual hair strands, fabric weave, no waxy or oily sheen.',
-  life: 'The person looks alive: a small involuntary movement or natural expression, nothing frozen, doll-like or uncanny.',
-  banned_words: 'The text avoids the banned words: photorealistic, 8K, hyper-detailed, masterpiece, perfect, flawless, beautiful, CGI, render.',
-};
+/* Jev's rules are read from the Highclere standard, so the two cannot disagree (they did on cameras, 2026-11-30).
+   Edit beryl-vanity/director/STANDARD.md and Jev follows. THE BAR's fix rounds quote the rule an item missed. */
+export const STANDARD_FILE = path.resolve(import.meta.dirname, '..', 'beryl-vanity', 'director', 'STANDARD.md');
+export function standardRules(text) {
+  const section = String(text).split(/^## Invariants\s*$/m)[1]?.split(/^## /m)[0] || '';
+  const bullets = Object.fromEntries(section.split(/^- /m).slice(1).map((b) => { const m = /^\*\*(.+?):\*\*\s*([\s\S]*)/.exec(b.trim()); return m ? [m[1].toLowerCase(), m[2].replace(/\s+/g, ' ').trim()] : ['', '']; }));
+  const pick = (...names) => names.map((n) => { const key = Object.keys(bullets).find((k) => k.startsWith(n)); if (!key) throw new Error(`STANDARD.md has no "${n}" invariant`); return `${key}: ${bullets[key]}`; }).join(' ');
+  return {
+    framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
+    environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
+    light: `Light follows the standard for where the shot is. ${pick('indoor light', 'outdoor light')}`,
+    camera: `Camera and optics follow the standard. ${pick('camera', 'lenses')}`,
+    colorist: `The finish follows the standard. ${pick('grade')}`,
+    texture: `Skin, hair and fabric follow the standard. ${pick('texture')}`,
+    life: `The person looks alive, nothing frozen, doll-like or uncanny. ${pick('life')}`,
+    banned_words: 'The text avoids the banned words: photorealistic, 8K, hyper-detailed, masterpiece, perfect, flawless, beautiful, CGI, render.',
+  };
+}
+export const STANDARDS = standardRules(fs.readFileSync(STANDARD_FILE, 'utf8'));
 /* The same eight items for a star that is a place or a thing. "The person looks alive" and "skin, hair and fabric" can
    only be failed by a cup, a watch or a poster; those two items become what is true of an object instead. The item names
    stay the same, so THE BAR's columns and history mean the same thing for every case. */
@@ -76,6 +83,7 @@ export function workOrder({ brief, look, refs = [] } = {}) {
   ].filter(Boolean).join('\n');
 }
 
+let healthSeen = null; // shared: the server builds a director per request
 export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = null, models = null } = {}) {
   /* onCrew(step, status, info) — step is one of CREW; status 'start'|'done'|'error'; info.model names who answered. */
   const crew = (step, status, info = {}) => { try { onCrew?.(step, status, info); } catch {} };
@@ -101,6 +109,22 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     return { deepseek: !!k.deepseek.key, jev: !!k.jev.key, jevBase: k.jev.base, jevModel: k.jev.model };
   }
 
+  /* One-token ping per provider, so a rejected key shows on screen instead of hiding behind fallbacks. */
+  async function health() {
+    if (healthSeen && Date.now() - healthSeen.at < 600000) return healthSeen;
+    const k = keys(), nv = byo.keyOf('nvidia-nim');
+    const ping = async (name, base, key, model) => {
+      if (!key) return { name, ok: false, why: 'no key saved' };
+      try {
+        const r = await fetchImpl(`${base}/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` }, body: JSON.stringify({ model, max_tokens: 1, messages: [{ role: 'user', content: 'ok' }] }) });
+        if (r.status === 401 || r.status === 403) return { name, ok: false, why: `key rejected (${r.status})` };
+        return { name, ok: true, why: r.ok ? 'answering' : `status ${r.status}` };
+      } catch (e) { return { name, ok: true, why: `not reached: ${e.name}` }; } // a network blip is not a bad key
+    };
+    const providers = await Promise.all([ping('Vultr Inference', k.deepseek.base, k.deepseek.key, k.deepseek.model), ping('NVIDIA', 'https://integrate.api.nvidia.com/v1', nv, byo.NVIDIA_LIGHTNING[1])]);
+    return (healthSeen = { at: Date.now(), providers, bad: providers.filter((p) => !p.ok) });
+  }
+
   function setKeys({ deepseekKey, jevKey, jevBase, jevModel }) {
     const d = read();
     const clean = (v) => String(v || '').trim();
@@ -112,6 +136,7 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     }
     if (clean(jevModel)) d.jevModel = clean(jevModel);
     write(d);
+    healthSeen = null;
     return status();
   }
 
@@ -250,7 +275,7 @@ ${String(request).slice(0, 4000)}`;
     let out;
     try {
       const d = await call('DIRECTOR', [
-        { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\n${graphConditioningBlock(root)}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${order ? `\nThe work order below is mandatory: carry every MUST KEEP and MUST INCLUDE phrase into the sections it belongs to, and nothing on the MUST NOT list.\n\n${order}` : ''}${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
+        { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\n${graphConditioningBlock(root)}\nReply with the JSON only: every section is {"text": one or two plain sentences of prose, never empty, "query": {fields}}. Outside NEGATIVE never write these words, in any field: ${BANNED.join(', ')}. Keep the subject, action and setting TJ gave; add only what the standard requires.${order ? `\nThe work order below is mandatory: carry every MUST KEEP and MUST INCLUDE phrase into the sections it belongs to, and nothing on the MUST NOT list.\n\n${order}` : ''}${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
         { role: 'user', content: String(request).slice(0, 4000) },
       ], { log });
       out = d.text;
@@ -324,5 +349,5 @@ ${String(request).slice(0, 4000)}`;
     return { pass: g.pass, jevPass, gates: g.gates, failedGates: g.failed, cameraNote, kind, items, fidelity, lensSeen, primaDonna, starBox, fix: [gateFix, jevFix].filter(Boolean).join(' · ') };
   }
 
-  return { status, setKeys, spec, intake, produce, compose, confirm, refs, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };
+  return { status, health, setKeys, spec, intake, produce, compose, confirm, refs, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };
 }

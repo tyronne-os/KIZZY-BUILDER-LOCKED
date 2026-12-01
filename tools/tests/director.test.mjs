@@ -50,4 +50,8 @@ const LT = String.fromCharCode(60), GT = String.fromCharCode(62);
 const tagged = `${LT}think${GT}{x}${LT}/think${GT} {"pass":true}`;
 check('verdict parser ignores thinking', parseJson(tagged)?.pass === true);
 check('finds the JSON inside prose', parseJson('here you go: {"pass":true} done')?.pass === true);
+const denied = director({ root, fetchImpl: async () => ({ ok: false, status: 401 }), jevClient });
+const h = await denied.health();
+check('a rejected key is reported, not hidden behind fallbacks', h.bad.some((p) => p.name === 'Vultr Inference' && /rejected \(401\)/.test(p.why)));
+check('health never returns a key', !JSON.stringify(h).includes('key-123456'));
 process.exit(failed ? 1 : 0);

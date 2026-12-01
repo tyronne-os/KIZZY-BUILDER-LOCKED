@@ -2,7 +2,7 @@
    These are plain text and data checks, so no model can argue its way past them. Order follows the crew:
      G1 INTAKE      Art Director's brief names the star and its purpose; a photo, when given, is usable; nothing blocking.
      G2 WORK ORDER  Every must-keep from the brief is in the prompt; no must-not; the Stylist's look is carried.
-     G3 STRUCTURE   All nine Kizzy Nine sections, each with its query block.
+     G3 STRUCTURE   All nine Kizzy Nine sections, each with prose and its query block.
      G4 BANNED      No banned word outside the NEGATIVE section.
      G5 CREW        Every crew member answered from a real model; a fallback is shown, a silent pass-through fails.
      G6 JEV         Jev's governance verdict: eight items, the star, DIRECTOR fidelity 70 or more. */
@@ -52,7 +52,10 @@ export function gates({ brief = null, look = null, prompt = '', crew = [], jev =
   }
 
   const gaps = SECTIONS.map(([n]) => n).filter((n) => !new RegExp(`^${n}\\s*:`, 'm').test(prompt) || !new RegExp(`query ${n}\\s*\\{`).test(prompt));
-  g('G3', 'STRUCTURE', !gaps.length, gaps.length ? `missing: ${gaps.join(', ')}` : 'all nine sections with queries');
+  /* The format is prose, then query. A section that is only a query fails (NEGATIVE is a bare list and is exempt). */
+  const mute = SECTIONS.map(([n]) => n).filter((n) => n !== 'NEGATIVE' && !gaps.includes(n) && !new RegExp(`^${n}[ \\t]*:\\s*(?!query ${n}\\b)\\S`, 'm').test(prompt));
+  const why = [gaps.length && `missing: ${gaps.join(', ')}`, mute.length && `no prose: ${mute.join(', ')}`].filter(Boolean);
+  g('G3', 'STRUCTURE', !why.length, why.join(' · ') || 'all nine sections with prose and queries');
 
   const used = BANNED.filter((w) => new RegExp(`\\b${w.replace('-', '\\-')}\\b`, 'i').test(body));
   g('G4', 'BANNED', !used.length, used.length ? `uses: ${used.join(', ')}` : 'clean');

@@ -3876,17 +3876,17 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (req.method === 'GET' && p === '/api/jekyll/gallery') {
       const q = new URL(req.url, 'http://127.0.0.1').searchParams;
       const jekyllDir = path.join(ROOT, 'diffusion', 'jekyll-outputs');
-      await fs.mkdir(jekyllDir, { recursive: true });
+      await fsp.mkdir(jekyllDir, { recursive: true });
       try {
         const page = Math.max(1, parseInt(q.get('page') || '1'));
         const pageSize = 48;
-        let files = await fs.readdir(jekyllDir);
+        let files = await fsp.readdir(jekyllDir);
         const search = (q.get('q') || '').toLowerCase();
         if (search) files = files.filter(f => f.toLowerCase().includes(search));
         const type = q.get('type') || '';
         if (type === 'video') files = files.filter(f => /\.(mp4|webm|mov)$/i.test(f));
         else if (type === 'image') files = files.filter(f => /\.(png|jpg|jpeg|webp|gif)$/i.test(f));
-        const stats = await Promise.all(files.map(async f => ({ name: f, mt: (await fs.stat(path.join(jekyllDir, f))).mtimeMs })));
+        const stats = await Promise.all(files.map(async f => ({ name: f, mt: (await fsp.stat(path.join(jekyllDir, f))).mtimeMs })));
         stats.sort((a, b) => b.mt - a.mt);
         const total = stats.length;
         const slice = stats.slice((page - 1) * pageSize, page * pageSize);
@@ -4910,12 +4910,19 @@ if (req.method === 'POST' && p === '/api/experts') {
         };
 
         if (req.method === 'GET' && p === '/api/director/status') return json(res, 200, { ok: true, ...D.status() });
+        if (req.method === 'GET' && p === '/api/director/health') return json(res, 200, { ok: true, ...(await D.health()) });
         if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
         const b = await body(req, 20 * 1024 * 1024);
         if (p === '/api/director/keys') return json(res, 200, { ok: true, ...D.setKeys(b) });
         if (p === '/api/director/intake') return answer(() => D.intake(String(b.request || ''), b.image, String(b.photoNote || '')));
         if (p === '/api/director/compose') return answer(() => D.produce(String(b.request || ''), { estate: b.estate, image: b.image, photoNote: String(b.photoNote || ''), intake: b.intake || null, fix: String(b.fix || '').slice(0, 1500) }));
-        if (p === '/api/director/confirm') return answer(() => D.confirm(String(b.prompt || ''), b.frame, b.run || null));
+        if (p === '/api/director/confirm') return answer(async () => {
+          const v = await D.confirm(String(b.prompt || ''), b.frame, b.run || null);
+          /* Run ledger: who answered each seat and which gates passed. No request or prompt text. */
+          const line = { at: new Date().toISOString(), pass: v.pass, jevPass: v.jevPass, fidelity: v.fidelity, failed: v.failedGates, crew: (b.run?.crew || []).map((c) => ({ role: String(c.role), model: String(c.model), ok: !!c.ok, fallback: !!c.fallback })) };
+          await fsp.appendFile(path.join(DATA, 'crew-runs.jsonl'), JSON.stringify(line) + '\n').catch(() => {});
+          return v;
+        });
 
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
