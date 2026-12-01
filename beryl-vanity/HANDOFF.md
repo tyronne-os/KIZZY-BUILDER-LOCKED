@@ -5,6 +5,16 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## Mz Pi and Kizzy Forge (2026-12-01 15:45 CST)
+- **Mz Pi** runs the floor: `node tools/mzpi.mjs` (rules), `docs/MZ_PI.md` (printed from the CLI, do not hand-edit).
+  Roles are hard-wired in `.kizzy/mzpi/roles/` and hash-locked. Tests: `node tools/tests/mzpi.test.mjs` (40 pass).
+- **Test Project 1, Kizzy Forge:** `.kizzy/projects/kizzy-forge/` (MASTER.md + WO-1..WO-5, 30 checks). Lint is clean.
+  **Not sealed**: TJ reads it, then `node tools/mzpi.mjs seal kizzy-forge --by TJ`. Nothing is built yet; all 30 checks fail.
+- **Not hired yet:** no Qwen coder or Hermes GGUF is on this computer, so no role agent can run. Floor container image
+  `kizzy-floor` does not exist yet. DeepSeek sends need `--approve`.
+- Dr. Jekyll checked 15:35 CST: fresh load has zero errors and DeepSeek R1 answered. The crash TJ saw was an old tab.
+- Server not restarted since v1.0.124: `/api/design-md` answers 404 until TJ restarts, so ✨ Enhance does nothing yet.
+
 ## FOR DEEPSEEK (KIZZY-SEEK): read this first (2026-11-29 21:10 CST)
 
 **Who you are here.** You are a model running on TJ's own computer, through OpenCode, with access to this device: files,
