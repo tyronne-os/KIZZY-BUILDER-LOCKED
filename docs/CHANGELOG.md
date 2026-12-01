@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 22:29 CST: v1.0.114
+1 file changed, 16 insertions(+), 11 deletions(-)
+- changed `web/kizzy-follow.js`
+
 ## 2026-11-30 22:18 CST: v1.0.113
 2 files changed, 33 insertions(+), 23 deletions(-)
 - changed `web/dr-jekyll.js`

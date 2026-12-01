@@ -31,6 +31,16 @@
 #kzf .foot{display:flex;gap:6px;padding:8px;border-top:1px solid #342a47}
 #kzf textarea{flex:1;resize:none;background:#100c17;color:#eee;border:1px solid #4a3a66;border-radius:8px;padding:6px 8px;font:inherit}
 html.kz-shot #kzf .log{visibility:hidden}
+#kzf .face{width:92px;height:92px;object-position:50% 22%;border-color:rgba(214,176,106,.85);box-shadow:0 8px 28px #0008}
+#kzf.tj .face{border-color:#f472b6;box-shadow:0 8px 28px #0008,0 0 22px rgba(244,114,182,.35)}
+#kzf .panel{border-color:rgba(214,176,106,.55);border-radius:18px;background:#120a1f}
+#kzf .head{flex-wrap:wrap;justify-content:center}
+#kzf .state{flex:1 0 calc(100% - 20px);font-weight:700;color:#f6d77a;letter-spacing:.04em}
+#kzf button{border-radius:99px}
+#kzf .foot{flex-direction:column}
+#kzf .foot>div{flex-direction:row!important;flex-wrap:wrap;justify-content:center}
+#kzf [data-a="talk"]{width:100%;padding:10px;font-size:14px;font-weight:700;border-color:#f472b6}
+#kzf [data-a="talk"].on{background:#7a1f48}
 /* Dr. Jekyll: docked left, never more than a quarter of the screen; the page moves over so nothing is covered. */
 #kzf.hers{left:0;right:auto;top:auto;bottom:12px;margin-left:12px}
 #kzf.hers .face{width:92px;height:92px;object-position:50% 22%;border-color:#f472b6;box-shadow:0 8px 28px #0008,0 0 22px rgba(244,114,182,.35);margin:0 auto 0 0}
@@ -38,7 +48,6 @@ html.kz-shot #kzf .log{visibility:hidden}
 #kzf.hers.docked .face{order:-1;margin:10px auto 6px;flex:none}
 #kzf.hers.docked .panel{flex:1;min-height:0;width:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 #kzf.hers.docked .log{flex:1;height:auto!important;min-height:0}
-#kzf.hers .head{flex-wrap:wrap;justify-content:center}
 #kzf.hers.docked{transition:transform .23s ease-in,opacity .23s}
 #kzf.hers.dropping{transform:translateY(96%);opacity:.2}
 #kzf.hers.flat{display:none}
@@ -49,18 +58,13 @@ html.kz-shot #kzf .log{visibility:hidden}
 .kzfline span{position:absolute;left:78px;right:8px;bottom:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font:12px system-ui;color:#f3e9d8;opacity:0;transition:.2s}
 .kzfline:hover span{opacity:1}
 .kzfline b{position:absolute;left:10px;bottom:10px;font:700 12px system-ui;border:1px solid rgba(244,114,182,.5);border-radius:99px;padding:4px 10px;background:#120a1f;color:#f6d77a}
-#kzf.hers .state{flex:1 0 calc(100% - 20px);font-weight:700;color:#f6d77a;letter-spacing:.04em}
-#kzf.hers button{border-radius:99px}
 #kzf.hers [data-a="mode"]{display:none}
-#kzf.hers .foot{flex-direction:column}
-#kzf.hers .foot>div{flex-direction:row!important;flex-wrap:wrap;justify-content:center}
-#kzf.hers [data-a="talk"]{width:100%;padding:12px;font-size:15px;font-weight:700;border-color:#f472b6}
 #kzf.hers [data-a="talk"].on{background:#7a1f48}`;
   document.head.append(css);
   const box = document.createElement('div');
   box.id = 'kzf';
-  box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button>${HERS ? '<button data-a="call" title="Live call: talk over each other, like a phone call">☎</button><button data-a="computer" title="Computer use: type the job, then press. She asks before anything risky. Screenshots go to NVIDIA.">🖥</button>' : ''}<button data-a="bebe"></button>${HERS ? '<button data-a="drop" title="Drop her to a line (Alt+K)" aria-label="Drop Kizzy to a line">▁</button>' : ''}</div>
-<div class="log"></div><div class="foot">${HERS ? '<button data-a="talk" title="Click, speak, and pause: she hears you on this computer (Alt+T)">🎙 Talk</button>' : ''}<textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
+  box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button><button data-a="call" title="Live call: talk over each other, like a phone call">☎</button><button data-a="computer" title="Computer use: type the job, then press. She asks before anything risky. Screenshots go to NVIDIA.">🖥</button><button data-a="bebe"></button>${HERS ? '<button data-a="drop" title="Drop her to a line (Alt+K)" aria-label="Drop Kizzy to a line">▁</button>' : ''}</div>
+<div class="log"></div><div class="foot"><button data-a="talk" title="Click, speak, and pause: she hears you on this computer (Alt+T)">🎙 Talk</button><textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
 <div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Kizzy's Updates: speak the full response when done (Alt+V)"></button></div></div></div>
 <img class="face" alt="Kizzy">`;
   if (HERS) box.classList.add('hers');
@@ -92,6 +96,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   }
   function draw() {
     $('.panel').style.display = S.open ? '' : 'none';
+    box.classList.toggle('tj', S.mode === 'tj');
     dock();
     $('.face').src = S.mode === 'tj' ? '/assets/kizzy-tj.jpg' : '/assets/kizzy-task-face-tight.jpg';
     const st = S.server, tj = S.mode === 'tj';
@@ -270,14 +275,14 @@ html.kz-shot #kzf .log{visibility:hidden}
     src.connect(node); node.connect(ctx.destination);
     btn.classList.add('on'); btn.textContent = '● Listening… (press to send)';
   }
-  if (HERS) addEventListener('keydown', (e) => { if (e.altKey && (e.key === 't' || e.key === 'T')) { e.preventDefault(); talk(); } });
+  addEventListener('keydown', (e) => { if (e.altKey && (e.key === 't' || e.key === 'T')) { e.preventDefault(); talk(); } });
 
   async function send(words, picture) {
     if (!words) return;
     if (ask && /^(confirm|confirmed|yes|do it|go ahead)[.!]?$/i.test(words.trim())) return answer(true);
     if (ask && /^(no|nope|cancel|stop|skip)[.!]?$/i.test(words.trim())) return answer(false);
     if (screen && /^(stop|abort|cancel|hands off)[.!]?$/i.test(words.trim())) return screen.abort();
-    const job = HERS && words.match(/^(?:computer|on (?:my|the) screen)[,:]?\s+(.+)$/is);
+    const job = words.match(/^(?:computer|on (?:my|the) screen)[,:]?\s+(.+)$/is);
     if (job) return computer(job[1]);
     if (S.busy) return;
     const t = words.toLowerCase().replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -360,7 +365,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   function place() {
     if (HERS) return dock();   // docked, not dragged
     if (!spot) return;
-    const face = $('.face'), size = 64;
+    const face = $('.face'), size = 92;
     const x = Math.max(4, Math.min(innerWidth - size - 4, spot.x)), y = Math.max(4, Math.min(innerHeight - size - 4, spot.y));
     const below = y < 420 && y < innerHeight / 2;         // near the top: her panel opens under her face
     const leftSide = x < 300 && x < innerWidth / 2;       // near the left: her panel opens to the right
