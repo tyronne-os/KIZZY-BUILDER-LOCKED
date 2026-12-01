@@ -2,6 +2,20 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 16:33 CST: v1.0.132
+11 files changed, 2012 insertions(+)
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- added `.kizzy/projects/kizzy-forge/outbox/WO-2.build.deepseek.md`
+- added `apps/kizzy-forge/forge/ablate.py`
+- added `apps/kizzy-forge/forge/direction.py`
+- added `apps/kizzy-forge/forge/paths.py`
+- added `apps/kizzy-forge/tests/test_ablate.py`
+- added `apps/kizzy-forge/tests/test_direction.py`
+- added `reports/kizzy-forge-2026-12-01T22-28-40.html`
+- added `reports/kizzy-forge-2026-12-01T22-30-04.html`
+- added `tools/mzpi-report.mjs`
+- changed `tools/mzpi.mjs`
+
 ## 2026-12-01 16:16 CST: v1.0.131
 14 files changed, 564 insertions(+), 91 deletions(-)
 - added `.kizzy/projects/kizzy-forge/inbox/WO-1.build.deepseek.1796163361993.md`

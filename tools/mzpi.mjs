@@ -511,6 +511,7 @@ export async function main(argv, say = console.log) {
     if (!v.ok && typeof agent === 'string') { const a = strike(HOME, agent, v.faults[0]); say(`${a.name}: strike ${a.strikes.length} of 3${a.status === 'ejected' ? ', ejected' : ''}.`); }
     return v.ok;
   }
+  if (cmd === 'report') { const { generate } = await import('./mzpi-report.mjs'); const f = generate(a1, project(a1).root); say(`Report: ${f}`); return true; }
   if (!COMMANDS[cmd]) throw new Error(`Unknown command "${cmd}". Run mzpi for the list.`);
   const p = project(a1);
   if (cmd === 'lint') {
