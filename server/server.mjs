@@ -4909,11 +4909,11 @@ if (req.method === 'POST' && p === '/api/experts') {
           if (wantsStream) {
             res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
             sseRes = res;
-            const prompt = await D.compose(b.request, b.estate);
+            const prompt = await D.compose(b.request, b.estate, null, '', b.image);
             res.write(`data: ${JSON.stringify({ ok: true, prompt })}\n\n`);
             return res.end();
           }
-          return json(res, 200, { ok: true, prompt: await D.compose(b.request, b.estate), crew: crewEvents });
+          return json(res, 200, { ok: true, prompt: await D.compose(b.request, b.estate, null, '', b.image), crew: crewEvents });
         }
 
         if (p === '/api/director/confirm') {

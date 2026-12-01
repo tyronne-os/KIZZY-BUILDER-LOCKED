@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 19:45 CST: v1.0.96
+3 files changed, 64 insertions(+), 6 deletions(-)
+- changed `server/director.mjs`
+- changed `server/server.mjs`
+- changed `web/director.js`
+
 ## 2026-11-30 19:40 CST: v1.0.95
 1 file changed, 35 insertions(+)
 - changed `docs/HANDOFF_2026-11-30.md`

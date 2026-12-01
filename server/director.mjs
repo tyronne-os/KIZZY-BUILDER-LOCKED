@@ -166,7 +166,7 @@ ${String(request).slice(0, 4000)}`;
   }
 
   /* DIRECTOR → STYLIST: write the master prompt then refine its sensory language. */
-  async function compose(request, estate = 'highclere', settings = null, fix = '') {
+  async function compose(request, estate = 'highclere', settings = null, fix = '', image = '') {
     const k = keys();
     crew('DIRECTOR', 'start');
     let out;

@@ -20,8 +20,8 @@
   };
 
   /* ── Crew panel ── */
-  const CREW = ['DIRECTOR', 'STYLIST', 'CAMERA', 'JEV'];
-  const CREW_LABEL = { DIRECTOR: '🎬 Director', STYLIST: '✨ Stylist', CAMERA: '📷 Camera', JEV: '⚖️ Jev' };
+  const CREW = ['DIRECTOR', 'STYLIST', 'ENHANCER', 'CAMERA', 'JEV'];
+  const CREW_LABEL = { DIRECTOR: '🎬 Director', STYLIST: '✨ Stylist', ENHANCER: '🔧 Enhancer', CAMERA: '📷 Camera', JEV: '⚖️ Jev' };
   let crewEl = null;
 
   function buildCrewPanel() {
@@ -51,6 +51,50 @@
       const el = crewEl?.querySelector(`#crew-${name}`); if (!el) continue;
       el.style.opacity = '.35'; el.style.color = ''; el.style.fontWeight = '';
     }
+  }
+
+  /* ── ENHANCER — canvas pre-processor: clean bad photos before CAMERA and Jev see them ── */
+  function readRefFile() {
+    const inp = document.getElementById('refFile');
+    const f = inp?.files?.[0];
+    if (!f) return Promise.resolve(null);
+    return new Promise((res) => {
+      const r = new FileReader();
+      r.onload = (e) => res(e.target.result);
+      r.readAsDataURL(f);
+    });
+  }
+
+  function enhanceFrame(dataUrl) {
+    return new Promise((res) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+
+        /* Analyze brightness */
+        const px = ctx.getImageData(0, 0, c.width, c.height).data;
+        let lum = 0;
+        for (let i = 0; i < px.length; i += 4) lum += (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114);
+        const avgLum = lum / (px.length / 4);
+
+        /* Apply corrections via CSS filter on a second pass */
+        const brightness = avgLum < 60 ? 1.4 : avgLum > 200 ? 0.8 : 1.0;
+        const contrast   = avgLum < 60 ? 1.3 : 1.1;
+
+        const c2 = document.createElement('canvas');
+        c2.width = c.width; c2.height = c.height;
+        const ctx2 = c2.getContext('2d');
+        ctx2.filter = `brightness(${brightness}) contrast(${contrast}) saturate(1.05)`;
+        ctx2.drawImage(c, 0, 0);
+
+        const quality = avgLum < 40 ? 'very dark' : avgLum < 80 ? 'dark' : avgLum > 220 ? 'blown-out' : 'ok';
+        res({ dataUrl: c2.toDataURL('image/jpeg', 0.92), quality, avgLum: Math.round(avgLum) });
+      };
+      img.src = dataUrl;
+    });
   }
 
   /* SSE-based compose + confirm: crew events arrive as the pipeline runs. */
@@ -110,11 +154,25 @@
     if (!text) return say('Describe the shot first, then press Direct.', true);
     btn.disabled = true;
     buildCrewPanel(); resetCrew();
+    let cleanFrame = null;
     try {
       say('Crew is on it…');
+
+      /* ENHANCER: read and clean the reference photo before CAMERA and Jev see it */
+      const rawFrame = await readRefFile();
+      if (rawFrame) {
+        crewSet('ENHANCER', 'start');
+        try {
+          const { dataUrl, quality, avgLum } = await enhanceFrame(rawFrame);
+          cleanFrame = dataUrl;
+          crewSet('ENHANCER', 'done');
+          if (quality !== 'ok') say(`Enhancer: photo was ${quality} (lum ${avgLum}) — corrected before CAMERA`);
+        } catch { crewSet('ENHANCER', 'error'); cleanFrame = rawFrame; }
+      }
+
       const { prompt } = await ssePost('/api/director/compose', { request: text, estate: estate() });
       box.value = prompt; box.dispatchEvent(new Event('input'));
-      const v = await ssePost('/api/director/confirm', { prompt });
+      const v = await ssePost('/api/director/confirm', { prompt, frame: cleanFrame });
       const failed = Object.entries(v.items || {}).filter(([, x]) => x?.pass === false).map(([k, x]) => `${k}: ${x.note}`);
       say(v.pass ? 'CONFIRMED — ready to render.' : `NOT CONFIRMED · ${failed.join(' · ')}${v.fix ? ` · Fix: ${v.fix}` : ''}`, !v.pass);
     } catch (e) { say(`Crew error: ${e.message}`, true); }
