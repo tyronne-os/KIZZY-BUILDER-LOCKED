@@ -15,28 +15,8 @@
     requestAnimationFrame(tryHide);
   })();
 
-  /* ── 1. Gallery isolation: patch fetch so gallery.js hits /api/jekyll/gallery.
-        If the server hasn't reloaded yet (404), return an empty-items response so
-        the gallery shows "No renders yet" instead of an HTTP error.               ── */
-  const _origFetch = window.fetch.bind(window);
-  window.fetch = function (input, init) {
-    let url = typeof input === 'string' ? input : (input instanceof Request ? input.url : '');
-    if (url.includes('/api/beryl/gallery')) {
-      const newUrl = url.replace('/api/beryl/gallery', '/api/jekyll/gallery');
-      input = typeof input === 'string' ? newUrl : new Request(newUrl, input);
-    }
-    const p = _origFetch(input, init);
-    // If jekyll gallery returns 404 (server not yet reloaded), fake empty response
-    if (typeof input === 'string' && input.includes('/api/jekyll/gallery')) {
-      return p.then(r => {
-        if (r.status === 404) {
-          return new Response(JSON.stringify({ ok: true, items: [], page: 1, pages: 1, total: 0, backup: {} }), { status: 200, headers: { 'content-type': 'application/json' } });
-        }
-        return r;
-      });
-    }
-    return p;
-  };
+  /* ── 1. Gallery: the same full gallery as Highclere (TJ, 2026-11-30). Jekyll renders are saved with Highclere's, so
+        a separate Jekyll folder never had anything in it. ── */
 
   /* ── 2. Lab panel toggle ── */
   const labBtn = document.getElementById('labBtn');
@@ -561,11 +541,6 @@
     else init();
   })();
 
-  /* ── 9d. Gallery note ── */
-  const gNote = document.getElementById('gNote');
-  if (gNote && !gNote.textContent.trim()) {
-    gNote.textContent = 'Jekyll gallery is isolated — your experiments never appear in the main Highclere portfolio.';
-  }
 
   /* ── 10. Jekyll Voice Agent (separate from Kizzy UI voice)
         - Smaller floating orb, bottom-left corner
@@ -913,4 +888,23 @@ body.jekyll .showHist{display:none!important}`;
   addEventListener('resize', () => { if (!flat) set(!side.classList.contains('closed')); });
   set(localStorage.getItem('jkSideOpen') !== '0');
   if (localStorage.getItem('jkFlat')) setFlat(true);
+})();
+
+/* TJ, 2026-11-30: the full gallery underneath, the same dock Highclere has (search, project, type, pages). It still
+   reads only Jekyll's own renders. ⇓ folds it to its tab bar; the choice is remembered. */
+(() => {
+  const dock = document.getElementById('dock'), toggle = document.getElementById('dockToggle');
+  if (!dock || !toggle) return;
+  const css = document.createElement('style');
+  css.textContent = `
+body.jekyll.focus .dock{display:flex!important}
+body.jekyll .dock{flex:0 0 34vh}
+body.jekyll.dockClosed .dock{flex-basis:38px}
+body.jekyll .jkline{height:32px}
+body.jekyll #v-create{min-height:0}`;
+  document.head.append(css);
+  const set = (open) => { document.body.classList.toggle('dockClosed', !open); toggle.textContent = open ? '⇓' : '⇑'; toggle.title = open ? 'Fold the gallery' : 'Open the gallery'; };
+  /* The page's start-up folds the dock; apply TJ's choice after it. */
+  setTimeout(() => set(localStorage.getItem('jkDock') !== 'closed'), 900);
+  toggle.addEventListener('click', () => setTimeout(() => localStorage.setItem('jkDock', document.body.classList.contains('dockClosed') ? 'closed' : 'open'), 0));
 })();

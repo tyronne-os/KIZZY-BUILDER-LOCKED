@@ -353,14 +353,14 @@ body { background:#000 !important; }
       <label class="hall" title="Select every item"><input type="checkbox" id="hAll"> all</label>
     </div>
     <div class="strip" id="strip"></div>
-    <div class="empty small" id="histEmpty">Jekyll renders appear here. Burn session to wipe all.</div>
+    <div class="empty small" id="histEmpty">This session's renders appear here.</div>
   </aside>
 </div>
 
-<!-- ═════════ bottom dock — ISOLATED gallery ═════════ -->
+<!-- ═════════ bottom dock — the same gallery as Highclere ═════════ -->
 <section class="dock" id="dock">
   <div class="dtabs" role="tablist">
-    <button role="tab" data-dock="gallery" class="on">Jekyll Portfolio</button>
+    <button role="tab" data-dock="gallery" class="on">Full gallery</button>
     <button role="tab" data-dock="engines">Engines</button>
     <span class="dspacer"></span>
     <button class="iconbtn" id="dockToggle" title="Collapse the dock" aria-label="Collapse the dock">⇓</button>
@@ -368,13 +368,13 @@ body { background:#000 !important; }
   <div class="dpanes">
     <section id="gallery" class="dpane on" aria-label="Gallery">
       <div class="pills">
-        <input id="gSearch" class="grow" type="search" placeholder="Search Jekyll renders…" aria-label="Search gallery">
+        <input id="gSearch" class="grow" type="search" placeholder="Search all renders…" aria-label="Search gallery">
         <label>Project <select id="gProject"><option value="">All</option></select></label>
         <label>Type <select id="gType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option><option value="unsaved">Unsaved renders</option></select></label>
         <button id="gPrev">←</button><span id="gPage" class="note" role="status"></span><button id="gNext">→</button>
       </div>
       <div class="ggrid" id="gGrid"></div>
-      <div class="note" id="gNote">Jekyll gallery is isolated — your experiments never appear in the main Highclere portfolio.</div>
+      <div class="note" id="gNote">Same gallery as Highclere.</div>
     </section>
 
     <section id="engines" class="dpane" aria-label="Engines">
@@ -454,7 +454,7 @@ body { background:#000 !important; }
 <!-- ═════════ JEKYLL_MODE flag + gallery override ═════════ -->
 <script>window.JEKYLL_MODE = true; window.JEKYLL_SESSION_START = Date.now();</script>
 
-<!-- All the original studio scripts — gallery.js is patched below to use isolated endpoint -->
+<!-- All the original studio scripts — gallery.js reads the shared gallery -->
 <script src="studio.js"></script>
 <script src="gallery.js"></script>
 <script src="studio-ui.js"></script>
@@ -469,7 +469,7 @@ body { background:#000 !important; }
 <script src="/kizzy-relay.js"></script>
 <script src="/kizzy-nav.js"></script>
 
-<!-- Jekyll overrides: gallery isolation + lab panel + session controls -->
+<!-- Jekyll overrides: lab panel + session controls -->
 <script src="dr-jekyll.js"></script>
 </body>
 </html>
