@@ -785,3 +785,58 @@
     }, true); // capture phase so we intercept before estate-bar
   }
 })();
+
+/* TJ, 2026-11-30: the center is for renders. The render composer and the lab chat live in the right-hand panel, with
+   this session's renders below. The nodes are moved, not copied, so every button keeps its wiring. */
+(() => {
+  const side = document.querySelector('aside.history'), estate = document.getElementById('estate'), chat = document.querySelector('#v-jkchat .jk-chat');
+  if (!side || !estate || !chat) return;
+  const css = document.createElement('style');
+  css.textContent = `
+body.jekyll aside.history.jkside{display:flex!important;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(25vw,400px);z-index:2500;background:#07070a;border-left:1px solid rgba(57,255,20,.25);padding:6px 8px;gap:6px;overflow:hidden}
+body.jekyll aside.history.jkside.closed{display:none!important}
+.jksiren{margin-top:auto;border-top:1px solid #1c1c22}
+.jksiren .erow{flex-wrap:wrap;row-gap:6px}
+.jksiren .erow>*{flex:0 0 auto}
+.jksiren #eHint{flex:1 1 100%;white-space:normal}
+body.jk-sideon .jk-voice-btn{right:calc(min(25vw,400px) + 14px)!important}
+.jkside .estate{flex:none;display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;background:none}
+.jkside .estate .erow{flex-wrap:wrap;gap:6px}
+.jkside .estate textarea{flex:1 1 100%;min-height:62px}
+.jkside .estate select{max-width:100%;min-width:0}
+.jkside .estate #eHint{flex:1 1 100%}
+.jkside .jk-chat{flex:1;min-height:160px;display:flex;flex-direction:column;padding:0;border-top:1px solid #1c1c22;height:auto;max-width:none;width:auto;margin:0}
+.jkside .jk-msgs{flex:1;min-height:0;overflow:auto}
+.jkside .jk-chat-model select{max-width:100%}
+.jkside details{flex:none;max-height:34vh;overflow:auto;border-top:1px solid #1c1c22}
+.jkside summary{cursor:pointer;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#8a8a94;padding:6px 0}
+.jkopen{position:fixed;right:8px;top:96px;z-index:2500;padding:8px 10px;border-radius:10px;border:1px solid rgba(57,255,20,.4);background:#07070a;color:#39ff14;cursor:pointer}
+body.jekyll .showHist{display:none!important}`;
+  document.head.append(css);
+
+  const renders = document.createElement('details');
+  renders.innerHTML = '<summary>Session renders</summary>';
+  for (const el of [side.querySelector('.htools'), document.getElementById('strip'), document.getElementById('histEmpty')]) if (el) renders.append(el);
+  side.classList.add('jkside');
+  /* The siren row stays in the center, where it was (TJ: it stays). Only the composer rows move. */
+  const siren = document.createElement('div'); siren.className = 'estate jksiren';
+  const row = document.getElementById('eSiren')?.closest('.erow');
+  if (row) { siren.append(row); estate.before(siren); }
+  side.append(estate, chat, renders);
+  const tab = document.getElementById('jkChatTab'); if (tab) tab.hidden = true;
+
+  const open = document.createElement('button');
+  open.type = 'button'; open.className = 'jkopen'; open.textContent = '⇚ Compose'; open.title = 'Show the composer and chat';
+  document.body.append(open);
+  function set(on) {
+    side.classList.toggle('closed', !on);
+    open.hidden = on;
+    document.body.classList.toggle('jk-sideon', on);
+    document.body.style.paddingRight = on ? `${side.getBoundingClientRect().width}px` : '';
+    localStorage.setItem('jkSideOpen', on ? '1' : '0');
+  }
+  document.getElementById('hideHist')?.addEventListener('click', (e) => { e.stopImmediatePropagation(); if (e.isTrusted) set(false); }, true);
+  open.addEventListener('click', () => set(true));
+  addEventListener('resize', () => set(!side.classList.contains('closed')));
+  set(localStorage.getItem('jkSideOpen') !== '0');
+})();
