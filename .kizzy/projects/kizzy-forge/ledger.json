@@ -32,6 +32,10 @@
     {
       "at": "2026-12-01 16:01 CST",
       "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:08 CST",
+      "what": "check WO-1: 2/6 pass"
     }
   ],
   "results": {
@@ -39,48 +43,48 @@
       "id": "WO1.1",
       "wo": 1,
       "ok": true,
-      "ms": 2898,
-      "at": "2026-12-01 16:01 CST",
+      "ms": 2311,
+      "at": "2026-12-01 16:08 CST",
       "tail": ""
     },
     "WO1.2": {
       "id": "WO1.2",
       "wo": 1,
       "ok": false,
-      "ms": 223,
-      "at": "2026-12-01 16:01 CST",
+      "ms": 252,
+      "at": "2026-12-01 16:08 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_tiny.py\n\n"
     },
     "WO1.3": {
       "id": "WO1.3",
       "wo": 1,
       "ok": false,
-      "ms": 221,
-      "at": "2026-12-01 16:01 CST",
+      "ms": 237,
+      "at": "2026-12-01 16:08 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_intake.py\n\n"
     },
     "WO1.4": {
       "id": "WO1.4",
       "wo": 1,
       "ok": false,
-      "ms": 218,
-      "at": "2026-12-01 16:01 CST",
+      "ms": 250,
+      "at": "2026-12-01 16:08 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_stream_memory.py\n\n"
     },
     "WO1.5": {
       "id": "WO1.5",
       "wo": 1,
       "ok": false,
-      "ms": 216,
-      "at": "2026-12-01 16:01 CST",
+      "ms": 221,
+      "at": "2026-12-01 16:08 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_probe.py\n\n"
     },
     "WO1.6": {
       "id": "WO1.6",
       "wo": 1,
-      "ok": false,
-      "ms": 6,
-      "at": "2026-12-01 16:01 CST",
+      "ok": true,
+      "ms": 7,
+      "at": "2026-12-01 16:08 CST",
       "tail": ""
     }
   },

@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 16:09 CST: v1.0.129
+3 files changed, 216 insertions(+), 13 deletions(-)
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- added `tools/auto-speak-desktop.sh`
+- added `tools/auto-speak.user.js`
+
 ## 2026-12-01 16:05 CST: v1.0.128
 2 files changed, 19 insertions(+), 12 deletions(-)
 - changed `.kizzy/projects/kizzy-forge/ledger.json`
