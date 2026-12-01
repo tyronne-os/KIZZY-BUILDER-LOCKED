@@ -39,6 +39,16 @@ html.kz-shot #kzf .log{visibility:hidden}
 #kzf.hers.docked .panel{flex:1;min-height:0;width:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 #kzf.hers.docked .log{flex:1;height:auto!important;min-height:0}
 #kzf.hers .head{flex-wrap:wrap;justify-content:center}
+#kzf.hers.docked{transition:transform .23s ease-in,opacity .23s}
+#kzf.hers.dropping{transform:translateY(96%);opacity:.2}
+#kzf.hers.flat{display:none}
+.kzfline{position:fixed;left:0;bottom:0;width:min(25vw,380px);height:38px;z-index:99999;background:none;border:0;cursor:pointer}
+.kzfline[hidden]{display:none}
+.kzfline i{position:absolute;left:0;right:0;bottom:6px;height:2px;background:linear-gradient(90deg,transparent,#f472b6,transparent)}
+.kzfline:hover i{height:3px}
+.kzfline span{position:absolute;left:78px;right:8px;bottom:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font:12px system-ui;color:#f3e9d8;opacity:0;transition:.2s}
+.kzfline:hover span{opacity:1}
+.kzfline b{position:absolute;left:10px;bottom:10px;font:700 12px system-ui;border:1px solid rgba(244,114,182,.5);border-radius:99px;padding:4px 10px;background:#120a1f;color:#f6d77a}
 #kzf.hers .state{flex:1 0 calc(100% - 20px);font-weight:700;color:#f6d77a;letter-spacing:.04em}
 #kzf.hers button{border-radius:99px}
 #kzf.hers [data-a="mode"]{display:none}
@@ -49,15 +59,34 @@ html.kz-shot #kzf .log{visibility:hidden}
   document.head.append(css);
   const box = document.createElement('div');
   box.id = 'kzf';
-  box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button>${HERS ? '<button data-a="call" title="Live call: talk over each other, like a phone call">☎</button><button data-a="computer" title="Computer use: type the job, then press. She asks before anything risky. Screenshots go to NVIDIA.">🖥</button>' : ''}<button data-a="bebe"></button></div>
+  box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button>${HERS ? '<button data-a="call" title="Live call: talk over each other, like a phone call">☎</button><button data-a="computer" title="Computer use: type the job, then press. She asks before anything risky. Screenshots go to NVIDIA.">🖥</button>' : ''}<button data-a="bebe"></button>${HERS ? '<button data-a="drop" title="Drop her to a line (Alt+K)" aria-label="Drop Kizzy to a line">▁</button>' : ''}</div>
 <div class="log"></div><div class="foot">${HERS ? '<button data-a="talk" title="Click, speak, and pause: she hears you on this computer (Alt+T)">🎙 Talk</button>' : ''}<textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
 <div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Kizzy's Updates: speak the full response when done (Alt+V)"></button></div></div></div>
 <img class="face" alt="Kizzy">`;
   if (HERS) box.classList.add('hers');
   document.body.append(box);
 
-  function dock() {
+  /* The same drop-to-line as the right-hand chat, so TJ can take the whole screen for side-by-side testing. */
+  let line = null;
+  function flat(on) {
     if (!HERS) return;
+    localStorage.setItem('kzfFlat', on ? '1' : '');
+    if (!line) {
+      line = document.createElement('button');
+      line.type = 'button'; line.className = 'kzfline'; line.title = 'Bring Kizzy back (click or Alt+K)'; line.hidden = true;
+      line.innerHTML = '<span></span><i></i><b>Kizzy</b>';
+      line.addEventListener('click', () => flat(false));
+      document.body.append(line);
+    }
+    if (on) {
+      box.classList.add('dropping');
+      setTimeout(() => { box.classList.remove('dropping'); box.classList.add('flat'); line.hidden = false; document.body.style.paddingLeft = ''; }, 230);
+    } else { box.classList.remove('flat'); line.hidden = true; S.open = true; draw(); drawLog(); }
+    line.querySelector('span').textContent = ([...S.messages].reverse().find((m) => m.role === 'assistant')?.content || '').replace(/\s+/g, ' ').slice(-90);
+  }
+  if (HERS) addEventListener('keydown', (e) => { if (e.altKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); flat(!box.classList.contains('flat')); } });
+  function dock() {
+    if (!HERS || box.classList.contains('flat')) return;
     box.classList.toggle('docked', S.open);
     document.body.style.paddingLeft = S.open ? `${box.getBoundingClientRect().width}px` : '';
   }
@@ -314,6 +343,7 @@ html.kz-shot #kzf .log{visibility:hidden}
     if (a === 'bebe') await bebe(!S.server?.up).catch((x) => { $('.state').textContent = x.message; });
     if (a === 'voice') { S.speak = !S.speak; localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
     if (a === 'autoread') { S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
+    if (a === 'drop') return flat(true);
     if (a === 'talk') await talk();
     if (a === 'call') await call().catch((x) => { $('.state').textContent = x.message; });
     if (a === 'computer') { const t = take(); if (t) computer(t); else if (screen) screen.abort(); else $('.state').textContent = 'Type the job first, then press 🖥'; }
@@ -371,5 +401,6 @@ html.kz-shot #kzf .log{visibility:hidden}
     S.open = true; draw(); drawLog(); save();
   });
   draw(); place(); refresh().then(load);
+  if (HERS && localStorage.getItem('kzfFlat')) flat(true);
   setInterval(refresh, 5000);
 })();
