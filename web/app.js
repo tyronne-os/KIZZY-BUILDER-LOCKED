@@ -2377,11 +2377,37 @@ function wireUI() {
     $$('.chat-tab-panel').forEach(p => p.classList.toggle('on', p.id === 'chatTab-' + name));
     if (name === 'projects') renderProjectsTab();
     if (name === 'brain') { updateBrain(); syncBrainModeButtons(); }
+    if (name === 'staff') loadStaffPreview();
     localStorage.setItem('kizzy.chatTab', String(name));
   }
   $$('.chat-tab').forEach(t => t.addEventListener('click', () => setChatTab(t.dataset.chatTab)));
   const savedTab = localStorage.getItem('kizzy.chatTab');
   setChatTab(savedTab && ['chat','projects','brain','staff'].includes(savedTab) ? savedTab : 'chat');
+
+  async function loadStaffPreview() {
+    const wrap = document.getElementById('staff-shelf-preview');
+    if (!wrap) return;
+    try {
+      const shelf = await fetch('/api/library').then(r => r.json());
+      const seated = shelf.filter(s => !s.empty).slice(0, 8);
+      wrap.innerHTML = seated.length ? '' : '<span style="color:#3a3028;font-size:.72rem">No staff seated yet — open The Shelf to add them.</span>';
+      seated.forEach(s => {
+        const chip = document.createElement('a');
+        chip.href = `/dr-jekyll.html?model=${encodeURIComponent(s.model)}&provider=${encodeURIComponent(s.provider)}&persona=${encodeURIComponent(s.persona||'')}&slot=${s.slot}`;
+        chip.style.cssText = 'display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border-radius:6px;background:#1a1a2a;border:1px solid #2a2a3a;color:#c8b89a;font-size:.7rem;text-decoration:none;white-space:nowrap';
+        chip.title = s.model;
+        chip.textContent = s.persona || s.model.split('/').pop();
+        wrap.appendChild(chip);
+      });
+      if (seated.length) {
+        const more = document.createElement('a');
+        more.href = '/library.html';
+        more.style.cssText = 'display:inline-flex;align-items:center;padding:.3rem .6rem;border-radius:6px;background:none;border:1px dashed #2a2a3a;color:#4a4a5a;font-size:.7rem;text-decoration:none';
+        more.textContent = `+${shelf.filter(s=>!s.empty).length - seated.length} more →`;
+        wrap.appendChild(more);
+      }
+    } catch { wrap.innerHTML = '<span style="color:#3a3028;font-size:.72rem">Could not load staff.</span>'; }
+  }
 
   // Brain: update provider display when provider/model change
   function updateBrain() {

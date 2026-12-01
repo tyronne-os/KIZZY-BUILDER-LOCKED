@@ -135,16 +135,11 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <!-- Tab: Staff (crew & persona) -->
       <div class="chat-tab-panel" id="chatTab-staff">
         <div class="staffPane">
-          <div class="brainSection">
-            <div class="brainLabel">TJ's Staff</div>
-            <select id="staffSelect" class="brainSelect">
-              <option value="">— none —</option>
-              <option value="beryl">Beryl Krewe — REA crew</option>
-            </select>
-          </div>
-          <div class="brainSection">
-            <div class="brainLabel">Persona</div>
-            <p class="brainHint">Expert + Staff combine for tone, memory, and skills. Change in Admin → Companion &amp; Skills for deeper customization.</p>
+          <div class="brainSection" style="display:flex;flex-direction:column;gap:.7rem;">
+            <div class="brainLabel">The Shelf</div>
+            <p class="brainHint" style="margin:0">Your staff — the longer they sit, the smarter they get.</p>
+            <div id="staff-shelf-preview" style="display:flex;gap:.5rem;flex-wrap:wrap;min-height:48px;"></div>
+            <a href="/library.html" style="display:inline-block;padding:.5rem 1.1rem;border-radius:8px;background:#1a1a2a;border:1px solid #2a2a3a;color:#c8b89a;font-size:.78rem;letter-spacing:.08em;text-decoration:none;text-align:center;">Open The Shelf →</a>
           </div>
         </div>
       </div>
