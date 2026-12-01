@@ -3,7 +3,7 @@
 (() => {
   const bar = document.getElementById('estate');
   if (!bar) return;
-  const q = (s) => bar.querySelector(s);
+  const q = (s) => bar.querySelector(s) ?? document.querySelector(s);
   /* engine = the Highclere engine; gpu = the server route that powers it. Château has no server of its own yet. */
   const ESTATES = {
     loft: { name: 'Kizzy Loft', engine: 'lite', gpu: '/api/loft-gpu', button: '#mLite', card: 'A16', rate: 0.471, note: 'Kandinsky 6 Lite, with sound. A 5 s clip took about 18 minutes on this card.' },
