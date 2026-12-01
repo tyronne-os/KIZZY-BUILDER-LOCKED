@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 23:17 CST: v1.0.116
+3 files changed, 287 insertions(+), 239 deletions(-)
+- changed `server/model-library.mjs`
+- changed `web/library.html`
+- changed `web/library.js`
+
 ## 2026-11-30 23:12 CST: v1.0.115
 6 files changed, 599 insertions(+), 1 deletion(-)
 - added `data/model-library.json`

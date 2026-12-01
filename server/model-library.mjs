@@ -29,7 +29,7 @@ function save(db) {
 export function getShelf() {
   const db = load();
   const shelf = [];
-  for (let i = 1; i <= 100; i++) {
+  for (let i = 1; i <= 1000; i++) {
     const s = db.slots[i] || null;
     shelf.push(s ? { slot: i, ...s, provider_meta: PROVIDERS[s.provider] || { label: s.provider, color: '#888' } } : { slot: i, empty: true });
   }
