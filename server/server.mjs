@@ -3390,6 +3390,30 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true });
     }
 
+    /* ── Dispatch: auto-route to best NIM model by task type ──── */
+    if (req.method === 'GET' && p === '/api/route-model') {
+      const task = url.searchParams.get('task') || '';
+      const t = task.toLowerCase();
+      let model = 'nvidia/llama-3.1-nemotron-70b-instruct';
+      if (/\bcode\b|function|class|bug|debug|script|sql|python|js|ts/.test(t)) model = 'nvidia/llama-3.3-70b-instruct';
+      else if (/reason|think|plan|analyz|math|logic|step/.test(t)) model = 'nvidia-nim/deepseek-ai/deepseek-r1';
+      else if (/image|photo|draw|art|render|diffus|style|visual/.test(t)) model = null;
+      return json(res, 200, { task, model, provider: model ? 'nvidia' : 'diffusion' });
+    }
+
+    /* ── Design MD: serve .kizzy/DESIGN.md Section 6 block ───── */
+    if (req.method === 'GET' && p === '/api/design-md') {
+      try {
+        const dm = fs.readFileSync(path.join(ROOT, '.kizzy', 'DESIGN.md'), 'utf8');
+        const s6start = dm.indexOf('## 6.');
+        const block = s6start !== -1 ? dm.slice(s6start) : dm.slice(dm.lastIndexOf('```\nDESIGN SYSTEM'));
+        const fenceStart = block.indexOf('```\nDESIGN SYSTEM');
+        const fenceEnd = block.indexOf('\n```', fenceStart + 4);
+        const inject = fenceStart !== -1 && fenceEnd !== -1 ? block.slice(fenceStart + 4, fenceEnd).trim() : block.trim();
+        return json(res, 200, { inject, full: dm });
+      } catch (e) { return json(res, 500, { error: e.message }); }
+    }
+
     /* Production Reward System */
     if (req.method === 'POST' && p === '/api/production-reward/generate') {
       const b = await body(req);

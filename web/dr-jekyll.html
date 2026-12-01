@@ -83,6 +83,9 @@ body { background:#000 !important; }
 .jk-chat-send:disabled { opacity:.4; cursor:not-allowed; }
 .jk-chat-clear { padding:9px 10px; background:none; border:1px solid #222; border-radius:10px; color:#444; cursor:pointer; font:11px/1 monospace; }
 .jk-chat-clear:hover { color:#888; border-color:#444; }
+.jk-enhance-btn { padding:9px 12px; background:none; border:1px solid rgba(57,255,20,.3); border-radius:10px; color:#39ff14; cursor:pointer; font:700 11px/1 monospace; flex-shrink:0; letter-spacing:.03em; }
+.jk-enhance-btn:hover { background:rgba(57,255,20,.1); }
+.jk-enhance-btn:disabled { opacity:.4; cursor:not-allowed; }
 .jk-chat-model { font:10px/1 monospace; color:#333; padding:4px 14px; }
 
 /* Model picker in estate bar composer */
@@ -313,6 +316,7 @@ body { background:#000 !important; }
         <div class="jk-msgs" id="jkMsgs"></div>
         <div class="jk-chat-bar">
           <textarea class="jk-chat-input" id="jkChatInput" rows="1" placeholder="Ask anything… (Enter sends · Shift+Enter new line)"></textarea>
+          <button class="jk-enhance-btn" id="jkEnhanceBtn" title="Inject Kizzy design system context into your prompt">✨ Enhance</button>
           <button class="jk-chat-clear" id="jkChatClear" title="Clear history">🗑</button>
           <button class="jk-chat-send" id="jkChatSend">Send</button>
         </div>
@@ -521,6 +525,30 @@ body { background:#000 !important; }
     } catch (e) { models.innerHTML = `<span style="color:#e57373;font:11px system-ui">${e.message}</span>`; }
   });
   closeBtn?.addEventListener('click', () => { overlay.hidden = true; });
+})();
+</script>
+<script>
+/* ✨ Enhance — injects DESIGN.md Section 6 block into the prompt */
+(function() {
+  const btn = document.getElementById('jkEnhanceBtn');
+  const inp = document.getElementById('jkChatInput');
+  if (!btn || !inp) return;
+  btn.addEventListener('click', async () => {
+    const raw = inp.value.trim();
+    if (!raw) { inp.placeholder = 'Type a prompt first…'; return; }
+    btn.disabled = true; btn.textContent = '…';
+    try {
+      const r = await fetch('/api/design-md');
+      if (!r.ok) throw new Error('design-md ' + r.status);
+      const { inject } = await r.json();
+      inp.value = raw + '\n\n' + inject;
+      inp.dispatchEvent(new Event('input'));
+    } catch (e) {
+      console.warn('[enhance]', e);
+    } finally {
+      btn.disabled = false; btn.textContent = '✨ Enhance';
+    }
+  });
 })();
 </script>
 </body>

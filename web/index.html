@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Kizzy Harness — local agent workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" />
 <link rel="stylesheet" href="/style.css" />
 <script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');</script>
 <style>html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
@@ -26,7 +29,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       </div>
     </div>
       <kz-nav></kz-nav>
-
+      <span id="missionPill" title="Current Krewe mission status" style="display:none;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.06em;border:1px solid;cursor:default;"></span>
 
     <div class="topmid">
       <button class="chipbtn" id="modelBtn" title="Active model">
@@ -129,6 +132,17 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             </div>
             <p class="brainHint">Chat: conversational. Agent: builds, writes files, runs tools.</p>
           </div>
+          <div class="brainSection">
+            <div class="brainLabel">Dispatch</div>
+            <div class="brainPowerRow" style="align-items:center;gap:.7rem;">
+              <label class="brainToggle" title="Auto-route to best NIM model by task type">
+                <input type="checkbox" id="bestModelToggle" style="display:none">
+                <span class="brainToggleTrack"><span class="brainToggleThumb"></span></span>
+              </label>
+              <span id="bestModelLabel" style="font-size:12px;color:var(--muted)">Auto-route off</span>
+            </div>
+            <p class="brainHint" id="bestModelHint">Routes your prompt to the best NVIDIA NIM model by task type (code / reasoning / chat / image).</p>
+          </div>
         </div>
       </div>
 
@@ -139,7 +153,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             <div class="brainLabel">The Shelf</div>
             <p class="brainHint" style="margin:0">Your staff — the longer they sit, the smarter they get.</p>
             <div id="staff-shelf-preview" style="display:flex;gap:.5rem;flex-wrap:wrap;min-height:48px;"></div>
-            <a href="/library.html" style="display:inline-block;padding:.5rem 1.1rem;border-radius:8px;background:#1a1a2a;border:1px solid #2a2a3a;color:#c8b89a;font-size:.78rem;letter-spacing:.08em;text-decoration:none;text-align:center;">Open The Shelf →</a>
+            <a href="/shelf.html" style="display:inline-block;padding:.5rem 1.1rem;border-radius:8px;background:#1a1a2a;border:1px solid #2a2a3a;color:#c8b89a;font-size:.78rem;letter-spacing:.08em;text-decoration:none;text-align:center;">Open The Shelf →</a>
           </div>
         </div>
       </div>
@@ -380,6 +394,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             <button class="tab" data-tab="builder">Harness</button>
             <button class="tab" data-tab="studio">Voice Studio</button>
             <button class="tab" data-tab="outputs">Diffusion</button>
+            <button class="tab" data-tab="flow">Flow</button>
             <button class="tab" data-tab="voicechat" style="display:none">Voice</button>
           </div>
         </div>
@@ -597,6 +612,11 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
           <div class="shotempty" id="outputsEmpty">Diffusion outputs appear here.<br/><span>Run a Kaggle/ComfyUI generation or select an output file.</span></div>
           <div id="outputsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;width:100%;padding:12px;"></div>
         </div>
+      </div>
+
+      <!-- Flow canvas panel — React Flow backend graph -->
+      <div class="panel" id="panel-flow" style="padding:0;position:relative;overflow:hidden;">
+        <div id="kizzy-flow-root" style="width:100%;height:100%;background:#0a0a12;"></div>
       </div>
 
       <!-- hidden compat for voicechat panel id used by JS; real UI is right pane -->
@@ -1299,5 +1319,79 @@ header:has(#vanityMenu){position:relative;z-index:60}
 <script src="/tj-clear.js"></script>
 <script src="/kizzy-gen.js"></script>
 <script src="/kizzy-nav.js"></script>
+<style>
+/* ── Dispatch toggle ── */
+.brainToggle{cursor:pointer;display:inline-flex;align-items:center}
+.brainToggleTrack{width:36px;height:20px;border-radius:99px;background:#2a2a3a;border:1px solid rgba(255,255,255,.1);position:relative;transition:background .15s}
+.brainToggleThumb{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#6b6b8a;transition:left .15s,background .15s}
+#bestModelToggle:checked ~ .brainToggleTrack,.brainToggleTrack.on{background:rgba(57,255,20,.2);border-color:rgba(57,255,20,.4)}
+#bestModelToggle:checked ~ .brainToggleTrack .brainToggleThumb,.brainToggleTrack.on .brainToggleThumb{left:18px;background:#39ff14}
+/* ── Mission pill ── */
+#missionPill.idle{background:rgba(57,255,20,.1);border-color:rgba(57,255,20,.4);color:#39ff14}
+#missionPill.running{background:rgba(245,158,11,.12);border-color:#f59e0b;color:#f59e0b;animation:pill-pulse 1.6s ease-in-out infinite}
+#missionPill.error{background:rgba(255,64,64,.12);border-color:#ff4040;color:#ff4040}
+@keyframes pill-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+</style>
+<script>
+/* ── Mission pill: polls /api/krewe every 10s ── */
+(function() {
+  const pill = document.getElementById('missionPill');
+  if (!pill) return;
+  function update() {
+    fetch('/api/krewe').then(r => r.json()).then(d => {
+      const running = d.mission?.running;
+      const err = d.mission?.error;
+      pill.style.display = '';
+      pill.className = err ? 'error' : running ? 'running' : 'idle';
+      pill.textContent = err ? '⚠ Mission error' : running ? `⚡ ${d.mission.name || 'Mission running'}` : '● Idle';
+    }).catch(() => { pill.style.display = 'none'; });
+  }
+  update(); setInterval(update, 10000);
+})();
+/* ── Dispatch toggle: best-model auto-routing ── */
+(function() {
+  const toggle = document.getElementById('bestModelToggle');
+  const label = document.getElementById('bestModelLabel');
+  const hint = document.getElementById('bestModelHint');
+  const track = toggle?.closest('.brainToggle')?.querySelector('.brainToggleTrack');
+  if (!toggle) return;
+  window._bestModelRoute = false;
+  toggle.addEventListener('change', () => {
+    window._bestModelRoute = toggle.checked;
+    if (track) track.classList.toggle('on', toggle.checked);
+    if (label) label.textContent = toggle.checked ? 'Auto-route on' : 'Auto-route off';
+    if (toggle.checked) {
+      /* fire a route query to show which model is selected */
+      const text = document.getElementById('chatInput')?.value || '';
+      if (text.length > 3) {
+        fetch(`/api/route-model?task=${encodeURIComponent(text.slice(0,120))}`).then(r=>r.json()).then(d => {
+          if (d.model && hint) hint.textContent = `Best match: ${d.model_label || d.model}`;
+        }).catch(()=>{});
+      }
+    }
+  });
+})();
+/* ── Flow tab: lazy-load React Flow CDN on first click ── */
+(function() {
+  let loaded = false;
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-tab="flow"]');
+    if (!btn || loaded) return;
+    loaded = true;
+    const rfcss = document.createElement('link');
+    rfcss.rel = 'stylesheet';
+    rfcss.href = 'https://cdn.jsdelivr.net/npm/reactflow@11.11.4/dist/style.css';
+    document.head.appendChild(rfcss);
+    const rfjs = document.createElement('script');
+    rfjs.src = 'https://cdn.jsdelivr.net/npm/reactflow@11.11.4/dist/umd/index.js';
+    rfjs.onload = () => {
+      const flowjs = document.createElement('script');
+      flowjs.src = '/flow.js?v=1';
+      document.head.appendChild(flowjs);
+    };
+    document.head.appendChild(rfjs);
+  });
+})();
+</script>
 </body>
 </html>
