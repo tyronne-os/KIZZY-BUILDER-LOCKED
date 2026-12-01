@@ -401,29 +401,51 @@
       // placeholder bubble for streaming reply
       const msgs = document.getElementById('jkMsgs');
       let bubble = null;
+      let msgTextNode = null;
       let full = '';
 
-      const onChunk = (t) => {
-        full = t;
+      // appendChunk: add only new text (delta) — avoids O(n²) DOM updates on long DeepSeek R1 responses
+      const appendChunk = (delta) => {
+        full += delta;
         if (!bubble) {
-          bubble = appendMsg('kiz', t, true);
+          bubble = appendMsg('kiz', delta, true);
+          msgTextNode = Array.from(bubble.childNodes).find(n => n.nodeType === Node.TEXT_NODE) || null;
+        } else if (msgTextNode) {
+          msgTextNode.appendData(delta);
         } else {
-          // update text node only (keep meta child)
-          const nodes = Array.from(bubble.childNodes);
-          const textNode = nodes.find(n => n.nodeType === Node.TEXT_NODE);
-          if (textNode) textNode.textContent = t;
-          else bubble.insertBefore(document.createTextNode(t), bubble.firstChild);
-          if (msgs) msgs.scrollTop = msgs.scrollHeight;
+          msgTextNode = document.createTextNode(delta);
+          bubble.insertBefore(msgTextNode, bubble.firstChild);
+        }
+        if (msgs && !msgs._sp) {
+          msgs._sp = true;
+          requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; msgs._sp = false; });
+        }
+      };
+
+      const replaceMsg = (text) => {
+        full = text;
+        if (msgTextNode) { msgTextNode.textContent = text; }
+        else if (!bubble) {
+          bubble = appendMsg('kiz', text, false);
+          msgTextNode = Array.from(bubble.childNodes).find(n => n.nodeType === Node.TEXT_NODE) || null;
         }
       };
 
       try {
         if (hasModel) {
-          await jkStreamCompletion(ip, text, 1024, onChunk);
+          // local model path: jkStreamCompletion passes full accumulated text; convert to deltas
+          let prev = '';
+          await jkStreamCompletion(ip, text, 1024, (t) => {
+            const delta = t.slice(prev.length);
+            if (delta) appendChunk(delta);
+            else if (!bubble) appendChunk(t);
+            prev = t;
+          });
         } else {
           // NVIDIA NIM via /api/chat — streams SSE delta events
-          onChunk('…');
-          const nvModel = window.jkNvidiaModel || 'nvidia-nim/nvidia/nemotron-3.5-lightning-30b-a3b';
+          appendChunk('…');
+          full = ''; if (msgTextNode) msgTextNode.textContent = '';
+          const nvModel = window.jkNvidiaModel || 'nvidia-nim/deepseek-ai/deepseek-r1';
           const r = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
@@ -436,26 +458,39 @@
               ],
             }),
           });
-          if (!r.ok) throw new Error(`NVIDIA ${r.status}`);
+          if (!r.ok) {
+            const errText = await r.text().catch(() => '');
+            throw new Error(r.status === 429
+              ? '⏳ Rate limited — NVIDIA NIM is throttling. Wait ~60s or switch models.'
+              : `HTTP ${r.status}: ${errText.slice(0, 200)}`);
+          }
           const reader = r.body.getReader();
           const dec = new TextDecoder();
-          full = '';
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            for (const line of dec.decode(value, { stream: true }).split('\n')) {
-              if (!line.startsWith('data: ')) continue;
-              const raw = line.slice(6).trim();
-              if (raw === '[DONE]') break;
-              let d; try { d = JSON.parse(raw); } catch { continue; }
-              const chunk = d.text || d.delta?.text || d.choices?.[0]?.delta?.content || '';
-              if (chunk) { full += chunk; onChunk(full); }
+          let buf = '';
+          try {
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buf += dec.decode(value, { stream: true });
+              const lines = buf.split('\n');
+              buf = lines.pop() || '';
+              for (const line of lines) {
+                if (!line.startsWith('data: ')) continue;
+                const raw = line.slice(6).trim();
+                if (raw === '[DONE]') continue;
+                let d; try { d = JSON.parse(raw); } catch { continue; }
+                if (d.type === 'error') { replaceMsg(`⚠ ${d.message || 'Provider error'}`); continue; }
+                const chunk = d.text || d.delta?.text || d.choices?.[0]?.delta?.content || '';
+                if (chunk) appendChunk(chunk);
+              }
             }
+          } finally {
+            reader.cancel().catch(() => {});
           }
+          if (!full) replaceMsg('(no response)');
         }
       } catch (e) {
-        full = `Error: ${e.message}`;
-        onChunk(full);
+        replaceMsg(`⚠ ${e.message}`);
       }
 
       if (bubble) bubble.classList.remove('streaming');
