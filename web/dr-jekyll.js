@@ -813,6 +813,15 @@ body.jk-sideon .jk-voice-btn{right:calc(min(25vw,400px) + 14px)!important}
 .jkside .jk-chat-model select{max-width:100%}
 .jkside details{flex:none;max-height:34vh;overflow:auto;border-top:1px solid #1c1c22}
 .jkside summary{cursor:pointer;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#8a8a94;padding:6px 0}
+.jkside{transition:transform .23s ease-in,opacity .23s}
+.jkside.dropping{transform:translateY(96%);opacity:.2}
+.jkline{position:fixed;right:0;bottom:0;width:min(25vw,400px);height:38px;z-index:2600;background:none;border:0;cursor:pointer;color:#8a8a94}
+.jkline[hidden]{display:none}
+.jkline i{position:absolute;left:0;right:0;bottom:6px;height:2px;background:linear-gradient(90deg,transparent,rgba(57,255,20,.6),transparent)}
+.jkline:hover i{height:3px;background:#39ff14}
+.jkline span{position:absolute;left:8px;right:56px;bottom:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:12px system-ui;opacity:0;transition:.2s}
+.jkline:hover span{opacity:1}
+.jkline b{position:absolute;right:10px;bottom:10px;font:700 12px system-ui;border:1px solid rgba(57,255,20,.4);border-radius:99px;padding:4px 10px;background:#07070a;color:#39ff14}
 .jkopen{position:fixed;right:8px;top:96px;z-index:2500;padding:8px 10px;border-radius:10px;border:1px solid rgba(57,255,20,.4);background:#07070a;color:#39ff14;cursor:pointer}
 body.jekyll .showHist{display:none!important}`;
   document.head.append(css);
@@ -839,6 +848,33 @@ body.jekyll .showHist{display:none!important}`;
   const open = document.createElement('button');
   open.type = 'button'; open.className = 'jkopen'; open.textContent = '⇚ Compose'; open.title = 'Show the composer and chat';
   document.body.append(open);
+  /* Drop to a flatline, the home page's way (Alt+C): the chat stays alive as a line at the bottom; click brings it back. */
+  const drop = document.createElement('button');
+  drop.type = 'button'; drop.className = 'iconbtn jkdrop'; drop.textContent = '▁'; drop.title = 'Drop the chat to a line (Alt+C)'; drop.setAttribute('aria-label', drop.title);
+  side.querySelector('.hhead')?.append(drop);
+  const line = document.createElement('button');
+  line.type = 'button'; line.className = 'jkline'; line.title = 'Bring the chat back (click or Alt+C)';
+  line.innerHTML = '<span></span><i></i><b>Chat</b>';
+  line.hidden = true;
+  document.body.append(line);
+  const lastWords = () => { const m = [...document.querySelectorAll('#jkMsgs .jk-msg, #jkMsgs > *')].pop(); return (m?.innerText || '').replace(/\d\d:\d\d\s*$/, '').replace(/\s+/g, ' ').trim().slice(-90); };
+  let flat = false;
+  function setFlat(on) {
+    if (on === flat) return;
+    flat = on;
+    localStorage.setItem('jkFlat', on ? '1' : '');
+    if (on) {
+      side.classList.add('dropping');
+      setTimeout(() => { side.classList.add('closed'); side.classList.remove('dropping'); line.hidden = false; document.body.classList.remove('jk-sideon'); document.body.style.paddingRight = ''; }, 230);
+    } else {
+      line.hidden = true; set(true);
+    }
+  }
+  drop.addEventListener('click', () => setFlat(true));
+  line.addEventListener('click', () => setFlat(false));
+  addEventListener('keydown', (e) => { if (e.altKey && (e.key === 'c' || e.key === 'C')) { e.preventDefault(); setFlat(!flat); } });
+  setInterval(() => { if (flat) line.querySelector('span').textContent = lastWords(); }, 600);
+
   function set(on) {
     side.classList.toggle('closed', !on);
     open.hidden = on;
@@ -848,6 +884,7 @@ body.jekyll .showHist{display:none!important}`;
   }
   document.getElementById('hideHist')?.addEventListener('click', (e) => { e.stopImmediatePropagation(); if (e.isTrusted) set(false); }, true);
   open.addEventListener('click', () => set(true));
-  addEventListener('resize', () => set(!side.classList.contains('closed')));
+  addEventListener('resize', () => { if (!flat) set(!side.classList.contains('closed')); });
   set(localStorage.getItem('jkSideOpen') !== '0');
+  if (localStorage.getItem('jkFlat')) setFlat(true);
 })();
