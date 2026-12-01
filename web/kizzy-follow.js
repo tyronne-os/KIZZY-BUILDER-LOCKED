@@ -31,27 +31,39 @@
 #kzf .foot{display:flex;gap:6px;padding:8px;border-top:1px solid #342a47}
 #kzf textarea{flex:1;resize:none;background:#100c17;color:#eee;border:1px solid #4a3a66;border-radius:8px;padding:6px 8px;font:inherit}
 html.kz-shot #kzf .log{visibility:hidden}
-#kzf.hers .face{width:92px;height:92px;object-position:50% 22%;border-color:#f472b6;box-shadow:0 8px 28px #0008,0 0 22px rgba(244,114,182,.35)}
-#kzf.hers .panel{border-color:rgba(214,176,106,.55);border-radius:18px}
-#kzf.hers .head{border-radius:18px 18px 0 0;background:#120a1f}
-#kzf.hers .state{font-weight:700;color:#f6d77a;letter-spacing:.04em}
+/* Dr. Jekyll: docked left, never more than a quarter of the screen; the page moves over so nothing is covered. */
+#kzf.hers{left:0;right:auto;top:auto;bottom:12px;margin-left:12px}
+#kzf.hers .face{width:92px;height:92px;object-position:50% 22%;border-color:#f472b6;box-shadow:0 8px 28px #0008,0 0 22px rgba(244,114,182,.35);margin:0 auto 0 0}
+#kzf.hers.docked{top:0;bottom:0;margin:0;width:min(25vw,380px);display:flex;flex-direction:column;align-items:stretch;background:#120a1f;border-right:1px solid rgba(214,176,106,.45)}
+#kzf.hers.docked .face{order:-1;margin:10px auto 6px;flex:none}
+#kzf.hers.docked .panel{flex:1;min-height:0;width:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#kzf.hers.docked .log{flex:1;height:auto!important;min-height:0}
+#kzf.hers .head{flex-wrap:wrap;justify-content:center}
+#kzf.hers .state{flex:1 0 calc(100% - 20px);font-weight:700;color:#f6d77a;letter-spacing:.04em}
 #kzf.hers button{border-radius:99px}
 #kzf.hers [data-a="mode"]{display:none}
-#kzf.hers .panel{width:min(400px,calc(100vw - 32px))}
-#kzf.hers .head{flex-wrap:wrap}
-#kzf.hers .state{flex:1 0 calc(100% - 20px)}`;
+#kzf.hers .foot{flex-direction:column}
+#kzf.hers .foot>div{flex-direction:row!important;flex-wrap:wrap;justify-content:center}
+#kzf.hers [data-a="talk"]{width:100%;padding:12px;font-size:15px;font-weight:700;border-color:#f472b6}
+#kzf.hers [data-a="talk"].on{background:#7a1f48}`;
   document.head.append(css);
   const box = document.createElement('div');
   box.id = 'kzf';
   box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button>${HERS ? '<button data-a="call" title="Live call: talk over each other, like a phone call">☎</button><button data-a="computer" title="Computer use: type the job, then press. She asks before anything risky. Screenshots go to NVIDIA.">🖥</button>' : ''}<button data-a="bebe"></button></div>
-<div class="log"></div><div class="foot"><textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
+<div class="log"></div><div class="foot">${HERS ? '<button data-a="talk" title="Click, speak, and pause: she hears you on this computer (Alt+T)">🎙 Talk</button>' : ''}<textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
 <div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Kizzy's Updates: speak the full response when done (Alt+V)"></button></div></div></div>
 <img class="face" alt="Kizzy">`;
   if (HERS) box.classList.add('hers');
   document.body.append(box);
 
+  function dock() {
+    if (!HERS) return;
+    box.classList.toggle('docked', S.open);
+    document.body.style.paddingLeft = S.open ? `${box.getBoundingClientRect().width}px` : '';
+  }
   function draw() {
     $('.panel').style.display = S.open ? '' : 'none';
+    dock();
     $('.face').src = S.mode === 'tj' ? '/assets/kizzy-tj.jpg' : '/assets/kizzy-task-face-tight.jpg';
     const st = S.server, tj = S.mode === 'tj';
     const colour = !tj ? '#37d35c' : st?.ready && !st.warming ? '#37d35c' : st?.up ? '#ffb020' : '#e0453a';
@@ -187,6 +199,50 @@ html.kz-shot #kzf .log{visibility:hidden}
     S.open = true; draw(); drawLog();
   }
 
+  let rec = null;
+  function wav16(chunks, rate) {
+    const n = chunks.reduce((a, c) => a + c.length, 0), all = new Float32Array(n);
+    let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+    const ratio = rate / 16000, out = Math.floor(n / ratio), b = new ArrayBuffer(44 + out * 2), v = new DataView(b);
+    const w = (p, t) => { for (let i = 0; i < t.length; i++) v.setUint8(p + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + out * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, out * 2, true);
+    for (let i = 0; i < out; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, all[Math.floor(i * ratio)])) * 32767, true);
+    return new Blob([b], { type: 'audio/wav' });
+  }
+  async function talk() {
+    if (rec) return rec.stop();
+    const btn = $('[data-a="talk"]');
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch { $('.state').textContent = 'Microphone is blocked: allow it for this page'; return; }
+    const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream), node = ctx.createScriptProcessor(4096, 1, 1), chunks = [];
+    let heard = false, quiet = 0, total = 0;
+    rec = { stop: async () => {
+      rec = null; node.disconnect(); src.disconnect(); stream.getTracks().forEach((t) => t.stop());
+      const rate = ctx.sampleRate; ctx.close(); btn.classList.remove('on'); btn.textContent = '🎙 Talk';
+      if (!heard) return;
+      btn.textContent = 'Hearing you…';
+      try {
+        const d = await (await fetch('/api/stt', { method: 'POST', body: wav16(chunks, rate) })).json();
+        const text = (d.text || '').trim();
+        if (!d.ok) $('.state').textContent = d.error || 'Ears are off';
+        else if (text && !/^(thank you|thanks for watching|you)\.?$/i.test(text)) send(text);
+      } catch (e) { $('.state').textContent = e.message; }
+      btn.textContent = '🎙 Talk';
+    } };
+    node.onaudioprocess = (ev) => {
+      const d = ev.inputBuffer.getChannelData(0), secs = d.length / ctx.sampleRate;
+      chunks.push(new Float32Array(d)); total += secs;
+      const loud = Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length) > 0.015;
+      if (loud) { heard = true; quiet = 0; } else quiet += secs;
+      if (rec && ((heard && quiet > 1.3) || (!heard && total > 8) || total > 30)) rec.stop();
+    };
+    src.connect(node); node.connect(ctx.destination);
+    btn.classList.add('on'); btn.textContent = '● Listening… (press to send)';
+  }
+  if (HERS) addEventListener('keydown', (e) => { if (e.altKey && (e.key === 't' || e.key === 'T')) { e.preventDefault(); talk(); } });
+
   async function send(words, picture) {
     if (!words) return;
     if (ask && /^(confirm|confirmed|yes|do it|go ahead)[.!]?$/i.test(words.trim())) return answer(true);
@@ -258,6 +314,7 @@ html.kz-shot #kzf .log{visibility:hidden}
     if (a === 'bebe') await bebe(!S.server?.up).catch((x) => { $('.state').textContent = x.message; });
     if (a === 'voice') { S.speak = !S.speak; localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
     if (a === 'autoread') { S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
+    if (a === 'talk') await talk();
     if (a === 'call') await call().catch((x) => { $('.state').textContent = x.message; });
     if (a === 'computer') { const t = take(); if (t) computer(t); else if (screen) screen.abort(); else $('.state').textContent = 'Type the job first, then press 🖥'; }
     if (a === 'look') { const p = frame(); if (!p) { $('.state').textContent = 'No picture or video on screen'; return; } send(take() || 'Look at this with me. What do you see?', p); }
@@ -270,6 +327,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   let spot = null, drag = null, dragged = false;
   try { spot = JSON.parse(localStorage.getItem('kzfPos') || 'null'); } catch {}
   function place() {
+    if (HERS) return dock();   // docked, not dragged
     if (!spot) return;
     const face = $('.face'), size = 64;
     const x = Math.max(4, Math.min(innerWidth - size - 4, spot.x)), y = Math.max(4, Math.min(innerHeight - size - 4, spot.y));
@@ -283,7 +341,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   }
   $('.face').draggable = false;
   box.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('.face, .head') || e.target.closest('button')) return;
+    if (HERS || !e.target.closest('.face, .head') || e.target.closest('button')) return;
     const r = $('.face').getBoundingClientRect();
     drag = { px: e.clientX, py: e.clientY, x: r.left, y: r.top }; dragged = false;
   });
@@ -297,7 +355,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   });
   addEventListener('pointerup', () => { if (drag && dragged) localStorage.setItem('kzfPos', JSON.stringify(spot)); drag = null; });
   addEventListener('resize', place);
-  $('.face').style.cursor = 'grab'; $('.face').style.touchAction = 'none'; $('.head').style.cursor = 'move';
+  if (!HERS) { $('.face').style.cursor = 'grab'; $('.face').style.touchAction = 'none'; $('.head').style.cursor = 'move'; }
 
   window.addEventListener('kizzy-prompt', async (e) => {
     const r = e.detail;
