@@ -1,7 +1,7 @@
 /* One menu for every page (TJ, 2026-11-29): same names, same order, Highclere first. Put <kz-nav></kz-nav> where it goes. */
 (() => {
   if (window.customElements.get('kz-nav')) return;
-  const ITEMS = [['Highclere', '/studio.html'], ['The Shelf', '/library.html'], ['Holla', '/holla.html'], ['Krewe', '/krewe.html'], ['Utilities', '/#utilities'], ['Home', '/']];
+  const ITEMS = [['Highclere', '/studio.html'], ['The Shelf', '/shelf.html'], ['Holla', '/holla.html'], ['Krewe', '/krewe.html'], ['Utilities', '/#utilities'], ['Home', '/']];
   const css = document.createElement('style');
   css.textContent = `kz-nav{display:inline-flex;gap:4px;align-items:center;white-space:nowrap;vertical-align:middle;position:relative;z-index:1000}
 kz-nav .kzn-menu{position:relative;display:inline-block}
