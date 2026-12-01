@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 10:48 CST: v1.0.121
+2 files changed, 63 insertions(+)
+- changed `docs/KIZZY_LEAD_LOG.md`
+- added `tools/page-errors.mjs`
+
 ## 2026-12-01 00:22 CST: v1.0.120
 1 file changed, 2 insertions(+), 2 deletions(-)
 - changed `data/studio.json`
