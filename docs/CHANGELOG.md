@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 20:23 CST: v1.0.99
+1 file changed, 78 insertions(+)
+- added `docs/MODEL_VAULT_INVENTORY.md`
+
 ## 2026-11-30 20:12 CST: v1.0.98
 6 files changed, 327 insertions(+), 13 deletions(-)
 - added `data/crew-eval-last.json`
