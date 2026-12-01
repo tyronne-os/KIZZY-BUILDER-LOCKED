@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 19:32 CST: v1.0.93
+1 file changed, 3 insertions(+), 3 deletions(-)
+- changed `web/kizzy-follow.js`
+
 ## 2026-11-30 19:30 CST: v1.0.92
 2 files changed, 4 insertions(+)
 - changed `web/job-hunt-live.html`

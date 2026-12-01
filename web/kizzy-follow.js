@@ -34,7 +34,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   box.id = 'kzf';
   box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button><button data-a="bebe"></button></div>
 <div class="log"></div><div class="foot"><textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
-<div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Auto-read: speak the full response when done (Alt+V)"></button></div></div></div>
+<div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Kizzy's Updates: speak the full response when done (Alt+V)"></button></div></div></div>
 <img class="face" alt="Kizzy">`;
   document.body.append(box);
 
@@ -50,7 +50,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     $('[data-a="bebe"]').textContent = st?.up ? 'Bye Bebe' : 'Hi Bebe';
     $('[data-a="voice"]').textContent = S.speak ? '🔊' : '🔇';
     const ar = $('[data-a="autoread"]');
-    if (ar) { ar.textContent = S.autoRead ? '▶ Auto' : '⏸ Auto'; ar.title = S.autoRead ? 'Auto-read ON — click or Alt+V to mute' : 'Auto-read OFF — click or Alt+V to turn on'; ar.style.fontWeight = S.autoRead ? '700' : ''; ar.style.color = S.autoRead ? '#ffe082' : ''; }
+    if (ar) { ar.textContent = S.autoRead ? '📢 Updates' : '🔇 Updates'; ar.title = S.autoRead ? "Kizzy's Updates ON — click or Alt+V to mute" : "Kizzy's Updates OFF — click or Alt+V to turn on"; ar.style.fontWeight = S.autoRead ? '700' : ''; ar.style.color = S.autoRead ? '#ffe082' : ''; }
     $('[data-a="look"]').disabled = !tj;
   }
   function drawLog() {
@@ -206,7 +206,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   });
   box.addEventListener('keydown', (e) => { if (e.target.tagName === 'TEXTAREA' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(take()); } e.stopPropagation(); });
   /* Alt+V: flip auto-read from anywhere on the page — no need to find the button. */
-  document.addEventListener('keydown', (e) => { if (e.altKey && e.key === 'v') { e.preventDefault(); S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); $('.state').textContent = S.autoRead ? '🔊 Auto-read ON' : '🔇 Auto-read OFF'; setTimeout(() => draw(), 2000); } });
+  document.addEventListener('keydown', (e) => { if (e.altKey && e.key === 'v') { e.preventDefault(); S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); $('.state').textContent = S.autoRead ? "📢 Kizzy's Updates ON" : "🔇 Kizzy's Updates OFF"; setTimeout(() => draw(), 2000); } });
 
   /* Drag her by the face or the top of her panel, to anywhere. The spot is the same on every page she follows to. */
   let spot = null, drag = null, dragged = false;
