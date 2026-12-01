@@ -4,13 +4,15 @@
 (() => {
   if (window !== window.top || document.getElementById('kzCpu') || window.kizzyFollow) return;
   window.kizzyFollow = true;
+  /* Dr. Jekyll (TJ, 2026-11-30): she is TJ-mode Kizzy only here, looks like the landing page, and can use the computer. */
+  const HERS = !!window.JEKYLL_MODE;
   /* The Relay button goes wherever she goes. */
   if (!window.kizzyGenOn) { const g = document.createElement('script'); g.src = '/kizzy-gen.js'; setTimeout(() => document.body.append(g), 0); }
   if (!window.kizzyRelayOn) { const s = document.createElement('script'); s.src = '/kizzy-relay.js'; setTimeout(() => document.body.append(s), 0); }
   const $ = (s) => box.querySelector(s);
   const json = { 'content-type': 'application/json' };
   const api = async (url, method = 'GET', data) => (await fetch(url, { method, headers: json, body: data ? JSON.stringify(data) : undefined })).json();
-  const S = { mode: 'task', chat: null, messages: [], server: null, busy: false, speak: localStorage.getItem('kzfSpeak') !== '0', autoRead: localStorage.getItem('kzfAutoRead') === '1', open: (localStorage.getItem(`kzfOpen:${location.pathname}`) ?? (document.body.dataset.kzFolded ? '0' : '1')) !== '0' };
+  const S = { mode: HERS ? 'tj' : 'task', chat: null, messages: [], server: null, busy: false, speak: localStorage.getItem('kzfSpeak') !== '0', autoRead: localStorage.getItem('kzfAutoRead') === '1', open: (localStorage.getItem(`kzfOpen:${location.pathname}`) ?? (document.body.dataset.kzFolded ? '0' : '1')) !== '0' };
 
   const css = document.createElement('style');
   css.textContent = `
@@ -28,14 +30,24 @@
 #kzf .assistant{align-self:flex-start;background:#221b2f}
 #kzf .foot{display:flex;gap:6px;padding:8px;border-top:1px solid #342a47}
 #kzf textarea{flex:1;resize:none;background:#100c17;color:#eee;border:1px solid #4a3a66;border-radius:8px;padding:6px 8px;font:inherit}
-html.kz-shot #kzf .log{visibility:hidden}`;
+html.kz-shot #kzf .log{visibility:hidden}
+#kzf.hers .face{width:92px;height:92px;object-position:50% 22%;border-color:#f472b6;box-shadow:0 8px 28px #0008,0 0 22px rgba(244,114,182,.35)}
+#kzf.hers .panel{border-color:rgba(214,176,106,.55);border-radius:18px}
+#kzf.hers .head{border-radius:18px 18px 0 0;background:#120a1f}
+#kzf.hers .state{font-weight:700;color:#f6d77a;letter-spacing:.04em}
+#kzf.hers button{border-radius:99px}
+#kzf.hers [data-a="mode"]{display:none}
+#kzf.hers .panel{width:min(400px,calc(100vw - 32px))}
+#kzf.hers .head{flex-wrap:wrap}
+#kzf.hers .state{flex:1 0 calc(100% - 20px)}`;
   document.head.append(css);
   const box = document.createElement('div');
   box.id = 'kzf';
-  box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button><button data-a="bebe"></button></div>
+  box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button>${HERS ? '<button data-a="call" title="Live call: talk over each other, like a phone call">☎</button><button data-a="computer" title="Computer use: type the job, then press. She asks before anything risky. Screenshots go to NVIDIA.">🖥</button>' : ''}<button data-a="bebe"></button></div>
 <div class="log"></div><div class="foot"><textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
 <div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Kizzy's Updates: speak the full response when done (Alt+V)"></button></div></div></div>
 <img class="face" alt="Kizzy">`;
+  if (HERS) box.classList.add('hers');
   document.body.append(box);
 
   function draw() {
@@ -55,7 +67,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   }
   function drawLog() {
     const log = $('.log');
-    log.replaceChildren(...S.messages.filter((m) => (S.mode === 'tj' ? true : m.lane === 'task')).slice(-30).map((m) => {
+    log.replaceChildren(...S.messages.filter((m) => (S.mode === 'tj' ? true : m.lane === 'task') && !(HERS && /Task mode\. Let.s build|TJ mode\. Work is put away/i.test(m.content))).slice(-30).map((m) => {
       const d = document.createElement('div'); d.className = `m ${m.role}`; d.textContent = m.content;
       if (m.role === 'assistant' && m.content.length > 40) { const b = document.createElement('button'); b.className = 'toKv'; b.textContent = '→ Cluster'; b.title = 'Put this in the Highclere cluster\'s gold node'; b.onclick = () => toCluster(m.content); d.append(b); }
       return d;
@@ -66,8 +78,9 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   async function refresh() {
     try {
       const [r, t] = await Promise.all([api('/api/rhythm'), api('/api/tj-cpu')]);
-      const changed = r.mode !== S.mode;
-      S.mode = r.mode === 'tj' ? 'tj' : 'task'; S.server = t;
+      const mode = HERS || r.mode === 'tj' ? 'tj' : 'task';
+      const changed = mode !== S.mode;
+      S.mode = mode; S.server = t;
       draw(); if (changed && !S.busy) await load();
     } catch {}
   }
@@ -137,8 +150,51 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     try { await api('/api/kv/draft', 'POST', { prompt: text, from: 'Kizzy' }); $('.state').textContent = 'Sent to the cluster\'s gold node'; }
     catch (e) { $('.state').textContent = e.message; }
   }
+  /* Computer use runs the same gated agent as the landing page: one step at a time, risky steps wait for TJ. */
+  let ask = null, screen = null;
+  const answer = async (ok) => { const id = ask; ask = null; await api('/api/computer/approve', 'POST', { id, ok }); };
+  async function computer(task) {
+    if (screen) return;
+    screen = new AbortController();
+    const line = { role: 'assistant', content: 'Looking at your screen…', lane: S.mode };
+    S.messages.push({ role: 'user', content: `🖥 ${task}`, lane: S.mode }, line); S.open = true; draw(); drawLog();
+    const add = (t) => { line.content += `\n${t}`; drawLog(); };
+    try {
+      const r = await fetch('/api/computer', { method: 'POST', headers: json, body: JSON.stringify({ task }), signal: screen.signal });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `HTTP ${r.status}`);
+      const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const parts = buf.split('\n'); buf = parts.pop();
+        for (const p of parts) {
+          let e; try { e = JSON.parse(p); } catch { continue; }
+          if (e.type === 'note') add(e.text);
+          if (e.type === 'step') add(`${e.step}. ${e.say || `${e.action} ${e.target || ''}`}`);
+          if (e.type === 'approve') { ask = e.id; const q = `I need your okay to ${e.what}. Type confirm, or no.`; add(q); say(q); }
+          if (e.type === 'answer') { add(e.text); say(e.text); }
+          if (e.type === 'error') add(`⚠ ${e.text || e.message}`);
+        }
+      }
+    } catch (e) { add(e.name === 'AbortError' ? 'Stopped. Hands off.' : `⚠ ${e.message}`); }
+    screen = null; ask = null;
+  }
+  async function call() {
+    const st = await api('/api/gpu').catch(() => null);
+    if (st?.ready && st.voice) return window.open('http://127.0.0.1:8098/', 'kizzy-live-call', 'width=560,height=820');
+    S.messages.push({ role: 'assistant', content: st?.up ? `Live call is getting ready: ${st.phase}.` : 'A live call needs my voice server. Say "start kizzy live" on the home page and I will quote it first.', lane: S.mode });
+    S.open = true; draw(); drawLog();
+  }
+
   async function send(words, picture) {
-    if (S.busy || !words) return;
+    if (!words) return;
+    if (ask && /^(confirm|confirmed|yes|do it|go ahead)[.!]?$/i.test(words.trim())) return answer(true);
+    if (ask && /^(no|nope|cancel|stop|skip)[.!]?$/i.test(words.trim())) return answer(false);
+    if (screen && /^(stop|abort|cancel|hands off)[.!]?$/i.test(words.trim())) return screen.abort();
+    const job = HERS && words.match(/^(?:computer|on (?:my|the) screen)[,:]?\s+(.+)$/is);
+    if (job) return computer(job[1]);
+    if (S.busy) return;
     const t = words.toLowerCase().replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim();
     if (/\b(send|put|give) (that|it|this|the prompt) (to|in|into|on) (the )?(cluster|backend|gold node|vanity)\b/.test(t)) { const last = [...S.messages].reverse().find((m) => m.role === 'assistant'); return last ? toCluster(last.content) : void ($('.state').textContent = 'Nothing from me to send yet'); }
     if (/^(create|make|generate|draw|design|build|write)( me)?( an?| the)? (image|picture|photo|portrait|video|clip|scene|app|website|site|prompt|agent)\b/.test(t) && window.kizzyGenerate) return window.kizzyGenerate(words);
@@ -202,6 +258,8 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     if (a === 'bebe') await bebe(!S.server?.up).catch((x) => { $('.state').textContent = x.message; });
     if (a === 'voice') { S.speak = !S.speak; localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
     if (a === 'autoread') { S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
+    if (a === 'call') await call().catch((x) => { $('.state').textContent = x.message; });
+    if (a === 'computer') { const t = take(); if (t) computer(t); else if (screen) screen.abort(); else $('.state').textContent = 'Type the job first, then press 🖥'; }
     if (a === 'look') { const p = frame(); if (!p) { $('.state').textContent = 'No picture or video on screen'; return; } send(take() || 'Look at this with me. What do you see?', p); }
   });
   box.addEventListener('keydown', (e) => { if (e.target.tagName === 'TEXTAREA' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(take()); } e.stopPropagation(); });

@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 21:51 CST: v1.0.104
+4 files changed, 355 insertions(+), 7 deletions(-)
+- added `docs/LLAMA_CARGO_SCHOOL.md`
+- added `tools/llama-cargo.py`
+- added `tools/tests/llama-cargo.test.mjs`
+- changed `web/kizzy-follow.js`
+
 ## 2026-11-30 21:40 CST: v1.0.103
 4 files changed, 41 insertions(+), 2 deletions(-)
 - changed `add-key.sh`
