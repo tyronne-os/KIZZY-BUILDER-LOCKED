@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 18:05 CST: v1.0.83
+2 files changed, 55 insertions(+)
+- added `tools/watch-changes.sh`
+- added `tools/who-changed.sh`
+
 ## 2026-11-30 17:07 CST: v1.0.82
 2 files changed, 140 insertions(+), 5 deletions(-)
 - added `docs/tests/director-jev-2026-11-30.json`
