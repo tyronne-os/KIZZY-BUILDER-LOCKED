@@ -2,6 +2,26 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 19:34 CST: v1.0.94
+17 files changed, 786 deletions(-)
+- removed `apps/job-hunt/README.md`
+- removed `apps/job-hunt/alerts/targets.json`
+- removed `apps/job-hunt/beryl-buzz-engine.mjs`
+- removed `apps/job-hunt/content/linkedin-beryl-neocortex-part1.md`
+- removed `apps/job-hunt/documents/Tyronne_Jacques_Application_Combined (1).pdf`
+- removed `apps/job-hunt/jev-processor.mjs`
+- removed `apps/job-hunt/knowledge/beryl-neocortex-research.md`
+- removed `apps/job-hunt/portals/linkedin-search/README.md`
+- removed `apps/job-hunt/profile/linkedin-about-draft.md`
+- removed `apps/job-hunt/profile/profile.json`
+- removed `apps/job-hunt/project.json`
+- removed `apps/job-hunt/reports/REPORT.md`
+- removed `apps/job-hunt/run-hunter.sh`
+- removed `apps/job-hunt/scanner.js`
+- removed `apps/job-hunt/social/beryl-labs-hiring-post-draft.md`
+- removed `apps/job-hunt/social/post-queue.json`
+- removed `web/job-hunt-live.html`
+
 ## 2026-11-30 19:32 CST: v1.0.93
 1 file changed, 3 insertions(+), 3 deletions(-)
 - changed `web/kizzy-follow.js`
