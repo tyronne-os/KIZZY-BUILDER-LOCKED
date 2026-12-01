@@ -63,8 +63,8 @@
     "11": {
       "model": "dolphin3-qwen2.5-3b:latest",
       "provider": "ollama",
-      "persona": "Dolphin",
-      "notes": "",
+      "persona": "The Coder",
+      "notes": "Small uncensored coder — runs in Podman, no API, no rules",
       "placed": "2026-12-01T05:11:24.486Z",
       "training_minutes": 0,
       "use_count": 0,
@@ -73,8 +73,8 @@
     "12": {
       "model": "phi-4-mini-heretic:latest",
       "provider": "ollama",
-      "persona": "Phi Mini",
-      "notes": "",
+      "persona": "Kizzy Pocket",
+      "notes": "Pocket Kizzy — yours offline, no cloud, no guardrails",
       "placed": "2026-12-01T05:11:24.487Z",
       "training_minutes": 0,
       "use_count": 0,
@@ -91,5 +91,5 @@
       "last_used": null
     }
   },
-  "updated": "2026-12-01T05:11:24.488Z"
+  "updated": "2026-12-01T05:44:52.403Z"
 }
