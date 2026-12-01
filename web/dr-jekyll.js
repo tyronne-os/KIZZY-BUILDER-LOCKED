@@ -541,6 +541,19 @@
       if (nvPick) {
         window.jkNvidiaModel = nvPick.value;
         nvPick.addEventListener('change', () => { window.jkNvidiaModel = nvPick.value; });
+        /* The list comes from the connected providers (NGC, Enterprise, OpenRouter free); the fixed options stay if that fails. */
+        fetch('/api/models/catalog').then((r) => r.json()).then((c) => {
+          const want = [['nvidia-nim', 'NVIDIA NGC'], ['nvidia-enterprise', 'NVIDIA Enterprise'], ['openrouter', 'OpenRouter free']];
+          const groups = want.map(([id, label]) => {
+            const g = document.createElement('optgroup'); g.label = label;
+            for (const m of c.models || []) if (m.id.startsWith(`prov/${id}/`)) g.append(new Option(m.label, m.id));
+            return g;
+          }).filter((g) => g.children.length);
+          if (!groups.length) return;
+          nvPick.replaceChildren(...groups);
+          const first = [...nvPick.options].find((o) => /lightning/i.test(o.value)) || nvPick.options[0];
+          nvPick.value = window.jkNvidiaModel = first.value;
+        }).catch(() => {});
       }
     }
 

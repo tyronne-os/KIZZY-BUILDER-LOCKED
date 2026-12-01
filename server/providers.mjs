@@ -25,6 +25,8 @@ export const PROVIDERS = {
   'vultr-inference': { label: 'Vultr Inference', aliases: 'vultr serverless inference deepseek', models: 'https://api.vultrinference.com/v1/models', chat: 'https://api.vultrinference.com/v1/chat/completions', hint: 'Key from console.vultr.com, Serverless, Inference', editable: false },
   /* GPU rental: no chat models. The key only reads the account here; nothing is ever created or charged. */
   vultr: { label: 'Vultr GPU', aliases: 'vultr cloud gpu storyville server', media: true, money: true, balance: 'https://api.vultr.com/v2/account', hint: 'API key from console.vultr.com, Account, API. Allow this computer’s IP there', editable: false },
+  /* TJ, 2026-11-30: free models only. Paid ones are filtered from the list and refused at call time. */
+  openrouter: { label: 'OpenRouter (free only)', aliases: 'openrouter open router free', models: 'https://openrouter.ai/api/v1/models', chat: 'https://openrouter.ai/api/v1/chat/completions', hint: 'Key from openrouter.ai/keys', editable: false, freeOnly: true },
   anthropic: { label: 'Claude (Anthropic API)', aliases: 'claude anthropic opus sonnet haiku', hint: 'API key from platform.claude.com. Billed per use, separate from Claude Pro', editable: false },
 };
 
@@ -35,7 +37,11 @@ function store(d) {
   fs.chmodSync(FILE, 0o600);
 }
 
+export const isFreeModel = (m) => m === 'openrouter/free' || String(m).endsWith(':free');
+const paidBlocked = (id, model) => { if (PROVIDERS[id]?.freeOnly && !isFreeModel(model)) throw new Error(`${PROVIDERS[id].label}: ${model} is not a free model, so it was not called`); };
+
 const COSTS = {
+  openrouter: 'Free models only. Free providers may log or train on what is sent',
   huggingface: 'Monthly credits come with Pro; use beyond them is billed to your Hugging Face account',
   'nvidia-nim': 'Developer program access has usage limits; check build.nvidia.com',
   'nvidia-enterprise': 'Covered by your NVIDIA Enterprise agreement; check its terms',
@@ -170,7 +176,7 @@ async function fetchModels(id, key, base) {
   const d = await r.json();
   /* Safety filters, detectors and translators are not chat partners. */
   const notChat = /embed|rerank|guard|safety|detector|calibration|translate|reward|ocr|parse|whisper|tts/i;
-  return (d.data || d.models || []).map((m) => m.id || m).filter((m) => typeof m === 'string' && !PROVIDERS[id].skip?.test(m) && !notChat.test(m)).sort();
+  return (d.data || d.models || []).map((m) => m.id || m).filter((m) => typeof m === 'string' && !PROVIDERS[id].skip?.test(m) && !notChat.test(m) && (!PROVIDERS[id].freeOnly || isFreeModel(m))).sort();
 }
 
 /* Some providers show their model list to anyone, so ask for a one-word reply: a bad key is refused there. */
@@ -265,6 +271,7 @@ export const isProviderModel = (model) => String(model || '').startsWith('prov/'
 export async function chat(model, history, emit, signal) {
   const [, id, ...rest] = String(model).split('/');
   const name = rest.join('/');
+  paidBlocked(id, name);
   const saved = load()[id];
   if (!saved) throw new Error(`${PROVIDERS[id]?.label || id} is not connected. Open Providers and add its key.`);
   const last = [...history].reverse().find((m) => m.role === 'user');
@@ -321,6 +328,7 @@ export async function chat(model, history, emit, signal) {
 /* The usage ledger listens here: one entry per hosted call, with the tokens the provider reported. */
 export const hooks = { onCall: null };
 export async function complete(id, model, messages, { signal, maxTokens = 4000, temperature = 0.2, reasoning = null } = {}) {
+  paidBlocked(id, model);
   const saved = load()[id];
   if (!saved?.key) throw new Error(`${PROVIDERS[id]?.label || id} is not connected`);
   const r = await fetch(endpoints(id, saved.base).chat, {

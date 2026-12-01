@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 21:40 CST: v1.0.103
+4 files changed, 41 insertions(+), 2 deletions(-)
+- changed `add-key.sh`
+- changed `server/providers.mjs`
+- added `tools/tests/openrouter.test.mjs`
+- changed `web/dr-jekyll.js`
+
 ## 2026-11-30 21:35 CST: v1.0.102
 10 files changed, 162 insertions(+), 22 deletions(-)
 - changed `.gitignore`

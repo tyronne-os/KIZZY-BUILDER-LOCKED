@@ -6,7 +6,7 @@ id="${1:-}"
 if [ -z "$id" ]; then
   PS3="Type the number: "
   select pick in "NVIDIA NIM:nvidia-nim" "NVIDIA Enterprise:nvidia-enterprise" "Vultr GPU:vultr" "Vultr Inference:vultr-inference" \
-      "JEV (TypeSafe):jev" "GitHub:github" "Hugging Face:huggingface" "Runway:runway" "OpenCode Go:opencode-go" "OpenCode Zen:opencode-zen" "Anthropic:anthropic"; do
+      "JEV (TypeSafe):jev" "GitHub:github" "Hugging Face:huggingface" "Runway:runway" "OpenCode Go:opencode-go" "OpenCode Zen:opencode-zen" "OpenRouter (free models):openrouter" "Anthropic:anthropic"; do
     [ -n "$pick" ] && { id="${pick##*:}"; break; }
   done
   [ -n "$id" ] || exit 1
