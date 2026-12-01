@@ -388,6 +388,11 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
             if (e.type === 'step') say(`  ${e.step}. ${e.tool} ${e.detail.replace(/\s+/g, ' ').slice(0, 100)}`);
             if (e.type === 'answer') answers.push(`Round ${round}: ${e.text}`);
           } }).catch((e) => answers.push(`Round ${round} stopped: ${e.message}`));
+        const resting = /No route answered/.test(answers.at(-1) || '') ? Math.max(...[...answers.at(-1).matchAll(/resting (\d+) min/g)].map((m) => Number(m[1])), 1) : 0;
+        if (resting && round < rounds) {
+          say(`  Every route is resting; Mz Pi waits ${resting} min before the next round.`);
+          await new Promise((ok) => setTimeout(ok, Math.min(resting, 10) * 60e3 + 5e3));
+        }
         const rows = check(p, { only: n });
         fails = rows.filter((r) => !r.ok);
         say(`Mz Pi ran WO-${n}: ${rows.length - fails.length}/${rows.length} pass.`);
@@ -406,7 +411,8 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
   fs.writeFileSync(inbox, reply);
   const verdict = proof(reply, p.root);
   say(`Reply: ${path.relative(p.root, inbox)}. Read proof: ${verdict.ok ? 'clean' : verdict.faults.join('; ')}`);
-  if (!verdict.ok && roster(p.root).agents.some((a) => a.name === agentName)) {
+  const watched = to && role === 'build';
+  if (!verdict.ok && !watched && roster(p.root).agents.some((a) => a.name === agentName)) {
     const a = strike(p.root, agentName, `WO-${n} ${role}: ${verdict.faults[0]}`);
     say(a.status === 'ejected' ? `${agentName} has three strikes. Ejected from the floor.` : `${agentName}: strike ${a.strikes.length} of 3.`);
   }
