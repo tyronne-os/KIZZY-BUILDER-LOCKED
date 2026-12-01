@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 15:56 CST: v1.0.126
+3 files changed, 3 insertions(+), 3 deletions(-)
+- changed `.kizzy/projects/kizzy-forge/outbox/WO-1.build.deepseek.md`
+- changed `docs/MZ_PI.md`
+- changed `tools/mzpi.mjs`
+
 ## 2026-12-01 15:55 CST: v1.0.125
 4 files changed, 91 insertions(+), 3 deletions(-)
 - changed `.kizzy/mzpi/roster.json`

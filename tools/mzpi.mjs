@@ -498,7 +498,7 @@ export async function main(argv, say = console.log) {
   if (cmd === 'roster') {
     const r = roster();
     if (!r.agents.length) say('Nobody on the floor. Hire with: mzpi hire <name> --role <role> --gguf <file>');
-    for (const a of r.agents) say(`${a.name.padEnd(18)} ${a.role.padEnd(9)} ${a.status.padEnd(8)} strikes ${a.strikes.length}/3  ${a.model}  ${a.sha256.slice(0, 12)}`);
+    for (const a of r.agents) say(`${a.name.padEnd(18)} ${a.role.padEnd(9)} ${a.status.padEnd(8)} strikes ${a.strikes.length}/3  ${a.runtime === 'relay' ? 'large model via relay' : `${a.model}  ${a.sha256.slice(0, 12)}`}${a.strikes.length ? `  last: ${a.strikes.at(-1).why.slice(0, 80)}` : ''}`);
     return true;
   }
   if (cmd === 'hire') { const a = await hire(HOME, { name: a1, role: flag(argv, 'role'), gguf: flag(argv, 'gguf'), url: flag(argv, 'url') || undefined, model: flag(argv, 'model') || undefined }); say(`Hired ${a.name} as ${a.role}: ${a.model} (${a.sha256.slice(0, 12)}).`); return true; }
