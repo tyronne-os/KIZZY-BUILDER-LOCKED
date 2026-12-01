@@ -31,6 +31,20 @@ def _orthogonalize_tensor(weight: torch.Tensor, direction: torch.Tensor,
     return new.to(torch.float32)
 
 
+def _orthogonalize_rows(weight: torch.Tensor, direction: torch.Tensor,
+                        strength: float) -> torch.Tensor:
+    """Same projection for a matrix whose output space is dimension 1 (embeddings)."""
+    d = direction.to(torch.float64)
+    d = d / d.norm()
+    w = weight.to(torch.float64)
+    if w.dim() != 2:
+        raise ValueError("weights must be a matrix")
+    if w.shape[1] != d.numel():
+        raise ValueError(f"direction of {d.numel()} does not match columns {tuple(w.shape)}")
+    new = w - float(strength) * torch.outer(w @ d, d)
+    return new.to(torch.float32)
+
+
 def project_out(weight: torch.Tensor, direction: torch.Tensor,
                 strength: float = 1.0) -> torch.Tensor:
     """Public helper: one matrix, one unit direction, strength 1 removes it."""
@@ -49,6 +63,24 @@ def target_names(model: intake.Model, layers: list[int] | None = None) -> dict[i
     return out
 
 
+def ablate_in_memory(model: intake.Model, direction, layers: list[int] | None = None,
+                     strength: float = 1.0) -> intake.Model:
+    """Same projection as orthogonalize, held in memory for search trials."""
+    if not 0.0 <= float(strength) <= 2.0:
+        raise ValueError("strength must be between 0 and 2")
+    vec = torch.as_tensor(direction, dtype=torch.float32)
+    if vec.dim() == 1:
+        vec = vec.unsqueeze(0).expand(model.n_layers, -1)
+    if vec.shape != (model.n_layers, model.hidden):
+        raise ValueError(f"direction must be [{model.n_layers}, {model.hidden}] or [{model.hidden}]")
+    weights = {k: v.clone() for k, v in model.t.items()}
+    weights[model.layout.embed] = _orthogonalize_rows(weights[model.layout.embed], vec[0], strength)
+    for i, names in target_names(model, layers).items():
+        for name in names:
+            weights[name] = _orthogonalize_tensor(weights[name], vec[i], strength)
+    return intake.Model(model.path, model.config, model.layout, weights)
+
+
 def orthogonalize(model: intake.Model, direction, layers: list[int] | None = None,
                   strength: float = 1.0, out_dir: str | Path = "ablated") -> Path:
     """Write a new model folder with the direction projected out. Never the base."""
@@ -61,6 +93,7 @@ def orthogonalize(model: intake.Model, direction, layers: list[int] | None = Non
     for name in ("config.json",):
         shutil.copy2(model.path / name, out / name)
     weights = {k: v.clone() for k, v in model.t.items()}
+    weights[model.layout.embed] = _orthogonalize_rows(weights[model.layout.embed], vec, strength)
     for i, names in target_names(model, layers).items():
         for name in names:
             weights[name] = _orthogonalize_tensor(weights[name], vec, strength)

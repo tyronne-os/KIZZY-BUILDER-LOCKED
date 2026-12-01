@@ -2,6 +2,26 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 16:48 CST: v1.0.133
+17 files changed, 733 insertions(+), 19 deletions(-)
+- added `.kizzy/projects/kizzy-forge/inbox/WO-2.build.deepseek.1796165076148.md`
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- changed `apps/kizzy-forge/forge/ablate.py`
+- added `apps/kizzy-forge/forge/data/dials/brief.a.txt`
+- added `apps/kizzy-forge/forge/data/dials/brief.b.txt`
+- added `apps/kizzy-forge/forge/data/dials/kizzy_voice.a.txt`
+- added `apps/kizzy-forge/forge/data/dials/kizzy_voice.b.txt`
+- added `apps/kizzy-forge/forge/data/dials/nola_speech.a.txt`
+- added `apps/kizzy-forge/forge/data/dials/nola_speech.b.txt`
+- added `apps/kizzy-forge/forge/data/dials/warm.a.txt`
+- added `apps/kizzy-forge/forge/data/dials/warm.b.txt`
+- added `apps/kizzy-forge/forge/data/refusal_markers.txt`
+- added `apps/kizzy-forge/forge/dials.py`
+- added `apps/kizzy-forge/forge/search.py`
+- added `apps/kizzy-forge/tests/test_dials.py`
+- added `apps/kizzy-forge/tests/test_search.py`
+- changed `docs/KIZZY_LEAD_LOG.md`
+
 ## 2026-12-01 16:33 CST: v1.0.132
 11 files changed, 2012 insertions(+)
 - changed `.kizzy/projects/kizzy-forge/ledger.json`

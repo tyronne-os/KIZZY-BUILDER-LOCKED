@@ -66,3 +66,9 @@
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && TZ=America/Chicago date '+%Y-%m-%d %H:%M %Z' && cat >> docs/KIZZY_LEAD_LOG.md <<'EOF'
 
 ## 2)
+
+## 2026-12-01 16:44 CST
+- Asked: Carry on with WO-2. Mz Pi ran the index checks herself; these fail: WO2.3: no tests ran in 0.00s | ERROR: file or directory not found: tests/test_search.py WO2.4: no tests ran in 0.00s | ERROR: file or directory not found: tests/test_dials.py WO2.5: /home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-for
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/forge/ablate.py, apps/kizzy-forge/forge/search.py, apps/kizzy-forge/forge/dials.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && git -C ~/KIZZY-BUILDER-LOCKED status --short | head && for t in test_searc)
