@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 18:08 CST: v1.0.84
+2 files changed, 129 insertions(+), 2 deletions(-)
+- added `tools/vultr-watch.py`
+- changed `tools/who-changed.sh`
+
 ## 2026-11-30 18:05 CST: v1.0.83
 2 files changed, 55 insertions(+)
 - added `tools/watch-changes.sh`

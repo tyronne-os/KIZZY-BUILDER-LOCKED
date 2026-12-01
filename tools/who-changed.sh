@@ -27,5 +27,5 @@ else
   echo "(not recording yet: run  sudo bash tools/watch-changes.sh)"
 fi
 echo; echo "== What Claude ran or edited since $since"
-day=$(date -d "${s/today/$(date +%m/%d/%Y)}" +%F 2>/dev/null || date +%F)
-awk -F'\t' -v d="$day" '$1 >= d' ~/claude-activity.log 2>/dev/null | cut -f1,3,4,6 | cut -c1-200
+if [ "$s" = today ]; then day=$(date +%F); else day=$(date -d "$s" '+%F %T'); fi
+awk -F'\t' -v d="$day" '$1 >= d' /home/nola2027/claude-activity.log 2>/dev/null | cut -f1,3,4,6 | cut -c1-200
