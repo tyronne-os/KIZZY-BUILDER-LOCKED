@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 23:12 CST: v1.0.115
+6 files changed, 599 insertions(+), 1 deletion(-)
+- added `data/model-library.json`
+- added `server/model-library.mjs`
+- changed `server/server.mjs`
+- changed `web/kizzy-nav.js`
+- added `web/library.html`
+- added `web/library.js`
+
 ## 2026-11-30 22:29 CST: v1.0.114
 1 file changed, 16 insertions(+), 11 deletions(-)
 - changed `web/kizzy-follow.js`

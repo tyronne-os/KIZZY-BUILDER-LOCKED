@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Shelf — Kizzy Harness</title>
+<link rel="stylesheet" href="kizzy-theme.css">
+<script src="kizzy-nav.js" defer></script>
+<script src="kizzy-follow.js" defer></script>
+<style>
+  :root {
+    --shelf-wood: #2a1f14;
+    --shelf-edge: #4a3728;
+    --spine-h: 220px;
+    --spine-w: 68px;
+    --gap: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d0d; color: #e8e0d8; font-family: 'Georgia', serif; min-height: 100vh; }
+
+  #lib-header {
+    display: flex; align-items: baseline; gap: 1.2rem;
+    padding: 1.4rem 2rem 0.6rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  #lib-header h1 { font-size: 1.5rem; letter-spacing: .12em; color: #c8b89a; font-weight: 400; }
+  #lib-header .subtitle { font-size: .78rem; color: #6b6055; font-style: italic; }
+  #lib-stats { margin-left: auto; font-size: .78rem; color: #5a5048; display: flex; gap: 1.4rem; }
+
+  #shelf-wrap {
+    padding: 2rem 2rem 4rem;
+    overflow-y: auto;
+  }
+
+  .shelf-row {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--gap);
+    padding: 1rem 1.2rem 0;
+    background: var(--shelf-wood);
+    border-radius: 4px 4px 0 0;
+    margin-bottom: 2.6rem;
+    min-height: calc(var(--spine-h) + 1rem);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3a2a1a transparent;
+  }
+  .shelf-row::after {
+    content: '';
+    position: absolute;
+    bottom: -18px; left: 0; right: 0;
+    height: 18px;
+    background: linear-gradient(to bottom, var(--shelf-edge), #1a1208);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 6px 24px #00000088;
+  }
+  .shelf-label {
+    position: absolute;
+    top: -1.6rem; left: 0;
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    color: #4a3f35;
+  }
+
+  /* ── book spine ── */
+  .book {
+    flex: 0 0 var(--spine-w);
+    height: var(--spine-h);
+    border-radius: 3px 6px 6px 3px;
+    cursor: pointer;
+    position: relative;
+    transition: transform .18s, box-shadow .18s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    user-select: none;
+  }
+  .book:hover { transform: translateY(-10px); z-index: 10; }
+  .book:hover .book-launch { opacity: 1; }
+
+  .book-spine-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: rgba(255,255,255,.85);
+    text-shadow: 0 1px 3px #0006;
+    padding: .5rem .2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 160px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .book-badge {
+    font-size: .5rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    padding: 2px 4px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .book-launch {
+    position: absolute;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    background: rgba(0,0,0,.55);
+    border: 1px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity .15s;
+    color: #fff;
+  }
+  .book-heat {
+    position: absolute;
+    bottom: 28px; right: 4px;
+    width: 6px;
+    background: linear-gradient(to top, #ff6b35, #ffd700);
+    border-radius: 3px;
+    min-height: 2px;
+    max-height: 50px;
+    opacity: .7;
+  }
+
+  /* empty slot */
+  .book.empty {
+    border: 1px dashed #2e2520;
+    background: #1a1410 !important;
+    cursor: default;
+  }
+  .book.empty:hover { transform: none; }
+  .book.empty .slot-num {
+    font-size: .65rem; color: #3a3028; font-family: monospace;
+  }
+
+  /* provider color bands */
+  .prov-nvidia  { background: linear-gradient(170deg,#1a3a0a,#2d5c14,#1a3a0a); box-shadow: inset -3px 0 8px #00000055, inset 2px 0 4px #76b90022; }
+  .prov-ollama  { background: linear-gradient(170deg,#0a1f3a,#143070,#0a1f3a); box-shadow: inset -3px 0 8px #00000055; }
+  .prov-openrouter { background: linear-gradient(170deg,#1f0a3a,#4a1a7a,#1f0a3a); box-shadow: inset -3px 0 8px #00000055; }
+  .prov-vultr   { background: linear-gradient(170deg,#002a3a,#005580,#002a3a); box-shadow: inset -3px 0 8px #00000055; }
+  .prov-unknown { background: linear-gradient(170deg,#2a2520,#4a3f38,#2a2520); box-shadow: inset -3px 0 8px #00000055; }
+
+  /* ── modal / cover ── */
+  #cover-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.78);
+    z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  #cover-overlay.open { display: flex; }
+  #cover-card {
+    background: #1a1410;
+    border: 1px solid #3a2e24;
+    border-radius: 12px;
+    width: min(540px, 90vw);
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 20px 60px #000a;
+  }
+  #cover-card h2 { font-size: 1.3rem; color: #c8b89a; font-weight: 400; margin-bottom: .3rem; }
+  #cover-card .cover-meta { font-size: .75rem; color: #6b6055; margin-bottom: 1.2rem; }
+  #cover-card .cover-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: .6rem; margin-bottom: 1.4rem;
+  }
+  .stat-box { background: #0f0d0b; border-radius: 6px; padding: .6rem .8rem; }
+  .stat-box .s-label { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #5a5048; }
+  .stat-box .s-val { font-size: 1.1rem; color: #d4c4a8; margin-top: 2px; }
+  #cover-card .cover-actions { display: flex; gap: .8rem; }
+  .btn-launch {
+    flex: 1; padding: .8rem; border-radius: 8px;
+    background: #76b900; border: none; color: #fff;
+    font-size: .9rem; letter-spacing: .06em; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-launch:hover { background: #8ed400; }
+  .btn-remove {
+    padding: .8rem 1rem; border-radius: 8px;
+    background: #2a1a1a; border: 1px solid #4a2a2a; color: #c06060;
+    font-size: .85rem; cursor: pointer; font-family: inherit;
+  }
+  #cover-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: #5a5048; font-size: 1.3rem; cursor: pointer;
+  }
+
+  /* training bar */
+  .training-bar-wrap { margin-bottom: 1.2rem; }
+  .training-bar-wrap .tb-label { font-size: .68rem; color: #5a5048; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; display: flex; justify-content: space-between; }
+  .training-bar { height: 6px; background: #0f0d0b; border-radius: 3px; overflow: hidden; }
+  .training-bar-fill { height: 100%; background: linear-gradient(to right, #76b900, #ffd700); border-radius: 3px; transition: width .4s; }
+
+  @media (max-width: 600px) {
+    :root { --spine-h: 180px; --spine-w: 56px; }
+    #lib-header { padding: 1rem 1rem 0.5rem; }
+    #shelf-wrap { padding: 1.2rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+<nav id="kizzy-nav"></nav>
+
+<div id="lib-header">
+  <h1>THE SHELF</h1>
+  <span class="subtitle">the longer they sit, the smarter they get</span>
+  <div id="lib-stats">
+    <span id="stat-occupied">— on shelf</span>
+    <span id="stat-empty">— empty</span>
+    <span id="stat-hours">— training hrs</span>
+  </div>
+</div>
+
+<div id="shelf-wrap">
+  <div id="shelves"></div>
+</div>
+
+<!-- cover modal -->
+<div id="cover-overlay">
+  <div id="cover-card">
+    <button id="cover-close">✕</button>
+    <h2 id="cc-name"></h2>
+    <div class="cover-meta" id="cc-meta"></div>
+    <div class="training-bar-wrap">
+      <div class="tb-label"><span>Training</span><span id="cc-train-pct"></span></div>
+      <div class="training-bar"><div class="training-bar-fill" id="cc-train-bar" style="width:0%"></div></div>
+    </div>
+    <div class="cover-stats">
+      <div class="stat-box"><div class="s-label">Provider</div><div class="s-val" id="cc-prov"></div></div>
+      <div class="stat-box"><div class="s-label">Conversations</div><div class="s-val" id="cc-uses"></div></div>
+      <div class="stat-box"><div class="s-label">On shelf since</div><div class="s-val" id="cc-since"></div></div>
+      <div class="stat-box"><div class="s-label">Training time</div><div class="s-val" id="cc-time"></div></div>
+    </div>
+    <div class="cover-actions">
+      <button class="btn-launch" id="cc-launch">▶ Open in AI Mode</button>
+      <button class="btn-remove" id="cc-remove">Remove</button>
+    </div>
+  </div>
+</div>
+
+<script src="library.js" defer></script>
+</body>
+</html>

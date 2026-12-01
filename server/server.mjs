@@ -108,6 +108,7 @@ import { spawn, execSync, execFileSync, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { verifyModels, gate, QUARANTINE_DIR } from './integrity.mjs';
+import { getShelf, assign as libraryAssign, remove as libraryRemove, logUse as libraryLogUse } from './model-library.mjs';
 
 const execFileAsync = promisify(execFile);
 function shellQuote(s) { return `'${String(s ?? '').replace(/'/g, `'\\''`)}'`; }
@@ -3365,6 +3366,28 @@ const server = http.createServer(async (req, res) => {
       MODEL_HEALTH = {};
       saveModelHealth();
       return json(res, 200, { ok: true, cleared: 'all' });
+    }
+
+    /* ── Model Library (The Shelf) ───────────────────────────────── */
+    if (req.method === 'GET' && p === '/api/library') {
+      return json(res, 200, getShelf());
+    }
+    if (req.method === 'POST' && p.startsWith('/api/library/')) {
+      const slot = parseInt(p.split('/')[3]);
+      if (!slot) return json(res, 400, { error: 'bad slot' });
+      const b = await body(req);
+      try { return json(res, 200, libraryAssign(slot, b)); }
+      catch (e) { return json(res, 400, { error: e.message }); }
+    }
+    if (req.method === 'DELETE' && p.startsWith('/api/library/')) {
+      const slot = parseInt(p.split('/')[3]);
+      return json(res, 200, { removed: libraryRemove(slot) });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/library-use/')) {
+      const slot = parseInt(p.split('/')[3]);
+      const b = await body(req);
+      libraryLogUse(slot, b.durationMs || 0);
+      return json(res, 200, { ok: true });
     }
 
     /* Production Reward System */

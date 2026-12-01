@@ -1,0 +1,95 @@
+{
+  "slots": {
+    "1": {
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1",
+      "provider": "nvidia",
+      "persona": "Nemotron Super",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.480Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "2": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "nvidia",
+      "persona": "Kimi Pro",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.483Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "3": {
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "provider": "nvidia",
+      "persona": "Mistral Large",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.484Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "4": {
+      "model": "google/gemma-3-12b-it",
+      "provider": "nvidia",
+      "persona": "Gemma 3",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.484Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "5": {
+      "model": "google/gemma-3-4b-it",
+      "provider": "nvidia",
+      "persona": "Gemma 3 Fast",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.485Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "6": {
+      "model": "bigcode/starcoder2-15b",
+      "provider": "nvidia",
+      "persona": "StarCoder",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.486Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "11": {
+      "model": "dolphin3-qwen2.5-3b:latest",
+      "provider": "ollama",
+      "persona": "Dolphin",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.486Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "12": {
+      "model": "phi-4-mini-heretic:latest",
+      "provider": "ollama",
+      "persona": "Phi Mini",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.487Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    },
+    "13": {
+      "model": "moondream:latest",
+      "provider": "ollama",
+      "persona": "Moondream",
+      "notes": "",
+      "placed": "2026-12-01T05:11:24.488Z",
+      "training_minutes": 0,
+      "use_count": 0,
+      "last_used": null
+    }
+  },
+  "updated": "2026-12-01T05:11:24.488Z"
+}
