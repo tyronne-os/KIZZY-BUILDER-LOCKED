@@ -1027,3 +1027,39 @@ Then ordered steps.
 Visible problems, each symptom/cause/fix/avoid.
 
 Then
+
+## 2026-12-01 14:39 CST: change notes up to ec88bfe
+
+### What changed and why
+
+**Repository housekeeping.** `.gitignore` gained one line: `data/crew-runs.jsonl`. Crew evaluation runs now write a run log into `data/`, and that file is kept out of version control. Commit `afd6c38` ships `crew-eval-last.json`, `CREW_EVAL_2026-11-30.md`, `THE_BAR_WORKFLOW.md` and one more; `tools/crew-eval.mjs` exists in the tree. The ignore line matches that tool.
+
+**Project constitution added.** `.kizzy/SITE.md` (100 lines, new) is now the single statement of what this project is: mission, operator, tone, architecture map, live sitemap with checkboxes, a three-tier roadmap backlog, standing rules, and a baton file convention (`.kizzy/next-prompt.md`, currently not set). It names LULU White as the top priority and lists the companion chat interface, voice agent integration, the React Flow canvas work, the prompt-enhance pipeline in Jekyll Chat, and an auto-routing endpoint as high priority; teams-as-markdown, a triggers system, a DESIGN.md extractor, a baton build loop and Remotion video as medium; a Podman coder container, a fine-tuning pipeline, OpenRouter key wiring and a pre-written system block for the Director as low.
+
+**Design system added.** `.kizzy/DESIGN.md` (212 lines, new) fixes the palette (near-black surfaces, `#39ff14` green, `#f6d77a` gold, `#ff4040` error), the type scale (Outfit for display, system-ui for body, JetBrains Mono for any live number), radii, spacing, motion timings, and taste scores. Section 6 is a verbatim block meant to be pasted into every generation prompt, with an explicit banned list. It assigns green to the Shelf occupancy indicator and provider colours to provider badges and Shelf book covers.
+
+**`AGENTS.md` extended.** Two lines at the top now tell the reading agent it acts on TJ's behalf and to start at `beryl-vanity/HANDOFF.md`; a pointer to "FOR DEEPSEEK" at the top of that file. Two new sections: **GitHub** — private repo `tyronne-os/KIZZY-BUILDER-LOCKED`, working branch `feat/beryl-studio-preview` against `main`, history rewritten 2026-11-29 to strip two memory backups, never merge or cherry-pick commits from before the rewrite, never force-push, `git fetch` first, reading is free, pushing needs the word `kizzy-version --push`; plus a snapshots-only private repo `tyronne-os/KIZZY-HIGHCLERE` via `bash tools/push-highclere.sh`. **Review** — TJ grants free rein to change and improve, and Claude reviews everything since the tag `deepseek-start`, certifies it and saves it; commit locally in small steps, do not push.
+
+**`add-key.sh` reworked.** The old script demanded a provider id and defaulted to `nvidia-nim`. With no argument it now prints a numbered menu of twelve entries (NVIDIA NIM, NVIDIA Enterprise, Vultr GPU, Vultr Inference, JEV, GitHub, Hugging Face, Runway, OpenCode Go, OpenCode Zen, OpenRouter, Anthropic). Two ids are special-cased: `github` pipes the pasted token to `gh auth login --hostname github.com --git-protocol https --with-token`; `jev` posts `{"jevKey": ...}` to `/api/director/keys` and reports "SAVED: JEV key (stored, not yet checked with TypeSafe)" or the returned error. Everything else keeps the old path: post id and key to `127.0.0.1:8099`, check, report. The precondition message is unchanged: "The app is not running. Double-click Hi Baby first."
+
+**Job Hunt workspace deleted.** The whole of `apps/job-hunt/` is gone: the README, `project.json`, `run-hunter.sh`, `scanner.js`, the TypeSafe-based `beryl-buzz-engine.mjs` and `jev-processor.mjs`, the target and profile data, the research corpus, the LinkedIn draft content, the post queue, the reports and the combined application PDF. Nothing in the given data replaces it. Note that the deleted `profile.json`, `targets.json` and PDF carried a home address, a phone number and an email; that content now lives only in branch history.
+
+**A stray empty file.** A file named `To`, mode 100644, empty blob `e69de29`, was committed under the message `v1.0.78: To`. It is in the tree listing now and does nothing.
+
+**Later commits, visible only by title.** The diff shown stops inside `docs/CREW_EVAL_2026-11-30.md`, so the contents of the files changed after that point are not available here. From the message list: `8f58f9d` adds a cache-bust and full null-guard to `estate-bar.js`; `06138e1` (titled v1.0.122) says the estate-bar null-flood was killed and DeepSeek was pinned in Jekyll Chat; `437e470` moves the siren strip to the far right, removes the estate dropdown and adds a Shelf popup; `0c968e4` and `1655233` touch `studio.json`, `app.js` and `index.html`; `46d80d3` replaces the Shelf with v2, Kindle-inspired; `5413816` adds `KIZZY_LEAD_LOG.md` and `tools/page-errors.mjs`; `ec88bfe` adds a React Flow canvas and the Stitch design system, with `web/flow.js`, `web/flow.css` and `docs/UIUX_PIPELINE.md` in the tree. There is also a handoff commit for 2026-12-01.
+
+### How to continue
+
+Read `docs/HANDOFF_2026-11-30.md`, then the 2026-12-01 handoff commit, then `.kizzy/SITE.md`. SITE.md is the authority on what is planned; treat its sitemap checkboxes as the status board — `/flow.html` is still unticked there even though `ec88bfe` shipped a canvas file.
+
+Take the high-priority list in SITE.md in order: the LULU White companion chat interface, the LULU voice agent integration (Kokoro plus NVIDIA NIM), the React Flow canvas finishing work (animated edges, sparkline nodes, baton file display), the prompt-enhance button in Jekyll Chat, and `/api/route-model`. The baton file `.kizzy/next-prompt.md` is unset, so no autonomous loop is running; set it only if you intend the loop to run.
+
+`server/model-library.mjs`, `web/library.html`, `web/library.js`, `models/manifest.json` and the six model YAML files are in the tree but not in the shown diff; read them before touching the model library.
+
+Follow the two rules in `AGENTS.md` that gate work: fetch before doing anything with git, never push without the [`kizzy-version --push`] word, and never bring commits from before the 2026-11-29 rewrite forward. Commit locally in small steps with clear messages, per the Review section, and leave notes in the handoff.
+
+Before changing any front-end script, bump the cache-bust on the script URL in the page that loads it. The estate-bar work in this cycle existed because of a stale cached script.
+
+### Error loops, debugging and lessons
+
+**Estate-bar null-flood.** Symptom: nulls flooded the estate bar — repeated null entries in the rendered bar, recorded in the commit list as "estate-bar null-flood killed". Cause: two things, both named in the two fix commits — the browser served a cached copy of `estate-bar.js`, and the script read values without guarding for null. Fix: `8f58f9d` appended a cache-bust to the script reference and added a full null-guard; `06138e1` confirmed the flood was gone. How to avoid: version the script query string on every change
