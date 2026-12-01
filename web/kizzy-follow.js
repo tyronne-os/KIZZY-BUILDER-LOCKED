@@ -69,7 +69,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   /* The same drop-to-line as the right-hand chat, so TJ can take the whole screen for side-by-side testing. */
   let line = null;
   function flat(on) {
-    if (!HERS) return;
+    if (!HERS || box.closest('aside')) return;   // inside the session panel, the panel drops instead
     localStorage.setItem('kzfFlat', on ? '1' : '');
     if (!line) {
       line = document.createElement('button');
@@ -88,7 +88,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   function dock() {
     if (!HERS || box.classList.contains('flat')) return;
     box.classList.toggle('docked', S.open);
-    document.body.style.paddingLeft = S.open ? `${box.getBoundingClientRect().width}px` : '';
+    document.body.style.paddingLeft = S.open && !box.closest('aside') ? `${box.getBoundingClientRect().width}px` : '';
   }
   function draw() {
     $('.panel').style.display = S.open ? '' : 'none';
@@ -337,6 +337,7 @@ html.kz-shot #kzf .log{visibility:hidden}
   const take = () => { const v = input().value.trim(); input().value = ''; return v; };
   box.addEventListener('click', async (e) => {
     if (e.target.classList.contains('face') && dragged) { dragged = false; return; }
+    if (e.target.classList.contains('face') && HERS && box.closest('aside')) return;
     if (e.target.classList.contains('face')) { S.open = !S.open; localStorage.setItem(`kzfOpen:${location.pathname}`, S.open ? '1' : '0'); draw(); drawLog(); place(); return; }
     const a = e.target.closest('button')?.dataset.a;
     if (a === 'mode') await setMode(S.mode === 'tj' ? 'task' : 'tj');
@@ -401,6 +402,6 @@ html.kz-shot #kzf .log{visibility:hidden}
     S.open = true; draw(); drawLog(); save();
   });
   draw(); place(); refresh().then(load);
-  if (HERS && localStorage.getItem('kzfFlat')) flat(true);
+  if (HERS && !document.getElementById('work') && localStorage.getItem('kzfFlat')) flat(true);
   setInterval(refresh, 5000);
 })();

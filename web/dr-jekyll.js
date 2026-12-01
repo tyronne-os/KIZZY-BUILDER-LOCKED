@@ -768,7 +768,7 @@
   if (!side || !estate || !chat) return;
   const css = document.createElement('style');
   css.textContent = `
-body.jekyll aside.history.jkside{display:flex!important;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(25vw,400px);z-index:2500;background:#07070a;border-left:1px solid rgba(57,255,20,.25);padding:6px 8px;gap:6px;overflow:hidden}
+body.jekyll aside.history.jkside{display:flex!important;flex-direction:column;position:absolute;top:0;right:0;height:100vh;box-sizing:border-box;width:min(25vw,400px);z-index:2500;background:#07070a;border-left:1px solid rgba(57,255,20,.25);padding:6px 8px;gap:6px;overflow:hidden}
 body.jekyll aside.history.jkside.closed{display:none!important}
 .jksiren{margin-top:auto;border-top:1px solid #1c1c22}
 main.center>.jktitle{flex:none;font:900 clamp(26px,3.4vw,52px)/1.1 Georgia,serif;letter-spacing:.14em;text-align:center;color:#39ff14;text-shadow:0 0 22px rgba(57,255,20,.45);padding:10px 0 4px}
@@ -786,6 +786,10 @@ body.jk-sideon .jk-voice-btn{right:calc(min(25vw,400px) + 14px)!important}
 .jkside .jk-chat{flex:1;min-height:160px;display:flex;flex-direction:column;padding:0;border-top:1px solid #1c1c22;height:auto;max-width:none;width:auto;margin:0}
 .jkside .jk-msgs{flex:1;min-height:0;overflow:auto}
 .jkside .jk-chat-model select{max-width:100%}
+.jkside #kzf{display:none!important}
+.jkside.hers #kzf,.jkside.hers #kzf.docked{display:flex!important;flex-direction:column;position:static!important;width:auto!important;flex:1;min-height:0;margin:0;border:0;background:transparent;z-index:auto}
+.jkside.hers .estate,.jkside.hers .jk-chat{display:none!important}
+.jkside #kzf [data-a="drop"]{display:none}
 .jktabs{display:flex;gap:6px;flex:none;align-items:center}
 .jktabs span{flex:1}
 .jktabs button{font:700 12px system-ui;padding:6px 12px;border-radius:99px;border:1px solid #2a2a32;background:none;color:#8a8a94;cursor:pointer}
@@ -799,7 +803,7 @@ body.jk-sideon .jk-voice-btn{right:calc(min(25vw,400px) + 14px)!important}
 .jkgal .htools{display:flex;flex-wrap:wrap;gap:4px}
 .jkside{transition:transform .23s ease-in,opacity .23s}
 .jkside.dropping{transform:translateY(96%);opacity:.2}
-.jkline{position:fixed;right:0;bottom:0;width:min(25vw,400px);height:38px;z-index:2600;background:none;border:0;cursor:pointer;color:#8a8a94}
+.jkline{position:absolute;top:calc(100vh - 38px);right:0;width:min(25vw,400px);height:38px;z-index:2600;background:none;border:0;cursor:pointer;color:#8a8a94}
 .jkline[hidden]{display:none}
 .jkline i{position:absolute;left:0;right:0;bottom:6px;height:2px;background:linear-gradient(90deg,transparent,rgba(57,255,20,.6),transparent)}
 .jkline:hover i{height:3px;background:#39ff14}
@@ -830,11 +834,15 @@ body.jekyll .showHist{display:none!important}`;
   /* Two views of the right panel: the chat, or this session's history as a gallery. */
   const bar = document.createElement('div');
   bar.className = 'jktabs';
-  bar.innerHTML = '<button type="button" data-v="chat">Chat</button><button type="button" data-v="gallery">Gallery</button><span></span><button type="button" data-v="clear" title="Empty the lab chat (asks first)">Clear chat</button>';
+  bar.innerHTML = '<button type="button" data-v="kizzy">Kizzy</button><button type="button" data-v="chat">Chat</button><button type="button" data-v="gallery">Gallery</button><span></span><button type="button" data-v="clear" title="Empty the lab chat (asks first)">Clear chat</button>';
   side.querySelector('.hhead')?.after(bar);
+  /* Kizzy lives here: she is the one TJ is training. The same widget, moved, with its own chat and Talk. */
+  const kz = document.getElementById('kzf');
+  if (kz) bar.after(kz);
   function view(v) {
     side.classList.toggle('gallery', v === 'gallery');
-    for (const b of bar.querySelectorAll('[data-v="chat"],[data-v="gallery"]')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
+    side.classList.toggle('hers', v === 'kizzy');
+    for (const b of bar.querySelectorAll('[data-v="kizzy"],[data-v="chat"],[data-v="gallery"]')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
     bar.querySelector('[data-v="clear"]').hidden = v !== 'chat';
     localStorage.setItem('jkView', v);
   }
@@ -843,7 +851,8 @@ body.jekyll .showHist{display:none!important}`;
     if (v === 'clear') document.getElementById('jkChatClear')?.click();
     else if (v) view(v);
   });
-  view(localStorage.getItem('jkView') === 'gallery' ? 'gallery' : 'chat');
+  /* Always opens on Kizzy, never on pictures. */
+  view('kizzy');
   const tab = document.getElementById('jkChatTab'); if (tab) tab.hidden = true;
 
   const open = document.createElement('button');
@@ -866,7 +875,7 @@ body.jekyll .showHist{display:none!important}`;
     localStorage.setItem('jkFlat', on ? '1' : '');
     if (on) {
       side.classList.add('dropping');
-      setTimeout(() => { side.classList.add('closed'); side.classList.remove('dropping'); line.hidden = false; document.body.classList.remove('jk-sideon'); document.body.style.paddingRight = ''; }, 230);
+      setTimeout(() => { side.classList.add('closed'); side.classList.remove('dropping'); line.hidden = false; document.body.classList.remove('jk-sideon'); document.getElementById('work').style.paddingRight = ''; }, 230);
     } else {
       line.hidden = true; set(true);
     }
@@ -880,7 +889,7 @@ body.jekyll .showHist{display:none!important}`;
     side.classList.toggle('closed', !on);
     open.hidden = on;
     document.body.classList.toggle('jk-sideon', on);
-    document.body.style.paddingRight = on ? `${side.getBoundingClientRect().width}px` : '';
+    document.getElementById('work').style.paddingRight = on ? `${side.getBoundingClientRect().width}px` : '';
     localStorage.setItem('jkSideOpen', on ? '1' : '0');
   }
   document.getElementById('hideHist')?.addEventListener('click', (e) => { e.stopImmediatePropagation(); if (e.isTrusted) set(false); }, true);
@@ -890,21 +899,21 @@ body.jekyll .showHist{display:none!important}`;
   if (localStorage.getItem('jkFlat')) setFlat(true);
 })();
 
-/* TJ, 2026-11-30: the full gallery underneath, the same dock Highclere has (search, project, type, pages). It still
-   reads only Jekyll's own renders. ⇓ folds it to its tab bar; the choice is remembered. */
+/* TJ, 2026-11-30: the full gallery is below the whole screen, so no picture shows unless he scrolls down. The same
+   gallery as Highclere. Escape jumps back to the top. */
 (() => {
-  const dock = document.getElementById('dock'), toggle = document.getElementById('dockToggle');
-  if (!dock || !toggle) return;
+  const dock = document.getElementById('dock'), work = document.getElementById('work');
+  if (!dock || !work) return;
   const css = document.createElement('style');
   css.textContent = `
-body.jekyll.focus .dock{display:flex!important}
-body.jekyll .dock{flex:0 0 34vh}
-body.jekyll.dockClosed .dock{flex-basis:38px}
-body.jekyll .jkline{height:32px}
-body.jekyll #v-create{min-height:0}`;
+html,body.jekyll{height:auto!important;overflow-y:auto!important}
+body.jekyll{min-height:100vh}
+body.jekyll #work{flex:0 0 100vh!important;height:100vh;min-height:0}
+body.jekyll.focus .dock,body.jekyll .dock,body.jekyll.dockClosed .dock{display:flex!important;flex:0 0 auto!important;min-height:100vh;height:auto}
+body.jekyll .dock .dpanes{display:block!important;overflow:visible}
+body.jekyll #dockToggle{display:none}`;
   document.head.append(css);
-  const set = (open) => { document.body.classList.toggle('dockClosed', !open); toggle.textContent = open ? '⇓' : '⇑'; toggle.title = open ? 'Fold the gallery' : 'Open the gallery'; };
-  /* The page's start-up folds the dock; apply TJ's choice after it. */
-  setTimeout(() => set(localStorage.getItem('jkDock') !== 'closed'), 900);
-  toggle.addEventListener('click', () => setTimeout(() => localStorage.setItem('jkDock', document.body.classList.contains('dockClosed') ? 'closed' : 'open'), 0));
+  history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') scrollTo(0, 0); });
 })();
