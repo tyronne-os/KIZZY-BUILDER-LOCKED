@@ -811,8 +811,17 @@ body.jk-sideon .jk-voice-btn{right:calc(min(25vw,400px) + 14px)!important}
 .jkside .jk-chat{flex:1;min-height:160px;display:flex;flex-direction:column;padding:0;border-top:1px solid #1c1c22;height:auto;max-width:none;width:auto;margin:0}
 .jkside .jk-msgs{flex:1;min-height:0;overflow:auto}
 .jkside .jk-chat-model select{max-width:100%}
-.jkside details{flex:none;max-height:34vh;overflow:auto;border-top:1px solid #1c1c22}
-.jkside summary{cursor:pointer;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#8a8a94;padding:6px 0}
+.jktabs{display:flex;gap:6px;flex:none;align-items:center}
+.jktabs span{flex:1}
+.jktabs button{font:700 12px system-ui;padding:6px 12px;border-radius:99px;border:1px solid #2a2a32;background:none;color:#8a8a94;cursor:pointer}
+.jktabs button[aria-pressed="true"]{border-color:#39ff14;color:#39ff14}
+.jktabs button[data-v="clear"]:hover{border-color:#e57373;color:#ef9a9a}
+.jktabs [hidden]{display:none}
+.jkgal{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:8px}
+.jkside.gallery .jkgal{display:flex}
+.jkside.gallery .estate,.jkside.gallery .jk-chat{display:none!important}
+.jkgal .strip{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));overflow:visible}
+.jkgal .htools{display:flex;flex-wrap:wrap;gap:4px}
 .jkside{transition:transform .23s ease-in,opacity .23s}
 .jkside.dropping{transform:translateY(96%);opacity:.2}
 .jkline{position:fixed;right:0;bottom:0;width:min(25vw,400px);height:38px;z-index:2600;background:none;border:0;cursor:pointer;color:#8a8a94}
@@ -826,8 +835,8 @@ body.jk-sideon .jk-voice-btn{right:calc(min(25vw,400px) + 14px)!important}
 body.jekyll .showHist{display:none!important}`;
   document.head.append(css);
 
-  const renders = document.createElement('details');
-  renders.innerHTML = '<summary>Session renders</summary>';
+  const renders = document.createElement('div');
+  renders.className = 'jkgal';
   for (const el of [side.querySelector('.htools'), document.getElementById('strip'), document.getElementById('histEmpty')]) if (el) renders.append(el);
   side.classList.add('jkside');
   /* The siren row stays in the center, where it was (TJ: it stays). Only the composer rows move. */
@@ -843,6 +852,23 @@ body.jekyll .showHist{display:none!important}`;
     const top = document.querySelector('header.topbar'); if (top) top.hidden = true;
   }
   side.append(estate, chat, renders);
+  /* Two views of the right panel: the chat, or this session's history as a gallery. */
+  const bar = document.createElement('div');
+  bar.className = 'jktabs';
+  bar.innerHTML = '<button type="button" data-v="chat">Chat</button><button type="button" data-v="gallery">Gallery</button><span></span><button type="button" data-v="clear" title="Empty the lab chat (asks first)">Clear chat</button>';
+  side.querySelector('.hhead')?.after(bar);
+  function view(v) {
+    side.classList.toggle('gallery', v === 'gallery');
+    for (const b of bar.querySelectorAll('[data-v="chat"],[data-v="gallery"]')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
+    bar.querySelector('[data-v="clear"]').hidden = v !== 'chat';
+    localStorage.setItem('jkView', v);
+  }
+  bar.addEventListener('click', (e) => {
+    const v = e.target.dataset?.v;
+    if (v === 'clear') document.getElementById('jkChatClear')?.click();
+    else if (v) view(v);
+  });
+  view(localStorage.getItem('jkView') === 'gallery' ? 'gallery' : 'chat');
   const tab = document.getElementById('jkChatTab'); if (tab) tab.hidden = true;
 
   const open = document.createElement('button');
