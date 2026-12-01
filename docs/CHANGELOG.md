@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 16:13 CST: v1.0.130
+1 file changed, 240 insertions(+)
+- added `apps/kizzy-forge/forge/intake.py`
+
 ## 2026-12-01 16:09 CST: v1.0.129
 3 files changed, 216 insertions(+), 13 deletions(-)
 - changed `.kizzy/projects/kizzy-forge/ledger.json`
