@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 21:10 CST: v1.0.101
+1 file changed, 51 insertions(+)
+- added `docs/LULU_BASE_STAFF_25.md`
+
 ## 2026-11-30 20:55 CST: v1.0.100
 4 files changed, 150 insertions(+), 106 deletions(-)
 - changed `data/crew-eval-last.json`
