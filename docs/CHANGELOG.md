@@ -2,6 +2,23 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 16:16 CST: v1.0.131
+14 files changed, 564 insertions(+), 91 deletions(-)
+- added `.kizzy/projects/kizzy-forge/inbox/WO-1.build.deepseek.1796163361993.md`
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- added `apps/kizzy-forge/NOTICE.md`
+- added `apps/kizzy-forge/forge/data/answer.txt`
+- added `apps/kizzy-forge/forge/data/refuse.txt`
+- changed `apps/kizzy-forge/forge/intake.py`
+- added `apps/kizzy-forge/forge/probe.py`
+- added `apps/kizzy-forge/forge/tiny.py`
+- added `apps/kizzy-forge/requirements.txt`
+- added `apps/kizzy-forge/tests/test_intake.py`
+- added `apps/kizzy-forge/tests/test_probe.py`
+- added `apps/kizzy-forge/tests/test_stream_memory.py`
+- added `apps/kizzy-forge/tests/test_tiny.py`
+- changed `docs/KIZZY_LEAD_LOG.md`
+
 ## 2026-12-01 16:13 CST: v1.0.130
 1 file changed, 240 insertions(+)
 - added `apps/kizzy-forge/forge/intake.py`

@@ -52,3 +52,17 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: web/estate-bar.js
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && sed -n '1494,1500p' web/app.js; echo ---; sed -n '440,455p' web/index.html)
+
+## 2026-12-01 16:18 CST
+- Asked: Carry on with WO-1. Mz Pi's index checks failed: tests/test_tiny.py, test_intake.py, test_stream_memory.py, test_probe.py not found.
+- Result: Wrote the four test files, forge/data/refuse.txt and answer.txt (64 prompts each), forge/probe.py, requirements.txt (pinned from the venv) and NOTICE.md (Heretic and MiniMind credited). Mz Pi ran her own check: 6/6 pass (WO1.1 to WO1.6). pytest tests: 24 passed. No hub addresses or network calls in forge/.
+- Changed: apps/kizzy-forge/tests/test_tiny.py, test_intake.py, test_stream_memory.py, test_probe.py, forge/probe.py, forge/data/*.txt, requirements.txt, NOTICE.md
+- Last check: passed (node tools/mzpi.mjs check kizzy-forge 1 -> 6/6 pass)
+
+## 2026-12-01 16:15 CST
+- Asked: Carry on with WO-1. Mz Pi ran the index checks herself; these fail: WO1.2: no tests ran in 0.00s | ERROR: file or directory not found: tests/test_tiny.py WO1.3: no tests ran in 0.00s | ERROR: file or directory not found: tests/test_intake.py WO1.4: no tests ran in 0.00s | ERROR: file or directory no
+- Result: WO-1 is finished and Mz Pi's own checks passed 6 out of 6. Her failing files were the ones nobody had written yet, so I wrote all four test files, the 64-prompt refuse and answer sets, the probe module with its manifest and Central-time stamp, a pinned requirements.txt, and the NOTICE crediting Heretic and MiniMind; the full pytest run is 24 passed, and there is no network use or hub address anywhere under forge. Reported in the lead log at 16:15 CST; nothing pushed, nothing left for you.
+- Changed: apps/kizzy-forge/forge/intake.py, apps/kizzy-forge/forge/tiny.py, apps/kizzy-forge/forge/probe.py, apps/kizzy-forge/tests/test_tiny.py, apps/kizzy-forge/tests/test_intake.py, apps/kizzy-forge/tests/test_stream_memory.py, apps/kizzy-forge/tests/test_probe.py, apps/kizzy-forge/NOTICE.md
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && TZ=America/Chicago date '+%Y-%m-%d %H:%M %Z' && cat >> docs/KIZZY_LEAD_LOG.md <<'EOF'
+
+## 2)
