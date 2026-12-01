@@ -796,6 +796,9 @@
 body.jekyll aside.history.jkside{display:flex!important;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(25vw,400px);z-index:2500;background:#07070a;border-left:1px solid rgba(57,255,20,.25);padding:6px 8px;gap:6px;overflow:hidden}
 body.jekyll aside.history.jkside.closed{display:none!important}
 .jksiren{margin-top:auto;border-top:1px solid #1c1c22}
+.jksiren .jktitle{font:900 clamp(26px,3.4vw,52px)/1.1 Georgia,serif;letter-spacing:.14em;text-align:center;color:#39ff14;text-shadow:0 0 22px rgba(57,255,20,.45);padding:8px 0 6px}
+.jksiren .erow{justify-content:center;align-items:center}
+body.jekyll header.topbar[hidden]{display:none!important}
 .jksiren .erow{flex-wrap:wrap;row-gap:6px}
 .jksiren .erow>*{flex:0 0 auto}
 .jksiren #eHint{flex:1 1 100%;white-space:normal}
@@ -822,6 +825,14 @@ body.jekyll .showHist{display:none!important}`;
   const siren = document.createElement('div'); siren.className = 'estate jksiren';
   const row = document.getElementById('eSiren')?.closest('.erow');
   if (row) { siren.append(row); estate.before(siren); }
+  /* TJ, 2026-11-30: nothing at the top center. Home sits in the siren row under a large DR. JEKYLL. */
+  const home = document.getElementById('homeBtn');
+  if (row && home) {
+    row.prepend(home);
+    const title = document.createElement('div'); title.className = 'jktitle'; title.textContent = 'DR. JEKYLL';
+    siren.prepend(title);
+    const top = document.querySelector('header.topbar'); if (top) top.hidden = true;
+  }
   side.append(estate, chat, renders);
   const tab = document.getElementById('jkChatTab'); if (tab) tab.hidden = true;
 
