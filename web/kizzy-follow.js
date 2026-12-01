@@ -10,7 +10,7 @@
   const $ = (s) => box.querySelector(s);
   const json = { 'content-type': 'application/json' };
   const api = async (url, method = 'GET', data) => (await fetch(url, { method, headers: json, body: data ? JSON.stringify(data) : undefined })).json();
-  const S = { mode: 'task', chat: null, messages: [], server: null, busy: false, speak: localStorage.getItem('kzfSpeak') !== '0', open: (localStorage.getItem(`kzfOpen:${location.pathname}`) ?? (document.body.dataset.kzFolded ? '0' : '1')) !== '0' };
+  const S = { mode: 'task', chat: null, messages: [], server: null, busy: false, speak: localStorage.getItem('kzfSpeak') !== '0', autoRead: localStorage.getItem('kzfAutoRead') === '1', open: (localStorage.getItem(`kzfOpen:${location.pathname}`) ?? (document.body.dataset.kzFolded ? '0' : '1')) !== '0' };
 
   const css = document.createElement('style');
   css.textContent = `
@@ -34,7 +34,7 @@ html.kz-shot #kzf .log{visibility:hidden}`;
   box.id = 'kzf';
   box.innerHTML = `<div class="panel"><div class="head"><span class="dot"></span><span class="state"></span><button data-a="mode"></button><button data-a="bebe"></button></div>
 <div class="log"></div><div class="foot"><textarea rows="2" placeholder="Talk to Kizzy about this page (Enter sends)"></textarea>
-<div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button></div></div></div>
+<div style="display:flex;flex-direction:column;gap:4px"><button data-a="look" title="TJ mode: she looks at the picture or video on screen">Show her</button><button data-a="voice"></button><button data-a="autoread" title="Auto-read: speak the full response when done (Alt+V)"></button></div></div></div>
 <img class="face" alt="Kizzy">`;
   document.body.append(box);
 
@@ -49,6 +49,8 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     $('[data-a="mode"]').textContent = tj ? 'Task' : 'TJ';
     $('[data-a="bebe"]').textContent = st?.up ? 'Bye Bebe' : 'Hi Bebe';
     $('[data-a="voice"]').textContent = S.speak ? '🔊' : '🔇';
+    const ar = $('[data-a="autoread"]');
+    if (ar) { ar.textContent = S.autoRead ? '▶ Auto' : '⏸ Auto'; ar.title = S.autoRead ? 'Auto-read ON — click or Alt+V to mute' : 'Auto-read OFF — click or Alt+V to turn on'; ar.style.fontWeight = S.autoRead ? '700' : ''; ar.style.color = S.autoRead ? '#ffe082' : ''; }
     $('[data-a="look"]').disabled = !tj;
   }
   function drawLog() {
@@ -174,14 +176,19 @@ html.kz-shot #kzf .log{visibility:hidden}`;
           let o; try { o = JSON.parse(p.replace(/^data:\s*/, '')); } catch { continue; }
           if (o.type === 'delta' && o.text) {
             reply.content += o.text; drawLog();
-            const done2 = reply.content.slice(spoken).match(/^[\s\S]*[.!?…]["')\]]*(?=\s)/)?.[0];
-            if (done2 && done2.trim().length > 12) { spoken += done2.length; say(done2); }
+                    /* Stream-read: only when auto-read is off; with auto-read on, we read the full response at the end. */
+            if (!S.autoRead) {
+              const done2 = reply.content.slice(spoken).match(/^[\s\S]*[.!?…]["')\]]*(?=\s)/)?.[0];
+              if (done2 && done2.trim().length > 12) { spoken += done2.length; say(done2); }
+            }
           }
           if (o.type === 'error') reply.content += `\n⚠ ${o.message}`;
         }
       }
     } catch (e) { reply.content += `\n⚠ ${e.message}`; }
-    say(reply.content.slice(spoken));
+    /* Auto-read: speak the full completed response once, cleanly, like natural conversation. */
+    if (S.autoRead) say(reply.content.slice(0, 1200));
+    else say(reply.content.slice(spoken));
     S.busy = false; drawLog(); save();
   }
 
@@ -194,9 +201,12 @@ html.kz-shot #kzf .log{visibility:hidden}`;
     if (a === 'mode') await setMode(S.mode === 'tj' ? 'task' : 'tj');
     if (a === 'bebe') await bebe(!S.server?.up).catch((x) => { $('.state').textContent = x.message; });
     if (a === 'voice') { S.speak = !S.speak; localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
+    if (a === 'autoread') { S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); }
     if (a === 'look') { const p = frame(); if (!p) { $('.state').textContent = 'No picture or video on screen'; return; } send(take() || 'Look at this with me. What do you see?', p); }
   });
   box.addEventListener('keydown', (e) => { if (e.target.tagName === 'TEXTAREA' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(take()); } e.stopPropagation(); });
+  /* Alt+V: flip auto-read from anywhere on the page — no need to find the button. */
+  document.addEventListener('keydown', (e) => { if (e.altKey && e.key === 'v') { e.preventDefault(); S.autoRead = !S.autoRead; if (S.autoRead) S.speak = true; localStorage.setItem('kzfAutoRead', S.autoRead ? '1' : '0'); localStorage.setItem('kzfSpeak', S.speak ? '1' : '0'); draw(); $('.state').textContent = S.autoRead ? '🔊 Auto-read ON' : '🔇 Auto-read OFF'; setTimeout(() => draw(), 2000); } });
 
   /* Drag her by the face or the top of her panel, to anywhere. The spot is the same on every page she follows to. */
   let spot = null, drag = null, dragged = false;

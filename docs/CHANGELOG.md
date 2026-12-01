@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 19:26 CST: v1.0.91
+1 file changed, 15 insertions(+), 5 deletions(-)
+- changed `web/kizzy-follow.js`
+
 ## 2026-11-30 19:14 CST: v1.0.90
 3 files changed, 21 insertions(+), 19 deletions(-)
 - changed `data/studio.json`
