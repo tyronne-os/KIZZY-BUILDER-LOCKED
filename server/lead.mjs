@@ -171,7 +171,9 @@ export function parseStep(raw) {
   return null;
 }
 
-export async function lead({ task, authority, self = '', root, krewe, send, signal = new AbortController().signal, complete = brainCall(root) }) {
+/* watch (optional): { before(tool, args) -> veto string or nothing, after(tool, args, result) }. Mz Pi uses it to see
+   every read and refuse edits to files that were not read in full. */
+export async function lead({ task, authority, self = '', root, krewe, send, signal = new AbortController().signal, complete = brainCall(root), watch }) {
   const impl = leadTools({ root, krewe, signal, order: String(authority ?? task).split('\n\n(Earlier')[0] });
   const messages = [{ role: 'system', content: SYSTEM(redact(await briefing(root))) + (self ? `\n\nWho you are:\n${redact(self)}` : '') }, { role: 'user', content: String(task).slice(0, 6000) }];
   const changed = new Set();
@@ -211,8 +213,13 @@ export async function lead({ task, authority, self = '', root, krewe, send, sign
     worked = true;
     send({ type: 'step', step, tool: move.tool, thought: String(move.thought || ''), detail: redact(String(args.path || args.command || args.text || args.task || args.folder || '')).slice(0, 300) });
     let result;
-    try { result = impl[move.tool] ? await impl[move.tool](args) : `unknown tool ${move.tool}`; }
-    catch (e) { result = `error: ${e.message}`; }
+    const veto = await watch?.before?.(move.tool, args);
+    if (veto) result = `error: ${veto}`;
+    else {
+      try { result = impl[move.tool] ? await impl[move.tool](args) : `unknown tool ${move.tool}`; }
+      catch (e) { result = `error: ${e.message}`; }
+      await watch?.after?.(move.tool, args, result);
+    }
     result = redact(result);
     const failed = /^(error|NOT RUN|unknown tool)/.test(result);
     if (!failed && (move.tool === 'edit_file' || move.tool === 'write_file')) changed.add(String(args.path));

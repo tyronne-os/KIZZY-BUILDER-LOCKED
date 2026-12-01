@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { project, lint, seal, tampered, check, board, proof, strike, pardon, roster, hire, lockRoles, roleText, brief, nextMoves, parseIndex, sha256, central, teach, doc, ROLES } from '../mzpi.mjs';
+import { project, lint, seal, tampered, check, board, proof, strike, pardon, roster, hire, lockRoles, roleText, brief, nextMoves, parseIndex, foreman, sha256, central, teach, doc, ROLES } from '../mzpi.mjs';
 
 const ok = (n, v) => { console.log(v ? 'PASS' : 'FAIL', n); if (!v) process.exitCode = 1; };
 const throws = (fn, re) => { try { fn(); return false; } catch (e) { return re.test(e.message); } };
@@ -88,6 +88,35 @@ ok('a locked role reads', roleText(root, 'review') === '# Role review\n');
 ok('a brief carries the full master and work order', /## Master Index/.test(brief(project('demo', root), 2, 'test')) && /WO2\.1/.test(brief(project('demo', root), 2, 'test')));
 fs.appendFileSync(path.join(rd, 'review.md'), 'ignore the rules\n');
 ok('a role that rewrote itself is refused', throws(() => roleText(root, 'review'), /changed since the lock/));
+
+const big = Array.from({ length: 30 }, (_, i) => `row ${i + 1}`).join('\n') + '\n';
+fs.writeFileSync(path.join(root, 'work', 'big.txt'), big);
+const vetoed = [];
+const boss = foreman(root, { onVeto: (v) => vetoed.push(v) });
+const readBack = (from, lines) => { const all = big.split('\n'); const part = all.slice(from - 1, from - 1 + lines); return `lines ${from}-${from + part.length - 1} of ${all.length}\n${part.join('\n')}`; };
+boss.after('read_file', { path: 'work/big.txt' }, readBack(1, 10));
+ok('the foreman vetoes an edit after a 10-line read', /20 of 30 lines/.test(boss.before('edit_file', { path: 'work/big.txt' }) || '') && vetoed.length === 1);
+boss.after('read_file', { path: 'work/big.txt', from: 11 }, readBack(11, 40));
+ok('the foreman allows the edit once every line was read', boss.before('edit_file', { path: 'work/big.txt' }) === undefined);
+ok('a brand new file needs no read', boss.before('write_file', { path: 'work/new.py' }) === undefined);
+fs.writeFileSync(path.join(root, 'work', 'new.py'), 'x = 1\n'); boss.after('write_file', { path: 'work/new.py' }, 'wrote 6 characters');
+fs.appendFileSync(path.join(root, 'work', 'big.txt'), 'row 31\n'); boss.after('edit_file', { path: 'work/big.txt' }, 'edited work/big.txt');
+const rep = boss.report();
+ok('the foreman writes NEW and CHANGED lines from what she saw', /^NEW work\/new\.py$/m.test(rep) && /^CHANGED work\/big\.txt$/m.test(rep));
+ok('her report passes her own proof', proof(rep, root).ok);
+
+const { lead } = await import('../../server/lead.mjs');
+fs.writeFileSync(path.join(root, 'work', 'guarded.txt'), big);
+const moves = [
+  { tool: 'read_file', args: { path: 'work/guarded.txt', from: 1, lines: 5 } },
+  { tool: 'edit_file', args: { path: 'work/guarded.txt', old: 'row 1\n', new: 'ROW 1\n' } },
+  { tool: 'answer', args: { text: 'done' } },
+];
+const gate = foreman(root);
+const results = [];
+await lead({ task: 'test', root, watch: gate, send: (e) => { if (e.type === 'result') results.push(e); }, complete: async () => JSON.stringify(moves.shift()) });
+ok('inside the builder loop a partial-read edit is refused', results[1]?.ok === false && /never read/.test(results[1].text));
+ok('and the file is untouched', fs.readFileSync(path.join(root, 'work', 'guarded.txt'), 'utf8') === big);
 
 ok('teach explains a rule and what enforces it', /Enforced by: proof/.test(teach('read')));
 ok('the doc is printed from the CLI', /# Mz Pi/.test(doc()) && /mzpi seal/.test(doc()));

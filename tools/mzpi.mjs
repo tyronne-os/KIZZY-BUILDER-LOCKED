@@ -191,9 +191,10 @@ export function board(p) {
 /* ── read proof and strikes ───────────────────────────────────── */
 export function proof(report, root) {
   const reads = [...report.matchAll(/^READ\s+(\S+)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s*$/gm)].map(([, f, h, n]) => ({ f, h, n: Number(n) }));
-  const changed = [...report.matchAll(/^CHANGED\s+(\S+)\s*$/gm)].map(([, f]) => f);
+  const created = [...report.matchAll(/^NEW\s+(\S+)\s*$/gm)].map(([, f]) => f);
+  const changed = [...report.matchAll(/^CHANGED\s+(\S+)\s*$/gm)].map(([, f]) => f).filter((f) => !created.includes(f));
   const faults = [];
-  if (!reads.length) faults.push('no READ lines: nothing proves a file was read');
+  if (!reads.length && !created.length) faults.push('no READ lines: nothing proves a file was read');
   for (const r of reads) {
     const full = path.resolve(root, r.f);
     if (!full.startsWith(path.resolve(root) + path.sep)) { faults.push(`${r.f}: outside the project`); continue; }
@@ -203,7 +204,66 @@ export function proof(report, root) {
     if (!changed.includes(r.f) && r.n !== lineCount(text)) faults.push(`${r.f}: claims ${r.n} lines, file has ${lineCount(text)}; a partial read`);
   }
   for (const c of changed) if (!reads.some((r) => r.f === c)) faults.push(`${c}: changed without being read first`);
-  return { ok: !faults.length, reads: reads.length, changed: changed.length, faults };
+  return { ok: !faults.length, reads: reads.length, changed: changed.length + created.length, faults };
+}
+
+/* The foreman stands inside the builder's loop: she sees every read_file result, refuses an edit to any file that
+   was not read line by line in full, and writes the read proof from what she saw, not from what the agent says. */
+export function foreman(root, { onVeto } = {}) {
+  const seen = new Map(), mine = new Set(), born = new Set(), vetoes = [];
+  const abs = (p) => path.resolve(root, String(p || ''));
+  const rel = (f) => path.relative(root, f);
+  return {
+    vetoes,
+    before(tool, args) {
+      if (tool !== 'edit_file' && tool !== 'write_file') return undefined;
+      const f = abs(args.path);
+      if (!fs.existsSync(f)) { born.add(f); return undefined; }
+      if (mine.has(f)) return undefined;
+      const total = lineCount(fs.readFileSync(f, 'utf8'));
+      const cov = seen.get(f) || new Set();
+      const missing = total - [...cov].filter((n) => n <= total).length;
+      if (missing <= 0) return undefined;
+      const v = `Mz Pi: ${missing} of ${total} lines of ${args.path} were never read. Read the whole file or do not touch it. Strike.`;
+      vetoes.push(v);
+      onVeto?.(v);
+      return v;
+    },
+    after(tool, args, result) {
+      const f = abs(args.path);
+      if (tool === 'read_file' && !/^error/.test(result)) {
+        const m = /^lines (\d+)-(\d+) of (\d+)\n/.exec(result);
+        if (!m) return;
+        const body = result.slice(m[0].length);
+        const got = body === '' ? 0 : body.split('\n').length;
+        const n = body.length < 12000 ? got : got - 1;
+        const cov = seen.get(f) || new Set();
+        for (let i = 0; i < n; i++) cov.add(Number(m[1]) + i);
+        seen.set(f, cov);
+      }
+      if ((tool === 'write_file' || tool === 'edit_file') && !/^error/.test(result)) mine.add(f);
+    },
+    report() {
+      const lines = [];
+      for (const [f, cov] of seen) {
+        if (!fs.existsSync(f) || mine.has(f)) continue;
+        const text = fs.readFileSync(f, 'utf8');
+        if ([...cov].filter((n) => n <= lineCount(text)).length >= lineCount(text)) lines.push(`READ ${rel(f)} sha256=${sha256(text)} lines=${lineCount(text)}`);
+      }
+      for (const f of mine) {
+        if (born.has(f)) lines.push(`NEW ${rel(f)}`);
+        else { const text = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; lines.push(`READ ${rel(f)} sha256=${sha256(text)} lines=${lineCount(text)}`, `CHANGED ${rel(f)}`); }
+      }
+      return lines.join('\n');
+    },
+  };
+}
+
+function enlist(root, name, role) {
+  const r = roster(root);
+  let a = r.agents.find((x) => x.name === name);
+  if (!a) { a = { name, role, runtime: 'relay', status: 'active', strikes: [], hired: central() }; r.agents.push(a); writeJson(rosterFile(root), r); }
+  return a;
 }
 
 const rosterFile = (root) => path.join(root, '.kizzy', 'mzpi', 'roster.json');
@@ -285,7 +345,7 @@ async function localComplete(agent, messages) {
   return (await r.json()).choices?.[0]?.message?.content || '';
 }
 
-export async function dispatch(p, n, { role, to, approve, send = false, say = console.log } = {}) {
+export async function dispatch(p, n, { role, to, approve, send = false, rounds = 3, say = console.log } = {}) {
   if (!ROLES[role] || role === 'floor') throw new Error(`--role must be a working role: ${Object.keys(ROLES).filter((k) => k !== 'floor').join(', ')}`);
   const bad = tampered(p);
   if (bad.length) throw new Error(bad[0] === 'not sealed' ? 'Seal the project before any order goes out.' : `Scripture changed after the seal: ${bad.join(', ')}.`);
@@ -299,10 +359,42 @@ export async function dispatch(p, n, { role, to, approve, send = false, say = co
   let reply, agentName;
   if (to) {
     if (!approve) { say(`Large model "${to}" waits for a yes. Send again with --approve "<who approved and why>".`); return { out, sent: false }; }
+    const hand = enlist(p.root, to, role);
+    if (hand.status === 'ejected') throw new Error(`${to} is ejected (three strikes). Only TJ pardons: mzpi pardon ${to} --by TJ`);
     const { relay } = await import('../server/relay.mjs');
     say(`Approved by: ${approve}. Sending through the relay (DeepSeek first).`);
-    reply = await relay({ root: HOME, onlyDeepseek: to === 'deepseek', onRoute: (r) => say(`[route] ${r.id} ${r.model}`) }).complete(messages, { maxTokens: 16000 });
+    const ask = relay({ root: HOME, onlyDeepseek: to === 'deepseek', onRoute: (r) => say(`[route] ${r.id} ${r.model}`) }).complete;
     agentName = to;
+    if (role !== 'build') reply = await ask(messages, { maxTokens: 16000 });
+    else {
+      /* A builder needs hands: the harness builder (server/lead.mjs) reads, writes and runs, with Mz Pi inside its loop. */
+      const { lead } = await import('../server/lead.mjs');
+      const stop = new AbortController();
+      const boss = foreman(p.root, { onVeto: (v) => {
+        const a = strike(p.root, to, `WO-${n}: ${v}`);
+        say(`  VETO ${v} (${a.strikes.length}/3)`);
+        if (a.status === 'ejected') { say(`  ${to} has three strikes. Ejected from the floor.`); stop.abort(); }
+      } });
+      const answers = [];
+      let fails = [];
+      for (let round = 1; round <= rounds && !stop.signal.aborted; round++) {
+        const task = round === 1
+          ? `Build WO-${n} of ${p.name} exactly as your order says, inside ${path.relative(p.root, p.workdir)}/. Run each index check yourself as you go. Answer when every check passes, or when you are stuck and need TJ.`
+          : `Carry on with WO-${n}. Mz Pi ran the index checks herself; these fail:\n${fails.map((r) => `${r.id}: ${r.tail.trim().split('\n').slice(-3).join(' | ')}`).join('\n')}`;
+        say(`Round ${round} of ${rounds}.`);
+        await lead({ task, authority: `TJ approved WO-${n}: ${approve}`, self: text, root: p.root, signal: stop.signal, watch: boss,
+          complete: (_id, _model, msgs, o) => ask(msgs, o),
+          send: (e) => {
+            if (e.type === 'step') say(`  ${e.step}. ${e.tool} ${e.detail.replace(/\s+/g, ' ').slice(0, 100)}`);
+            if (e.type === 'answer') answers.push(`Round ${round}: ${e.text}`);
+          } }).catch((e) => answers.push(`Round ${round} stopped: ${e.message}`));
+        const rows = check(p, { only: n });
+        fails = rows.filter((r) => !r.ok);
+        say(`Mz Pi ran WO-${n}: ${rows.length - fails.length}/${rows.length} pass.`);
+        if (!fails.length) break;
+      }
+      reply = `${boss.report()}\n\n${answers.join('\n\n')}\n\nVETOES ${boss.vetoes.length}\nVERDICT: ${fails.length ? `FAIL (${fails.map((r) => r.id).join(', ')})` : 'PASS'}`;
+    }
   } else {
     const agent = roster(p.root).agents.find((a) => a.role === role && a.status === 'active');
     if (!agent) throw new Error(`No active ${role} agent. Hire one: mzpi hire <name> --role ${role} --gguf <file>.`);
@@ -347,7 +439,7 @@ export const COMMANDS = {
   seal: { use: 'mzpi seal <project> --by TJ [--reseal]', teaches: 'scripture', does: 'Hashes the master prompt and every work order. After this, the spec is scripture.' },
   check: { use: 'mzpi check <project> [WO number]', teaches: 'index, proof', does: 'Runs every index check herself and records pass or fail. Exit code 0 only when all pass.' },
   board: { use: 'mzpi board <project>', teaches: 'index', does: 'The assembly line: each work order, its station, items passing, strikes.' },
-  dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--send] [--to deepseek --approve "<who, why>"]', teaches: 'hardwired, local, cost, read', does: 'Writes the full brief for one role on one work order. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve.' },
+  dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Mz Pi inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
   proof: { use: 'mzpi proof <report.md> [--agent <name>]', teaches: 'read, strikes', does: 'Checks the READ lines in an agent report against the files on disk. A failed proof is a strike.' },
   hire: { use: 'mzpi hire <name> --role <role> --gguf <file> [--url http://127.0.0.1:8070/v1]', teaches: 'local', does: 'Registers a fresh llama.cpp agent from a local GGUF (checks the GGUF header and its sha256).' },
   roster: { use: 'mzpi roster', teaches: 'strikes', does: 'Lists every agent, role, model hash, status and strikes.' },
@@ -433,7 +525,7 @@ export async function main(argv, say = console.log) {
     for (const r of b.rows) say(`${r.wo.padEnd(5)} ${r.station.padEnd(9)} ${String(r.done).padStart(2)}/${String(r.total).padEnd(2)} ${r.title}`);
     return true;
   }
-  if (cmd === 'dispatch') { await dispatch(p, Number(a2), { role: flag(argv, 'role'), to: flag(argv, 'to'), approve: flag(argv, 'approve'), send: !!flag(argv, 'send'), say }); return true; }
+  if (cmd === 'dispatch') { await dispatch(p, Number(a2), { role: flag(argv, 'role'), to: flag(argv, 'to'), approve: flag(argv, 'approve'), send: !!flag(argv, 'send'), rounds: Number(flag(argv, 'rounds')) || 3, say }); return true; }
   if (cmd === 'floor') {
     for (const m of nextMoves(p)) say(`WO-${m.wo} → ${m.move.padEnd(9)} (${m.why})`);
     const crew = roster().agents.find((a) => a.role === 'floor' && a.status === 'active');
