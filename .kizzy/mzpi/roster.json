@@ -5,13 +5,9 @@
       "role": "build",
       "runtime": "relay",
       "status": "active",
-      "strikes": [
-        {
-          "at": "2026-12-01 15:54 CST",
-          "why": "WO-1 build: no READ lines: nothing proves a file was read"
-        }
-      ],
-      "hired": "2026-12-01 15:51 CST"
+      "strikes": [],
+      "hired": "2026-12-01 15:51 CST",
+      "pardoned": "2026-12-01 15:56 CST"
     }
   ]
 }
