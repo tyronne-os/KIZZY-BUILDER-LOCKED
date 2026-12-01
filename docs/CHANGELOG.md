@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 16:05 CST: v1.0.128
+2 files changed, 19 insertions(+), 12 deletions(-)
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- added `apps/kizzy-forge/forge/__init__.py`
+
 ## 2026-12-01 15:58 CST: v1.0.127
 1 file changed, 3 insertions(+), 7 deletions(-)
 - changed `.kizzy/mzpi/roster.json`
