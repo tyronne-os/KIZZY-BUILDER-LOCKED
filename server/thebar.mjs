@@ -6,8 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as byo from './providers.mjs';
 import { getItems, graphConditioningBlock } from './graph-conditioning.mjs';
+import { gates } from './bar-gates.mjs';
+import { workOrder } from './director.mjs';
 
-export const VERSION = 'bar-v1';
+/* bar-v2 (2026-11-30 CST): every case goes through intake (Art Director + Stylist) and the mandatory gates in
+   ./bar-gates.mjs. Scores from bar-v1 runs are not comparable with bar-v2. */
+export const VERSION = 'bar-v2';
 
 /* BAR_LANE_STANDARDS: one standard per lane (KZ-LN01–KZ-LN09), derived from kv-master-index.json.
    Each lane standard defines the test brief, the pass invariants, and what the judge checks.
@@ -108,7 +112,7 @@ const parse = (t) => { const s = String(t).replace(/<think>[\s\S]*?<\/think>/g, 
 export const PROMPTS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'docs', 'tests', 'prompts');
 export const savedPrompt = (dir, id) => { try { const t = fs.readFileSync(path.join(dir, `${id}.txt`), 'utf8').trim(); return t || null; } catch { return null; } };
 
-export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 4000, temperature: t, reasoning: 'low', signal: AbortSignal.timeout(180000) }) }) {
+export function theBar({ dataDir, writer, jev = null, intake = null, promptsDir = PROMPTS_DIR, judge = (m, t) => byo.complete(...byo.DEEPSEEK, m, { maxTokens: 4000, temperature: t, reasoning: 'low', signal: AbortSignal.timeout(180000) }) }) {
   const sFile = path.join(dataDir, 'thebar-settings.json'), hFile = path.join(dataDir, 'thebar-runs.jsonl');
   const settings = () => { try { const saved = JSON.parse(fs.readFileSync(sFile, 'utf8')); return Object.fromEntries(Object.entries(SETTINGS).map(([g, v]) => [g, { ...v, ...(saved[g] || {}) }])); } catch { return structuredClone(SETTINGS); } };
   function save(next) {
@@ -117,7 +121,7 @@ export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, 
     fs.writeFileSync(sFile, JSON.stringify(cur, null, 2), { mode: 0o600 });
     return cur;
   }
-  async function score(c, prompt, st, key = null) {
+  async function score(c, prompt, st, key = null, run = null) {
     const items = Object.keys(RUBRIC);
     const out = parse(await judge([{ role: 'system', content: `You are the official judge of THE BAR. Score the prompt against each item 0 to 10. Be strict: 10 is rare. Reply JSON only: {"items":{${items.map((k) => `"${k}":0`).join(',')}},"fix":"the one change that would raise the score most"}${GRAPH_CONDITIONING}` },
       { role: 'user', content: `CASE (${c.type}${c.seconds ? `, ${c.seconds} s` : ''}, ${c.kind}): ${c.request}\nRULES: ${JSON.stringify(RUBRIC)}${key ? `\nDIRECTOR ANSWER KEY (the prompt's DIRECTOR section must match it): ${JSON.stringify(key)}` : ''}\nSETTINGS: ${JSON.stringify(st)}\nPROMPT:\n${prompt}` }], st.Scoring.judgeTemperature));
@@ -130,8 +134,9 @@ export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, 
     const deepseekPass = mean >= st.Scoring.passMark && vals.every((v) => v >= st.Scoring.itemPass);
     const jevPass = jv && !jv.error ? jv.pass : null;
     /* Jev missing or down: with requireBoth on, the case cannot pass; that is shown, never hidden. */
-    const pass = deepseekPass && (st.Scoring.requireBoth ? jevPass === true : jevPass !== false);
-    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), fidelity, lensSeen: key && lensSeen ? lensSeen.id === key.lens : null, primaDonna: jv?.primaDonna ?? null, jevItems: jv?.items ? Object.fromEntries(Object.entries(jv.items).filter(([, v]) => !v.pass).map(([k]) => [k, false])) : null, deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
+    const g = gates({ brief: run?.brief, look: run?.look, prompt, crew: run?.crew || [], requireIntake: !!intake });
+    const pass = deepseekPass && (st.Scoring.requireBoth ? jevPass === true : jevPass !== false) && g.pass;
+    return { items: Object.fromEntries(items.map((k, i) => [k, vals[i]])), mean, fix: String(out.fix || '').slice(0, 300), fidelity, lensSeen: key && lensSeen ? lensSeen.id === key.lens : null, primaDonna: jv?.primaDonna ?? null, jevItems: jv?.items ? Object.fromEntries(Object.entries(jv.items).filter(([, v]) => !v.pass).map(([k]) => [k, false])) : null, gates: g.gates, failedGates: g.failed, deepseekPass, jev: jv?.error ? `not checked: ${jv.error}` : jevPass ?? 'no key', pass };
   }
   /* A lens run: every case is written and judged with that lens's recipe as the DIRECTOR answer key. */
   const recipe = (id) => { try { const r = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'web', 'kv-lens-recipes.json'), 'utf8')).recipes[id]; return r ? { lens: id, ...r } : null; } catch { return null; } };
@@ -142,10 +147,12 @@ export function theBar({ dataDir, writer, jev = null, promptsDir = PROMPTS_DIR, 
     if (lens && !key) throw new Error(`no recipe for lens ${lens}`);
     for (const c of cases) {
       try {
+        const run = intake ? await intake(c.request).catch((e) => ({ brief: null, look: null, crew: [{ role: 'ART_DIRECTOR', model: null, ok: false, tried: [e.message] }] })) : null;
+        const order = run ? workOrder(run) : '';
         const w = saved
           ? (() => { const p = savedPrompt(promptsDir, c.id); if (!p) throw new Error(`no saved prompt for ${c.id} in docs/tests/prompts`); return { prompt: p }; })()
-          : await writer({ id: c.id, request: c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords, ...(key ? { director_answer_key: key } : {}) } });
-        const s = await score(c, w.prompt, st, key);
+          : await writer({ id: c.id, request: order ? `${c.request}\n\n${order}` : c.request, kind: c.kind, target: c.type, settings: { ...(c.type === 'video' ? st.Video : st.Image), maxWords: st['Prompt writing'].maxWords, ...(key ? { director_answer_key: key } : {}) } });
+        const s = await score(c, w.prompt, st, key, run);
         results.push({ id: c.id, type: c.type, source: saved ? 'saved' : 'writer', prompt: w.prompt, ...s });
       } catch (e) { results.push({ id: c.id, type: c.type, source: saved ? 'saved' : 'writer', error: String(e.message || e), pass: false, mean: 0 }); }
       emit(results.at(-1));

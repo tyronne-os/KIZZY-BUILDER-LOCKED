@@ -1,8 +1,11 @@
-/* Kizzy Director (2026-11-30 CST): Four-member crew for Kizzy Highclere.
-   DIRECTOR  — nvidia/nemotron-3-ultra-550b-a55b        writes the master prompt
-   STYLIST   — mistralai/mistral-large-4-1t-a52b        refines texture and atmosphere
-   CAMERA    — nvidia/nemotron-3.5-super-vl-120b-a12b   looks at the rendered frame
-   JEV       — TypeSafe System One                      governance check
+/* Kizzy Director crew (rebuilt 2026-11-30 CST). Intake first, the drive-thru:
+   ART_DIRECTOR — Qwen 3.8 27B (Vultr), falls back to NVIDIA VL 120B   reads the request and photo, writes the brief
+   STYLIST      — DeepSeek Flash (Vultr), falls back to NVIDIA Bolt    writes the look from the same references
+   DIRECTOR     — DeepSeek Flash (Vultr), falls back to NVIDIA Ultra   writes the Kizzy Nine from the work order
+   CAMERA       — NVIDIA VL 120B                                       reads the rendered frame
+   JEV          — TypeSafe System One                                  governance
+   Art Director and Stylist share one reference library (./refs.mjs). THE BAR gates (./bar-gates.mjs) are mandatory.
+   Every answer records the model that gave it, so a fallback is shown, never hidden.
    Keys live in ~/.config/kizzy (mode 600), never in chats, logs or Git. */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,6 +14,8 @@ import * as byo from './providers.mjs';
 import { sevenText, sevenGaps, sevenGuide, chooseLens, starKind } from './seven.mjs';
 import { jev, noul, score, choice, box } from './jev.mjs';
 import { graphConditioningBlock } from './graph-conditioning.mjs';
+import { library, refsText } from './refs.mjs';
+import { gates } from './bar-gates.mjs';
 
 const FILE = path.join(os.homedir(), '.config', 'kizzy', 'director.json');
 const DEEPSEEK = { base: 'https://api.vultrinference.com/v1', model: 'deepseek-v4.1-flash-1017:free' };
@@ -21,7 +26,7 @@ export const STANDARDS = {
   framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
   environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
   light: 'Light follows the standard: diffused key with negative fill around 3:1 to 4:1 indoors; outdoors silk, open shade or golden hour, never raw overhead sun.',
-  camera: 'Camera and optics follow the standard: cinema camera, 50 to 85 mm prime at T2.0 to T2.8, 180-degree shutter.',
+  camera: 'Camera and optics follow the standard: for motion, an Alexa 35 look with a Cooke 50, 65 or 85 mm prime at T2.0 to T2.8 and a 180-degree shutter; for an editorial still, 150 MP medium format with an 80 to 110 mm lens is also correct.',
   colorist: 'The finish follows the standard: print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
   texture: 'Skin, hair and fabric look unretouched: visible pores, individual hair strands, fabric weave, no waxy or oily sheen.',
   life: 'The person looks alive: a small involuntary movement or natural expression, nothing frozen, doll-like or uncanny.',
@@ -45,9 +50,36 @@ export function parseJson(text) {
   try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; }
 }
 
-export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = null } = {}) {
-  /* onCrew(step, status) — 'step' is one of DIRECTOR|STYLIST|CAMERA|JEV, status is 'start'|'done'|'error' */
-  const crew = (step, status) => { try { onCrew?.(step, status); } catch {} };
+export const CREW = ['ART_DIRECTOR', 'STYLIST', 'DIRECTOR', 'CAMERA', 'JEV'];
+
+/* The work order the Director writes from: the Art Director's brief plus the Stylist's look, with only the references
+   they cited. THE BAR's G2 checks the prompt against the same MUST KEEP and MUST INCLUDE lines. */
+export function workOrder({ brief, look, refs = [] } = {}) {
+  if (!brief && !look) return '';
+  const list = (a) => (a || []).filter(Boolean).map((x) => `- ${x}`).join('\n') || '- (none)';
+  const cited = new Set([...(brief?.refs || []), ...(look?.refs || [])]);
+  const used = refs.filter((r) => cited.has(r.id));
+  return [
+    'WORK ORDER (Art Director + Stylist, mandatory; THE BAR checks it):',
+    brief && `STAR: ${brief.star?.name || '?'} (${brief.star?.kind || '?'}): ${brief.star?.purpose || '?'}`,
+    brief?.intent && `INTENT: ${brief.intent}`,
+    brief?.medium && `MEDIUM: ${brief.medium}`,
+    brief && `MUST KEEP (carry each in the prompt, TJ's words where possible):\n${list(brief.must_keep)}`,
+    brief && `MUST NOT:\n${list(brief.must_not)}`,
+    brief?.decided?.length && `DECIDED AT INTAKE:\n${list(brief.decided)}`,
+    brief?.photo?.present && `PHOTO READ (${brief.photo.quality || 'ok'}): ${(brief.photo.read || []).join('; ')}`,
+    look && `LOOK: wardrobe ${look.wardrobe || '-'} · palette ${look.palette || '-'} · texture ${look.texture || '-'} · skin ${look.skin || '-'} · set ${look.set_dressing || '-'} · atmosphere ${look.atmosphere || '-'} · light mood ${look.light_mood || '-'}`,
+    look && `MUST INCLUDE (carry these phrases):\n${list(look.must_include)}`,
+    brief?.lens_hint && `LENS HINT: ${brief.lens_hint}`,
+    used.length && `REFERENCES:\n${refsText(used)}`,
+  ].filter(Boolean).join('\n');
+}
+
+export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = null, models = null } = {}) {
+  /* onCrew(step, status, info) — step is one of CREW; status 'start'|'done'|'error'; info.model names who answered. */
+  const crew = (step, status, info = {}) => { try { onCrew?.(step, status, info); } catch {} };
+  let refLib = null;
+  const refs = () => (refLib ||= library(root));
   const standard = () => fs.readFileSync(path.join(root, 'beryl-vanity', 'director', 'STANDARD.md'), 'utf8');
   const lensText = () => {
     try {
@@ -82,47 +114,86 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     return status();
   }
 
-  async function ask(brain, messages, maxTokens = 3000) {
-    const nvKey = byo.keyOf('nvidia-nim');
-    if (!brain.key && !nvKey) throw new Error('key missing: type "direct" in the Highclere prompt box to add it');
-    if (brain.key) {
-      const r = await fetchImpl(`${brain.base}/chat/completions`, {
-        method: 'POST', signal: AbortSignal.timeout(180000),
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${brain.key}` },
-        body: JSON.stringify({ model: brain.model, messages, max_tokens: maxTokens, temperature: 0, reasoning_effort: 'low' }),
-      });
-      if (r.ok) return (await r.json()).choices?.[0]?.message?.content || '';
-      if (!nvKey || ![401, 403, 429, 500, 502, 503, 504].includes(r.status)) throw new Error(`DeepSeek answered ${r.status}`);
-    }
-    /* DIRECTOR — Ultra 550B; thinking off so the full budget goes to output. */
-    const r = await fetchImpl('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST', signal: AbortSignal.timeout(180000),
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${nvKey}` },
-      body: JSON.stringify({ model: byo.NVIDIA[1], messages, max_tokens: maxTokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }),
-    });
-    if (!r.ok) throw new Error(`DIRECTOR answered ${r.status}`);
-    return (await r.json()).choices?.[0]?.message?.content || '';
+  /* Each role's models in order. The first is the role's own; the rest are fallbacks, and using one is recorded. */
+  const NIM = 'https://integrate.api.nvidia.com/v1';
+  function routes(role) {
+    const k = keys(), nv = byo.keyOf('nvidia-nim');
+    const vultr = (model, extra = {}) => k.deepseek.key && { base: k.deepseek.base, key: k.deepseek.key, model, extra };
+    const nim = (model) => nv && { base: NIM, key: nv, model, extra: { chat_template_kwargs: { enable_thinking: false } } };
+    const map = {
+      ART_DIRECTOR: [vultr(byo.ART_DIRECTOR[1]), nim(byo.NVIDIA_CAMERA[1])],
+      STYLIST: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA_STYLIST[1])],
+      DIRECTOR: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA[1])],
+    };
+    /* models: { ROLE: ['nvidia-nim:model', 'vultr-inference:model'] } replaces a seat's list (tools/crew-eval.mjs). */
+    const pick = models?.[role]?.map((id) => { const [prov, ...m] = id.split(':'); const name = m.join(':'); return prov === 'nvidia-nim' ? nim(name) : vultr(name); });
+    return (pick || map[role]).map((r, i) => r && { ...r, fallback: i > 0 }).filter(Boolean);
   }
 
-  /* STYLIST — DeepSeek Flash: refines texture, atmosphere and sensory language without touching technical specs. */
-  async function stylize(prompt) {
-    const k = keys();
-    if (!k.deepseek.key) return prompt;
+  /* One call for every crew member. `check` rejects an answer that is unusable (for intake: not JSON), and the next
+     model is tried. The log is what THE BAR's G5 reads. */
+  async function call(role, messages, { maxTokens = 3000, check = (t) => !!t.trim(), log = [] } = {}) {
+    const list = routes(role);
+    if (!list.length) throw new Error('key missing: type "direct" in the Highclere prompt box to add it');
+    const tried = [];
+    for (const r of list) {
+      try {
+        const res = await fetchImpl(`${r.base}/chat/completions`, {
+          method: 'POST', signal: AbortSignal.timeout(180000),
+          headers: { 'content-type': 'application/json', authorization: `Bearer ${r.key}` },
+          body: JSON.stringify({ model: r.model, messages, max_tokens: maxTokens, temperature: 0, ...r.extra }),
+        });
+        if (!res.ok) { tried.push(`${r.model} ${res.status}`); continue; }
+        const text = String((await res.json()).choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (!check(text)) { tried.push(`${r.model} unusable answer`); continue; }
+        log.push({ role, model: r.model, ok: true, fallback: r.fallback, tried });
+        return { text, model: r.model, fallback: r.fallback };
+      } catch (e) { tried.push(`${r.model} ${e.name === 'TimeoutError' ? 'timeout' : e.message}`); }
+    }
+    log.push({ role, model: null, ok: false, fallback: false, tried });
+    throw new Error(`${role} got no answer: ${tried.join('; ')}`);
+  }
+  const ask = async (_brain, messages, maxTokens = 3000) => (await call('DIRECTOR', messages, { maxTokens })).text;
+
+  /* INTAKE, the drive-thru. The Art Director reads TJ's words and the photo against the shared references and writes
+     the brief; the Stylist writes the look from the same references. A member that cannot answer is logged and the run
+     goes on, so THE BAR fails it in plain sight instead of a pass-through hiding it. */
+  async function intake(request, image = '', photoNote = '', { brief: givenBrief = null } = {}) {
+    const log = [], hasPhoto = /^data:image\/(png|jpe?g|webp);base64,/.test(String(image || ''));
+    const found = refs().search(`${request} ${photoNote}`, 6);
+    const isJson = (t) => !!parseJson(t);
+    let brief = null, look = null;
+
+    if (givenBrief) brief = givenBrief;
+    else crew('ART_DIRECTOR', 'start');
+    if (!givenBrief) try {
+      const adText = `You are the Art Director of Kizzy Highclere, first at intake. TJ is the client who orders the shot; TJ is never the subject unless the request says so. Read the request${hasPhoto ? ' and the photo' : ''}. Decide the star, what must survive into the shot, and${hasPhoto ? ' what the photo tells you (skin tone and undertone, light direction, wardrobe, setting, and whether its quality is usable)' : ' what is missing'}. Use the references below, cite the ids you used. Reply with JSON only:
+{"star":{"name":"","kind":"person|people|place|thing","purpose":""},"intent":"one line","medium":"still|motion","must_keep":["2 to 6 short phrases in TJ's own words"],"must_not":["what would break the request"],"photo":{"present":${hasPhoto},"quality":"ok|dark|blown-out|soft|low-res|noisy","usable":true,"read":["what you see"]},"lens_hint":"a lens id from the references","refs":["ids"],"decided":["choices the request left open that you made, one line each"],"cannot_shoot":""}
+You decide every open choice (expression, gaze, pose, colour) and list it under "decided". Fill "cannot_shoot" only when the request cannot be shot at all: no subject, or two demands that contradict. Otherwise leave it empty.
+${photoNote ? `\nPHOTO PRE-PASS: ${photoNote}` : ''}
+REFERENCES:
+${refsText(found)}
+
+REQUEST:
+${String(request).slice(0, 3000)}`;
+      const a = await call('ART_DIRECTOR', [{ role: 'user', content: hasPhoto ? [{ type: 'text', text: adText }, { type: 'image_url', image_url: { url: image } }] : adText }], { maxTokens: 1500, check: isJson, log });
+      brief = parseJson(a.text);
+      brief.photo = { ...(brief.photo || {}), present: hasPhoto };
+      brief.blocking = brief.cannot_shoot ? [String(brief.cannot_shoot)] : [];
+      crew('ART_DIRECTOR', 'done', { model: a.model, fallback: a.fallback });
+    } catch { crew('ART_DIRECTOR', 'error'); }
+
+    crew('STYLIST', 'start');
     try {
-      const r = await fetchImpl(`${k.deepseek.base}/chat/completions`, {
-        method: 'POST', signal: AbortSignal.timeout(90000),
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${k.deepseek.key}` },
-        body: JSON.stringify({
-          model: k.deepseek.model, temperature: 0, max_tokens: 2000,
-          messages: [
-            { role: 'system', content: 'You are the Stylist for Kizzy Highclere. You receive a photographic prompt. Rewrite only the descriptive language — texture, fabric, skin tone, light quality, atmosphere, scent-like sensory cues. Keep every technical spec (camera, lens, f-stop, shutter, grade) word-for-word. Keep the section structure. Return the full prompt, nothing else.' },
-            { role: 'user', content: String(prompt).slice(0, 4000) },
-          ],
-        }),
-      });
-      if (!r.ok) return prompt;
-      return (await r.json()).choices?.[0]?.message?.content?.trim() || prompt;
-    } catch { return prompt; } // stylist failure is non-fatal
+      const s = await call('STYLIST', [
+        { role: 'system', content: 'You are the Stylist of Kizzy Highclere, paired with the Art Director at intake. From the brief and the shared references, set the look. Concrete materials, colours and textures only; no camera or lens settings (the Director owns those). Reply with JSON only: {"wardrobe":"","palette":"","texture":"","skin":"","set_dressing":"","atmosphere":"","light_mood":"","must_include":["4 to 8 short concrete phrases the Director must carry"],"refs":["ids"]}' },
+        { role: 'user', content: `REQUEST:\n${String(request).slice(0, 2000)}\n\nBRIEF:\n${JSON.stringify(brief || {})}\n\nREFERENCES:\n${refsText(found)}` },
+      ], { maxTokens: 1200, check: isJson, log });
+      look = parseJson(s.text);
+      crew('STYLIST', 'done', { model: s.model, fallback: s.fallback });
+    } catch { crew('STYLIST', 'error'); }
+
+    return { brief, look, refs: found, crew: log };
   }
 
   /* CAMERA — VL 120B: looks at a rendered frame and reports what it actually sees vs the prompt. */
@@ -159,23 +230,28 @@ ${lensText()}
 REQUEST:
 ${String(request).slice(0, 4000)}`;
     const ref = /^data:image\/(png|jpe?g|webp);base64,/.test(image || '');
-    const raw = await ask(k.deepseek, [{ role: 'user', content: ref ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] : text }], 6000);
+    const raw = ref
+      ? (await call('ART_DIRECTOR', [{ role: 'user', content: [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] }], { maxTokens: 6000 })).text
+      : await ask(k.deepseek, [{ role: 'user', content: text }], 6000);
     const out = parseJson(raw);
     if (!out?.light) throw new Error('Realism Spec did not return settings');
     return out;
   }
 
-  /* DIRECTOR → STYLIST: write the master prompt then refine its sensory language. */
-  async function compose(request, estate = 'highclere', settings = null, fix = '', image = '') {
-    const k = keys();
+  /* INTAKE → DIRECTOR. The Director writes from the work order; intake runs first unless the caller already has it. */
+  async function produce(request, { estate = 'highclere', settings = null, fix = '', image = '', photoNote = '', intake: given = null } = {}) {
+    const run = given || await intake(request, image, photoNote);
+    const order = workOrder(run);
+    const log = [...(run.crew || [])].filter((c) => c.role !== 'DIRECTOR'); // a revision replaces the Director's entry
     crew('DIRECTOR', 'start');
     let out;
     try {
-      out = await ask(k.deepseek, [
-        { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\n${graphConditioningBlock(root)}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
+      const d = await call('DIRECTOR', [
+        { role: 'system', content: `You are the Director of Photography and Senior DI Colorist for Kizzy Highclere, estate ${estate}. Apply this standard exactly (its five blocks map onto the sections below):\n\n${standard()}\n\n${sevenGuide(settings?.lens_pick || null)}\n${graphConditioningBlock(root)}\nReply with the JSON only. Keep the subject, action and setting TJ gave; add only what the standard requires.${order ? `\nThe work order below is mandatory: carry every MUST KEEP and MUST INCLUDE phrase into the sections it belongs to, and nothing on the MUST NOT list.\n\n${order}` : ''}${settings ? `\nUse exactly these settings from the Realism Spec: ${JSON.stringify(settings)}` : ''}${fix ? `\nGovernance rejected the last version. Fix: ${fix}` : ''}` },
         { role: 'user', content: String(request).slice(0, 4000) },
-      ]);
-      crew('DIRECTOR', 'done');
+      ], { log });
+      out = d.text;
+      crew('DIRECTOR', 'done', { model: d.model, fallback: d.fallback });
     } catch (e) { crew('DIRECTOR', 'error'); throw e; }
 
     /* KIZZY SEVEN when the reply is the JSON; plain text passes through. */
@@ -191,14 +267,10 @@ ${String(request).slice(0, 4000)}`;
       formatted = out.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
     }
 
-    /* STYLIST: refine sensory language. */
-    crew('STYLIST', 'start');
-    try {
-      const refined = await stylize(formatted);
-      crew('STYLIST', 'done');
-      return refined;
-    } catch { crew('STYLIST', 'error'); return formatted; }
+    return { prompt: formatted, brief: run.brief, look: run.look, refs: (run.refs || []).map((r) => r.id), crew: log };
   }
+  /* Same call as before for callers that only want the text (kvpipeline, tools). Intake still runs first. */
+  const compose = async (request, estate = 'highclere', settings = null, fix = '', image = '') => (await produce(request, { estate, settings, fix, image })).prompt;
   let lastSpec = null, lastGaps = [], lastPick = null;
 
   /* Jev (TypeSafe System One, docs.typesafe.ai) as governance. It answers typed questions with probabilities, not text:
@@ -206,7 +278,7 @@ ${String(request).slice(0, 4000)}`;
      a rendered frame itself. The subject decides the wording of two items (see STANDARDS / STANDARDS_OBJECT): asking a
      ceramic cup whether "the person looks alive" is a question it can only fail. */
   const rulesFor = (kind) => (kind === 'person' || kind === 'people' ? STANDARDS : STANDARDS_OBJECT);
-  async function confirm(prompt, frame) {
+  async function confirm(prompt, frame, run = null) {
     const k = keys();
     if (!k.jev.key && !jevClient) throw new Error('Jev key missing: type "direct" in the Highclere prompt box to add it');
     let lenses = [];
@@ -227,7 +299,7 @@ ${String(request).slice(0, 4000)}`;
     let cameraNote = '';
     if (image) {
       crew('CAMERA', 'start');
-      try { cameraNote = await cameraLook(prompt, frame); crew('CAMERA', 'done'); } catch { crew('CAMERA', 'error'); }
+      try { cameraNote = await cameraLook(prompt, frame); crew('CAMERA', cameraNote ? 'done' : 'error', { model: byo.NVIDIA_CAMERA[1] }); } catch { crew('CAMERA', 'error'); }
     }
     crew('JEV', 'start');
     const J = jevClient ? jev({ client: jevClient }) : jev({ key: k.jev.key, base: k.jev.base, model: k.jev.model });
@@ -240,8 +312,14 @@ ${String(request).slice(0, 4000)}`;
     const lensSeen = answers.lens_seen ? { id: answers.lens_seen.label, sure: answers.lens_seen.confidence ?? null } : null;
     const items = Object.fromEntries(ITEMS.map((i) => { const a = answers[i]; return [i, { pass: a?.pass === true, note: typeof a?.yes === 'number' ? `${Math.round(a.yes * 100)}% sure it meets the standard` : 'no answer' }]; }));
     const failed = ITEMS.filter((i) => !items[i].pass);
-    return { pass: !failed.length && primaDonna !== false && (fidelity == null || fidelity >= 70), kind, items, fidelity, lensSeen, primaDonna, starBox, fix: failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : primaDonna === false ? 'The star (PRIMA_DONNA) is not featured correctly' : '' };
+    const jevPass = !failed.length && primaDonna !== false && (fidelity == null || fidelity >= 70);
+    const jevFix = failed.length ? `Strengthen: ${failed.join(', ')}` : fidelity != null && fidelity < 70 ? `DIRECTOR fidelity ${fidelity}%` : primaDonna === false ? 'The star (PRIMA_DONNA) is not featured correctly' : '';
+    /* THE BAR gates are mandatory on every confirm. With a run (brief, look, crew log) the intake and work order gates
+       join; without one, structure, banned words and Jev still have to pass. */
+    const g = gates({ brief: run?.brief || null, look: run?.look || null, prompt, crew: run?.crew || [], jev: { pass: jevPass, fix: jevFix }, requireIntake: !!run });
+    const gateFix = g.gates.filter((x) => !x.pass && x.id !== 'G6').map((x) => `${x.name}: ${x.why}`).join(' · ');
+    return { pass: g.pass, jevPass, gates: g.gates, failedGates: g.failed, cameraNote, kind, items, fidelity, lensSeen, primaDonna, starBox, fix: [gateFix, jevFix].filter(Boolean).join(' · ') };
   }
 
-  return { status, setKeys, spec, compose, confirm, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };
+  return { status, setKeys, spec, intake, produce, compose, confirm, refs, seven: () => ({ spec: lastSpec, gaps: lastGaps, pick: lastPick }) };
 }

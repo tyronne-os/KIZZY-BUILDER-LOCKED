@@ -2,6 +2,22 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 20:07 CST: v1.0.97
+13 files changed, 600 insertions(+), 141 deletions(-)
+- changed `data/studio.json`
+- added `docs/THE_BAR_WORKFLOW.md`
+- added `server/bar-gates.mjs`
+- changed `server/director.mjs`
+- changed `server/providers.mjs`
+- added `server/refs.mjs`
+- changed `server/server.mjs`
+- changed `server/thebar.mjs`
+- added `tools/crew-eval.mjs`
+- added `tools/tests/bar-gates.test.mjs`
+- changed `tools/tests/director.test.mjs`
+- changed `tools/tests/thebar.test.mjs`
+- changed `web/director.js`
+
 ## 2026-11-30 19:45 CST: v1.0.96
 3 files changed, 64 insertions(+), 6 deletions(-)
 - changed `server/director.mjs`

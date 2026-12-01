@@ -4,8 +4,13 @@ process.env.HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'dir-'));
 const { director, parseJson, STANDARDS, STANDARDS_OBJECT } = await import('../../server/director.mjs');
 const root = path.resolve(import.meta.dirname, '../..');
 const calls = [];
-const fake = async (url, o) => { const b = JSON.parse(o.body); calls.push({ url, model: b.model, auth: o.headers.authorization, sys: b.messages?.[0].content, b, h: o.headers });
-  return { ok: true, json: async () => ({ choices: [{ message: { content: 'five block prompt' } }] }) }; };
+/* Each crew member gets an answer in its own shape: JSON for intake, the prompt for the Director. */
+const BRIEF = { star: { name: 'the woman', kind: 'person', purpose: 'quiet portrait' }, must_keep: ['woman at a window'], must_not: [], photo: {}, refs: ['recipe:cooke_s4'], blocking: [] };
+const LOOK = { wardrobe: 'wool', must_include: ['grey wool sweater'], refs: [] };
+const fake = async (url, o) => { const b = JSON.parse(o.body); const sys = typeof b.messages?.[0].content === 'string' ? b.messages[0].content : b.messages?.[0].content?.[0]?.text || '';
+  calls.push({ url, model: b.model, auth: o.headers.authorization, sys, b, h: o.headers });
+  const content = /^You are the Art Director/.test(sys) ? JSON.stringify(BRIEF) : /^You are the Stylist/.test(sys) ? JSON.stringify(LOOK) : 'five block prompt';
+  return { ok: true, json: async () => ({ choices: [{ message: { content } }] }) }; };
 /* The Jev side is the official SDK now; this stand-in answers in the SDK's shape and records what it was asked. */
 const asked = [];
 const jevAnswer = (questions) => ({
@@ -21,10 +26,15 @@ check('bad JEV address refused', (() => { try { D.setKeys({ jevBase: 'http://x' 
 const st = D.setKeys({ deepseekKey: 'ds-key-123456', jevKey: 'jev-key-123456', jevBase: 'https://jev.example/v1', jevModel: 'jev-1' });
 check('both keys saved, file private', st.deepseek && st.jev && (fs.statSync(path.join(process.env.HOME, '.config/kizzy/director.json')).mode & 0o077) === 0);
 check('status never returns keys', !JSON.stringify(D.status()).includes('key-123456'));
-check('DeepSeek writes with the standard', (await D.compose('a woman at a window')) === 'five block prompt' && calls[0].sys.includes('five-block') && calls[0].auth === 'Bearer ds-key-123456');
+check('DeepSeek writes with the standard', (await D.compose('a woman at a window')) === 'five block prompt' && calls.find((c) => c.sys.includes('Director of Photography'))?.sys.includes('five-block') && calls[0].auth === 'Bearer ds-key-123456');
+check('intake runs first: Art Director on Qwen, then Stylist, then Director', calls[0].model === 'qwen3.8-27b' && /Stylist/.test(calls[1].sys) && /Director of Photography/.test(calls[2].sys));
+check('the Director is handed the work order', calls[2].sys.includes('MUST KEEP') && calls[2].sys.includes('woman at a window') && calls[2].sys.includes('grey wool sweater'));
+const run = await D.produce('a woman at a window');
+check('a run reports who answered each seat', run.crew.map((c) => c.role).join() === 'ART_DIRECTOR,STYLIST,DIRECTOR' && run.crew.every((c) => c.ok && c.model));
 
 const person = 'PRIMA_DONNA: the welder\nquery PRIMA_DONNA {\n  star: "the welder"\n  kind: "person"\n}\n';
 const v = await D.confirm(person);
+check('confirm carries THE BAR gates', Array.isArray(v.gates) && v.gates.some((g) => g.id === 'G3' && !g.pass));
 check('Jev judges each item, one failure fails the whole', asked[0].body.questions.light.type === 'noul' && v.pass === false && v.items.texture.pass && v.kind === 'person');
 check('a person prompt is asked the person standard', asked[0].body.questions.life.instructions === STANDARDS.life);
 const thing = person.replace('kind: "person"', 'kind: "thing"');

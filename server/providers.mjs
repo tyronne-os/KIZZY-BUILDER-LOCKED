@@ -81,6 +81,8 @@ export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
 export const NVIDIA        = ['nvidia-nim', 'nvidia/nemotron-3-ultra-550b-a55b'];       // DIRECTOR
 export const NVIDIA_STYLIST = ['nvidia-nim', 'nvidia/nemotron-3.5-bolt-e4b'];          // STYLIST (fast, non-reasoning)
 export const NVIDIA_CAMERA  = ['nvidia-nim', 'nvidia/nemotron-3.5-super-vl-120b-a12b']; // CAMERA (vision)
+export const ART_DIRECTOR   = ['vultr-inference', 'qwen3.8-27b'];                       // ART DIRECTOR (intake, eyes); falls back to NVIDIA_CAMERA
+export const QWEN_IMAGE     = ['vultr-inference', 'qwen-image-2.1'];                    // photo repair, not wired: price per image unconfirmed
 
 export const history = () => (load()._log || []).slice().reverse();
 

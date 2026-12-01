@@ -19,16 +19,17 @@
     return (typeof S !== 'undefined' && S.engine) || 'highclere';
   };
 
-  /* ── Crew panel ── */
-  const CREW = ['DIRECTOR', 'STYLIST', 'ENHANCER', 'CAMERA', 'JEV'];
-  const CREW_LABEL = { DIRECTOR: '🎬 Director', STYLIST: '✨ Stylist', ENHANCER: '🔧 Enhancer', CAMERA: '📷 Camera', JEV: '⚖️ Jev' };
-  let crewEl = null;
+  /* ── Crew panel: intake first (Art Director + Stylist), then Director, Camera, Jev. Hover a name to see the model
+     that answered; orange means a fallback model answered. A second row shows THE BAR gates. ── */
+  const CREW = ['ART_DIRECTOR', 'STYLIST', 'DIRECTOR', 'CAMERA', 'JEV'];
+  const CREW_LABEL = { ART_DIRECTOR: '🎨 Art Director', STYLIST: '✨ Stylist', DIRECTOR: '🎬 Director', CAMERA: '📷 Camera', JEV: '⚖️ Jev' };
+  let crewEl = null, gateEl = null;
 
   function buildCrewPanel() {
     if (crewEl) return;
     crewEl = document.createElement('div');
     crewEl.id = 'crew-panel';
-    crewEl.style.cssText = 'display:flex;gap:12px;margin:8px 0;padding:8px 12px;background:rgba(0,0,0,.35);border-radius:8px;font-size:12px;letter-spacing:.04em';
+    crewEl.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 4px;padding:8px 12px;background:rgba(0,0,0,.35);border-radius:8px;font-size:12px;letter-spacing:.04em';
     for (const name of CREW) {
       const el = document.createElement('span');
       el.id = `crew-${name}`;
@@ -36,24 +37,40 @@
       el.style.cssText = 'opacity:.35;transition:all .3s';
       crewEl.append(el);
     }
+    gateEl = document.createElement('div');
+    gateEl.id = 'gate-panel';
+    gateEl.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;font-size:11px';
     note.insertAdjacentElement('afterend', crewEl);
+    crewEl.insertAdjacentElement('afterend', gateEl);
   }
 
-  function crewSet(name, status) {
+  function crewSet(name, status, info = {}) {
     const el = crewEl?.querySelector(`#crew-${name}`); if (!el) return;
+    if (info.model) el.title = `${info.model}${info.fallback ? ' (fallback)' : ''}`;
     if (status === 'start') { el.style.opacity = '1'; el.style.color = '#ffe082'; el.style.fontWeight = '700'; }
-    else if (status === 'done') { el.style.opacity = '1'; el.style.color = '#a5d6a7'; el.style.fontWeight = '400'; }
-    else if (status === 'error') { el.style.opacity = '1'; el.style.color = '#ef9a9a'; }
+    else if (status === 'done') { el.style.opacity = '1'; el.style.color = info.fallback ? '#ffb74d' : '#a5d6a7'; el.style.fontWeight = '400'; }
+    else if (status === 'error') { el.style.opacity = '1'; el.style.color = '#ef9a9a'; el.style.fontWeight = '400'; }
   }
 
   function resetCrew() {
     for (const name of CREW) {
       const el = crewEl?.querySelector(`#crew-${name}`); if (!el) continue;
-      el.style.opacity = '.35'; el.style.color = ''; el.style.fontWeight = '';
+      el.style.opacity = '.35'; el.style.color = ''; el.style.fontWeight = ''; el.title = '';
     }
+    if (gateEl) gateEl.replaceChildren();
   }
 
-  /* ── ENHANCER — canvas pre-processor: clean bad photos before CAMERA and Jev see them ── */
+  function showGates(gates = []) {
+    gateEl.replaceChildren(...gates.map((g) => {
+      const c = document.createElement('span');
+      c.textContent = `${g.pass ? '✓' : '✗'} ${g.id} ${g.name}`;
+      c.title = g.why || '';
+      c.style.cssText = `padding:2px 8px;border-radius:99px;border:1px solid ${g.pass ? '#4caf50' : '#e57373'};color:${g.pass ? '#a5d6a7' : '#ef9a9a'}`;
+      return c;
+    }));
+  }
+
+  /* ── Photo pre-pass for the Art Director: reads exposure and corrects it in the browser before intake ── */
   function readRefFile() {
     const inp = document.getElementById('refFile');
     const f = inp?.files?.[0];
@@ -70,9 +87,10 @@
       const img = new Image();
       img.onload = () => {
         const c = document.createElement('canvas');
-        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)); // phone photos can be 12 MP; 1600 px is plenty to read
+        c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
         const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
 
         /* Analyze brightness */
         const px = ctx.getImageData(0, 0, c.width, c.height).data;
@@ -93,6 +111,7 @@
         const quality = avgLum < 40 ? 'very dark' : avgLum < 80 ? 'dark' : avgLum > 220 ? 'blown-out' : 'ok';
         res({ dataUrl: c2.toDataURL('image/jpeg', 0.92), quality, avgLum: Math.round(avgLum) });
       };
+      img.onerror = () => res({ dataUrl, quality: 'unreadable', avgLum: 0 });
       img.src = dataUrl;
     });
   }
@@ -118,7 +137,7 @@
           for (const line of lines) {
             if (!line.startsWith('data: ')) continue;
             const d = JSON.parse(line.slice(6));
-            if (d.crew) crewSet(d.crew, d.status);
+            if (typeof d.crew === 'string') crewSet(d.crew, d.status, d); // the final result also has a crew list
             else result = d;
           }
         }
@@ -154,27 +173,29 @@
     if (!text) return say('Describe the shot first, then press Direct.', true);
     btn.disabled = true;
     buildCrewPanel(); resetCrew();
-    let cleanFrame = null;
     try {
-      say('Crew is on it…');
-
-      /* ENHANCER: read and clean the reference photo before CAMERA and Jev see it */
-      const rawFrame = await readRefFile();
-      if (rawFrame) {
-        crewSet('ENHANCER', 'start');
-        try {
-          const { dataUrl, quality, avgLum } = await enhanceFrame(rawFrame);
-          cleanFrame = dataUrl;
-          crewSet('ENHANCER', 'done');
-          if (quality !== 'ok') say(`Enhancer: photo was ${quality} (lum ${avgLum}) — corrected before CAMERA`);
-        } catch { crewSet('ENHANCER', 'error'); cleanFrame = rawFrame; }
+      say('Intake: Art Director and Stylist are on it…');
+      /* The reference photo is the Art Director's to read. Camera and Jev judge renders, never the input photo. */
+      let image = '', photoNote = '';
+      const raw = await readRefFile();
+      if (raw) {
+        try { const e = await enhanceFrame(raw); image = e.dataUrl; photoNote = `browser pre-pass: exposure ${e.quality} (luminance ${e.avgLum}), ${e.quality === 'ok' ? 'unchanged' : 'corrected'}`; }
+        catch { image = raw; }
       }
-
-      const { prompt } = await ssePost('/api/director/compose', { request: text, estate: estate() });
-      box.value = prompt; box.dispatchEvent(new Event('input'));
-      const v = await ssePost('/api/director/confirm', { prompt, frame: cleanFrame });
-      const failed = Object.entries(v.items || {}).filter(([, x]) => x?.pass === false).map(([k, x]) => `${k}: ${x.note}`);
-      say(v.pass ? 'CONFIRMED — ready to render.' : `NOT CONFIRMED · ${failed.join(' · ')}${v.fix ? ` · Fix: ${v.fix}` : ''}`, !v.pass);
+      const run = await ssePost('/api/director/compose', { request: text, estate: estate(), image, photoNote });
+      box.value = run.prompt; box.dispatchEvent(new Event('input'));
+      if (run.brief?.star) say(`Brief: ${run.brief.star.name} — ${run.brief.star.purpose}. Jev is checking…`);
+      let v = await ssePost('/api/director/confirm', { prompt: run.prompt, run: { brief: run.brief, look: run.look, crew: run.crew } });
+      showGates(v.gates);
+      /* One revision round: intake stands (G1 passed), the Director rewrites with Jev's and the gates' fix. */
+      if (!v.pass && !v.failedGates?.includes('G1')) {
+        say(`Revising · ${v.fix}`);
+        const again = await ssePost('/api/director/compose', { request: text, estate: estate(), intake: { brief: run.brief, look: run.look, refs: [], crew: run.crew }, fix: v.fix });
+        box.value = again.prompt; box.dispatchEvent(new Event('input'));
+        v = await ssePost('/api/director/confirm', { prompt: again.prompt, run: { brief: run.brief, look: run.look, crew: again.crew } });
+        showGates(v.gates);
+      }
+      say(v.pass ? 'PASSED THE BAR — ready to render.' : `NOT YET · ${v.fix}`, !v.pass);
     } catch (e) { say(`Crew error: ${e.message}`, true); }
     finally { btn.disabled = false; }
   }

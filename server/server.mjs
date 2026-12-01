@@ -4887,45 +4887,35 @@ if (req.method === 'POST' && p === '/api/experts') {
       try { const b = await body(req); return json(res, 200, { ok: true, rates: ledger.setRate(String(b.service || '').slice(0, 60), b) }); }
       catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
-    /* Kizzy Director: four-member crew (DIRECTOR · STYLIST · CAMERA · JEV). server/director.mjs */
+    /* Kizzy Director crew: ART_DIRECTOR · STYLIST (intake) · DIRECTOR · CAMERA · JEV. server/director.mjs */
     if (p.startsWith('/api/director/')) {
       try {
-        /* SSE helper: flushes crew events to the client as the pipeline runs. */
+        /* With Accept: text/event-stream, crew events (with the model that answered) stream as the run goes, then one
+           final result. An error after the stream opened is sent as a final event, never as a second response. */
         const wantsStream = req.headers.accept?.includes('text/event-stream');
         const crewEvents = [];
-        const onCrew = wantsStream ? null : (step, status) => crewEvents.push({ step, status, t: Date.now() });
         let sseRes = null;
-        const sseOnCrew = wantsStream ? (step, status) => {
-          try { sseRes?.write(`data: ${JSON.stringify({ crew: step, status })}\n\n`); } catch {}
-        } : null;
-        const D = director({ root: ROOT, onCrew: wantsStream ? sseOnCrew : onCrew });
+        const onCrew = (step, status, info = {}) => {
+          if (sseRes) { try { sseRes.write(`data: ${JSON.stringify({ crew: step, status, ...info })}\n\n`); } catch {} }
+          else crewEvents.push({ step, status, ...info, t: Date.now() });
+        };
+        const D = director({ root: ROOT, onCrew });
+        const answer = async (fn) => {
+          if (!wantsStream) return json(res, 200, { ok: true, ...(await fn()), crewEvents });
+          res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
+          sseRes = res;
+          try { res.write(`data: ${JSON.stringify({ ok: true, ...(await fn()) })}\n\n`); }
+          catch (e) { res.write(`data: ${JSON.stringify({ ok: false, error: String(e.message || e) })}\n\n`); }
+          return res.end();
+        };
 
         if (req.method === 'GET' && p === '/api/director/status') return json(res, 200, { ok: true, ...D.status() });
         if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
-        const b = await body(req);
+        const b = await body(req, 20 * 1024 * 1024);
         if (p === '/api/director/keys') return json(res, 200, { ok: true, ...D.setKeys(b) });
-
-        if (p === '/api/director/compose') {
-          if (wantsStream) {
-            res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
-            sseRes = res;
-            const prompt = await D.compose(b.request, b.estate, null, '', b.image);
-            res.write(`data: ${JSON.stringify({ ok: true, prompt })}\n\n`);
-            return res.end();
-          }
-          return json(res, 200, { ok: true, prompt: await D.compose(b.request, b.estate, null, '', b.image), crew: crewEvents });
-        }
-
-        if (p === '/api/director/confirm') {
-          if (wantsStream) {
-            res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
-            sseRes = res;
-            const result = await D.confirm(b.prompt, b.frame);
-            res.write(`data: ${JSON.stringify({ ok: true, ...result })}\n\n`);
-            return res.end();
-          }
-          return json(res, 200, { ok: true, ...(await D.confirm(b.prompt, b.frame)), crew: crewEvents });
-        }
+        if (p === '/api/director/intake') return answer(() => D.intake(String(b.request || ''), b.image, String(b.photoNote || '')));
+        if (p === '/api/director/compose') return answer(() => D.produce(String(b.request || ''), { estate: b.estate, image: b.image, photoNote: String(b.photoNote || ''), intake: b.intake || null, fix: String(b.fix || '').slice(0, 1500) }));
+        if (p === '/api/director/confirm') return answer(() => D.confirm(String(b.prompt || ''), b.frame, b.run || null));
 
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
@@ -5164,7 +5154,8 @@ if (req.method === 'POST' && p === '/api/experts') {
     /* THE BAR (server/thebar.mjs): fixed suite, DeepSeek and Jev officiate. Writes prompts and scores them; never renders. */
     if (p.startsWith('/api/thebar')) {
       const B = (theBarInst ||= theBar({ dataDir: DATA, writer: (b) => (masterGenInst ||= masterGen({ dataDir: DATA })).generate({ ...b, mode: 'task' }),
-        jev: async (prompt) => { const D = director({ root: ROOT }); if (!D.status().jev) throw new Error('no Jev key'); return D.confirm(prompt); } }));
+        jev: async (prompt) => { const D = director({ root: ROOT }); if (!D.status().jev) throw new Error('no Jev key'); return D.confirm(prompt); },
+        intake: (request) => director({ root: ROOT }).intake(request) }));
       try {
         if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), saved: BAR_SUITE.filter((c) => savedPrompt(PROMPTS_DIR, c.id)).map((c) => c.id), lenses: (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')).lenses.map((x) => ({ id: x.id, name: x.name, generation_type: x.generation_type })); } catch { return []; } })(), last: B.history()[0] || null });
         const b = await body(req);
