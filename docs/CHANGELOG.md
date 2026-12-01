@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 00:22 CST: v1.0.120
+1 file changed, 2 insertions(+), 2 deletions(-)
+- changed `data/studio.json`
+
 ## 2026-12-01 00:04 CST: v1.0.119
 2 files changed, 31 insertions(+), 10 deletions(-)
 - changed `web/app.js`
