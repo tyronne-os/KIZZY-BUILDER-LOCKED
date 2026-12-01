@@ -293,12 +293,21 @@ body { background:#000 !important; }
         <div class="jk-chat-model" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <span id="jkChatModelLabel">No local model — using NVIDIA</span>
           <select id="jkNvidiaModelPick" style="padding:3px 7px;background:#111;border:1px solid #222;border-radius:6px;color:#888;font:10px/1 monospace;cursor:pointer">
-            <option value="nvidia-nim/nvidia/nemotron-3.5-lightning-30b-a3b">Nemotron 3.5 Lightning 30B ⚡</option>
-            <option value="nvidia-nim/nvidia/nemotron-3-ultra-550b-a55b">Nemotron 3 Ultra 550B 🧠</option>
-            <option value="nvidia-nim/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</option>
-            <option value="nvidia-nim/mistralai/mistral-large-4-1t-a52b">Mistral Large 4 1T</option>
-            <option value="nvidia-nim/google/gemma-3-12b-it">Gemma 3 12B</option>
-            <option value="nvidia-nim/z-ai/glm-5.3-flash">GLM-5.3 Flash</option>
+            <optgroup label="DeepSeek">
+              <option value="nvidia-nim/deepseek-ai/deepseek-r1">DeepSeek R1 🧠</option>
+              <option value="nvidia-nim/deepseek-ai/deepseek-r1-0528">DeepSeek R1 0528 🧠</option>
+              <option value="nvidia-nim/deepseek-ai/deepseek-v3-0324">DeepSeek V3</option>
+            </optgroup>
+            <optgroup label="Nemotron">
+              <option value="nvidia-nim/nvidia/nemotron-3.5-lightning-30b-a3b">Nemotron 3.5 Lightning 30B ⚡</option>
+              <option value="nvidia-nim/nvidia/nemotron-3-ultra-550b-a55b">Nemotron 3 Ultra 550B 🧠</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="nvidia-nim/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</option>
+              <option value="nvidia-nim/mistralai/mistral-large-4-1t-a52b">Mistral Large 4 1T</option>
+              <option value="nvidia-nim/google/gemma-3-12b-it">Gemma 3 12B</option>
+              <option value="nvidia-nim/z-ai/glm-5.3-flash">GLM-5.3 Flash</option>
+            </optgroup>
           </select>
         </div>
         <div class="jk-msgs" id="jkMsgs"></div>
@@ -459,7 +468,7 @@ body { background:#000 !important; }
 <script src="studio.js"></script>
 <script src="gallery.js"></script>
 <script src="studio-ui.js"></script>
-<script src="estate-bar.js?v=120"></script>
+<script src="estate-bar.js?v=121"></script>
 <script src="tj-prompt.js"></script>
 <script src="director.js"></script>
 <script src="invoices.js"></script>

@@ -522,6 +522,15 @@
         window.jkNvidiaModel = nvPick.value;
         nvPick.addEventListener('change', () => { window.jkNvidiaModel = nvPick.value; });
         /* The list comes from the connected providers (NGC, Enterprise, OpenRouter free); the fixed options stay if that fails. */
+        /* DeepSeek is always pinned at the top — it stays even when the live catalog loads. */
+        const dsGroup = document.createElement('optgroup'); dsGroup.label = 'DeepSeek';
+        for (const [v, l] of [
+          ['nvidia-nim/deepseek-ai/deepseek-r1', 'DeepSeek R1 🧠'],
+          ['nvidia-nim/deepseek-ai/deepseek-r1-0528', 'DeepSeek R1 0528 🧠'],
+          ['nvidia-nim/deepseek-ai/deepseek-v3-0324', 'DeepSeek V3'],
+        ]) dsGroup.append(new Option(l, v));
+        nvPick.prepend(dsGroup);
+        nvPick.value = window.jkNvidiaModel = dsGroup.firstChild.value;
         fetch('/api/models/catalog').then((r) => r.json()).then((c) => {
           const want = [['nvidia-nim', 'NVIDIA NGC'], ['nvidia-enterprise', 'NVIDIA Enterprise'], ['openrouter', 'OpenRouter free']];
           const groups = want.map(([id, label]) => {
@@ -530,9 +539,8 @@
             return g;
           }).filter((g) => g.children.length);
           if (!groups.length) return;
-          nvPick.replaceChildren(...groups);
-          const first = [...nvPick.options].find((o) => /lightning/i.test(o.value)) || nvPick.options[0];
-          nvPick.value = window.jkNvidiaModel = first.value;
+          nvPick.replaceChildren(dsGroup, ...groups);  // keep DeepSeek at top
+          nvPick.value = window.jkNvidiaModel = dsGroup.firstChild.value;
         }).catch(() => {});
       }
     }

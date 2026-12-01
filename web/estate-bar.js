@@ -3,15 +3,17 @@
 (() => {
   const bar = document.getElementById('estate');
   if (!bar) return;
-  const q = (s) => bar.querySelector(s) ?? document.querySelector(s);
+  const q = (s) => document.querySelector(s);
   /* engine = the Highclere engine; gpu = the server route that powers it. Château has no server of its own yet. */
   const ESTATES = {
     loft: { name: 'Kizzy Loft', engine: 'lite', gpu: '/api/loft-gpu', button: '#mLite', card: 'A16', rate: 0.471, note: 'Kandinsky 6 Lite, with sound. A 5 s clip took about 18 minutes on this card.' },
     chateau: { name: 'Kizzy Château', engine: 'standard', gpu: null, button: '#mStandard', note: 'Wan 2.2 has no server of its own yet, so Hi Bebe cannot power it.' },
     highclere: { name: 'Kizzy Highclere', engine: 'flagship', gpu: '/api/highclere-gpu', button: '#mFlagship', card: 'A100', rate: 2.397, note: 'Kandinsky Pro. Vultr has refused this card until your monthly limit is raised.' },
   };
-  let pick = localStorage.getItem('kv.estate'), server = null, busy = false, shown = null;
+  const want = new URLSearchParams(location.search).get('estate'); /* ?estate=loft opens the studio on that estate */
+  let pick = ESTATES[want] ? want : localStorage.getItem('kv.estate'), server = null, busy = false, shown = null;
   if (!ESTATES[pick]) pick = 'loft';
+  if (ESTATES[want]) localStorage.setItem('kv.estate', want);
   const say = (text, bad) => { q('#eMsg').textContent = text; q('#eMsg').classList.toggle('bad', !!bad); };
   const call = async (url, body) => { const r = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined); const d = await r.json(); if (!r.ok || d.ok === false) throw new Error(d.error || `HTTP ${r.status}`); return d; };
 
