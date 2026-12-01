@@ -2,6 +2,16 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 18:28 CST: v1.0.88
+7 files changed, 150 deletions(-)
+- removed `models/Gemmasutra-Mini-2B-v1.yaml`
+- removed `models/dolphin3-qwen2.5-3b.yaml`
+- removed `models/manifest.json`
+- removed `models/phi-4-mini-heretic.yaml`
+- removed `models/qwen2.5-3b-abliterated.yaml`
+- removed `models/qwen3-1.7b-abliterated.yaml`
+- removed `models/qwen35-4b-uncensored.yaml`
+
 ## 2026-11-30 18:16 CST: v1.0.87
 1 file changed, 1 insertion(+), 3 deletions(-)
 - changed `tools/zap.sh`
