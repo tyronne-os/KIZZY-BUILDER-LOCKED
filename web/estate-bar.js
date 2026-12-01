@@ -25,7 +25,7 @@
   }
   function draw() {
     const e = ESTATES[pick], up = !!server?.up, ready = !!server?.ready;
-    q('#eEstate').value = pick;
+    const eEst = q('#eEstate'); if (eEst) eEst.value = pick;
     /* The same siren as Home: green ready, amber starting, red off (flashing if the last try failed). */
     const siren = q('#eSiren'), light = ready ? 'siren-on' : up ? 'siren-warm' : server?.error ? 'siren-fault' : 'siren-off';
     if (!siren.classList.contains(light)) siren.className = `storyville-siren ${light}`;
@@ -37,7 +37,7 @@
     b.textContent = !e.gpu ? 'Hi Bebe' : up ? 'Bye Bebe' : `Hi Bebe · $${e.rate.toFixed(2)}/h`;
     b.classList.toggle('bye', up);
     q('#eSend').disabled = !ready;
-    q('#eHint').textContent = e.note;
+    const eHint = q('#eHint'); if (eHint) eHint.textContent = e.note;
   }
   async function refresh() {
     const e = ESTATES[pick];
@@ -50,7 +50,7 @@
     document.querySelector(ESTATES[id].button)?.click(); // the studio's own engine switch follows
     draw(); refresh();
   }
-  q('#eEstate').onchange = (ev) => choose(ev.target.value);
+  q('#eEstate')?.addEventListener('change', (ev) => choose(ev.target.value));
   for (const [id, e] of Object.entries(ESTATES)) document.querySelector(e.button)?.addEventListener('click', () => { if (pick !== id) { pick = id; server = null; localStorage.setItem('kv.estate', id); draw(); refresh(); } });
 
   /* Bye Bebe destroys every rented server, then reports what Vultr shows. */

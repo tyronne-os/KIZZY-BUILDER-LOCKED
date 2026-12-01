@@ -770,7 +770,7 @@
   css.textContent = `
 body.jekyll aside.history.jkside{display:flex!important;flex-direction:column;position:absolute;top:0;right:0;height:100vh;box-sizing:border-box;width:min(25vw,400px);z-index:2500;background:#07070a;border-left:1px solid rgba(57,255,20,.25);padding:6px 8px;gap:6px;overflow:hidden}
 body.jekyll aside.history.jkside.closed{display:none!important}
-.jksiren{margin-top:auto;border-top:1px solid #1c1c22}
+.jksiren{border-bottom:1px solid #1c1c22;padding-bottom:6px}
 main.center>.jktitle{flex:none;font:900 clamp(26px,3.4vw,52px)/1.1 Georgia,serif;letter-spacing:.14em;text-align:center;color:#39ff14;text-shadow:0 0 22px rgba(57,255,20,.45);padding:10px 0 4px}
 .jksiren .erow{justify-content:center;align-items:center}
 body.jekyll header.topbar[hidden]{display:none!important}
@@ -818,19 +818,22 @@ body.jekyll .showHist{display:none!important}`;
   renders.className = 'jkgal';
   for (const el of [side.querySelector('.htools'), document.getElementById('strip'), document.getElementById('histEmpty')]) if (el) renders.append(el);
   side.classList.add('jkside');
-  /* The siren row stays in the center, where it was (TJ: it stays). Only the composer rows move. */
+  /* TJ 2026-12-01: siren strip goes far right (top of right panel); estate dropdown removed from it. */
   const siren = document.createElement('div'); siren.className = 'estate jksiren';
   const row = document.getElementById('eSiren')?.closest('.erow');
-  if (row) { siren.append(row); estate.before(siren); }
-  /* TJ, 2026-11-30: nothing at the top center. DR. JEKYLL on the roof, Home in the siren row. */
+  if (row) {
+    document.getElementById('eEstate')?.remove();  // drop the estate picker from the siren strip
+    document.getElementById('eHint')?.remove();
+    siren.append(row);
+  }
   const home = document.getElementById('homeBtn');
   if (row && home) {
     row.prepend(home);
     const title = document.createElement('div'); title.className = 'jktitle'; title.textContent = 'DR. JEKYLL';
-    document.querySelector('main.center')?.prepend(title);   // on the roof, top center
+    document.querySelector('main.center')?.prepend(title);
     const top = document.querySelector('header.topbar'); if (top) top.hidden = true;
   }
-  side.append(estate, chat, renders);
+  side.append(siren, estate, chat, renders);
   /* Two views of the right panel: the chat, or this session's history as a gallery. */
   const bar = document.createElement('div');
   bar.className = 'jktabs';
