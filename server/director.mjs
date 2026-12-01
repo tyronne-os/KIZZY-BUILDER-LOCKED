@@ -27,7 +27,7 @@ export const STANDARDS = {
   framing: 'Framing and subject action are stated: shot size, posture, a micro-expression, interaction with the space.',
   environment: 'Environment and depth are stated: a foreground element, set texture and background separation.',
   light: 'Light follows the standard: diffused key with negative fill around 3:1 to 4:1 indoors; outdoors silk, open shade or golden hour, never raw overhead sun.',
-  camera: 'Camera and optics follow the standard: for motion, an Alexa 35 look with a Cooke 50, 65 or 85 mm prime at T2.0 to T2.8 and a 180-degree shutter; for an editorial still, 150 MP medium format with an 80 to 110 mm lens is also correct.',
+  camera: 'Camera and optics follow the standard: an ARRI Alexa 35 look (stills or motion) with a Cooke S4/i or Panchro/i 50, 65 or 85 mm prime at T2.0 to T2.8, or for editorial stills 150 MP medium format with an 80 to 110 mm lens. A 180-degree shutter applies to motion and outdoor work.',
   colorist: 'The finish follows the standard: print-emulation grade, no clipping, true skin undertones, fine organic grain, no hyper-HDR or synthetic sharpening.',
   texture: 'Skin, hair and fabric look unretouched: visible pores, individual hair strands, fabric weave, no waxy or oily sheen.',
   life: 'The person looks alive: a small involuntary movement or natural expression, nothing frozen, doll-like or uncanny.',
@@ -119,12 +119,14 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
   const NIM = 'https://integrate.api.nvidia.com/v1';
   function routes(role) {
     const k = keys(), nv = byo.keyOf('nvidia-nim');
-    const vultr = (model, extra = {}) => k.deepseek.key && { base: k.deepseek.base, key: k.deepseek.key, model, extra };
+    /* Vultr's Qwen and DeepSeek think by default and the thinking counts against max_tokens, which leaves no answer
+       on long prompts (measured 2026-11-30). 'none' turns it off. */
+    const vultr = (model, extra = { reasoning_effort: 'none' }) => k.deepseek.key && { base: k.deepseek.base, key: k.deepseek.key, model, extra };
     const nim = (model) => nv && { base: NIM, key: nv, model, extra: { chat_template_kwargs: { enable_thinking: false } } };
     const map = {
       ART_DIRECTOR: [vultr(byo.ART_DIRECTOR[1]), nim(byo.NVIDIA_AD_FAST[1]), nim(byo.NVIDIA_AD_BEST[1]), nim(byo.NVIDIA_CAMERA[1])],
-      STYLIST: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA_LIGHTNING[1]), nim(byo.NVIDIA_STYLIST[1])],
-      DIRECTOR: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA[1]), nim(byo.NVIDIA_AD_BEST[1])],
+      STYLIST: [vultr(k.deepseek.model), nim(byo.NVIDIA_LIGHTNING[1]), nim(byo.NVIDIA_STYLIST[1])],
+      DIRECTOR: [vultr(k.deepseek.model), nim(byo.NVIDIA[1]), nim(byo.NVIDIA_AD_BEST[1])],
     };
     /* models: { ROLE: ['nvidia-nim:model', 'vultr-inference:model'] } replaces a seat's list (tools/crew-eval.mjs). */
     const pick = models?.[role]?.map((id) => { const [prov, ...m] = id.split(':'); const name = m.join(':'); return prov === 'nvidia-nim' ? nim(name) : vultr(name); });

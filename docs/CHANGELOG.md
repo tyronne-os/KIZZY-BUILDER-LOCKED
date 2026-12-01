@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 20:55 CST: v1.0.100
+4 files changed, 150 insertions(+), 106 deletions(-)
+- changed `data/crew-eval-last.json`
+- changed `docs/CREW_EVAL_2026-11-30.md`
+- changed `docs/THE_BAR_WORKFLOW.md`
+- changed `server/director.mjs`
+
 ## 2026-11-30 20:23 CST: v1.0.99
 1 file changed, 78 insertions(+)
 - added `docs/MODEL_VAULT_INVENTORY.md`

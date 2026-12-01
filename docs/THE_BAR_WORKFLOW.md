@@ -58,11 +58,11 @@ With `Accept: text/event-stream`, crew events stream with the model that answere
 
 ## Model evaluation
 
-`node tools/crew-eval.mjs` runs every candidate in every seat on the same shot and writes `docs/CREW_EVAL_<date>.md`. See that file for the full ranking. First run, 2026-11-30 19:58 CST: 22 candidates. Gemma 3 and Cosmos are listed on NVIDIA but answer 404. Mistral Large 4 and Step 5 spend their whole answer on thinking and return nothing usable, and GLM 5.3 Flash timed out at 180 s. Qwen and DeepSeek could not be scored (Vultr key rejected); rerun once the key is fixed.
+`node tools/crew-eval.mjs` runs every candidate in every seat on the same shot and writes `docs/CREW_EVAL_<date>.md`. See that file for the full ranking. First run, 2026-11-30 19:58 CST: 22 candidates. Gemma 3 and Cosmos are listed on NVIDIA but answer 404. Mistral Large 4 and Step 5 spend their whole answer on thinking and return nothing usable, and GLM 5.3 Flash timed out at 180 s. Second run 2026-11-30 20:45 CST, after the Vultr key was recreated and thinking turned off (`reasoning_effort: 'none'`): Qwen 3.8 27B scored 10/10 as Art Director (7 s); DeepSeek Flash 7/7 as Stylist (3 s) and 6/7 as Director (6 s). Every Director model missed one Jev item, the camera rule.
 
 ## Open items for TJ
 
-- **Vultr Inference key is rejected (401).** Both stored copies fail. Until a fresh key is pasted, Qwen and DeepSeek never answer and every seat runs on its NVIDIA fallback. Paste with `bash add-key.sh` (pick Vultr Inference from the menu).
+- **Jev still fails the camera item** on some shots (63% sure on the portrait) even with the rule matched to STANDARD.md. Upgrade 1 is the fix.
 - **qwen-image-2.1** (Vultr) can repair a bad photo before intake. Not wired: the price per image is not confirmed.
 - `tools/tests/kvpipeline.test.mjs` had 5 failures before this work; unchanged by it.
 

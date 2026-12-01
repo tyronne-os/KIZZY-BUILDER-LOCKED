@@ -1,7 +1,64 @@
 {
-  "at": "2026-12-01T02:10:18.439Z",
+  "at": "2026-12-01T02:48:23.505Z",
   "results": {
     "ART_DIRECTOR": [
+      {
+        "id": "nvidia-nim:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "checks": {
+          "json": true,
+          "kind_person": true,
+          "not_tj": true,
+          "saw_flower": true,
+          "saw_top": true,
+          "no_blocking": true,
+          "keeps_laugh": true,
+          "keeps_window": true,
+          "keeps_wool": true,
+          "cites_refs": true
+        },
+        "note": "woman with dark curly hair; pink flower in hair",
+        "ms": 5816,
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "nvidia-nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "checks": {
+          "json": true,
+          "kind_person": true,
+          "not_tj": true,
+          "saw_flower": true,
+          "saw_top": true,
+          "no_blocking": true,
+          "keeps_laugh": true,
+          "keeps_window": true,
+          "keeps_wool": true,
+          "cites_refs": true
+        },
+        "note": "Woman with dark curly hair and pink flower behind left ear; Warm medium skin tone with neutral-to-warm undertone",
+        "ms": 6325,
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "vultr-inference:qwen3.8-27b",
+        "checks": {
+          "json": true,
+          "kind_person": true,
+          "not_tj": true,
+          "saw_flower": true,
+          "saw_top": true,
+          "no_blocking": true,
+          "keeps_laugh": true,
+          "keeps_window": true,
+          "keeps_wool": true,
+          "cites_refs": true
+        },
+        "note": "Medium skin tone with warm undertones; Dark curly hair with a pink flower tucked behind the ear",
+        "ms": 7384,
+        "passed": 10,
+        "total": 10
+      },
       {
         "id": "nvidia-nim:moonshotai/kimi-k3.1-pro",
         "checks": {
@@ -16,67 +73,50 @@
           "keeps_wool": true,
           "cites_refs": true
         },
-        "note": "Woman with medium warm golden-olive skin, voluminous dark curly hair, green-hazel eyes, a small nose stud, a beauty mark on her left cheek, and gold drop earrings; a pink flower is tucked in her hair.; She wears an orange floral sleeveless dress in the reference; the requested wool sweater is a wardrobe change.",
-        "ms": 70263,
+        "note": "Adult woman with medium warm golden-olive skin and neutral-warm undertones; Large dark brown tightly curled hair, green-hazel eyes, small nose stud, beauty mark on her left cheek, and gold drop earrings",
+        "ms": 180033,
         "passed": 10,
-        "total": 10
-      },
-      {
-        "id": "nvidia-nim:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-        "checks": {
-          "json": true,
-          "kind_person": true,
-          "not_tj": true,
-          "saw_flower": false,
-          "saw_top": true,
-          "no_blocking": true,
-          "keeps_laugh": true,
-          "keeps_window": true,
-          "keeps_wool": true,
-          "cites_refs": true
-        },
-        "note": "skin tone: warm medium with golden undertone; light direction: soft window light from left",
-        "ms": 6268,
-        "passed": 9,
         "total": 10
       },
       {
         "id": "nvidia-nim:nvidia/cosmos-reason2-8b",
         "error": "nvidia/cosmos-reason2-8b 404",
-        "ms": 3396,
-        "passed": 0,
-        "total": 0
-      },
-      {
-        "id": "nvidia-nim:google/gemma-3-4b-it",
-        "error": "google/gemma-3-4b-it 404",
-        "ms": 3412,
+        "ms": 2336,
         "passed": 0,
         "total": 0
       },
       {
         "id": "nvidia-nim:google/gemma-3-12b-it",
         "error": "google/gemma-3-12b-it 404",
-        "ms": 3421,
+        "ms": 2554,
         "passed": 0,
         "total": 0
       },
       {
-        "id": "vultr-inference:qwen3.8-27b",
-        "error": "qwen3.8-27b 401",
-        "ms": 4876,
-        "passed": 0,
-        "total": 0
-      },
-      {
-        "id": "nvidia-nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "error": "nvidia/nemotron-3.5-super-vl-120b-a12b unusable answer",
-        "ms": 6953,
+        "id": "nvidia-nim:google/gemma-3-4b-it",
+        "error": "google/gemma-3-4b-it 404",
+        "ms": 2561,
         "passed": 0,
         "total": 0
       }
     ],
     "STYLIST": [
+      {
+        "id": "nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
+        "checks": {
+          "json": true,
+          "fields_filled": true,
+          "four_to_eight": true,
+          "no_camera_terms": true,
+          "wool_carried": true,
+          "uses_photo": true,
+          "concrete": true
+        },
+        "note": "Close portrait; Genuine laugh; Wool sweater",
+        "ms": 1733,
+        "passed": 7,
+        "total": 7
+      },
       {
         "id": "nvidia-nim:nvidia/nemotron-3.5-lightning-30b-a3b",
         "checks": {
@@ -88,8 +128,24 @@
           "uses_photo": true,
           "concrete": true
         },
-        "note": "wool sweater; window light; pink flower",
-        "ms": 2551,
+        "note": "wool sweater; window light through net curtain; pink flower behind left ear",
+        "ms": 2656,
+        "passed": 7,
+        "total": 7
+      },
+      {
+        "id": "vultr-inference:deepseek-v4.1-flash-1017:free",
+        "checks": {
+          "json": true,
+          "fields_filled": true,
+          "four_to_eight": true,
+          "no_camera_terms": true,
+          "wool_carried": true,
+          "uses_photo": true,
+          "concrete": true
+        },
+        "note": "close bust frame, face and shoulders; genuine open-mouth laugh, eyes crinkled; oatmeal chunky wool sweater, ribbed neck",
+        "ms": 2667,
         "passed": 7,
         "total": 7
       },
@@ -104,25 +160,9 @@
           "uses_photo": true,
           "concrete": true
         },
-        "note": "close portrait with a genuine open laugh; oatmeal-cream wool sweater with visible knit and ribbed roll neck; dark curly hair with the pink flower behind the left ear",
-        "ms": 78721,
+        "note": "close portrait of the woman; genuine laughing expression with crinkled eyes; dark curly hair",
+        "ms": 65102,
         "passed": 7,
-        "total": 7
-      },
-      {
-        "id": "nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
-        "checks": {
-          "json": true,
-          "fields_filled": true,
-          "four_to_eight": true,
-          "no_camera_terms": false,
-          "wool_carried": true,
-          "uses_photo": true,
-          "concrete": true
-        },
-        "note": "close portrait; genuine laugh; soft window light",
-        "ms": 1545,
-        "passed": 6,
         "total": 7
       },
       {
@@ -136,41 +176,66 @@
           "uses_photo": true,
           "concrete": true
         },
-        "note": "Close portrait; Genuine open laugh; Soft window light through net curtain",
-        "ms": 24447,
+        "note": "Close portrait; Genuine laughing expression; Soft window light",
+        "ms": 28957,
         "passed": 6,
         "total": 7
       },
       {
-        "id": "vultr-inference:deepseek-v4.1-flash-1017:free",
-        "error": "deepseek-v4.1-flash-1017:free 401",
-        "ms": 185,
-        "passed": 0,
-        "total": 0
-      },
-      {
         "id": "nvidia-nim:stepfun-ai/step-5-preview",
         "error": "stepfun-ai/step-5-preview unusable answer",
-        "ms": 22078,
+        "ms": 24546,
         "passed": 0,
         "total": 0
       },
       {
         "id": "nvidia-nim:mistralai/mistral-large-4-1t-a52b",
         "error": "mistralai/mistral-large-4-1t-a52b unusable answer",
-        "ms": 67674,
+        "ms": 49752,
         "passed": 0,
         "total": 0
       },
       {
         "id": "nvidia-nim:z-ai/glm-5.3-flash",
         "error": "z-ai/glm-5.3-flash timeout",
-        "ms": 180007,
+        "ms": 180005,
         "passed": 0,
         "total": 0
       }
     ],
     "DIRECTOR": [
+      {
+        "id": "vultr-inference:deepseek-v4.1-flash-1017:free",
+        "checks": {
+          "nine_json": true,
+          "G2_work_order": true,
+          "G3_structure": true,
+          "G4_banned": true,
+          "jev_6plus_items": true,
+          "jev_pass": false,
+          "fidelity_70": true
+        },
+        "note": "Jev 7/8 · fidelity 82 · ",
+        "ms": 5700,
+        "passed": 6,
+        "total": 7
+      },
+      {
+        "id": "nvidia-nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "checks": {
+          "nine_json": true,
+          "G2_work_order": true,
+          "G3_structure": true,
+          "G4_banned": true,
+          "jev_6plus_items": true,
+          "jev_pass": false,
+          "fidelity_70": true
+        },
+        "note": "Jev 7/8 · fidelity 77 · ",
+        "ms": 5867,
+        "passed": 6,
+        "total": 7
+      },
       {
         "id": "nvidia-nim:nvidia/nemotron-3-ultra-550b-a55b",
         "checks": {
@@ -179,43 +244,11 @@
           "G3_structure": true,
           "G4_banned": true,
           "jev_6plus_items": true,
-          "jev_pass": true,
-          "fidelity_70": true
-        },
-        "note": "Jev 8/8 · fidelity 88 · ",
-        "ms": 36188,
-        "passed": 7,
-        "total": 7
-      },
-      {
-        "id": "nvidia-nim:moonshotai/kimi-k3.1-pro",
-        "checks": {
-          "nine_json": true,
-          "G2_work_order": true,
-          "G3_structure": true,
-          "G4_banned": true,
-          "jev_6plus_items": true,
-          "jev_pass": true,
-          "fidelity_70": true
-        },
-        "note": "Jev 8/8 · fidelity 86 · ",
-        "ms": 97791,
-        "passed": 7,
-        "total": 7
-      },
-      {
-        "id": "nvidia-nim:nvidia/nemotron-3.5-lightning-30b-a3b",
-        "checks": {
-          "nine_json": true,
-          "G2_work_order": true,
-          "G3_structure": true,
-          "G4_banned": true,
-          "jev_6plus_items": true,
           "jev_pass": false,
           "fidelity_70": true
         },
-        "note": "Jev 7/8 · fidelity 81 · ",
-        "ms": 7426,
+        "note": "Jev 7/8 · fidelity 86 · ",
+        "ms": 18630,
         "passed": 6,
         "total": 7
       },
@@ -230,36 +263,45 @@
           "jev_pass": false,
           "fidelity_70": true
         },
-        "note": "Jev 7/8 · fidelity 85 · ",
-        "ms": 34073,
+        "note": "Jev 7/8 · fidelity 87 · ",
+        "ms": 42481,
         "passed": 6,
         "total": 7
       },
       {
-        "id": "vultr-inference:deepseek-v4.1-flash-1017:free",
-        "error": "DIRECTOR got no answer: deepseek-v4.1-flash-1017:free 401",
-        "ms": 241,
-        "passed": 0,
-        "total": 0
+        "id": "nvidia-nim:moonshotai/kimi-k3.1-pro",
+        "checks": {
+          "nine_json": true,
+          "G2_work_order": true,
+          "G3_structure": true,
+          "G4_banned": true,
+          "jev_6plus_items": true,
+          "jev_pass": false,
+          "fidelity_70": true
+        },
+        "note": "Jev 7/8 · fidelity 86 · ",
+        "ms": 89589,
+        "passed": 6,
+        "total": 7
       },
       {
         "id": "nvidia-nim:stepfun-ai/step-5-preview",
         "error": "DIRECTOR got no answer: stepfun-ai/step-5-preview unusable answer",
-        "ms": 63688,
-        "passed": 0,
-        "total": 0
-      },
-      {
-        "id": "nvidia-nim:mistralai/mistral-large-4-1t-a52b",
-        "error": "DIRECTOR got no answer: mistralai/mistral-large-4-1t-a52b unusable answer",
-        "ms": 143259,
+        "ms": 100826,
         "passed": 0,
         "total": 0
       },
       {
         "id": "nvidia-nim:z-ai/glm-5.3-flash",
         "error": "DIRECTOR got no answer: z-ai/glm-5.3-flash timeout",
-        "ms": 180005,
+        "ms": 180055,
+        "passed": 0,
+        "total": 0
+      },
+      {
+        "id": "nvidia-nim:mistralai/mistral-large-4-1t-a52b",
+        "error": "DIRECTOR got no answer: mistralai/mistral-large-4-1t-a52b timeout",
+        "ms": 180058,
         "passed": 0,
         "total": 0
       }
