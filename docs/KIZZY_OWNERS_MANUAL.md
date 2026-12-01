@@ -1225,3 +1225,45 @@ None of v1.0.69–71 touched the running server. After restarting Kizzy, the fir
 4. First live Jekyll inference run once GGUF lands.
 5. Wire `BEAUTICIAN_SYSTEM_BLOCK` into Director's system prompt (currently only injected post-Jev, not pre-write).
 6. Consider moving BEAUTICIAN injection point to after OUTPUT, before NEGATIVE (TJ's preferred order).
+
+## 2026-12-01 10:41 CST: Pick up here — December 1 handoff
+
+**TJ's December goal:** Double November's output. Top revenue priority = **LULU White** (advanced voice agents + Beryl Lab human-like conversational companions). Kizzy Harness continues as the shared engineering foundation for LULU and all future projects.
+
+### What landed 2026-11-30 → 2026-12-01 (v1.0.116–v1.0.122)
+
+| Version | What changed |
+|---|---|
+| v1.0.116–117 | model-library.mjs, library.html, library.js (front-facing The Shelf UI) |
+| v1.0.118 | model-library.json seeded (9 staff: 6 NVIDIA, 3 local; 991 empty) |
+| v1.0.119 | app.js Staff tab wired → Shelf preview chips; index.html staff tab rebuilt |
+| v1.0.120 | Dr. Jekyll: estate dropdown removed from siren strip; siren moved top-right of panel; 📚 Shelf popup button added to dock |
+| v1.0.121 | estate-bar.js cache-bust (?v=120→121); null-guards for #eHint and #eEstate |
+| v1.0.122 | estate-bar.js: q() → document.querySelector (stops siren flood for good); DeepSeek R1/R1-0528/V3 pinned at top of Jekyll Chat model picker; stays after catalog loads |
+
+### Dr. Jekyll current state (working as of 2026-12-01)
+- **Chat tab**: DeepSeek R1 is the default model (NVIDIA NIM). Catalog loads beneath it without overwriting.
+- **Siren strip**: top of right panel; clean (no estate dropdown). Hi Bebe starts Kizzy Loft by default.
+- **📚 Shelf button**: in the dock row (next to Full Gallery / Engines). Opens a popup listing occupied Shelf models; click one → routes to Jekyll Chat with that model.
+- **Direct button**: wired via director.js addEventListener; calls /api/director/compose then /api/director/confirm SSE.
+- **estate-bar.js error flood**: killed. q() now uses document.querySelector globally.
+
+### Podman uncensored-coder container (ready to build, not yet built)
+- Two models baked in: `dolphin3-qwen2.5-3b` (1.8G) + `phi-4-mini-heretic` (2.4G)
+- Build: `bash tools/podman-coder/build.sh` (needs both blobs in Ollama store)
+- Run: `bash tools/podman-coder/run.sh` → port 11435
+
+### Open items
+1. Test Jekyll Chat end-to-end with DeepSeek R1 (NVIDIA NIM call, streaming).
+2. Build Podman uncensored-coder container when TJ approves.
+3. Add Loft estate label to siren strip (TJ removed dropdown — no visual feedback on which estate is active).
+4. **LULU White spec**: voice agent architecture, Beryl Lab companion personas, revenue tiers. Start the spec doc.
+5. Handpick engineering team for LULU (TJ's request 2026-12-01).
+6. Kindle-inspired Shelf v2: real-time model management UI for the growing workforce.
+
+### Standing rules (never change without TJ)
+- No GPU rental until TJ says and confirms price.
+- Nothing points at Hugging Face. NVIDIA free API instead.
+- Never write the two-letter abbreviation.
+- No unrequested policies, checks or lectures.
+- Every entry: date + Central time.
