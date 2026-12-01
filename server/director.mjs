@@ -1,7 +1,8 @@
 /* Kizzy Director crew (rebuilt 2026-11-30 CST). Intake first, the drive-thru:
-   ART_DIRECTOR — Qwen 3.8 27B (Vultr), falls back to NVIDIA VL 120B   reads the request and photo, writes the brief
-   STYLIST      — DeepSeek Flash (Vultr), falls back to NVIDIA Bolt    writes the look from the same references
-   DIRECTOR     — DeepSeek Flash (Vultr), falls back to NVIDIA Ultra   writes the Kizzy Nine from the work order
+   ART_DIRECTOR — Qwen 3.8 27B (Vultr) → Nano Omni 30B → Kimi K3.1 Pro → VL 120B   reads request and photo, writes the brief
+   STYLIST      — DeepSeek Flash (Vultr) → Lightning 30B → Bolt                  writes the look from the same references
+   DIRECTOR     — DeepSeek Flash (Vultr) → Ultra 550B → Kimi K3.1 Pro            writes the Kizzy Nine from the work order
+   Fallback order comes from docs/CREW_EVAL_2026-11-30.md.
    CAMERA       — NVIDIA VL 120B                                       reads the rendered frame
    JEV          — TypeSafe System One                                  governance
    Art Director and Stylist share one reference library (./refs.mjs). THE BAR gates (./bar-gates.mjs) are mandatory.
@@ -121,9 +122,9 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     const vultr = (model, extra = {}) => k.deepseek.key && { base: k.deepseek.base, key: k.deepseek.key, model, extra };
     const nim = (model) => nv && { base: NIM, key: nv, model, extra: { chat_template_kwargs: { enable_thinking: false } } };
     const map = {
-      ART_DIRECTOR: [vultr(byo.ART_DIRECTOR[1]), nim(byo.NVIDIA_CAMERA[1])],
-      STYLIST: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA_STYLIST[1])],
-      DIRECTOR: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA[1])],
+      ART_DIRECTOR: [vultr(byo.ART_DIRECTOR[1]), nim(byo.NVIDIA_AD_FAST[1]), nim(byo.NVIDIA_AD_BEST[1]), nim(byo.NVIDIA_CAMERA[1])],
+      STYLIST: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA_LIGHTNING[1]), nim(byo.NVIDIA_STYLIST[1])],
+      DIRECTOR: [vultr(k.deepseek.model, { reasoning_effort: 'low' }), nim(byo.NVIDIA[1]), nim(byo.NVIDIA_AD_BEST[1])],
     };
     /* models: { ROLE: ['nvidia-nim:model', 'vultr-inference:model'] } replaces a seat's list (tools/crew-eval.mjs). */
     const pick = models?.[role]?.map((id) => { const [prov, ...m] = id.split(':'); const name = m.join(':'); return prov === 'nvidia-nim' ? nim(name) : vultr(name); });

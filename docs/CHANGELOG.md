@@ -2,6 +2,15 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 20:12 CST: v1.0.98
+6 files changed, 327 insertions(+), 13 deletions(-)
+- added `data/crew-eval-last.json`
+- changed `data/studio.json`
+- added `docs/CREW_EVAL_2026-11-30.md`
+- changed `docs/THE_BAR_WORKFLOW.md`
+- changed `server/director.mjs`
+- changed `server/providers.mjs`
+
 ## 2026-11-30 20:07 CST: v1.0.97
 13 files changed, 600 insertions(+), 141 deletions(-)
 - changed `data/studio.json`

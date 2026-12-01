@@ -14,11 +14,11 @@ Written 2026-11-30 20:06 CST. Replaces the four-member crew (Director, Stylist, 
                         └── one revision round ◄──┘  (intake stands, Director rewrites with the fix)
 ```
 
-| Seat | Job | Model (own) | Fallback |
+| Seat | Job | Model (own) | Fallbacks, in order (from the evaluation) |
 |---|---|---|---|
-| 🎨 Art Director | Reads the request and the photo. Names the star and its purpose, what must survive (must-keep), what would break it (must-not), what the photo shows and whether it is usable, which references apply. Decides every open choice herself. | Qwen 3.8 27B, Vultr | NVIDIA VL 120B |
-| ✨ Stylist | Paired with the Art Director at intake. Sets wardrobe, palette, texture, skin, set, atmosphere, light mood, and 4 to 8 must-include phrases. No camera settings. | DeepSeek Flash, Vultr | NVIDIA Bolt |
-| 🎬 Director | Writes the Kizzy Nine from the work order and the Highclere standard. | DeepSeek Flash, Vultr | NVIDIA Ultra 550B |
+| 🎨 Art Director | Reads the request and the photo. Names the star and its purpose, what must survive (must-keep), what would break it (must-not), what the photo shows and whether it is usable, which references apply. Decides every open choice herself. | Qwen 3.8 27B, Vultr | Nano Omni 30B (9/10, 6 s) → Kimi K3.1 Pro (10/10, 70 s) → VL 120B |
+| ✨ Stylist | Paired with the Art Director at intake. Sets wardrobe, palette, texture, skin, set, atmosphere, light mood, and 4 to 8 must-include phrases. No camera settings. | DeepSeek Flash, Vultr | Lightning 30B (7/7, 3 s) → Bolt (6/7) |
+| 🎬 Director | Writes the Kizzy Nine from the work order and the Highclere standard. | DeepSeek Flash, Vultr | Ultra 550B (7/7, Jev 8/8, fidelity 88, 36 s) → Kimi K3.1 Pro (7/7, 98 s) |
 | 📷 Camera | Reads a rendered frame against its prompt. Renders only, never the input photo. | NVIDIA VL 120B | none |
 | ⚖️ Jev | Governance: 8 standard items, the star, DIRECTOR fidelity, lens. | TypeSafe System One | none |
 
@@ -58,7 +58,7 @@ With `Accept: text/event-stream`, crew events stream with the model that answere
 
 ## Model evaluation
 
-`node tools/crew-eval.mjs` runs every candidate in every seat on the same shot and writes `docs/CREW_EVAL_<date>.md`. See that file for the current ranking.
+`node tools/crew-eval.mjs` runs every candidate in every seat on the same shot and writes `docs/CREW_EVAL_<date>.md`. See that file for the full ranking. First run, 2026-11-30 19:58 CST: 22 candidates. Gemma 3 and Cosmos are listed on NVIDIA but answer 404. Mistral Large 4 and Step 5 spend their whole answer on thinking and return nothing usable, and GLM 5.3 Flash timed out at 180 s. Qwen and DeepSeek could not be scored (Vultr key rejected); rerun once the key is fixed.
 
 ## Open items for TJ
 

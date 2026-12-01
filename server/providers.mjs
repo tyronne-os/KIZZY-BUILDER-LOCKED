@@ -81,7 +81,11 @@ export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
 export const NVIDIA        = ['nvidia-nim', 'nvidia/nemotron-3-ultra-550b-a55b'];       // DIRECTOR
 export const NVIDIA_STYLIST = ['nvidia-nim', 'nvidia/nemotron-3.5-bolt-e4b'];          // STYLIST (fast, non-reasoning)
 export const NVIDIA_CAMERA  = ['nvidia-nim', 'nvidia/nemotron-3.5-super-vl-120b-a12b']; // CAMERA (vision)
-export const ART_DIRECTOR   = ['vultr-inference', 'qwen3.8-27b'];                       // ART DIRECTOR (intake, eyes); falls back to NVIDIA_CAMERA
+export const ART_DIRECTOR   = ['vultr-inference', 'qwen3.8-27b'];                       // ART DIRECTOR (intake, eyes)
+/* Fallback order per seat from docs/CREW_EVAL_2026-11-30.md (fixed checks on one shot, same inputs for every model). */
+export const NVIDIA_AD_FAST = ['nvidia-nim', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning']; // AD 9/10 in 6 s
+export const NVIDIA_AD_BEST = ['nvidia-nim', 'moonshotai/kimi-k3.1-pro'];                     // AD 10/10 in 70 s; Director 7/7 in 98 s
+export const NVIDIA_LIGHTNING = ['nvidia-nim', 'nvidia/nemotron-3.5-lightning-30b-a3b'];      // Stylist 7/7 in 3 s
 export const QWEN_IMAGE     = ['vultr-inference', 'qwen-image-2.1'];                    // photo repair, not wired: price per image unconfirmed
 
 export const history = () => (load()._log || []).slice().reverse();
