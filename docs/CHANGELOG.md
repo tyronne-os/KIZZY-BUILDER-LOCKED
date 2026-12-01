@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 18:16 CST: v1.0.87
+1 file changed, 1 insertion(+), 3 deletions(-)
+- changed `tools/zap.sh`
+
 ## 2026-11-30 18:14 CST: v1.0.86
 1 file changed, 69 insertions(+)
 - added `tools/zap.sh`

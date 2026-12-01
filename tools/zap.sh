@@ -10,9 +10,7 @@ EV=/home/nola2027/zap-evidence; mkdir -p "$EV"; chown nola2027: "$EV"
 LOG="$EV/zaps.log"
 # Never zap these: your router, this laptop, and the services Kizzy and Claude run on.
 SAFE='^(127\.|192\.168\.1\.254$|::1|160\.79\.104\.)'
-owner() { curl -s -m 6 "https://ipinfo.io/$1/json" | python3 -c 'import sys,json
-try: d=json.load(sys.stdin); print(f"{d.get(\"org\",\"?\")} | {d.get(\"city\",\"\")} {d.get(\"region\",\"\")} {d.get(\"country\",\"\")}")
-except Exception: print("?")'; }
+owner() { curl -s -m 6 "https://ipinfo.io/$1/json" | jq -r '(.org // "?") + " | " + (.city // "") + " " + (.region // "") + " " + (.country // "")' 2>/dev/null || echo "?"; }
 
 case "$1" in
   list) [ -s "$LOG" ] && cat "$LOG" || echo "Nothing zapped yet."; echo; ufw status | grep -i "zap" || true; exit;;
