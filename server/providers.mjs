@@ -79,7 +79,7 @@ export const keyOf = (id) => load()[id]?.key || '';
 export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
 /* Crew — four roles, all on NVIDIA NIM (free tier). */
 export const NVIDIA        = ['nvidia-nim', 'nvidia/nemotron-3-ultra-550b-a55b'];       // DIRECTOR
-export const NVIDIA_STYLIST = ['nvidia-nim', 'mistralai/mistral-large-4-1t-a52b'];     // STYLIST
+export const NVIDIA_STYLIST = ['nvidia-nim', 'nvidia/nemotron-3.5-bolt-e4b'];          // STYLIST (fast, non-reasoning)
 export const NVIDIA_CAMERA  = ['nvidia-nim', 'nvidia/nemotron-3.5-super-vl-120b-a12b']; // CAMERA (vision)
 
 export const history = () => (load()._log || []).slice().reverse();

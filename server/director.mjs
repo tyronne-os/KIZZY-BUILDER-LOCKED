@@ -104,23 +104,25 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     return (await r.json()).choices?.[0]?.message?.content || '';
   }
 
-  /* STYLIST — Mistral Large: refines texture, atmosphere and sensory language without touching technical specs. */
+  /* STYLIST — DeepSeek Flash: refines texture, atmosphere and sensory language without touching technical specs. */
   async function stylize(prompt) {
-    const nvKey = byo.keyOf('nvidia-nim');
-    if (!nvKey) return prompt;
-    const r = await fetchImpl('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST', signal: AbortSignal.timeout(120000),
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${nvKey}` },
-      body: JSON.stringify({
-        model: byo.NVIDIA_STYLIST[1], temperature: 0, max_tokens: 2000,
-        messages: [
-          { role: 'system', content: 'You are the Stylist for Kizzy Highclere. You receive a photographic prompt. Rewrite only the descriptive language — texture, fabric, skin tone, light quality, atmosphere, scent-like sensory cues. Keep every technical spec (camera, lens, f-stop, shutter, grade) word-for-word. Keep the section structure. Return the full prompt, nothing else.' },
-          { role: 'user', content: String(prompt).slice(0, 4000) },
-        ],
-      }),
-    });
-    if (!r.ok) return prompt; // stylist failure is non-fatal
-    return (await r.json()).choices?.[0]?.message?.content?.trim() || prompt;
+    const k = keys();
+    if (!k.deepseek.key) return prompt;
+    try {
+      const r = await fetchImpl(`${k.deepseek.base}/chat/completions`, {
+        method: 'POST', signal: AbortSignal.timeout(90000),
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${k.deepseek.key}` },
+        body: JSON.stringify({
+          model: k.deepseek.model, temperature: 0, max_tokens: 2000,
+          messages: [
+            { role: 'system', content: 'You are the Stylist for Kizzy Highclere. You receive a photographic prompt. Rewrite only the descriptive language — texture, fabric, skin tone, light quality, atmosphere, scent-like sensory cues. Keep every technical spec (camera, lens, f-stop, shutter, grade) word-for-word. Keep the section structure. Return the full prompt, nothing else.' },
+            { role: 'user', content: String(prompt).slice(0, 4000) },
+          ],
+        }),
+      });
+      if (!r.ok) return prompt;
+      return (await r.json()).choices?.[0]?.message?.content?.trim() || prompt;
+    } catch { return prompt; } // stylist failure is non-fatal
   }
 
   /* CAMERA — VL 120B: looks at a rendered frame and reports what it actually sees vs the prompt. */
@@ -131,7 +133,7 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
       method: 'POST', signal: AbortSignal.timeout(120000),
       headers: { 'content-type': 'application/json', authorization: `Bearer ${nvKey}` },
       body: JSON.stringify({
-        model: byo.NVIDIA_CAMERA[1], temperature: 0, max_tokens: 800,
+        model: byo.NVIDIA_CAMERA[1], temperature: 0, max_tokens: 800, chat_template_kwargs: { enable_thinking: false },
         messages: [{ role: 'user', content: [
           { type: 'text', text: `Compare this rendered frame to the prompt below. Report:\n1. What the frame actually shows (3 sentences).\n2. What is missing or wrong vs the prompt (bullet list).\n3. One fix that would close the biggest gap.\n\nPROMPT:\n${String(prompt).slice(0, 2000)}` },
           { type: 'image_url', image_url: { url: frame } },

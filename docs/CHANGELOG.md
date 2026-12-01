@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 19:14 CST: v1.0.90
+3 files changed, 21 insertions(+), 19 deletions(-)
+- changed `data/studio.json`
+- changed `server/director.mjs`
+- changed `server/providers.mjs`
+
 ## 2026-11-30 19:03 CST: v1.0.89
 4 files changed, 211 insertions(+), 42 deletions(-)
 - changed `server/director.mjs`
