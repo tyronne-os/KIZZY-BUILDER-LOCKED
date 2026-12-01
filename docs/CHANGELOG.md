@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 19:40 CST: v1.0.95
+1 file changed, 35 insertions(+)
+- changed `docs/HANDOFF_2026-11-30.md`
+
 ## 2026-11-30 19:34 CST: v1.0.94
 17 files changed, 786 deletions(-)
 - removed `apps/job-hunt/README.md`
