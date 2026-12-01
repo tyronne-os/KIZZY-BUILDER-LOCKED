@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-11-30 23:43 CST: v1.0.117
+3 files changed, 95 insertions(+)
+- added `tools/podman-coder/Containerfile`
+- added `tools/podman-coder/build.sh`
+- added `tools/podman-coder/run.sh`
+
 ## 2026-11-30 23:17 CST: v1.0.116
 3 files changed, 287 insertions(+), 239 deletions(-)
 - changed `server/model-library.mjs`
