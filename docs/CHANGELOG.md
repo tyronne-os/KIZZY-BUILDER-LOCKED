@@ -2,6 +2,40 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 22:43 CST: v1.0.149
+31 files changed, 2349 insertions(+), 234 deletions(-)
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- added `apps/kizzy-forge/forge/config.py`
+- added `apps/kizzy-forge/forge/data/corpus.txt`
+- added `apps/kizzy-forge/forge/data/dpo.jsonl`
+- added `apps/kizzy-forge/forge/data/sft.jsonl`
+- changed `apps/kizzy-forge/forge/dials.py`
+- added `apps/kizzy-forge/forge/export.py`
+- added `apps/kizzy-forge/forge/finetune.py`
+- added `apps/kizzy-forge/forge/model.py`
+- added `apps/kizzy-forge/forge/shelf.py`
+- added `apps/kizzy-forge/forge/tokenizer.py`
+- added `apps/kizzy-forge/forge/train.py`
+- added `apps/kizzy-forge/tests/test_checkpoint_safety.py`
+- added `apps/kizzy-forge/tests/test_config.py`
+- added `apps/kizzy-forge/tests/test_export.py`
+- added `apps/kizzy-forge/tests/test_finetune.py`
+- added `apps/kizzy-forge/tests/test_paths.py`
+- added `apps/kizzy-forge/tests/test_quantize.py`
+- added `apps/kizzy-forge/tests/test_tokenizer.py`
+- added `apps/kizzy-forge/tests/test_train.py`
+- changed `docs/DEEPSEEK_BRIEFING.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/SHIFT_HANDOFF.md`
+- added `server/mem0-api.mjs`
+- changed `server/mem0-client.mjs`
+- changed `server/server.mjs`
+- added `tools/tests/mem0-config.test.mjs`
+- added `tools/tests/mem0-isolation.test.mjs`
+- added `tools/tests/mem0-roundtrip.test.mjs`
+- added `tools/tests/mem0-routes.test.mjs`
+
 ## 2026-12-01 22:20 CST: v1.0.148
 3 files changed, 19 insertions(+), 15 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`

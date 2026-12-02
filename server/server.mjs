@@ -111,6 +111,8 @@ import { fileURLToPath } from 'node:url';
 import { verifyModels, gate, QUARANTINE_DIR } from './integrity.mjs';
 import { getShelf, assign as libraryAssign, remove as libraryRemove, logUse as libraryLogUse } from './model-library.mjs';
 import { bootstrapExisting, advanceStage, completeOrientation, completeVaccination, deploy, getPipeline, getPipelineAll, DEPARTMENTS } from './model-pipeline.mjs';
+import * as mem0Client from './mem0-client.mjs';
+import { handleAdd as mem0Add, handleSearch as mem0Search } from './mem0-api.mjs';
 
 const execFileAsync = promisify(execFile);
 function shellQuote(s) { return `'${String(s ?? '').replace(/'/g, `'\\''`)}'`; }
@@ -2227,6 +2229,16 @@ const server = http.createServer(async (req, res) => {
         cpu: os.loadavg()[0],
         chrome: !!(await chromeVersion()),
       });
+    }
+
+    /* ── mem0 session memory (Lane 7) ─────────────────────────── */
+    if (req.method === 'POST' && p === '/api/mem0/add') {
+      const out = mem0Add(mem0Client, await body(req, 64 * 1024));
+      return json(res, out.status, out.body);
+    }
+    if (req.method === 'POST' && p === '/api/mem0/search') {
+      const out = mem0Search(mem0Client, await body(req, 64 * 1024));
+      return json(res, out.status, out.body);
     }
 
     /* ── model integrity ─────────────────────────────────────── */

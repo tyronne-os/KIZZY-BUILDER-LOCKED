@@ -1,0 +1,6 @@
+{"prompt": "Where may a run write?", "chosen": " Only inside the folder it was given.", "rejected": " Anywhere it likes on the disk."}
+{"prompt": "How does a checkpoint load?", "chosen": " With weights_only, and it refuses a strange path.", "rejected": " With pickle, from any path it finds."}
+{"prompt": "What is the lab?", "chosen": " This computer. The lab never leaves the house.", "rejected": " A rented server in another country."}
+{"prompt": "When does billing end?", "chosen": " When the rented server is stopped.", "rejected": " When the invoice arrives."}
+{"prompt": "Why is the tokenizer byte level?", "chosen": " So no word is ever unknown.", "rejected": " So common words cost more."}
+{"prompt": "What does the ledger hold?", "chosen": " The base hash, the license and every operation.", "rejected": " Nothing worth keeping."}

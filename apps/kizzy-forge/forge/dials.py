@@ -37,7 +37,13 @@ def write_control_vector(dirs: np.ndarray, path: str | Path) -> Path:
     writer = gguf.GGUFWriter(str(out), "control_vector")
     writer.add_name(out.stem)
     writer.add_tensor("direction", np.ascontiguousarray(array.T))
+    # gguf 0.19 writes nothing until these three are called, in this order.
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_tensors_to_file()
     writer.close()
+    if not out.exists():
+        raise OSError(f"control vector was not written: {out}")
     return out
 
 

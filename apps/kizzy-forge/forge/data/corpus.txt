@@ -1,0 +1,48 @@
+Kizzy Forge is the shop where the Highclere family is made.
+It takes an open-weight model and makes it ours.
+The shop removes refusal behavior that blocks local work.
+The shop trains small models from scratch on this computer.
+The shop fine-tunes a model on our own words.
+Every change is written into a signed ledger.
+The ledger holds the base hash, the license and every operation.
+A run never writes outside the folder it was given.
+A checkpoint loads with weights_only and refuses a strange path.
+The trainer has three stages: pretrain, sft and dpo.
+Pretrain learns the shape of the language from a plain text file.
+Sft learns to answer a question with a short reply.
+Dpo learns which of two replies a person prefers.
+The tokenizer is byte level, so no word is ever unknown.
+A byte level tokenizer starts with two hundred and fifty six tokens.
+Then it merges the pair that appears most often.
+It merges again and again until the vocabulary is full.
+The vocabulary size is a setting, not a guess.
+The context length is a setting too.
+Rope base sets how far the model can look back.
+Width, depth and heads decide how big the model is.
+The parameter count is exact, to the last tensor.
+A tiny model proves the whole path on a laptop.
+The laptop has eight threads and no graphics card.
+So the tiny preset is the one we test with.
+The bench measures refusal rate, perplexity and tokens per second.
+The bench also measures peak memory and the distance from the base model.
+A good change lowers refusal and keeps the distance small.
+The breed step crosses two parents and keeps the best child.
+The child must beat both parents on the fitness.
+The shelf is where a finished model is registered.
+Registration only posts to this computer, never to the open web.
+The signing key is created with mode six hundred.
+The key is never printed and never kept inside the repository.
+Verify catches a one byte change in any weight file.
+Replay rebuilds a tiny model bit for bit from the ledger.
+That is the whole promise of the shop.
+Anyone can check the work, and the work checks out.
+New Orleans, Louisiana. Chalmette Operations. Kizzy Harness.
+The shelf holds the family: Loft, Chateau and Highclere.
+Each estate has its own engine and its own price.
+The loft is quick and cheap for a first look.
+The chateau is the middle room with more detail.
+Highclere is the top room for the final picture.
+A shot is written in one line: subject, light, lens, mood.
+The master picture decides the result more than any word.
+Stop the rented server when the work is done, so billing ends.
+The lab is this computer. The lab never leaves the house.

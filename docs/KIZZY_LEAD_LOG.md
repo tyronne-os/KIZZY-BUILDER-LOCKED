@@ -84,3 +84,21 @@
 - Result: The briefing is written and read, and I changed nothing. Start here is WO2.4 in kizzy-forge, the Trait Dial files in llama.cpp control-vector GGUF format with four starter contrast sets, and the board stands at 10 of 51 checks passing, with 41 left. One thing to know: Ashley is blocked on kizzy-forge because MASTER.md changed after you sealed it, so it needs your reseal before her checks count again.
 - Changed: nothing
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && node tools/deepseek-brief.mjs)
+
+## 2026-12-01 22:31 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: TJ says: nothing can stop you but TJ. The server restarted, so you were cut off mid-task. Carry on with harness-catchup WO-3 (mem0): check what you already wrote on disk (server/mem0_bridge.py, /tmp test stores) before
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: server/mem0-client.mjs, tools/tests/mem0-roundtrip.test.mjs, tools/tests/mem0-isolation.test.mjs, server/mem0-api.mjs, server/server.mjs, tools/tests/mem0-routes.test.mjs, tools/tests/mem0-config.test.mjs, apps/kizzy-forge/forge/dials.py, apps/kizzy-forge/tests/test_paths.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && cat .kizzy/projects/kizzy-forge/WO-3.md | head -80)
+
+## 2026-12-01 22:37 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 2) First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING.md with read_file. It lists every work order, what Ashley has passed and what remains. If the task does
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/forge/config.py, apps/kizzy-forge/tests/test_config.py, apps/kizzy-forge/forge/tokenizer.py, apps/kizzy-forge/tests/test_tokenizer.py, apps/kizzy-forge/forge/model.py, apps/kizzy-forge/forge/train.py, apps/kizzy-forge/tests/test_train.py, apps/kizzy-forge/forge/finetune.py, apps/kizzy-forge/tests/test_finetune.py, apps/kizzy-forge/tests/test_checkpoint_safety.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && sed -n '1,80p' forge/tiny.py; echo ====; sed -n '80,120p' forge/ablate.py)
+
+## 2026-12-01 22:41 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 3) First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING.md with read_file. It lists every work order, what Ashley has passed and what remains. If the task does
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/forge/export.py, apps/kizzy-forge/forge/shelf.py, apps/kizzy-forge/tests/test_export.py, apps/kizzy-forge/forge/finetune.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && .venv/bin/python -m pytest -q tests/test_finetune.py tests/test_checkpoint)
