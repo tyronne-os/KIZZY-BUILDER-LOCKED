@@ -90,6 +90,23 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
   margin-left:10px;padding:2px 8px;border-radius:99px;border:1px solid rgba(167,139,250,.3);background:rgba(167,139,250,.06)}
 .blocked-bar{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red);padding:10px 14px;margin-bottom:10px;
   border:1px solid rgba(255,64,64,.4);border-radius:10px;background:rgba(255,64,64,.07)}
+.ds-panel{background:var(--s1);border:1px solid rgba(94,201,255,.25);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.ds-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--blue)}
+.ds-head .sp{flex:1}
+.ds-dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.ds-dot.working{background:var(--green);box-shadow:0 0 10px var(--green);animation:spin-fade 1s ease-in-out infinite}
+.ds-dot.idle{background:var(--gold)}.ds-dot.error{background:var(--red)}.ds-dot.stopped{background:var(--muted)}
+.ds-aim{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:10px}
+.ds-chip{padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.03)}
+.ds-chip b{color:var(--muted);font-weight:700;margin-right:6px;letter-spacing:.1em}
+.ds-chip a{color:var(--blue);text-decoration:none}
+.ds-doing{font-family:var(--mono);font-size:12px;color:var(--text);min-height:18px;word-break:break-all}
+.ds-log{font-family:var(--mono);font-size:9.5px;color:var(--muted);max-height:130px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.ds-log .fail{color:var(--red)}.ds-log .ok{color:var(--green)}
+.ds-send{display:flex;gap:8px}
+.ds-send input{flex:1;background:var(--s0);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:var(--mono);font-size:11px}
+.wo-card.now{border-color:rgba(94,201,255,.7);box-shadow:0 0 0 1px rgba(94,201,255,.25),0 0 24px rgba(94,201,255,.12)}
+.check-row.now{border-color:rgba(94,201,255,.8);background:rgba(94,201,255,.08)}
 </style>
 </head>
 <body>
@@ -127,6 +144,19 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
     A task is complete only when Ashley's check passes. ❌ = blocked.
     No agent progresses to the next task while the previous one has a red X.
     Ashley is the only one who can flip it green.
+  </div>
+
+  <!-- DeepSeek, tethered -->
+  <div class="ds-panel" id="dsPanel">
+    <div class="ds-head"><span class="ds-dot" id="dsDot"></span><b>DEEPSEEK · LIVE</b><span id="dsBrain"></span><span class="sp"></span><span id="dsState">not started</span></div>
+    <div class="ds-aim" id="dsAim"></div>
+    <div class="ds-doing" id="dsDoing">Nothing running. Give DeepSeek a task here, or type /ds in the Kizzy composer.</div>
+    <div class="ds-log" id="dsLog"></div>
+    <div class="ds-send">
+      <input id="dsInput" placeholder="Task for DeepSeek (empty = take the Start-here item)" onkeydown="if(event.key==='Enter')dsAssign()">
+      <button class="run-btn" id="dsGo" onclick="dsAssign()">SEND</button>
+      <button class="run-btn" onclick="dsStop()">STOP</button>
+    </div>
   </div>
 
   <!-- Legend -->
@@ -294,7 +324,7 @@ function render() {
         const tClass= !r ? '' : r.pass ? '' : 'check-name" style="color:var(--red)';
         const row = document.createElement('div');
         row.className = 'check-row';
-        row.id = `check-${c.id}`;
+        row.id = `check-${proj.id}-${c.id}`;
         row.innerHTML = `
           <span class="check-icon">${icon}</span>
           <span class="check-id">${c.id}</span>
@@ -320,6 +350,8 @@ function render() {
       board.append(card);
     }
   }
+
+  markNow();
 
   // Epic progress
   const pct = totalChecks ? Math.round((totalPass / totalChecks) * 100) : 0;
@@ -375,6 +407,59 @@ fetch('/api/ashley/status')
   })
   .catch(() => render()); // render scaffolded state even if API not up
 
+/* ── DeepSeek tether ── */
+let ds = null, lastStatusPull = 0;
+function markNow() {
+  document.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+  if (!ds || ds.status !== 'working' || !ds.project) return;
+  const card = document.getElementById(`wo-${ds.project}-${ds.wo}`);
+  if (card) { card.classList.add('now', 'open'); }
+  if (ds.item) document.getElementById(`check-${ds.project}-${ds.item}`)?.classList.add('now');
+}
+function chip(label, value, href) {
+  const c = document.createElement('span'); c.className = 'ds-chip';
+  const b = document.createElement('b'); b.textContent = label; c.append(b);
+  if (href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.textContent = value; c.append(a); }
+  else c.append(document.createTextNode(value));
+  return c;
+}
+function paintDs() {
+  const r = ds;
+  document.getElementById('dsDot').className = 'ds-dot ' + (r?.status || '');
+  document.getElementById('dsState').textContent = r ? `${r.status.toUpperCase()} · ${r.steps} steps · since ${r.since}` : 'not started';
+  document.getElementById('dsBrain').textContent = r?.brain ? '· ' + r.brain : '';
+  const aim = document.getElementById('dsAim'); aim.replaceChildren();
+  if (r) {
+    aim.append(chip('PROJECT', r.project || '—'), chip('WO', r.wo ? 'WO-' + r.wo : '—'), chip('ITEM', r.item || '—'), chip('PAGE', r.page || '—', r.url));
+    if (r.agent) aim.append(chip('AGENT', r.agent));
+  }
+  document.getElementById('dsDoing').textContent = r ? (r.status === 'idle' && r.answer ? r.answer : r.doing) : 'Nothing running. Give DeepSeek a task here, or type /ds in the Kizzy composer.';
+  const log = document.getElementById('dsLog'); log.replaceChildren();
+  for (const e of (r?.log || []).slice(-10).reverse()) {
+    const d = document.createElement('div'); d.className = e.kind;
+    d.textContent = `${e.at.slice(11)}  ${e.text}`; log.append(d);
+  }
+  markNow();
+}
+function pullStatus() {
+  if (Date.now() - lastStatusPull < 4000) return; lastStatusPull = Date.now();
+  fetch('/api/ashley/status').then(r => r.json()).then(d => { absorb(d); render(); }).catch(() => {});
+}
+async function dsAssign() {
+  const box = document.getElementById('dsInput');
+  const text = box.value.trim() || 'Take the Start here item in the briefing.';
+  const r = await fetch('/api/tether/assign', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) }).then(x => x.json()).catch(e => ({ ok: false, error: String(e) }));
+  if (!r.ok) document.getElementById('dsDoing').textContent = r.error || 'DeepSeek could not start';
+  else box.value = '';
+}
+async function dsStop() { await fetch('/api/tether/stop', { method: 'POST' }).catch(() => {}); }
+const es = new EventSource('/api/tether/stream');
+es.onmessage = (m) => {
+  const d = JSON.parse(m.data); ds = d.rec; paintDs();
+  if (d.entry && /mzpi|designcheck|webperf|loadtest|tests\//.test(d.entry.text) && d.entry.kind !== 'run') pullStatus();
+  if (d.entry && /mzpi/.test(d.entry.text)) pullStatus();
+};
+window.dsAssign = dsAssign; window.dsStop = dsStop;
 window.runAll = runAll;
 window.runWo  = runWo;
 </script>

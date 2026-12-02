@@ -1155,6 +1155,19 @@ async function send() {
   S.view = 'thread';
   S.projectId = active?.projectId || S.projectId;
 
+  /* "/ds <task>" hands the task to DeepSeek (Kizzy Lead on the Vultr account); the On Site board follows it live. "/ds stop" stops it. */
+  const ds = /^\/(?:ds|deepseek)\b\s*([\s\S]*)$/i.exec(text);
+  if (ds) {
+    const ask = ds[1].trim();
+    const r = /^stop$/i.test(ask)
+      ? await fetch('/api/tether/stop', { method: 'POST' }).then((x) => x.json()).catch((e) => ({ ok: false, error: String(e) }))
+      : await fetch('/api/tether/assign', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: ask || 'Take the Start here item in the briefing.' }) }).then((x) => x.json()).catch((e) => ({ ok: false, error: String(e) }));
+    S.messages.push({ role: 'user', content: text, lane: S.expert });
+    S.messages.push({ role: 'assistant', content: r.ok ? (/^stop$/i.test(ask) ? 'Stopped DeepSeek.' : 'DeepSeek has it. Watch him live on the On Site page: /on-site.html') : `DeepSeek did not start: ${r.error}`, lane: S.expert });
+    renderMessages(); saveSession(); persistActiveChat();
+    return;
+  }
+
   /* Each turn remembers its mode, so words said in TJ mode never travel with a Task request to a hosted model. */
   const lane = S.expert;
   S.messages.push({ role: 'user', content: text, lane });

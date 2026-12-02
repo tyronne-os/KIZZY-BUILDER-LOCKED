@@ -4,7 +4,7 @@ station: spec
 agent: kizzy-webperf-agent
 budget: full Lighthouse sweep under 5 minutes; load test under 60 s
 ---
-# WO-2 Web Performance Testing and the Kizzy Design finish
+# WO-2 Web Performance Testing and Kizzy Design
 
 ## Goal
 Every page is measured the same way every time with Lighthouse, budgets fail anything slow, the API is proven under
@@ -33,6 +33,15 @@ MASTER.md, this work order, .kizzy/DESIGN.md, web/index.html, web/kizzy-nav.js, 
 | WO2.3 | Load test passes at 200 concurrent | C7 | perf | `node tools/loadtest.mjs --concurrency 200` |
 | WO2.4 | On-Site shows the Web Performance panel from /api/webperf/latest | C5 | test | `node tools/tests/onsite-webperf.test.mjs` |
 | WO2.5 | index.html uses Outfit and shows the Kizzi avatar in the header | C8 | review | `node tools/tests/design-d4.test.mjs` |
+| WO2.6 | DESIGN.md: valid front matter and six prose sections | C13 | review | `node tools/designcheck.mjs 1` |
+| WO2.7 | DESIGN.md: every color role present as a 6-digit hex (tertiary is missing today) | C13 | test | `node tools/designcheck.mjs 2` |
+| WO2.8 | Kizzy Edu renders a shelf of books | C14 | test | `node tools/designcheck.mjs 3` |
+| WO2.9 | Covers show family, size, publisher and field | C14 | review | `node tools/designcheck.mjs 4` |
+| WO2.10 | kizzy-components.css exports the eight component classes | C14 | review | `node tools/designcheck.mjs 5` |
+| WO2.11 | Design files and index.html pass the house rules | C15 | security | `node tools/designcheck.mjs 6` |
+
+Design checks are `tools/designcheck.mjs` (already written, already run: WO2.7 fails on the missing `tertiary` role, the rest pass).
+Source for the design deliverables: `.kizzy/projects/kizzy-design/inbox/WO-1.design.claude+google.*.md`.
 
 ## Done
 Every check passes under `mzpi check harness-catchup 2`.

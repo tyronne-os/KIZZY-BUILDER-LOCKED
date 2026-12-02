@@ -20,7 +20,8 @@ import * as crewAgent from './crew.mjs';
 import { liveVoice } from './livevoice.mjs';
 import { rhythm as kizzyRhythm } from './rhythm.mjs';
 import { throatRelay } from './throat-relay.mjs';
-import { lead as kizzyLead } from './lead.mjs';
+import { lead as kizzyLead, stampNow as leadStamp } from './lead.mjs';
+import { createTether } from './tether.mjs';
 import { magpie } from './magpie.mjs';
 import { relaySwap } from './relayswap.mjs';
 import { theBar, SUITE as BAR_SUITE, RUBRIC as BAR_RUBRIC, VERSION as BAR_VERSION, savedPrompt, PROMPTS_DIR } from './thebar.mjs';
@@ -1864,6 +1865,18 @@ function parseToolBlock(text) {
 }
 
 let leadBusy = false, missionBusy = false;
+/* DeepSeek on the Vultr account through Kizzy Lead, tethered to the On-Site board (server/tether.mjs). */
+const tether = createTether({
+  root: ROOT, dataDir: DATA, central: () => leadStamp(),
+  run: async ({ task, send, signal }) => {
+    const off = ['write', 'shell'].filter((k) => settings.permissions?.[k] !== true);
+    if (off.length) return send({ type: 'error', text: `Turn on the ${off.join(' and ')} permission in Settings, then ask again.` });
+    if (leadBusy) return send({ type: 'error', text: 'Kizzy is already working on a task. Stop it or wait.' });
+    leadBusy = true;
+    try { await kizzyLead({ task, self: publicSelf(path.join(DATA, 'neocortex.json')), root: ROOT, krewe: clawApiRef(), send, signal }); }
+    finally { leadBusy = false; builderAudit({ action: 'lead.task', ok: true }); }
+  },
+});
 async function runLead(res, task, shape, tail = []) {
   const stop = new AbortController();
   res.on('close', () => stop.abort());
@@ -3902,6 +3915,21 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (req.method === 'POST' && p === '/api/crew/approve') {
       const b = await body(req);
       return json(res, 200, { ok: crewAgent.approve(String(b.id || ''), b.ok === true) });
+    }
+    /* DeepSeek tethered to the project board */
+    if (p.startsWith('/api/tether/')) {
+      if (req.method === 'GET' && p === '/api/tether/live') return json(res, 200, tether.live());
+      if (req.method === 'GET' && p === '/api/tether/stream') return tether.subscribe(res);
+      if (req.method === 'POST' && p === '/api/tether/assign') {
+        const b = await body(req);
+        const agent = /^kizzy-[a-z-]+-agent$/.test(String(b.agent || '')) ? b.agent : undefined;
+        try { return json(res, 200, { ok: true, rec: await tether.assign({ text: b.text, agent }) }); }
+        catch (e) { return json(res, 409, { ok: false, error: String(e.message || e) }); }
+      }
+      if (req.method === 'POST' && p === '/api/tether/stop') {
+        try { return json(res, 200, { ok: true, rec: tether.stop() }); }
+        catch (e) { return json(res, 409, { ok: false, error: String(e.message || e) }); }
+      }
     }
     /* Kizzy Lead (server/lead.mjs): she builds in this IDE, on this computer. */
     if (req.method === 'POST' && p === '/api/lead') {

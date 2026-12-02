@@ -10,7 +10,7 @@ written: 2026-12-01 21:40 CST
 
 ## Why this exists
 Three pieces of the day's work were never put on the board: the Security Agent, Web Performance Testing (with the
-Kizzy Design finish), and the Memory Layer from the prompt library. This project puts each one under Ashley.
+Kizzy Design finish), and the Memory Layer (mem0). This project puts each one under Ashley.
 A deliverable is done only when its check passes under `mzpi check harness-catchup <n>`. An agent saying "done"
 counts for nothing.
 
@@ -31,10 +31,11 @@ counts for nothing.
 2. Web Performance Testing. Lighthouse (Google's open-source web performance auditor) scores every page;
    budgets fail the build; a load test proves the API holds under concurrency. Kizzy Design's unfinished D4
    (the taste pass on index.html with the Kizzi avatar) ships here.
-3. Memory Layer. The agentmemory-style persistent memory design
-   (skills/research/awesome-prompts/prompts/agentmemory_persistent_memory_architect.txt) built on top of the
-   Kizzy Neocortex: a typed, confidence-scored, lifecycle-managed store with hybrid recall, so every crew agent
-   remembers verified workflows and past failures across sessions.
+3. Memory Layer. TJ's memory project is mem0 (github.com/mem0ai/mem0, installed here as mem0ai 2.2.1).
+   server/mem0-client.mjs is its Lane 7 session-memory bridge (Qdrant store at ~/.config/kizzy/mem0_store) and the
+   lane schema web/kv-lane-schema.json names the three engines: mem0 (session), cognee (manuals and invariants),
+   graphiti (temporal). Only mem0 is installed and nothing in the server calls it yet. This work order makes mem0 real
+   and tested; cognee and graphiti wait for TJ's word (see WO-3). Nothing is designed from outside sources.
 
 ## Master Index
 | ID | Deliverable | Work order |
@@ -47,12 +48,15 @@ counts for nothing.
 | C6 | Performance budgets enforced: score 80+, LCP under 2.5 s, CLS under 0.1, TBT under 300 ms | WO-2 |
 | C7 | tools/loadtest.mjs: 200 concurrent requests, p95 under 300 ms, zero 5xx | WO-2 |
 | C8 | Kizzy Design D4: index.html taste pass with Outfit type and the Kizzi avatar in the header | WO-2 |
-| C9 | server/memlayer.mjs: five memory types, four confidence tags, promote, demote and expire rules | WO-3 |
-| C10 | Hybrid recall: keyword BM25 plus graph neighbors plus Neocortex leaves, token-budget cap, every result tagged with confidence and reason | WO-3 |
-| C11 | Session capture: shift handoff and every Ashley result written as episodic and procedural memories | WO-3 |
-| C12 | Memory privacy: secret scrubber on write, store files ignored by git | WO-3 |
+| C13 | Kizzy Design D1 and D2: .kizzy/DESIGN.md with valid front matter, six prose sections and every color role as a 6-digit hex | WO-2 |
+| C14 | Kizzy Design D2 and D3: Kizzy Edu shelf page whose covers show family, size, publisher and field; kizzy-components.css with the eight component classes | WO-2 |
+| C15 | Kizzy Design house rules: no two-letter word and no outside hub address in the design files and index.html | WO-2 |
+| C9 | mem0 bridge round trip on a test session (add, search, get_all, delete_all) with an embedder that touches no outside hub | WO-3 |
+| C10 | Isolation proof: text naming ManualProduct, ManualRule, InvariantSpec or CrewAuthority never comes back from search | WO-3 |
+| C11 | Server routes /api/mem0/add and /api/mem0/search, session-scoped, behind the first wall | WO-3 |
+| C12 | mem0 config and store path contain no outside hub address; store lives outside the repo | WO-3 |
 
 ## Work orders
 - WO-1 Security Agent: first wall and internal code (C1, C2, C3, C4)
-- WO-2 Web Performance Testing and the Kizzy Design finish (C5, C6, C7, C8)
-- WO-3 Memory Layer on the Neocortex (C9, C10, C11, C12)
+- WO-2 Web Performance Testing and Kizzy Design (C5, C6, C7, C8, C13, C14, C15)
+- WO-3 Memory Layer: mem0 (C9, C10, C11, C12)

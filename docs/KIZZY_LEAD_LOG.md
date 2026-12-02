@@ -78,3 +78,9 @@
 - Result: Picked it up after Claude stopped: the classroom now opens on the two rooms, GEN EDU and Dr. Jekyll, with a Single or Dual toggle over the students' book covers, and opening a book puts the session beside the shelf in dual view or folds back to one panel. The GPU panel moved off the main face, and I absorbed the theory: each student's book is their own, what is inside is fixed, and a curriculum drop becomes a Podman image so the student becomes someone else. I checked the markup (balanced, no duplicate ids) and the new script passes its syntax check, but I could not see it on screen because th
 - Changed: web/classroom.html, web/classroom-rooms.js
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && for i in rmGrid viewToggle cpFrame roomTabs roomName; do printf '%s %s\n' $i $(grep -c "id=)
+
+## 2026-12-01 21:57 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Tether test, read-only. Run the briefing, read it, and answer with the Start here item and how many checks pass. Edit nothing. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING.md with read_fi
+- Result: The briefing is written and read, and I changed nothing. Start here is WO2.4 in kizzy-forge, the Trait Dial files in llama.cpp control-vector GGUF format with four starter contrast sets, and the board stands at 10 of 51 checks passing, with 41 left. One thing to know: Ashley is blocked on kizzy-forge because MASTER.md changed after you sealed it, so it needs your reseal before her checks count again.
+- Changed: nothing
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && node tools/deepseek-brief.mjs)
