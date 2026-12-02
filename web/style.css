@@ -53,8 +53,7 @@ body{
   animation:kSweep 4.8s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen;
 }
 @media (prefers-reduced-motion:reduce){.brand-k::after{animation:none;opacity:0}}
-.brand-builder{color:var(--gold);font-style:italic;font-weight:600}
-.brand-woman{height:44px;width:auto;vertical-align:middle;margin-left:6px;filter:drop-shadow(0 0 10px rgba(255,200,70,.35))}
+.brand-builder{color:var(--gold);font-style:italic;font-weight:600;margin-left:.25em}
 .brand-sub{font-size:9px;letter-spacing:.24em;color:var(--dim);margin-top:2px;font-weight:600}
 .topmid{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .topright{display:flex;align-items:center;gap:6px}

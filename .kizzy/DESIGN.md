@@ -256,6 +256,5 @@ One logo on every page: the landing page mark from `web/index.html`. Only the pa
 
 - Gold gradient **K** (800 weight) with a white light sweep every 4.8 s, then **izzy** in the serif.
 - The page word follows in gold italic (`#d6a84b`): Harness on the landing page, Edu on Kizzy Edu, and so on.
-- The woman figure (`/assets/kv/woman.png`) stands to the right with a soft gold glow.
 - A small uppercase line sits underneath and also changes per page (Kizzy Edu: SMARTER MODELS).
 - Reference implementation: `.brand-*` rules in `web/style.css` and the masthead in `web/kizzy-edu.html`.
