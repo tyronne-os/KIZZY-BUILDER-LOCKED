@@ -2,6 +2,13 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 23:11 CST: v1.0.156
+4 files changed, 122 insertions(+), 56 deletions(-)
+- changed `docs/SHIFT_HANDOFF.md`
+- changed `server/firstwall.mjs`
+- changed `server/server.mjs`
+- changed `tools/tests/firstwall.test.mjs`
+
 ## 2026-12-01 23:10 CST: v1.0.155
 5 files changed, 375 insertions(+), 159 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`

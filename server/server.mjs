@@ -4,6 +4,7 @@
  * Binds to 127.0.0.1 only. No telemetry. No cloud.
  */
 import { hfOff } from './nohf.mjs'; // first: nothing may reach Hugging Face
+import { firstWall, firstWallUpgrade } from './firstwall.mjs'; // the first wall: every request passes it before any route
 import http from 'node:http';
 import { hfVideoClient } from './hfvideo.mjs';
 import { sight } from './sight.mjs';

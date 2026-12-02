@@ -106,7 +106,8 @@ const uploadRoute = (p) => UPLOAD_ROUTES.some((r) => (r.endsWith('/') ? p.starts
 export function createFirstWall({ logFile = DEFAULT_LOG, now = Date.now, limits = LIMITS, quiet = false } = {}) {
   const clients = new Map(); // key -> { addr, label, own, buckets, strikes[], bans[], banUntil, level, flood[], lastThrottleLog, drops, lastDropLog }
   const recent = []; // strikes, bans and other events for status (last 500)
-  let seen = 0;
+  /* Old clients are swept off the request path, so no request ever pays for the sweep. */
+  setInterval(() => prune(), 60e3).unref();
   try { fs.mkdirSync(path.dirname(logFile), { recursive: true }); } catch {}
 
   const write = (entry) => {
@@ -219,7 +220,6 @@ export function createFirstWall({ logFile = DEFAULT_LOG, now = Date.now, limits 
   function gate(req, res) {
     const t = now();
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
-    if (++seen % 5000 === 0) prune();
     const c = clientOf(req);
     const s = get(c);
     if (s.banUntil > t) {
