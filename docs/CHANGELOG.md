@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 21:59 CST: v1.0.144
+1 file changed, 6 insertions(+), 6 deletions(-)
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 21:42 CST: v1.0.143
 18 files changed, 744 insertions(+), 76 deletions(-)
 - added `.kizzy/agents/kizzy-forge-agent.md`
