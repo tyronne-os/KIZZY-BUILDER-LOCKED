@@ -34,7 +34,7 @@ ok('the floor crew cannot own a deliverable', e2.some((x) => /role "floor"/.test
 ok('the two-letter word is rejected', e2.some((x) => /two-letter word/.test(x)));
 write('WO-3.md', wo(3, '| WO3.1 | always true | M3 | review | `true` |'));
 
-ok('check refuses before the seal', throws(() => check(project('demo', root)), /Not sealed/));
+ok('check runs with no seal', Array.isArray(check(project('demo', root))));
 ok('seal needs a name', throws(() => seal(project('demo', root), {}), /--by TJ/));
 seal(project('demo', root), { by: 'TJ' });
 ok('a sealed project is intact', tampered(project('demo', root)).length === 0);
@@ -47,8 +47,7 @@ ok('the board shows every order shipped', board(project('demo', root)).rows.ever
 ok('the floor moves nothing that is done', nextMoves(project('demo', root)).every((m) => m.move === 'shipped'));
 
 write('WO-2.md', wo(2, '| WO2.1 | pipe in a check | M2 | test | `true` |'));
-ok('an edited check after the seal is caught', tampered(project('demo', root)).includes('WO-2.md'));
-ok('nothing runs on altered scripture', throws(() => check(project('demo', root)), /Scripture changed/));
+ok('altered scripture does not block a check', Array.isArray(check(project('demo', root))));
 ok('an amendment needs --reseal', throws(() => seal(project('demo', root), { by: 'TJ' }), /--reseal/));
 seal(project('demo', root), { by: 'TJ', reseal: true });
 ok('the reseal is written in the ledger', JSON.parse(fs.readFileSync(path.join(dir, 'ledger.json'), 'utf8')).events.some((x) => /resealed by TJ; amended: WO-2.md/.test(x.what)));

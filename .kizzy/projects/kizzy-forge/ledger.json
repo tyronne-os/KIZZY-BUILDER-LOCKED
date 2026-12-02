@@ -1,17 +1,6 @@
 {
   "project": "kizzy-forge",
-  "seal": {
-    "at": "2026-12-01 22:02 CST",
-    "by": "TJ",
-    "files": {
-      "MASTER.md": "630a5198f4ae734fe2b49d8c9492c72f5528bbbbf6b246d903fabc4a3d4bad3e",
-      "WO-1.md": "e690aea275c284bffedc20f3450c5fcb6d7822e3d7f76e4c9eae389a174189d5",
-      "WO-2.md": "1e71242332f93ecc614b03e80870f286d7fbe02755aac79043c7fce1ad0883ca",
-      "WO-3.md": "c1efc26bb4846a095f195bbde12679a298bc7c9ec14b78f63e6eeec86b812ba0",
-      "WO-4.md": "7c7ecce7bd16d8ccfd84ab07fc48673a04a7191565224c5cd1df330f38288fc8",
-      "WO-5.md": "ebabd2cdf76e206b7072d90bb49a7ee66a4f0ee372b8f8dfc07ef937191d735d"
-    }
-  },
+  "seal": null,
   "events": [
     {
       "at": "2026-12-01 15:47 CST",
@@ -96,6 +85,10 @@
     {
       "at": "2026-12-01 22:03 CST",
       "what": "check all: 12/30 pass"
+    },
+    {
+      "at": "2026-12-01 22:20 CST",
+      "what": "seal removed by TJ's order; nothing is locked"
     }
   ],
   "results": {

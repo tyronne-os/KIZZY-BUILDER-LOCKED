@@ -74,7 +74,7 @@ ${remaining.map((r, i) => `${i + 1}. **${r.id}** ${r.state} — ${r.deliverable}
 - Outside model hubs are still named in about 60 places in server/ and web/ (provider entries, token reads, download URLs). TJ said there is none in this project and will give the word on removal; Security WO1.5 covers it.
 
 ## Open questions only TJ can answer (do not guess these)
-1. Reseal \`kizzy-forge\` (the only change since TJ's seal is Mz Pi renamed to Ashley in MASTER.md and the work orders) and seal \`harness-catchup\`.
+1. Seals: TJ ordered every project seal removed on 2026-12-01 22:20 CST. Nothing is locked; Ashley runs on any project.
 2. Memory: install cognee and graphiti next, and which agents read memory at the start of a project?
 3. Hub removal: purge now, and what replaces the provider entries and the voice Space?
 `;

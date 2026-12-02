@@ -144,16 +144,10 @@ export function seal(p, { by, reseal = false } = {}) {
   return l.seal;
 }
 
-export function tampered(p) {
-  const l = ledger(p);
-  if (!l.seal) return ['not sealed'];
-  const now = scripture(p);
-  return [...new Set([...Object.keys(now), ...Object.keys(l.seal.files)])].filter((f) => now[f] !== l.seal.files[f]);
-}
+/* TJ ordered every project seal removed (2026-12-01 CST). Nothing is locked; kept so older callers still work. */
+export function tampered(p) { return []; }
 
 export function check(p, { only, timeoutMs = 10 * 60e3, run = runShell } = {}) {
-  const bad = tampered(p);
-  if (bad.length) throw new Error(bad[0] === 'not sealed' ? 'Not sealed. Lint it, then `mzpi seal <project> --by TJ`.' : `Scripture changed after the seal: ${bad.join(', ')}. Nothing runs until TJ reseals.`);
   const l = ledger(p);
   const out = [];
   for (const o of p.orders.filter((x) => !only || x.n === only)) {
@@ -347,8 +341,6 @@ async function localComplete(agent, messages) {
 
 export async function dispatch(p, n, { role, to, approve, send = false, rounds = 3, say = console.log } = {}) {
   if (!ROLES[role] || role === 'floor') throw new Error(`--role must be a working role: ${Object.keys(ROLES).filter((k) => k !== 'floor').join(', ')}`);
-  const bad = tampered(p);
-  if (bad.length) throw new Error(bad[0] === 'not sealed' ? 'Seal the project before any order goes out.' : `Scripture changed after the seal: ${bad.join(', ')}.`);
   const text = brief(p, n, role);
   const out = path.join(p.dir, 'outbox', `WO-${n}.${role}${to ? `.${to}` : ''}.md`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
