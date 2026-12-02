@@ -2,6 +2,27 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 23:09 CST: v1.0.154
+18 files changed, 943 insertions(+), 106 deletions(-)
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- changed `apps/kizzy-forge/forge/breed.py`
+- changed `apps/kizzy-forge/forge/ledger.py`
+- changed `apps/kizzy-forge/tests/test_ablate_effect.py`
+- changed `apps/kizzy-forge/tests/test_bench_ablation.py`
+- added `apps/kizzy-forge/tests/test_breed.py`
+- changed `docs/DEEPSEEK_BRIEFING.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- added `docs/PROJECT_PROTOCOL.md`
+- changed `docs/SHIFT_HANDOFF.md`
+- added `server/firstwall.mjs`
+- changed `server/server.mjs`
+- changed `tools/ashley-json.mjs`
+- changed `tools/deepseek-brief.mjs`
+- changed `tools/mzpi.mjs`
+- added `tools/tests/firstwall.test.mjs`
+- changed `tools/tests/mzpi-close.test.mjs`
+
 ## 2026-12-01 23:05 CST: v1.0.153
 9 files changed, 696 insertions(+), 157 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`

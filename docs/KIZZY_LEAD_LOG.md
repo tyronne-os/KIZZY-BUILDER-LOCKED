@@ -122,3 +122,9 @@
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && .venv/bin/python - <<'EOF' 2>&1 | tail -12
 import tempfile
 from pathlib im)
+
+## 2026-12-01 23:08 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 3) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/tests/test_bench_ablation.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && grep -n "upload" server/server.mjs | head -20; echo ====; sed -n '480,500p' server/server.m)

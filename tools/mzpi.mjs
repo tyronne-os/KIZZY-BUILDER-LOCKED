@@ -151,7 +151,6 @@ export function seal(p, { by, reseal = false } = {}) {
 export function tampered(p) { return []; }
 
 export function check(p, { only, timeoutMs = 10 * 60e3, run = runShell } = {}) {
-  const l = ledger(p);
   const out = [];
   for (const o of p.orders.filter((x) => !only || x.n === only)) {
     for (const r of o.index) {
@@ -159,10 +158,11 @@ export function check(p, { only, timeoutMs = 10 * 60e3, run = runShell } = {}) {
       const t0 = Date.now();
       const res = run(cmd, { cwd: p.workdir, timeoutMs });
       const row = { id: r.id, wo: o.n, ok: res.status === 0, ms: Date.now() - t0, at: central(), tail: (res.output || '').slice(-600) };
-      l.results[r.id] = row;
       out.push(row);
     }
   }
+  const l = ledger(p); // read again after the run: a long check must not overwrite a plan or note written meanwhile
+  for (const row of out) l.results[row.id] = row;
   note(l, `check ${only ? `WO-${only}` : 'all'}: ${out.filter((r) => r.ok).length}/${out.length} pass`);
   writeJson(p.ledgerFile, l);
   return out;
@@ -175,13 +175,16 @@ export function runShell(cmd, { cwd, timeoutMs }) {
 }
 
 /* ── state level: where each section is on the line, and closing it ── */
-const reviewFiles = (p, n) => {
+const reviewFiles = (p, n) => replyFiles(p, n, 'review');
+/* Agent replies in the project inbox for one work order: WO-<n>.<tag>.<agent>.<ts>.md, oldest first.
+   tag is 'review' (the code review after build) or 'spec-review' (the Code Review Agent's review of the spec, before any code). */
+function replyFiles(p, n, tag) {
   const dir = path.join(p.dir, 'inbox');
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => new RegExp(`^WO-${n}\\.review\\..+\\.md$`).test(f))
+  return fs.readdirSync(dir).filter((f) => new RegExp(`^WO-${n}\\.${tag}\\..+\\.md$`).test(f))
     .map((f) => ({ name: f, at: Number(/\.(\d{10,})\.md$/.exec(f)?.[1]) || fs.statSync(path.join(dir, f)).mtimeMs, file: path.join(dir, f) }))
     .sort((a, b) => a.at - b.at);
-};
+}
 
 /* Where every work order stands on LINE. The first station whose items are not all passing is the current one;
    review also needs an attached code review reply. */
@@ -196,7 +199,10 @@ export function stateOf(p) {
       if (!items.every(pass) || (st === 'review' && !reviews.length)) { station = st; break; }
     }
     const closed = l.closed?.[o.n] || null;
-    return { wo: o.n, title: /^#\s+(.+)$/m.exec(o.text)?.[1] || o.file, station, reviews: reviews.length, passing: o.index.filter(pass).length, total: o.index.length, closed, ready: station === 'shipped' && !closed };
+    const plan = l.plan?.[o.n] || null;
+    /* The spec station means: spec written, tests activated, spec reviewed. Not activated, still at spec, whatever else passes. */
+    if (closed) station = 'shipped'; else if (!plan) station = 'spec';
+    return { wo: o.n, title: /^#\s+(.+)$/m.exec(o.text)?.[1] || o.file, station, reviews: reviews.length, passing: o.index.filter(pass).length, total: o.index.length, closed, ready: station === 'shipped' && !closed, activated: !!plan, retroactive: !!plan?.retroactive, due: plan?.due || null };
   });
 }
 
@@ -240,6 +246,176 @@ export function closeWo(p, n, opts = {}) {
   note(l, `WO-${n} closed by Ashley; code review attached: ${attached.map((a) => a.name).join(', ')}`);
   writeJson(p.ledgerFile, l);
   return { dir, state };
+}
+
+/* ── spec gate, ETAs and the clock (TJ, 2026-12-01 CST) ─────────────────────────────────────────
+   Hard-coded like LINE. Before any code starts, a work order's spec and its checks are reviewed by the Code Review Agent
+   (a WO-<n>.spec-review.* reply in the inbox) and ACTIVATED: Ashley runs the checks once as a baseline, gives every item an
+   estimated completion time, and writes the plan into the ledger. Then she holds the clock: late items are written to
+   OVERDUE.md once. The clock reports; it never blocks work. */
+export const ETA_MIN = Object.freeze({ spec: 10, build: 30, review: 10, test: 15, security: 20, perf: 15 });
+const roleRank = (role) => { const i = LINE.indexOf(role); return i < 0 ? LINE.length : i; };
+const stamp = (ms) => central(new Date(ms));
+
+/* Due times: activated_at plus the minutes of every item up to and including this one, following LINE order. */
+function retime(items, startMs) {
+  let t = startMs;
+  for (const it of items) { t += it.eta_min * 60000; it.due_ms = t; it.due = stamp(t); }
+  return items;
+}
+function planItems(o, l, startMs, { retro = false } = {}) {
+  const sorted = [...o.index].sort((a, b) => roleRank(a.role) - roleRank(b.role));
+  /* retroactive: work that already passes costs no time, only what is still open is estimated from now */
+  return retime(sorted.map((r) => ({ id: r.id, role: r.role, eta_min: retro && l.results?.[r.id]?.ok ? 0 : (ETA_MIN[r.role] ?? 15) })), startMs);
+}
+const withPlan = (l, n, plan) => { l.plan = { ...(l.plan || {}), [n]: plan }; };
+const planShell = (items, startMs, extra) => ({ activated_at: stamp(startMs), activated_ms: startMs, ...extra, items, due: items.at(-1)?.due ?? stamp(startMs), due_ms: items.at(-1)?.due_ms ?? startMs });
+
+export function activate(p, n, { run = runShell, timeoutMs = 10 * 60e3, now = Date.now() } = {}) {
+  const o = p.orders.find((x) => x.n === n);
+  if (!o) throw new Error(`No WO-${n} in ${p.name}.`);
+  const errs = lint(p).filter((e) => e.startsWith(`WO-${n}.md`));
+  if (errs.length) throw new Error(`WO-${n} spec is not clean. Fix it before it is activated:\n- ${errs.join('\n- ')}`);
+  const reviews = replyFiles(p, n, 'spec-review');
+  if (!reviews.length) throw new Error(`No spec review for WO-${n}. The Code Review Agent reads the spec and its checks BEFORE any code starts. Get one: mzpi dispatch ${p.name} ${n} --role review --phase spec --send --to deepseek`);
+  /* baseline: run every check once, record it as the baseline (never as results). Red is expected before any code. */
+  const baseline = o.index.map((r) => { const t0 = Date.now(); const res = run(unwrap(r.check), { cwd: p.workdir, timeoutMs }); return { id: r.id, ok: res.status === 0, ms: Date.now() - t0 }; });
+  const warnings = baseline.filter((b) => b.ok).map((b) => `${b.id} passes before any code exists: a check that cannot fail proves nothing`);
+  const l = ledger(p);
+  const plan = planShell(planItems(o, l, now), now, { spec_review: reviews.at(-1).name });
+  withPlan(l, n, plan);
+  l.baseline = { ...(l.baseline || {}), [n]: { at: stamp(now), rows: baseline } };
+  l.events.push({ at: stamp(now), what: `WO-${n} activated: spec review ${reviews.at(-1).name}; baseline ${baseline.filter((b) => b.ok).length}/${baseline.length} pass; due ${plan.due}` });
+  writeJson(p.ledgerFile, l);
+  return { plan, baseline, warnings };
+}
+
+/* Today's work existed before the gate did: activate every work order that has no plan, retroactively, so nothing is erased. */
+export function activateRetro(p, { now = Date.now() } = {}) {
+  const l = ledger(p);
+  const done = [];
+  for (const o of p.orders) {
+    if (l.plan?.[o.n]) continue;
+    withPlan(l, o.n, planShell(planItems(o, l, now, { retro: true }), now, { retroactive: true, spec_review: 'retroactive, none existed' }));
+    done.push(o.n);
+  }
+  if (done.length) { l.events.push({ at: stamp(now), what: `retroactive activation: ${done.map((n) => `WO-${n}`).join(', ')}` }); writeJson(p.ledgerFile, l); }
+  return done;
+}
+
+export function setEta(p, id, minutes, { now = Date.now() } = {}) {
+  const m = Number(minutes);
+  if (!Number.isInteger(m) || m < 1 || m > 1440) throw new Error('Minutes: a whole number from 1 to 1440.');
+  const l = ledger(p);
+  const hit = Object.entries(l.plan || {}).find(([, pl]) => pl.items.some((i) => i.id === id));
+  if (!hit) throw new Error(`${id} is not in an activated plan. Activate its work order first: mzpi activate ${p.name} <n>`);
+  const [n, pl] = hit;
+  const it = pl.items.find((i) => i.id === id);
+  it.eta_min = m; it.override = true;
+  retime(pl.items, pl.activated_ms);
+  pl.due = pl.items.at(-1).due; pl.due_ms = pl.items.at(-1).due_ms;
+  l.events.push({ at: stamp(now), what: `ETA ${id} set to ${m} min; WO-${n} now due ${pl.due}` });
+  writeJson(p.ledgerFile, l);
+  return { wo: Number(n), plan: pl };
+}
+
+/* The plan as the board and the clock see it. No side effects. */
+export function planStatus(p, { now = Date.now() } = {}) {
+  const l = ledger(p);
+  const plan = {};
+  const overdue = [];
+  for (const [n, pl] of Object.entries(l.plan || {})) {
+    const closed = !!l.closed?.[n];
+    const items = pl.items.map((i) => {
+      const ok = !!l.results?.[i.id]?.ok;
+      const late = !ok && !closed && now > i.due_ms ? Math.ceil((now - i.due_ms) / 60000) : null;
+      if (late) overdue.push(i.id);
+      return { id: i.id, role: i.role, eta_min: i.eta_min, due: i.due, left_min: Math.round((i.due_ms - now) / 60000), overdue_min: late, ok, ...(i.override ? { override: true } : {}) };
+    });
+    const open = items.some((i) => !i.ok);
+    plan[n] = { activated_at: pl.activated_at, spec_review: pl.spec_review, retroactive: !!pl.retroactive, due: pl.due, overdue_min: !closed && open && now > pl.due_ms ? Math.ceil((now - pl.due_ms) / 60000) : null, closed, items };
+  }
+  return { plan, overdue };
+}
+
+/* Who owns a work order: the agent named in its front matter, else the Responsible cell of the project's RACI.md. */
+export function ownerOf(p, o) {
+  const fm = frontMatter(o.text).agent;
+  if (fm) return fm;
+  const row = (parseIndex(read(path.join(p.dir, 'RACI.md')), 'RACI') || []).find((r) => String(r.wo).replace(/\D/g, '') === String(o.n));
+  return row?.responsible || 'unknown';
+}
+
+/* Ashley's clock. Prints what is due and what is late; writes each newly late item to OVERDUE.md and the ledger once. Never blocks. */
+export function clock(p, { now = Date.now(), enforce = true, say = () => {} } = {}) {
+  const view = planStatus(p, { now });
+  say(`${p.name}  clock ${stamp(now)}`);
+  for (const o of p.orders) {
+    const pl = view.plan[o.n];
+    if (!pl) { say(`WO-${o.n}  not activated: spec, tests and spec review come first (mzpi activate ${p.name} ${o.n})`); continue; }
+    if (pl.closed) { say(`WO-${o.n}  closed`); continue; }
+    const open = pl.items.filter((i) => !i.ok);
+    say(`WO-${o.n}  due ${pl.due}  ${pl.overdue_min ? `OVERDUE by ${pl.overdue_min} min` : open.length ? `${open.length} open` : 'all checks pass'}`);
+    for (const i of open) say(`  ${i.id.padEnd(8)} ${i.role.padEnd(9)} due ${i.due}  ${i.overdue_min ? `OVERDUE by ${i.overdue_min} min` : `${i.left_min} min left`}`);
+  }
+  const logged = [];
+  if (enforce && view.overdue.length) {
+    const file = path.join(p.dir, 'OVERDUE.md');
+    let text = read(file) || '# Overdue: Ashley enforces on time\nOne line per item, written once, the first time it runs past its due time.\n\n';
+    const l = ledger(p);
+    for (const id of view.overdue) {
+      if (text.includes(`| ${id} |`)) continue;
+      const [n, pl] = Object.entries(view.plan).find(([, x]) => x.items.some((i) => i.id === id));
+      const it = pl.items.find((i) => i.id === id);
+      const agent = ownerOf(p, p.orders.find((x) => x.n === Number(n)));
+      text += `- ${stamp(now)} | ${id} | ${it.overdue_min} min late | role ${it.role} | agent ${agent} | due ${it.due}\n`;
+      l.events.push({ at: stamp(now), what: `OVERDUE ${id} by ${it.overdue_min} min (role ${it.role}, agent ${agent})` });
+      logged.push(id);
+    }
+    if (logged.length) { fs.writeFileSync(file, text); writeJson(p.ledgerFile, l); }
+  }
+  return { view, logged };
+}
+
+/* ── the protocol for every new project, and the scaffold ─────────────────────────────────── */
+export const protocolText = () => read(path.join(HOME, 'docs', 'PROJECT_PROTOCOL.md'));
+
+export function newProject(name, root = HOME) {
+  if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(name || '')) throw new Error('Project names are lower-case words joined by dashes.');
+  const dir = path.join(root, '.kizzy', 'projects', name);
+  if (fs.existsSync(dir)) throw new Error(`${path.relative(root, dir)} already exists. Ashley does not overwrite a project.`);
+  const when = central();
+  const titles = ['First slice', 'Second slice', 'Security Agent: first wall and internal code scan'];
+  const master = [
+    '---', `project: ${name}`, 'workdir: .', 'owner: TJ', 'boss: Ashley', 'builder: DeepSeek through Kizzy Lead', `written: ${when}`, '---',
+    `# ${name}: the master prompt`, '',
+    '## Why this exists', 'Replace this paragraph: what the project is for, in plain words, and what done looks like.', '',
+    '## Master Index', '| ID | Deliverable | Work order |', '|---|---|---|',
+    '| M1 | Replace with exactly what ships first | WO-1 |', '| M2 | Replace with exactly what ships second | WO-2 |', '| M3 | Security: first wall and internal code scan for this project | WO-3 |', '',
+    '## Work orders', ...titles.map((t, i) => `- WO-${i + 1} ${t} (M${i + 1})`), '',
+    'Follow docs/PROJECT_PROTOCOL.md (a copy is in PROTOCOL.md next to this file): spec with tests first, then the fixed line.', ''].join('\n');
+  const wo = (n) => [
+    '---', `wo: ${n}`, 'station: spec', `agent: ${n === 3 ? 'kizzy-security-agent' : 'deepseek'}`, '---',
+    `# WO-${n} ${titles[n - 1]}`, '',
+    '## Goal', 'Replace this with one paragraph: what this work order delivers and why.', '',
+    '## Index', '| ID | Deliverable | Serves | Role | Check |', '|---|---|---|---|---|',
+    n === 3
+      ? `| WO3.1 | Internal code scan finds no keys and no shell built from request data | M3 | security | \`false\` |`
+      : `| WO${n}.1 | Replace with the exact file or behavior that ships | M${n} | build | \`false\` |`,
+    `| WO${n}.2 | Replace with the test that proves WO${n}.1 works | M${n} | test | \`false\` |`, '',
+    '## Done', `Every check passes under \`mzpi check ${name} ${n}\`, then \`mzpi close ${name} ${n}\`.`, ''].join('\n');
+  const raci = [
+    `# RACI for ${name}`, 'Responsible does the work. Accountable owns the result. Consulted is asked first. Informed is told after. TJ can change any cell at any time; the On-Site page shows this table.', '',
+    '## RACI', '| WO | Responsible | Accountable | Consulted | Informed |', '|---|---|---|---|---|',
+    '| WO-1 | DeepSeek (Kizzy Lead) | TJ | Ashley, Code Review Agent | TJ, Kizzy board |',
+    '| WO-2 | DeepSeek (Kizzy Lead) | TJ | Ashley, Code Review Agent | TJ, Kizzy board |',
+    '| WO-3 | kizzy-security-agent | TJ | Ashley, Code Review Agent | TJ, Kizzy board |', ''].join('\n');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'MASTER.md'), master);
+  for (const n of [1, 2, 3]) fs.writeFileSync(path.join(dir, `WO-${n}.md`), wo(n));
+  fs.writeFileSync(path.join(dir, 'RACI.md'), raci);
+  fs.writeFileSync(path.join(dir, 'PROTOCOL.md'), protocolText());
+  return dir;
 }
 
 export function board(p) {
@@ -388,13 +564,26 @@ export function roleText(root, role) {
 }
 
 /* ── dispatch ─────────────────────────────────────────────────── */
-export function brief(p, n, role) {
+/* What the Code Review Agent is asked in the spec phase: the spec and its tests, before any code exists. */
+const SPEC_PHASE = `## Phase: SPEC REVIEW (before any code is written)
+Nothing is built yet. You are the Code Review Agent and this is your first look: review the SPEC and its CHECKS, not code.
+For every index item answer, in this order:
+1. Can the check fail? A check that passes on an empty folder, or only tests that a file exists, proves nothing.
+2. Does the check test the deliverable it names, or something next to it?
+3. Is the deliverable vague, two things in one, or missing a number, a path or a limit?
+4. Does the item serve the master item it names, and is anything in the master prompt for this work order left without an item?
+End with one line: VERDICT: APPROVED (build may start) or VERDICT: CHANGES (then list each change, one per line).`;
+
+export function replyName(n, role, phase, agent, ts) { return `WO-${n}.${phase === 'spec' ? 'spec-review' : role}.${agent}.${ts}.md`; }
+
+export function brief(p, n, role, phase) {
   const o = p.orders.find((x) => x.n === n);
   if (!o) throw new Error(`No WO-${n} in ${p.name}.`);
   const law = DOCTRINE.map((d) => `- ${d.rule} ${d.why}`).join('\n');
   return [
     `# Order from Ashley: ${p.name} WO-${n}, role ${role} (${central()})`,
     `## Your role\n${roleText(p.root, role)}`,
+    ...(phase === 'spec' ? [SPEC_PHASE] : []),
     `## The law on this floor\n${law}`,
     `## Report format (required)\nOne line per file you read or changed, before anything else:\nREAD <path relative to the repository> sha256=<hex> lines=<total lines in the file>\nCHANGED <path>\nThen, per index item you worked: ITEM <id> <what you did> <the check command you ran and its exit code>.\nEnd with VERDICT: PASS or VERDICT: FAIL and the reason. Ashley runs every check again herself.`,
     `## Master prompt (full)\n${p.master}`,
@@ -408,15 +597,16 @@ async function localComplete(agent, messages) {
   return (await r.json()).choices?.[0]?.message?.content || '';
 }
 
-export async function dispatch(p, n, { role, to, approve, send = false, rounds = 3, say = console.log } = {}) {
+export async function dispatch(p, n, { role, to, approve, phase, send = false, rounds = 3, say = console.log } = {}) {
   if (!ROLES[role] || role === 'floor') throw new Error(`--role must be a working role: ${Object.keys(ROLES).filter((k) => k !== 'floor').join(', ')}`);
-  const text = brief(p, n, role);
-  const out = path.join(p.dir, 'outbox', `WO-${n}.${role}${to ? `.${to}` : ''}.md`);
+  if (phase && (phase !== 'spec' || role !== 'review')) throw new Error('--phase spec belongs to the review role: mzpi dispatch <project> <n> --role review --phase spec');
+  const text = brief(p, n, role, phase);
+  const out = path.join(p.dir, 'outbox', `WO-${n}.${phase === 'spec' ? 'spec-review' : role}${to ? `.${to}` : ''}.md`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, `${text}\n`);
   say(`Brief written: ${path.relative(p.root, out)} (${lineCount(text)} lines).`);
   if (!send) return { out, sent: false };
-  const messages = [{ role: 'system', content: text }, { role: 'user', content: `Begin WO-${n} as ${role}. Report in the required format.` }];
+  const messages = [{ role: 'system', content: text }, { role: 'user', content: phase === 'spec' ? `Review the SPEC and the checks of WO-${n} before any code is written. Report in the required format and end with your VERDICT line.` : `Begin WO-${n} as ${role}. Report in the required format.` }];
   let reply, agentName;
   if (to) {
     enlist(p.root, to, role);
@@ -465,7 +655,7 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
     reply = await localComplete(agent, messages);
     agentName = agent.name;
   }
-  const inbox = path.join(p.dir, 'inbox', `WO-${n}.${role}.${agentName}.${Date.now()}.md`);
+  const inbox = path.join(p.dir, 'inbox', replyName(n, role, phase, agentName, Date.now()));
   fs.mkdirSync(path.dirname(inbox), { recursive: true });
   fs.writeFileSync(inbox, reply);
   const verdict = proof(reply, p.root);
@@ -503,10 +693,15 @@ export const COMMANDS = {
   lint: { use: 'mzpi lint <project>', teaches: 'dice, index, house', does: 'Checks the master prompt and work orders: 3 to 5 orders, every item numbered, owned, served and checked; no vague words; house rules.' },
   seal: { use: 'mzpi seal <project> --by TJ [--reseal]', teaches: 'scripture', does: 'Hashes the master prompt and every work order. After this, the spec is scripture.' },
   check: { use: 'mzpi check <project> [WO number]', teaches: 'index, proof', does: 'Runs every index check herself and records pass or fail. Exit code 0 only when all pass.' },
+  new: { use: 'mzpi new <project>', teaches: 'dice, index', does: 'Scaffolds .kizzy/projects/<project>/ from the template: MASTER.md, WO-1..3 stubs (WO-3 is the Security Agent), RACI.md and a copy of the protocol. The stub checks fail until they are replaced.' },
+  protocol: { use: 'mzpi protocol', teaches: 'all', does: 'Prints docs/PROJECT_PROTOCOL.md: the rules every new project follows, in order.' },
+  activate: { use: 'mzpi activate <project> <WO number> | mzpi activate --retro <project>', teaches: 'index, proof', does: 'Spec with tests before code: needs a clean spec and a spec review reply from the Code Review Agent, runs the checks once as a baseline, assigns an ETA to every item and writes the plan. --retro activates today\'s existing work orders without a review so nothing is erased.' },
+  eta: { use: 'mzpi eta <project> <item ID> <minutes>', teaches: 'index', does: 'Overrides one item\'s estimated time (defaults: spec 10, build 30, review 10, test 15, security 20, perf 15 minutes) and recomputes every due time after it.' },
+  clock: { use: 'mzpi clock <project>', teaches: 'index', does: 'Ashley holds the clock: every open item with its due time and minutes left, or OVERDUE by N min. Each newly late item is written once to OVERDUE.md and the ledger. It never blocks work.' },
   close: { use: 'mzpi close <project> <WO number>', teaches: 'index, proof', does: 'Ashley marks a section done: runs every check, requires the code review reply, then writes done/WO-<n>/ with ASHLEY.md, STATE.json, checks/ and a copy of the code review.' },
   state: { use: 'mzpi state <project>', teaches: 'index', does: 'Where each work order sits on the fixed line (spec, build, review, test, security, perf, shipped), code reviews attached, and which sections Ashley has closed.' },
   board: { use: 'mzpi board <project>', teaches: 'index', does: 'The assembly line: each work order, its station, items passing, strikes.' },
-  dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Ashley inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
+  dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--phase spec] [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --phase spec (review role) is the Code Review Agent reading the SPEC and its checks before any code starts; its reply is WO-<n>.spec-review.<agent>.<ts>.md. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Ashley inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
   proof: { use: 'mzpi proof <report.md> [--agent <name>]', teaches: 'read, strikes', does: 'Checks the READ lines in an agent report against the files on disk. A failed proof is a strike.' },
   hire: { use: 'mzpi hire <name> --role <role> --gguf <file> [--url http://127.0.0.1:8070/v1]', teaches: 'local', does: 'Registers a fresh llama.cpp agent from a local GGUF (checks the GGUF header and its sha256).' },
   roster: { use: 'mzpi roster', teaches: 'strikes', does: 'Lists every agent, role, model hash, status and strikes.' },
@@ -538,7 +733,7 @@ export function doc() {
     '```\n.kizzy/projects/<name>/\n  MASTER.md      master prompt + "## Master Index" (ID | Deliverable | Work order)\n  WO-1.md..WO-5  one work order each + "## Index" (ID | Deliverable | Serves | Role | Check)\n  ledger.json    seal hashes, check results, events (Central time)\n  outbox/        briefs Ashley wrote\n  inbox/         agent replies\n```',
     `## Commands`, ...Object.values(COMMANDS).map((c) => `- \`${c.use}\`: ${c.does}`),
     `## Order of work`,
-    '1. Write MASTER.md and its work orders.\n2. `mzpi lint` until clean.\n3. TJ reads it; `mzpi seal <project> --by TJ`.\n4. `mzpi dispatch` each work order by role; agents report with READ lines.\n5. `mzpi check` runs the index. Only a passing check moves an item.\n6. `mzpi board` until every work order shows shipped.',
+    '1. `mzpi new <project>` (or write MASTER.md and its work orders by hand).\n2. `mzpi lint` until clean.\n3. `mzpi dispatch <project> <n> --role review --phase spec --send --to deepseek`: the Code Review Agent reviews the spec and its checks before any code.\n4. `mzpi activate <project> <n>`: baseline run, ETAs, the plan. Nothing is built before this.\n5. Build; `mzpi dispatch` each work order by role; agents report with READ lines.\n6. `mzpi check` runs the index. Only a passing check moves an item. `mzpi clock <project>` shows what is due and logs what is late.\n7. Code review after build, then `mzpi close <project> <n>` writes done/WO-<n>/ with a copy of the review.\n8. `mzpi state` until every work order shows shipped. The full rules: `mzpi protocol`.',
   ].join('\n\n') + '\n';
 }
 
@@ -573,6 +768,34 @@ export async function main(argv, say = console.log) {
     return v.ok;
   }
   if (cmd === 'report') { const { generate } = await import('./mzpi-report.mjs'); const f = generate(a1, project(a1).root); say(`Report: ${f}`); return true; }
+  if (cmd === 'protocol') { say(protocolText()); return true; }
+  if (cmd === 'new') {
+    const dir = newProject(a1);
+    say(`Created ${path.relative(HOME, dir)}/ with MASTER.md, WO-1..3 (WO-3 is the Security Agent), RACI.md and PROTOCOL.md.`);
+    say(`Next: fill in the spec and the checks, then \`mzpi lint ${a1}\`, the spec review (\`mzpi dispatch ${a1} 1 --role review --phase spec --send --to deepseek\`), then \`mzpi activate ${a1} 1\`. No code before activation.`);
+    return true;
+  }
+  if (cmd === 'activate' || cmd === 'eta' || cmd === 'clock') {
+    const pos = argv.slice(1).filter((x) => !x.startsWith('--'));
+    const q = project(pos[0]);
+    if (cmd === 'clock') { clock(q, { say }); return true; }
+    if (cmd === 'eta') {
+      const r = setEta(q, pos[1], pos[2]);
+      say(`${pos[1]} is now ${pos[2]} min. WO-${r.wo} due ${r.plan.due}.`);
+      for (const i of r.plan.items) say(`  ${i.id.padEnd(8)} ${i.role.padEnd(9)} ${String(i.eta_min).padStart(3)} min  due ${i.due}${i.override ? '  (set by hand)' : ''}`);
+      return true;
+    }
+    if (argv.includes('--retro')) {
+      const done = activateRetro(q);
+      say(done.length ? `Retroactively activated ${done.map((n) => `WO-${n}`).join(', ')} (no spec review existed; open items get ETAs from now).` : 'Every work order already has a plan.');
+      return true;
+    }
+    const r = activate(q, Number(pos[1]));
+    say(`WO-${pos[1]} activated. Spec review: ${r.plan.spec_review}. Baseline ${r.baseline.filter((b) => !b.ok).length}/${r.baseline.length} red (expected). Due ${r.plan.due}.`);
+    for (const w of r.warnings) say(`  WARNING ${w}`);
+    for (const i of r.plan.items) say(`  ${i.id.padEnd(8)} ${i.role.padEnd(9)} ${String(i.eta_min).padStart(3)} min  due ${i.due}`);
+    return true;
+  }
   if (!COMMANDS[cmd]) throw new Error(`Unknown command "${cmd}". Run mzpi for the list.`);
   const p = project(a1);
   if (cmd === 'lint') {
@@ -594,7 +817,7 @@ export async function main(argv, say = console.log) {
   }
   if (cmd === 'state') {
     say(`${p.name}   line: ${LINE.join(' > ')}`);
-    for (const r of stateOf(p)) say(`WO-${r.wo}  at ${r.station.padEnd(8)} ${r.passing}/${r.total} pass  reviews ${r.reviews}  ${r.closed ? `CLOSED ${r.closed.at}` : r.ready ? 'ready to close' : 'open'}  ${r.title.replace(/^WO-\d+\s*/, '')}`);
+    for (const r of stateOf(p)) say(`WO-${r.wo}  at ${r.station.padEnd(8)} ${r.passing}/${r.total} pass  reviews ${r.reviews}  ${r.activated ? `${r.retroactive ? 'activated (retro)' : 'activated'} due ${r.due}` : 'NOT ACTIVATED'}  ${r.closed ? `CLOSED ${r.closed.at}` : r.ready ? 'ready to close' : 'open'}  ${r.title.replace(/^WO-\d+\s*/, '')}`);
     return true;
   }
   if (cmd === 'board') {
@@ -603,7 +826,7 @@ export async function main(argv, say = console.log) {
     for (const r of b.rows) say(`${r.wo.padEnd(5)} ${r.station.padEnd(9)} ${String(r.done).padStart(2)}/${String(r.total).padEnd(2)} ${r.title}`);
     return true;
   }
-  if (cmd === 'dispatch') { await dispatch(p, Number(a2), { role: flag(argv, 'role'), to: flag(argv, 'to'), approve: flag(argv, 'approve'), send: !!flag(argv, 'send'), rounds: Number(flag(argv, 'rounds')) || 3, say }); return true; }
+  if (cmd === 'dispatch') { await dispatch(p, Number(a2), { role: flag(argv, 'role'), to: flag(argv, 'to'), approve: flag(argv, 'approve'), phase: flag(argv, 'phase') || undefined, send: !!flag(argv, 'send'), rounds: Number(flag(argv, 'rounds')) || 3, say }); return true; }
   if (cmd === 'floor') {
     for (const m of nextMoves(p)) say(`WO-${m.wo} → ${m.move.padEnd(9)} (${m.why})`);
     const crew = roster().agents.find((a) => a.role === 'floor' && a.status === 'active');

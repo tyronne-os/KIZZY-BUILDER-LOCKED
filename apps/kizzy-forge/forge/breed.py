@@ -236,16 +236,21 @@ def search(parents: list[intake.Model], candidates: int = 8, seed: int = 0,
 
 # ── writing the child and its ledger ───────────────────────────────────
 
-def write_child(parents: list[intake.Model], recipe: dict, out_dir: str | Path) -> Path:
-    """Write the merged model inside the first parent's folder, never over it."""
+def write_tensors(parents: list[intake.Model], recipe: dict, out: Path) -> Path:
+    """Write the merged model into an already-approved folder."""
     from safetensors.torch import save_file
 
-    out = prepare_inside(parents[0].path, out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     tensors = merge_tensors(parents, recipe)
     save_file({k: v.contiguous() for k, v in tensors.items()}, str(out / "model.safetensors"))
     (out / "config.json").write_text(json.dumps(parents[0].config, indent=2))
     (out / "breed.json").write_text(json.dumps(recipe, indent=2))
     return out
+
+
+def write_child(parents: list[intake.Model], recipe: dict, out_dir: str | Path) -> Path:
+    """Write the merged model inside the first parent's folder, never over it."""
+    return write_tensors(parents, recipe, prepare_inside(parents[0].path, out_dir))
 
 
 def breed(parent_paths: list[str | Path], out_dir: str | Path = "bred",
@@ -271,7 +276,7 @@ def breed(parent_paths: list[str | Path], out_dir: str | Path = "bred",
         evals={"fitness": result["best"]["fitness"],
                "quality": result["best"]["scores"]["quality"],
                "tokens_per_second": result["best"]["scores"]["tokens_per_second"]})
-    ledger.write(led, out / ledger.LEDGER_NAME)
+    ledger.write(ledger.sign(led), out / ledger.LEDGER_NAME)
     result["out"] = str(out)
     result["ledger"] = str(out / ledger.LEDGER_NAME)
     return result

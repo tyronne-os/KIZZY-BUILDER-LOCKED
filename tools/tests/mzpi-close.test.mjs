@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { project, stateOf, closeWo, LINE, STATIONS } from '../mzpi.mjs';
+import { project, stateOf, closeWo, activateRetro, LINE, STATIONS } from '../mzpi.mjs';
 
 const ok = (n, v) => { console.log(v ? 'PASS' : 'FAIL', n); if (!v) process.exitCode = 1; };
 const throws = (fn, re) => { try { fn(); return false; } catch (e) { return re.test(e.message); } };
@@ -22,6 +22,8 @@ ok('the code review sits right after build and before test', LINE.indexOf('revie
 ok('close refuses while a check fails', throws(() => closeWo(P(), 1), /not done: WO1\.1, WO1\.2 failing/));
 fs.writeFileSync(path.join(root, 'work', 'a'), 'x');
 ok('close refuses with no code review, and names the order', throws(() => closeWo(P(), 1), /No code review attached.*spec > build > review > test/));
+ok('an unactivated section stays at spec even when its checks pass', stateOf(P())[0].station === 'spec');
+activateRetro(P());
 ok('state shows the section waiting at review', stateOf(P())[0].station === 'review');
 
 const inbox = path.join(dir, 'inbox'); fs.mkdirSync(inbox);

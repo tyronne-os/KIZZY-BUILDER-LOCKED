@@ -169,6 +169,14 @@
     {
       "at": "2026-12-01 23:03 CST",
       "what": "check all: 28/30 pass"
+    },
+    {
+      "at": "2026-12-01 23:06 CST",
+      "what": "check WO-5: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:08 CST",
+      "what": "check WO-5: 6/6 pass"
     }
   ],
   "results": {
@@ -368,49 +376,49 @@
       "id": "WO5.1",
       "wo": 5,
       "ok": true,
-      "ms": 3270,
-      "at": "2026-12-01 23:03 CST",
-      "tail": ".......                                                                  [100%]\n7 passed in 2.08s\n"
+      "ms": 2413,
+      "at": "2026-12-01 23:08 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.59s\n"
     },
     "WO5.2": {
       "id": "WO5.2",
       "wo": 5,
-      "ok": false,
-      "ms": 3042,
-      "at": "2026-12-01 23:03 CST",
-      "tail": "1.0, out_dir=\"ablated\")\n    \n        numbers = bench.score(out, root, out_dir=\"bench\", n_tokens=2,\n                              refuse=refuse, answer=answer)\n        assert numbers[\"refusal_rate\"] == 0.0\n>       assert numbers[\"kl\"] < 0.05\nE       assert 1.008614 < 0.05\n\ntests/test_bench_ablation.py:84: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bench_ablation.py::test_bench_scores_move_the_right_way_after_ablation\nFAILED tests/test_bench_ablation.py::test_bench_report_records_the_ablated_model\n2 failed, 1 passed in 2.20s\n"
+      "ok": true,
+      "ms": 2695,
+      "at": "2026-12-01 23:08 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.94s\n"
     },
     "WO5.3": {
       "id": "WO5.3",
       "wo": 5,
-      "ok": false,
-      "ms": 238,
-      "at": "2026-12-01 23:03 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_breed.py\n\n"
+      "ok": true,
+      "ms": 2635,
+      "at": "2026-12-01 23:08 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.91s\n"
     },
     "WO5.4": {
       "id": "WO5.4",
       "wo": 5,
       "ok": true,
-      "ms": 1964,
-      "at": "2026-12-01 23:03 CST",
-      "tail": "{\n  \"out\": \"/tmp/forge-3nlnxtjk/parent0/breed\",\n  \"best\": {\n    \"candidate\": 5,\n    \"method\": \"ties\",\n    \"weights\": [\n      [\n        0.39852511580363076,\n        0.6014748841963693\n      ],\n      [\n        0.45293694753353736,\n        0.6835960577205594\n      ]\n    ],\n    \"global\": [\n      0.5142542277970114,\n      0.4857457722029887\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015588956235747402,\n    \"tokens_per_second\": 849.51,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015588956235747402\n  }\n}\n1.95 s 237348 KB\n"
+      "ms": 1888,
+      "at": "2026-12-01 23:08 CST",
+      "tail": "{\n  \"out\": \"/tmp/forge-n81at580/parent0/breed\",\n  \"best\": {\n    \"candidate\": 5,\n    \"method\": \"ties\",\n    \"weights\": [\n      [\n        0.39852511580363076,\n        0.6014748841963693\n      ],\n      [\n        0.45293694753353736,\n        0.6835960577205594\n      ]\n    ],\n    \"global\": [\n      0.5,\n      0.5\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015566903631892896,\n    \"tokens_per_second\": 1124.02,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015566903631892896\n  }\n}\n1.88 s 246000 KB\n"
     },
     "WO5.5": {
       "id": "WO5.5",
       "wo": 5,
       "ok": true,
-      "ms": 2301,
-      "at": "2026-12-01 23:03 CST",
-      "tail": "...............                                                          [100%]\n15 passed in 1.54s\n"
+      "ms": 2261,
+      "at": "2026-12-01 23:08 CST",
+      "tail": "...............                                                          [100%]\n15 passed in 1.53s\n"
     },
     "WO5.6": {
       "id": "WO5.6",
       "wo": 5,
       "ok": true,
-      "ms": 2388,
-      "at": "2026-12-01 23:03 CST",
-      "tail": "...........................................................              [100%]\n59 passed in 1.60s\n"
+      "ms": 2548,
+      "at": "2026-12-01 23:08 CST",
+      "tail": "...........................................................              [100%]\n59 passed in 1.73s\n"
     }
   },
   "strikes": {}

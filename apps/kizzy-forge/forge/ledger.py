@@ -291,6 +291,20 @@ def replay(ledger: dict, base_dir: str | Path | None = None) -> dict:
                 out_dir=f"step{i}")
         elif name == "copy":
             current = _copy_model(current, current / f"step{i}")
+        elif name == "breed":
+            from . import breed as breed_mod
+
+            parents = []
+            for parent in params["parents"]:
+                folder = Path(parent["path"]).resolve()
+                if weights_hash(folder) != parent["weights_sha256"]:
+                    raise ValueError(
+                        f"parent weights changed since the ledger was written: {folder}")
+                parents.append(folder)
+            recipe = {"method": params["method"], "weights": params["weights"],
+                      "global": params.get("global"), "trim": params.get("trim", 0.2)}
+            current = breed_mod.write_tensors(
+                breed_mod.load_parents(parents), recipe, current / f"step{i}")
         else:
             raise ValueError(f"replay does not know the operation {name!r}")
         got = weights_hash(current)

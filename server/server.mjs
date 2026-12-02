@@ -22,6 +22,7 @@ import { rhythm as kizzyRhythm } from './rhythm.mjs';
 import { throatRelay } from './throat-relay.mjs';
 import { lead as kizzyLead, stampNow as leadStamp } from './lead.mjs';
 import { createTether } from './tether.mjs';
+import * as raci from './raci.mjs';
 import { magpie } from './magpie.mjs';
 import { relaySwap } from './relayswap.mjs';
 import { theBar, SUITE as BAR_SUITE, RUBRIC as BAR_RUBRIC, VERSION as BAR_VERSION, savedPrompt, PROMPTS_DIR } from './thebar.mjs';
@@ -3927,6 +3928,14 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (req.method === 'POST' && p === '/api/crew/approve') {
       const b = await body(req);
       return json(res, 200, { ok: crewAgent.approve(String(b.id || ''), b.ok === true) });
+    }
+    /* RACI for every work order: open to read and edit, no restrictions (TJ, 2026-12-02) */
+    if (p === '/api/raci') {
+      if (req.method === 'GET') return json(res, 200, raci.load(ROOT));
+      if (req.method === 'POST') {
+        try { return json(res, 200, { ok: true, ...raci.save(ROOT, await body(req)) }); }
+        catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+      }
     }
     /* DeepSeek tethered to the project board */
     if (p.startsWith('/api/tether/')) {
