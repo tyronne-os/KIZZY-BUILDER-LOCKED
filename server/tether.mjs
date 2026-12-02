@@ -123,7 +123,7 @@ export function createTether({ root, dataDir, central = () => new Date().toISOSt
         if (!ctl.signal.aborted && rec && /^I used all \d+ steps/.test(rec.answer || '') && (rec.rounds || 1) < 20) {
           const rounds = (rec.rounds || 1) + 1; const keep = rec;
           stopper = null; keep.status = 'idle';
-          setTimeout(() => { keep.rounds = rounds; rec = keep; assign({ text: `Carry on with the same task. (round ${rounds})`, agent: keep.agent, _keep: keep }).catch(() => {}); }, 500);
+          setTimeout(() => { keep.rounds = rounds; rec = keep; assign({ text: `Carry on with the same task. (round ${rounds}) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work.`, agent: keep.agent, _keep: keep }).catch(() => {}); }, 500);
           return;
         }
         if (rec?.status === 'working') { rec.status = ctl.signal.aborted ? 'stopped' : 'idle'; rec.doing = ctl.signal.aborted ? 'stopped by TJ' : 'finished, waiting for TJ'; emit('status', rec.doing); }

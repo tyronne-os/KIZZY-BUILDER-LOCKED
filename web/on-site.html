@@ -88,6 +88,8 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .ashley-rule strong{color:var(--purple)}
 .wo-agent{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--purple);
   margin-left:10px;padding:2px 8px;border-radius:99px;border:1px solid rgba(167,139,250,.3);background:rgba(167,139,250,.06)}
+.wo-state{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);padding:2px 8px;border:1px solid var(--hair);border-radius:99px;white-space:nowrap}
+.wo-state.done{color:var(--green);border-color:rgba(57,255,20,.4)}
 .blocked-bar{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red);padding:10px 14px;margin-bottom:10px;
   border:1px solid rgba(255,64,64,.4);border-radius:10px;background:rgba(255,64,64,.07)}
 .ds-panel{background:var(--s1);border:1px solid rgba(94,201,255,.25);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
@@ -265,11 +267,13 @@ const PROJECTS = [
 /* ── State ── */
 const results = {}; // { 'kizzy-forge:WO1.1': { pass, time, err } }
 const blocked = {}; // { project: reason }
+const stateMap = {}; // { 'project:wo': { station, reviews, closed, ready } }
 const key = (proj, id) => `${proj}:${id}`;
 function absorb(d) {
   for (const run of (d.runs || [])) {
     if (!run) continue;
     if (run.project) blocked[run.project] = run.blocked || '';
+    for (const st of (run.state || [])) stateMap[`${run.project}:${st.wo}`] = st;
     for (const it of (run.items || [])) results[key(it.project, it.id)] = { pass: it.pass, time: it.time, at: it.at, err: it.err || '' };
   }
 }
@@ -314,6 +318,7 @@ function render() {
       head.innerHTML = `
         <span class="wo-num">WO-${wo.wo}</span>
         <span class="wo-title">${wo.title}${wo.agent ? `<span class="wo-agent">${wo.agent}</span>` : ''}</span>
+        ${(() => { const st = stateMap[`${proj.id}:${wo.wo}`]; if (!st) return ''; return st.closed ? `<span class="wo-state done">CLOSED ✔ review attached</span>` : `<span class="wo-state">at ${st.station.toUpperCase()}${st.ready ? ' · ready to close' : ''} · reviews ${st.reviews}</span>`; })()}
         <span class="wo-score ${scoreClass}">${scoreLabel}</span>
         <button class="run-btn" style="padding:4px 12px;font-size:9px" onclick="event.stopPropagation();runWo('${proj.id}',${wo.wo},this)">RUN</button>
         <span class="wo-chevron">▼</span>`;

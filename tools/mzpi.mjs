@@ -34,7 +34,10 @@ export const ROLES = {
   perf: 'measures time and memory on this machine and fails anything over the budget in the work order',
   floor: 'Hermes floor crew: moves work orders between stations; sealed, no network',
 };
-export const STATIONS = ['spec', 'build', 'review', 'test', 'security', 'perf', 'shipped'];
+/* TJ's order of work, fixed in code (2026-12-01 CST). Not a setting, not a flag: a section goes through these stations in this
+   order, and the code review goes in right after build and before any test, security or perf item. */
+export const LINE = Object.freeze(['spec', 'build', 'review', 'test', 'security', 'perf', 'shipped']);
+export const STATIONS = LINE;
 const VAGUE = /\b(etc\.?|tbd|tba|as needed|and so on|various|misc(?:ellaneous)?|somehow|stuff)\b/i;
 const BANNED = [
   { re: /\bAI\b/, say: 'the two-letter word' },
@@ -169,6 +172,74 @@ export function runShell(cmd, { cwd, timeoutMs }) {
   if (!fs.existsSync(cwd)) return { status: 1, output: `workdir ${cwd} does not exist yet` };
   const r = spawnSync('bash', ['-c', cmd], { cwd, timeout: timeoutMs, encoding: 'utf8', env: { ...process.env, MZPI: '1' } });
   return { status: r.status ?? 1, output: `${r.stdout || ''}${r.stderr || ''}${r.error ? r.error.message : ''}` };
+}
+
+/* ── state level: where each section is on the line, and closing it ── */
+const reviewFiles = (p, n) => {
+  const dir = path.join(p.dir, 'inbox');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => new RegExp(`^WO-${n}\\.review\\..+\\.md$`).test(f))
+    .map((f) => ({ name: f, at: Number(/\.(\d{10,})\.md$/.exec(f)?.[1]) || fs.statSync(path.join(dir, f)).mtimeMs, file: path.join(dir, f) }))
+    .sort((a, b) => a.at - b.at);
+};
+
+/* Where every work order stands on LINE. The first station whose items are not all passing is the current one;
+   review also needs an attached code review reply. */
+export function stateOf(p) {
+  const l = ledger(p);
+  return p.orders.map((o) => {
+    const pass = (r) => !!l.results?.[r.id]?.ok;
+    const reviews = reviewFiles(p, o.n);
+    let station = 'shipped';
+    for (const st of ['build', 'review', 'test', 'security', 'perf']) {
+      const items = o.index.filter((r) => r.role === st);
+      if (!items.every(pass) || (st === 'review' && !reviews.length)) { station = st; break; }
+    }
+    const closed = l.closed?.[o.n] || null;
+    return { wo: o.n, title: /^#\s+(.+)$/m.exec(o.text)?.[1] || o.file, station, reviews: reviews.length, passing: o.index.filter(pass).length, total: o.index.length, closed, ready: station === 'shipped' && !closed };
+  });
+}
+
+/* Ashley marks a section done and writes it into the file system:
+     .kizzy/projects/<p>/done/WO-<n>/{ASHLEY.md, STATE.json, review/<copy of the code review>, checks/<ID>.txt}
+   She runs every check herself first. No passing checks or no code review attached, no close. */
+export function closeWo(p, n, opts = {}) {
+  const o = p.orders.find((x) => x.n === n);
+  if (!o) throw new Error(`No WO-${n} in ${p.name}.`);
+  const rows = check(p, { only: n, ...opts });
+  const failing = rows.filter((r) => !r.ok).map((r) => r.id);
+  if (failing.length) throw new Error(`WO-${n} is not done: ${failing.join(', ')} failing. Ashley closes a section only when every check passes.`);
+  const reviews = reviewFiles(p, n);
+  if (!reviews.length) throw new Error(`No code review attached for WO-${n}. The order is fixed: ${LINE.join(' > ')}. The code review goes in right after build and before test. Get one: mzpi dispatch ${p.name} ${n} --role review --send --to deepseek`);
+
+  const when = central();
+  const dir = path.join(p.dir, 'done', `WO-${n}`);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(path.join(dir, 'review'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'checks'), { recursive: true });
+  const attached = reviews.map((r) => { fs.copyFileSync(r.file, path.join(dir, 'review', r.name)); return { name: r.name, sha256: sha256(fs.readFileSync(r.file, 'utf8')), agent: r.name.split('.')[2] }; });
+  for (const r of rows) fs.writeFileSync(path.join(dir, 'checks', `${r.id}.txt`), `${r.id}  PASS  ${when}\ncommand: ${unwrap(o.index.find((x) => x.id === r.id).check)}\ntook: ${(r.ms / 1000).toFixed(1)}s\n\n${r.tail || '(no output)'}\n`);
+
+  const line = LINE.map((st) => {
+    if (st === 'spec') return { station: st, evidence: `WO-${n}.md ${sha256(o.text).slice(0, 12)}` };
+    if (st === 'shipped') return { station: st, evidence: `closed ${when}` };
+    const items = o.index.filter((r) => r.role === st);
+    const ev = items.length ? `${items.map((r) => r.id).join(', ')} pass` : 'no items in this station';
+    return { station: st, evidence: st === 'review' ? `${ev}; code review attached: ${attached.map((a) => a.name).join(', ')}` : ev };
+  });
+  const state = { project: p.name, wo: n, title: /^#\s+(.+)$/m.exec(o.text)?.[1] || o.file, closed_at: when, line, items: rows.map((r) => ({ id: r.id, ok: true, ms: r.ms, at: r.at })), review: attached };
+  fs.writeFileSync(path.join(dir, 'STATE.json'), JSON.stringify(state, null, 2));
+  fs.writeFileSync(path.join(dir, 'ASHLEY.md'), [
+    `# ${p.name} WO-${n} closed by Ashley`, `Closed ${when}. Every check below was run by Ashley herself, not reported by an agent.`, '',
+    '## The line (fixed order)', ...line.map((x, i) => `${i + 1}. **${x.station}** - ${x.evidence}`), '',
+    '## Checks', ...rows.map((r) => `- ${r.id} PASS (${(r.ms / 1000).toFixed(1)}s) - checks/${r.id}.txt`), '',
+    '## Code review (copy attached)', ...attached.map((a) => `- review/${a.name} (sha256 ${a.sha256.slice(0, 12)})`), ''].join('\n'));
+
+  const l = ledger(p);
+  l.closed = { ...(l.closed || {}), [n]: { at: when, review: attached.map((a) => a.name), dir: path.relative(p.root, dir) } };
+  note(l, `WO-${n} closed by Ashley; code review attached: ${attached.map((a) => a.name).join(', ')}`);
+  writeJson(p.ledgerFile, l);
+  return { dir, state };
 }
 
 export function board(p) {
@@ -432,6 +503,8 @@ export const COMMANDS = {
   lint: { use: 'mzpi lint <project>', teaches: 'dice, index, house', does: 'Checks the master prompt and work orders: 3 to 5 orders, every item numbered, owned, served and checked; no vague words; house rules.' },
   seal: { use: 'mzpi seal <project> --by TJ [--reseal]', teaches: 'scripture', does: 'Hashes the master prompt and every work order. After this, the spec is scripture.' },
   check: { use: 'mzpi check <project> [WO number]', teaches: 'index, proof', does: 'Runs every index check herself and records pass or fail. Exit code 0 only when all pass.' },
+  close: { use: 'mzpi close <project> <WO number>', teaches: 'index, proof', does: 'Ashley marks a section done: runs every check, requires the code review reply, then writes done/WO-<n>/ with ASHLEY.md, STATE.json, checks/ and a copy of the code review.' },
+  state: { use: 'mzpi state <project>', teaches: 'index', does: 'Where each work order sits on the fixed line (spec, build, review, test, security, perf, shipped), code reviews attached, and which sections Ashley has closed.' },
   board: { use: 'mzpi board <project>', teaches: 'index', does: 'The assembly line: each work order, its station, items passing, strikes.' },
   dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Ashley inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
   proof: { use: 'mzpi proof <report.md> [--agent <name>]', teaches: 'read, strikes', does: 'Checks the READ lines in an agent report against the files on disk. A failed proof is a strike.' },
@@ -513,6 +586,16 @@ export async function main(argv, say = console.log) {
     for (const r of rows) say(`${r.ok ? 'PASS' : 'FAIL'}  ${r.id.padEnd(7)} ${(r.ms / 1000).toFixed(1)}s${r.ok ? '' : `  ${r.tail.trim().split('\n').pop() || ''}`}`);
     say(`${rows.filter((r) => r.ok).length}/${rows.length} pass.`);
     return rows.every((r) => r.ok);
+  }
+  if (cmd === 'close') {
+    const r = closeWo(p, Number(a2));
+    say(`WO-${a2} closed. Written to ${path.relative(p.root, r.dir)}/ (ASHLEY.md, STATE.json, checks/, review/ with ${r.state.review.length} code review copy).`);
+    return true;
+  }
+  if (cmd === 'state') {
+    say(`${p.name}   line: ${LINE.join(' > ')}`);
+    for (const r of stateOf(p)) say(`WO-${r.wo}  at ${r.station.padEnd(8)} ${r.passing}/${r.total} pass  reviews ${r.reviews}  ${r.closed ? `CLOSED ${r.closed.at}` : r.ready ? 'ready to close' : 'open'}  ${r.title.replace(/^WO-\d+\s*/, '')}`);
+    return true;
   }
   if (cmd === 'board') {
     const b = board(p);

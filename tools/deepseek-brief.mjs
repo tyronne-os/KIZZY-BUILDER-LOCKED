@@ -54,6 +54,12 @@ const md = `# DEEPSEEK BRIEFING — ${central()}
 TJ's own standing rules still apply (they are TJ's, not obstacles): ask before spending money, deleting, publishing or pushing; never read or print keys, chats, voices or neocortex files; nothing points at an outside model hub; never write the two-letter word.
 **Tonight's focus (TJ): the memory layer.** TJ's memory project is mem0. Start with harness-catchup WO-3 (\`.kizzy/projects/harness-catchup/WO-3.md\`), then work the rest of the list below in order. Everything you need to know about what exists is in WO-3 and this file; if something is not in the repo, put it under "Open questions" in your answer instead of inventing it.
 
+## THE LINE (hard-coded in Ashley, TJ 2026-12-01)
+Every work order goes through these stations in this fixed order: **spec > build > review > test > security > perf > shipped**.
+The code review goes in right after build and before any test, security or perf item. This is in Ashley's code (\`LINE\` in tools/mzpi.mjs), not a setting.
+To finish a section: build it, get the code review (\`node tools/mzpi.mjs dispatch <project> <n> --role review --send --to deepseek\`; the reply lands in the project's inbox as WO-<n>.review.*.md), then run \`node tools/mzpi.mjs close <project> <n>\`.
+Ashley runs every check herself and, only if all pass and a code review exists, writes \`.kizzy/projects/<project>/done/WO-<n>/\` with ASHLEY.md, STATE.json, checks/ and a copy of the code review. That folder is how TJ sees a section is done. \`node tools/mzpi.mjs state <project>\` shows where every section sits on the line.
+
 ## The rule on this board
 A task is done only when Ashley's check passes (\`node tools/mzpi.mjs check <project> <n>\`). Saying it is done counts for nothing.
 Work each work order top to bottom (memory layer first tonight). The board is http://127.0.0.1:8099/on-site.html.
