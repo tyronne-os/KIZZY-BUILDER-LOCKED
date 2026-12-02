@@ -119,6 +119,6 @@ ok('inside the builder loop a partial-read edit is refused', results[1]?.ok === 
 ok('and the file is untouched', fs.readFileSync(path.join(root, 'work', 'guarded.txt'), 'utf8') === big);
 
 ok('teach explains a rule and what enforces it', /Enforced by: proof/.test(teach('read')));
-ok('the doc is printed from the CLI', /# Mz Pi/.test(doc()) && /mzpi seal/.test(doc()));
+ok('the doc is printed from the CLI', /# Ashley/.test(doc()) && /mzpi seal/.test(doc()));
 ok('time stamps are Central', /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} C[SD]T$/.test(central()));
 fs.rmSync(root, { recursive: true, force: true });

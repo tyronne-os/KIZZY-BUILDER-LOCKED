@@ -171,7 +171,7 @@ export function parseStep(raw) {
   return null;
 }
 
-/* watch (optional): { before(tool, args) -> veto string or nothing, after(tool, args, result) }. Mz Pi uses it to see
+/* watch (optional): { before(tool, args) -> veto string or nothing, after(tool, args, result) }. Ashley uses it to see
    every read and refuse edits to files that were not read in full. */
 export async function lead({ task, authority, self = '', root, krewe, send, signal = new AbortController().signal, complete = brainCall(root), watch }) {
   const impl = leadTools({ root, krewe, signal, order: String(authority ?? task).split('\n\n(Earlier')[0] });

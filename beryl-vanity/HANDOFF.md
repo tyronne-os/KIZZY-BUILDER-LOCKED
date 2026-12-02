@@ -5,8 +5,8 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
-## Mz Pi and Kizzy Forge (2026-12-01 15:45 CST)
-- **Mz Pi** runs the floor: `node tools/mzpi.mjs` (rules), `docs/MZ_PI.md` (printed from the CLI, do not hand-edit).
+## Ashley and Kizzy Forge (2026-12-01 15:45 CST)
+- **Ashley** runs the floor: `node tools/mzpi.mjs` (rules), `docs/MZ_PI.md` (printed from the CLI, do not hand-edit).
   Roles are hard-wired in `.kizzy/mzpi/roles/` and hash-locked. Tests: `node tools/tests/mzpi.test.mjs` (40 pass).
 - **Test Project 1, Kizzy Forge:** `.kizzy/projects/kizzy-forge/` (MASTER.md + WO-1..WO-5, 30 checks). Lint is clean.
   **Not sealed**: TJ reads it, then `node tools/mzpi.mjs seal kizzy-forge --by TJ`. Nothing is built yet; all 30 checks fail.
@@ -1080,7 +1080,7 @@ Before changing any front-end script, bump the cache-bust on the script URL in t
 
 ### What changed and why
 
-The work in this batch is one afternoon of parallel effort (11:00–20:30 CST, versions 1.0.122 → 1.0.142) across four areas: the design constitution, the Kizzy Edu page, the Mz Pi role roster, and the Kizzy Forge application. Below is what each area now contains.
+The work in this batch is one afternoon of parallel effort (11:00–20:30 CST, versions 1.0.122 → 1.0.142) across four areas: the design constitution, the Kizzy Edu page, the Ashley role roster, and the Kizzy Forge application. Below is what each area now contains.
 
 **Design constitution (`.kizzy/DESIGN.md`)**
 - New colour tokens were added for the character and the shelf: `pink #ff6eb4`, `pink-dim #3d0a20`, `wood-dark #1a0d04`, `wood-mid #2a1608`, `wood-light #3a2010`, `kizzi-skin #c07040`, `kizzi-skin-dark #9a4a20`.
@@ -1102,7 +1102,7 @@ The work in this batch is one afternoon of parallel effort (11:00–20:30 CST, v
 - Cover designs live in `web/kizzy-edu-covers.json`, one design per model family, with only the size changing between editions.
 - A reference set was committed under `.kizzy/projects/kizzy-design/reference/kizzy-edu-press/`: the mockup PNG, the library prototype (`kizzy-edu-library.dc.html`), an earlier library layout (`model-library.dc.html`), the prototype runtime (`support.js`) and a README. The README states the prototype's extra covers (language `M`, image/video `P2`, voice `P3`) are examples, not models we run, and that a family must be added to `web/kizzy-edu-covers.json` when a model lands on the shelf.
 
-**Mz Pi roles**
+**Ashley roles**
 - Seven role files were hard-wired at 15:38 CST and marked locked by `mzpi lock-roles`: spec, build, review, test, security, perf, floor. Each states its scope, its output lines, and its verdict rule. Several forbid downloads, network calls, and writes outside the project.
 - `roster.json` was added, listing one agent: `deepseek`, role `build`, runtime `relay`, status active, no strikes, hired 15:51 and pardoned 15:56.
 - `roles.lock.json` was added with a timestamp of 15:42 and a `files` map covering all seven roles.

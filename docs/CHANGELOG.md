@@ -2,6 +2,18 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 21:23 CST: v1.0.142
+9 files changed, 64 insertions(+), 64 deletions(-)
+- changed `apps/kizzy-forge/NOTICE.md`
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/MZ_PI.md`
+- changed `docs/SHIFT_HANDOFF.md`
+- changed `reports/kizzy-forge-2026-12-01T22-28-40.html`
+- changed `reports/kizzy-forge-2026-12-01T22-30-04.html`
+- changed `server/lead.mjs`
+- changed `tools/tests/mzpi.test.mjs`
+
 ## 2026-12-01 21:06 CST: v1.0.141
 2 files changed, 77 insertions(+), 21 deletions(-)
 - changed `.kizzy/projects/kizzy-forge/ledger.json`

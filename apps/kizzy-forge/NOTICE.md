@@ -1,6 +1,6 @@
 # NOTICE
 
-Kizzy Forge, Test Project 1 of Kizzy Harness v1. Owner: TJ. Built on TJ's computer under Mz Pi.
+Kizzy Forge, Test Project 1 of Kizzy Harness v1. Owner: TJ. Built on TJ's computer under Ashley.
 
 ## Credit
 
