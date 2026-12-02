@@ -1,498 +1,344 @@
-<title>KIZZY EDU</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy EDU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#060608;--panel:#0a0a10;--s2:#0f0f1a;--border:#1a1a2e;
-  --green:#39ff14;--gold:#f6d77a;--red:#ff3344;--blue:#5ec9ff;
-  --purple:#b97cff;--pink:#ff6eb4;--muted:#3a3a5a;--text:#d0d0ee;
-  --wood-dark:#1a0d04;--wood-mid:#2a1608;--wood-light:#3a2010;--wood-grain:#251208;
-  --mono:'JetBrains Mono',monospace;--ui:'Outfit',system-ui,sans-serif;
-  --serif:'Playfair Display',Georgia,serif;
-  color-scheme:dark;
+  --canvas:url(/kizzy-edu-canvas.jpg);
+  --paper:#fafafa;--ink:#18181b;--ink-2:#3f3f46;--muted:#71717a;--hair:#e4e4e7;
+  --gold:#f4d77a;--gold-2:#e8bf52;--gold-3:#9a6614;
+  --mono:'Geist Mono',ui-monospace,monospace;--ui:Geist,system-ui,sans-serif;--serif:'Instrument Serif',serif;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--ui);overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#12061f var(--canvas) center/cover fixed;font-family:var(--ui);color:var(--ink)}
+@keyframes live{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* NAV */
-nav{display:flex;align-items:center;background:var(--panel);border-bottom:1px solid var(--border);
-  padding:0 20px;height:44px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50}
-nav::-webkit-scrollbar{display:none}
-.nav-brand{font-weight:900;font-size:16px;letter-spacing:-1px;padding-right:20px;
-  border-right:1px solid var(--border);margin-right:4px;white-space:nowrap;
-  background:linear-gradient(90deg,var(--green),var(--gold));-webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;background-clip:text}
-.nav-link{padding:0 14px;height:44px;display:flex;align-items:center;font-size:12px;
-  font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer;
-  border-bottom:2px solid transparent;transition:all .15s;letter-spacing:.5px;text-decoration:none}
-.nav-link:hover{color:var(--text)}.nav-link.active{color:var(--gold);border-bottom-color:var(--gold)}
-.nav-sep{width:1px;height:24px;background:var(--border);margin:0 2px;flex-shrink:0}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
-.nav-stat{font-family:var(--mono);font-size:10px;color:var(--muted)}
-.nav-stat span{color:var(--gold);font-weight:700}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 24px 64px}
 
-/* HERO */
-.edu-hero{padding:36px 24px 20px;display:flex;align-items:flex-end;justify-content:space-between;
-  background:linear-gradient(180deg,#0d0a04 0%,var(--bg) 100%);position:relative;overflow:hidden}
-.edu-hero::before{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 20% 50%,rgba(246,215,122,.06) 0%,transparent 60%);pointer-events:none}
-.hero-left h1{font-family:var(--serif);font-size:42px;font-weight:900;line-height:1;
-  background:linear-gradient(135deg,var(--gold),#fff8e0);-webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
-.hero-left .sub{font-size:14px;color:var(--muted);letter-spacing:.5px}
-.hero-left .sub strong{color:var(--gold)}
-.search-bar{display:flex;align-items:center;gap:10px;margin-top:16px}
-.search-bar input{background:var(--panel);border:1px solid var(--border);color:var(--text);
-  padding:8px 16px;border-radius:8px;font-family:var(--mono);font-size:12px;width:280px;outline:none}
-.search-bar input:focus{border-color:var(--gold)}
-.search-bar input::placeholder{color:var(--muted)}
-.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;
-  border:1px solid var(--border);color:var(--muted);transition:all .15s;letter-spacing:.5px}
-.chip.active,.chip:hover{color:#000}
-.chip-all.active,.chip-all:hover{background:var(--gold);border-color:var(--gold)}
-.chip-reasoning.active,.chip-reasoning:hover{background:var(--green);border-color:var(--green)}
-.chip-language.active,.chip-language:hover{background:var(--gold);border-color:var(--gold)}
-.chip-vision.active,.chip-vision:hover{background:var(--purple);border-color:var(--purple)}
-.chip-audio.active,.chip-audio:hover{background:var(--pink);border-color:var(--pink)}
-.chip-engineering.active,.chip-engineering:hover{background:var(--blue);border-color:var(--blue)}
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.brand-name{display:flex;align-items:baseline;line-height:1;font-family:Georgia,"Times New Roman",serif;font-size:44px;letter-spacing:-.02em;color:#f0ebe2;font-weight:500;text-shadow:0 4px 14px rgba(0,0,0,.55)}
+.brand-k{font-size:68px;font-weight:800;line-height:1;position:relative;display:inline-block;overflow:hidden;
+  background:linear-gradient(90deg,#f6df9b 0%,#ddb45a 22%,#9a6a1f 45%,#f0cd76 58%,#b9852c 78%,#f7e4a8 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+.brand-k::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#fff 50%,transparent);
+  opacity:.55;mix-blend-mode:screen;animation:kSweep 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes kSweep{0%,55%{transform:translateX(0) rotate(18deg)}100%{transform:translateX(220px) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.brand-k::after{animation:none;opacity:0}}
+.brand-page{color:#d6a84b;font-style:italic;font-weight:600;margin-left:.25em}
+.brand-woman{height:66px;width:auto;align-self:flex-end;margin-left:8px;filter:drop-shadow(0 0 10px rgba(255,200,70,.35))}
+.brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:#e8bf52;margin-top:4px;font-weight:600}
+.mission{max-width:560px;text-align:right;color:#f4f4f5}
+.mission .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--gold-2)}
+.mission p{margin:8px 0 0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.mission p em{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--gold)}
 
-/* KIZZI professor character */
-.kizzi-prof{position:absolute;right:40px;bottom:0;width:140px;animation:kizzi-breathe 4s ease-in-out infinite}
-@keyframes kizzi-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* three columns */
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:20px;align-items:start}
+@media (max-width:1180px){.cols{grid-template-columns:1fr 1fr}.main{grid-column:1/-1;order:-1}}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
 
-/* LIBRARY BODY */
-.library{padding:0 24px 40px;max-width:1400px;margin:0 auto}
+.rail{background:rgba(18,6,31,.62);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;color:#e4e4e7;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:16px}
+.rail h3{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.rail .sub{font-size:12px;color:#a1a1aa;line-height:1.45;margin-bottom:14px}
+.track{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08);animation:rise .5s both}
+.track .n{font-family:var(--mono);font-size:11px;color:var(--gold-2);padding-top:2px}
+.track b{display:block;font-size:13px;font-weight:600;color:#fafafa}
+.track span{font-size:11.5px;color:#a1a1aa;line-height:1.4}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.4}
+.step i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--gold);box-shadow:0 0 10px rgba(244,215,122,.7)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.stat{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#a1a1aa;text-transform:uppercase}
 
-/* SECTION LABEL */
-.shelf-label{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--wood-light);
-  letter-spacing:3px;text-transform:uppercase;padding:14px 0 6px;opacity:.7}
+/* paper panel */
+.main{background:var(--paper);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;min-width:0}
+.status{display:flex;justify-content:space-between;padding:10px 22px 0;font-family:var(--mono);font-size:10.5px;color:#a1a1aa}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px 14px;border-bottom:1px solid var(--hair)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .tile{width:34px;height:34px;border-radius:9px;background:#3f3f46;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:7px}
+.logo .tile i{border-radius:2px;background:#d4d4d8}.logo .tile i:last-child{background:var(--gold-2)}
+.logo b{font-size:17px;font-weight:800;letter-spacing:-.02em}.logo b small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.2em;color:var(--muted);margin-left:4px}
+.logo div span{display:block;font-size:11px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:99px;padding:8px 14px;min-width:220px;background:#fff}
+.search input{border:0;outline:0;font:inherit;font-size:13px;width:100%;background:transparent}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px 6px}
+.head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.03em}
+.head h1 em{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--muted)}
+.chips{display:flex;gap:6px}
+.chip{border:1px solid var(--hair);background:#fff;border-radius:99px;padding:6px 13px;font:500 12px var(--ui);cursor:pointer;transition:transform .2s}
+.chip:hover{transform:scale(1.04)}.chip:active{transform:scale(.95)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* SHELF BOARD (the wood plank under each row) */
-.shelf-unit{margin-bottom:0;position:relative}
-.shelf-board{
-  background:linear-gradient(180deg,var(--wood-mid) 0%,var(--wood-dark) 60%,#0d0702 100%);
-  border-top:3px solid var(--wood-light);
-  border-bottom:4px solid #0d0702;
-  box-shadow:0 6px 24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,200,100,.08);
-  padding:10px 10px 0;
-  display:flex;align-items:flex-end;gap:4px;
-  min-height:160px;overflow-x:auto;scrollbar-width:none;
-  position:relative;
-}
-.shelf-board::-webkit-scrollbar{display:none}
-/* wood grain lines */
-.shelf-board::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(0,0,0,.08) 40px,rgba(0,0,0,.08) 41px);
-  opacity:.4}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:24px 18px;padding:16px 22px 8px;min-height:300px}
+.shelf.inR{animation:inR .35s cubic-bezier(.3,1.2,.6,1)}.shelf.inL{animation:inL .35s cubic-bezier(.3,1.2,.6,1)}
+.book{cursor:pointer;animation:rise .45s both;container-type:inline-size}
+.cover{position:relative;aspect-ratio:.68;border-radius:3px 5px 5px 3px;overflow:hidden;
+  background:var(--bg);color:var(--fg);border-top:4px solid var(--accent);
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 24px -8px rgba(0,0,0,.45),inset 6px 0 8px -4px rgba(0,0,0,.35);
+  transition:transform .3s cubic-bezier(.3,1.4,.6,1),box-shadow .3s;display:flex;flex-direction:column;padding:6.5cqw 8cqw 6cqw 10cqw}
+.cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5cqw;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 60%,transparent)}
+.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 30%);pointer-events:none}
+.book:hover .cover{transform:translateY(-6px) scale(1.03);box-shadow:0 26px 40px -12px rgba(0,0,0,.5),inset 6px 0 8px -4px rgba(0,0,0,.35)}
+.press{display:flex;justify-content:space-between;font-family:var(--mono);font-size:4.6cqw;letter-spacing:.14em;font-weight:600}
+.press span:last-child{color:var(--accent)}
+.art{margin:4cqw -8cqw 0 -10cqw;height:36%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--art)}
+.field{margin-top:5cqw;font-family:var(--mono);font-size:4.2cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{margin-top:2cqw;font-size:10.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.size{margin-top:1cqw;font-size:26cqw;font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--accent)}
+.foot{margin-top:auto;padding-top:3cqw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:4.4cqw;letter-spacing:.08em}
+.foot b{font-weight:700}.foot span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.under{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.under span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.under span:last-child{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.prog{position:relative;height:2px;background:var(--hair);margin-top:8px;overflow:hidden;border-radius:2px}
+.prog i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.prog.live i{width:30%;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);animation:live 2.2s ease-in-out infinite}
+.tag{display:flex;justify-content:flex-end;margin-top:4px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
 
-/* BOOK SPINE */
-.book{
-  position:relative;width:38px;min-height:120px;flex-shrink:0;cursor:pointer;
-  border-radius:3px 0 0 3px;
-  transition:transform .2s cubic-bezier(.4,0,.2,1);
-  transform-origin:bottom center;
-  --domain-color:#666;
-}
-.book:hover{transform:translateY(-18px) scale(1.04);}
-.book.selected{transform:translateY(-18px) scale(1.04);}
+.pager{display:flex;justify-content:center;gap:8px;padding:18px 0 24px}
+.pg{min-width:36px;height:36px;border-radius:99px;border:1px solid var(--hair);background:#fff;font:600 12px var(--mono);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.pg:hover{transform:scale(1.06)}.pg:active{transform:scale(.94)}.pg:disabled{opacity:.35;cursor:default;transform:none}
+.pg.on{border:0;color:#3b2503;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8bf52 45%,#9a6614);box-shadow:0 4px 12px rgba(154,102,20,.45)}
 
-/* spine face */
-.spine{
-  width:100%;height:100%;border-radius:3px 0 0 3px;
-  background:linear-gradient(90deg,rgba(0,0,0,.4) 0%,var(--domain-color) 8%,var(--domain-color) 92%,rgba(255,255,255,.12) 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:10px 4px 8px;position:relative;overflow:hidden;
-  box-shadow:2px 0 6px rgba(0,0,0,.6),inset -1px 0 0 rgba(255,255,255,.1);
-}
-.spine::before{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,transparent 30%,transparent 70%,rgba(0,0,0,.2) 100%);
-  pointer-events:none}
-.spine-title{font-family:var(--serif);font-size:11px;font-weight:700;color:#fff;
-  writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
-  overflow:hidden;max-height:80px;text-overflow:ellipsis;white-space:nowrap;
-  text-shadow:0 1px 3px rgba(0,0,0,.8);letter-spacing:.5px;line-height:1.1}
-.spine-num{font-family:var(--mono);font-size:8px;color:rgba(255,255,255,.5);font-weight:700}
-.spine-domain-dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.6;flex-shrink:0}
-
-/* BOOK empty slot */
-.book.empty{cursor:default;opacity:.25}
-.book.empty .spine{background:transparent;border:1px dashed rgba(255,255,255,.1);box-shadow:none}
-.book.empty:hover{transform:none}
-
-/* BOOK COVER CARD (popup on hover/click) */
-.cover-card{
-  position:fixed;z-index:200;width:300px;
-  background:var(--panel);border:1px solid var(--border);border-radius:12px;
-  box-shadow:0 20px 60px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04);
-  padding:0;overflow:hidden;pointer-events:none;opacity:0;
-  transition:opacity .15s,transform .15s;transform:scale(.96) translateY(4px);
-}
-.cover-card.visible{opacity:1;pointer-events:auto;transform:scale(1) translateY(0)}
-.cover-top{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.cover-emblem{font-family:var(--serif);font-size:48px;font-weight:900;color:rgba(255,255,255,.12);
-  text-shadow:0 2px 20px rgba(0,0,0,.5);position:absolute}
-.cover-badge{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;
-  font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:.5px;
-  background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
-.cover-slot{position:absolute;bottom:12px;left:12px;font-family:var(--mono);font-size:10px;
-  color:rgba(255,255,255,.5);font-weight:700}
-.cover-body{padding:16px}
-.cover-title{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.2;margin-bottom:4px}
-.cover-model{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
-.meta-item label{display:block;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.5px;font-family:var(--mono)}
-.meta-item span{font-size:12px;font-weight:600}
-.cover-actions{display:flex;gap:8px}
-.cover-btn{flex:1;padding:8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;
-  font-family:var(--ui);border:none;letter-spacing:.5px;transition:opacity .15s}
-.cover-btn:hover{opacity:.8}
-.cover-btn.primary{background:linear-gradient(135deg,var(--gold),#c8a030);color:#000}
-.cover-btn.ghost{background:var(--s2);color:var(--text);border:1px solid var(--border)}
-
-/* STATS BAR */
-.stats-bar{display:flex;gap:24px;padding:16px 24px;border-bottom:1px solid var(--border);
-  background:var(--panel);flex-wrap:wrap}
-.stat-item{display:flex;flex-direction:column;gap:2px}
-.stat-val{font-family:var(--mono);font-size:18px;font-weight:700}
-.stat-lbl{font-size:10px;color:var(--muted);letter-spacing:.5px}
-.stat-green{color:var(--green)}.stat-gold{color:var(--gold)}
-.stat-purple{color:var(--purple)}.stat-pink{color:var(--pink)}
-.stat-blue{color:var(--blue)}
-
-/* DOMAIN COLORS */
-.d-reasoning{--domain-color:#0d4a1a}
-.d-language{--domain-color:#4a3800}
-.d-vision{--domain-color:#2a0d4a}
-.d-audio{--domain-color:#4a0d2a}
-.d-engineering{--domain-color:#0d2a4a}
-
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,4,18,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;z-index:61;transform:translateX(100%);transition:transform .35s cubic-bezier(.3,1.1,.5,1);
+  padding:22px;display:flex;flex-direction:column;gap:16px;overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.drawer .x{border:1px solid var(--hair);background:#fff;border-radius:99px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.drawer .mini{width:150px;container-type:inline-size}
+.drawer h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.drawer .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px;word-break:break-all}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--mono);font-size:12px;text-align:right}
+.note{font-size:13.5px;line-height:1.5;color:var(--ink-2);padding:12px;border:1px solid var(--hair);border-radius:10px}
 </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand" aria-label="Kizzy Edu">
+      <div class="brand-name"><span class="brand-k">K</span>izzy<span class="brand-page">Edu</span><img class="brand-woman" src="/assets/kv/woman.png" alt=""></div>
+      <div class="brand-sub">SMARTER MODELS</div>
+    </div>
+    <div class="mission">
+      <div class="eyebrow">WHY THE SHELF EXISTS</div>
+      <p>Smarter, faster, task-dominant models, <em>end to end autonomous.</em></p>
+    </div>
+  </header>
 
-<!-- NAV -->
-<nav>
-  <span class="nav-brand">⬡ KIZZY HARNESS</span>
-  <a class="nav-link" href="#">ON SITE</a>
-  <span class="nav-sep"></span>
-  <a class="nav-link" href="#">Dr Jekyll</a>
-  <a class="nav-link" href="#">Krewe</a>
-  <a class="nav-link" href="#">Kizzy BI</a>
-  <a class="nav-link" href="#">Highclere</a>
-  <a class="nav-link active" href="#">Kizzy Edu</a>
-  <div class="nav-right">
-    <span class="nav-stat">STAFF <span id="statOccupied">0</span>/1000</span>
-    <span class="nav-stat">DOMAINS <span>5</span></span>
-  </div>
-</nav>
+  <div class="cols">
+    <aside class="rail">
+      <h3>Curriculum</h3>
+      <div class="sub">Every model here is trained for one of four purposes.</div>
+      <div class="track" style="animation-delay:.05s"><div class="n">01</div><div><b>Kizzy Highclere</b><span>Custom models for Highclere renders and art direction.</span></div></div>
+      <div class="track" style="animation-delay:.1s"><div class="n">02</div><div><b>Digital humans</b><span>Custom models behind lifelike digital people.</span></div></div>
+      <div class="track" style="animation-delay:.15s"><div class="n">03</div><div><b>Wealth modeling</b><span>Trading, sports and other wealth-driven models.</span></div></div>
+      <div class="track" style="animation-delay:.2s"><div class="n">04</div><div><b>Market penetration</b><span>Custom models that find and take new markets.</span></div></div>
+    </aside>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stat-item"><div class="stat-val stat-green" id="s-reasoning">0</div><div class="stat-lbl">REASONING</div></div>
-  <div class="stat-item"><div class="stat-val stat-gold" id="s-language">0</div><div class="stat-lbl">LANGUAGE</div></div>
-  <div class="stat-item"><div class="stat-val stat-purple" id="s-vision">0</div><div class="stat-lbl">VISION</div></div>
-  <div class="stat-item"><div class="stat-val stat-pink" id="s-audio">0</div><div class="stat-lbl">AUDIO</div></div>
-  <div class="stat-item"><div class="stat-val stat-blue" id="s-engineering">0</div><div class="stat-lbl">ENGINEERING</div></div>
-  <div class="stat-item" style="margin-left:auto">
-    <div class="stat-val" id="s-empty" style="color:var(--muted)">0</div>
-    <div class="stat-lbl">OPEN SLOTS</div>
+    <main class="main">
+      <div class="status"><span id="clock">--:--</span><span id="statusLine">loading shelf…</span></div>
+      <div class="bar">
+        <div class="logo"><div class="tile"><i></i><i></i><i></i><i></i></div><div><b>KIZZY<small>EDU</small></b><span>The shelf is the trainer</span></div></div>
+        <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search models"></label>
+      </div>
+      <div class="head">
+        <h1>Language <em>models</em></h1>
+        <div class="chips" id="chips"></div>
+      </div>
+      <section class="shelf" id="shelf"></section>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="rail">
+      <h3>The shelf is the trainer</h3>
+      <div class="sub">The moment a model lands on the shelf, its training starts.</div>
+      <div class="step"><i></i><span>Placed on the shelf: its profile opens.</span></div>
+      <div class="step"><i></i><span>Every conversation is logged as training time.</span></div>
+      <div class="step"><i></i><span>Each run makes it smarter and faster at its task.</span></div>
+      <div class="stats">
+        <div class="stat"><b id="sOn">0</b><span>On shelf</span></div>
+        <div class="stat"><b id="sFam">0</b><span>Families</span></div>
+        <div class="stat"><b id="sTrain">0m</b><span>Trained</span></div>
+        <div class="stat"><b id="sUses">0</b><span>Uses</span></div>
+      </div>
+    </aside>
   </div>
 </div>
 
-<!-- HERO -->
-<div class="edu-hero">
-  <div class="hero-left">
-    <h1>Kizzy Edu</h1>
-    <div class="sub">The <strong>staff library</strong> — every model is a textbook. Pull one off the shelf.</div>
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="Search by name, model, provider…" oninput="filterBooks()">
-    </div>
-    <div class="filter-chips">
-      <div class="chip chip-all active" onclick="setFilter('all',this)">ALL</div>
-      <div class="chip chip-reasoning" onclick="setFilter('reasoning',this)">REASONING</div>
-      <div class="chip chip-language" onclick="setFilter('language',this)">LANGUAGE</div>
-      <div class="chip chip-vision" onclick="setFilter('vision',this)">VISION</div>
-      <div class="chip chip-audio" onclick="setFilter('audio',this)">AUDIO</div>
-      <div class="chip chip-engineering" onclick="setFilter('engineering',this)">ENGINEERING</div>
-    </div>
-  </div>
-  <!-- KIZZI professor SVG -->
-  <svg class="kizzi-prof" viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
-    <!-- afro -->
-    <ellipse cx="70" cy="52" rx="34" ry="32" fill="#1a0e08"/>
-    <ellipse cx="70" cy="47" rx="32" ry="29" fill="#221208"/>
-    <circle cx="52" cy="40" r="3.5" fill="#2a1810" opacity=".8"/>
-    <circle cx="63" cy="33" r="4" fill="#2a1810" opacity=".7"/>
-    <circle cx="76" cy="31" r="4" fill="#2a1810" opacity=".7"/>
-    <circle cx="88" cy="37" r="3.5" fill="#2a1810" opacity=".8"/>
-    <circle cx="95" cy="50" r="4" fill="#2a1810" opacity=".6"/>
-    <ellipse cx="60" cy="34" rx="7" ry="4" fill="#3a2218" opacity=".5"/>
-    <!-- head -->
-    <ellipse cx="70" cy="80" rx="20" ry="22" fill="#c07040"/>
-    <!-- mortarboard / graduation cap -->
-    <rect x="48" y="58" width="44" height="6" rx="1" fill="#f6d77a"/>
-    <ellipse cx="70" cy="55" rx="20" ry="6" fill="#f6d77a"/>
-    <ellipse cx="70" cy="50" rx="18" ry="5" fill="#c8a830"/>
-    <line x1="90" y1="52" x2="98" y2="66" stroke="#f6d77a" stroke-width="2"/>
-    <circle cx="98" cy="68" r="4" fill="#f6d77a"/>
-    <!-- eyes -->
-    <ellipse cx="62" cy="78" rx="4.5" ry="5" fill="#fff"/>
-    <ellipse cx="78" cy="78" rx="4.5" ry="5" fill="#fff"/>
-    <ellipse cx="62" cy="79" rx="3" ry="3.5" fill="#4a2010"/>
-    <ellipse cx="78" cy="79" rx="3" ry="3.5" fill="#4a2010"/>
-    <circle cx="63" cy="78" r="1.2" fill="#fff"/>
-    <circle cx="79" cy="78" r="1.2" fill="#fff"/>
-    <!-- smile -->
-    <path d="M62 90 Q70 96 78 90" fill="none" stroke="#8a4020" stroke-width="2" stroke-linecap="round"/>
-    <!-- pearl necklace -->
-    <ellipse cx="63" cy="102" rx="2" ry="2" fill="#f8f4ee"/>
-    <ellipse cx="68" cy="101" rx="2" ry="2" fill="#f8f4ee"/>
-    <ellipse cx="73" cy="100.5" rx="2" ry="2" fill="#f8f4ee"/>
-    <ellipse cx="78" cy="101" rx="2" ry="2" fill="#f8f4ee"/>
-    <!-- blazer -->
-    <path d="M36 108 Q42 102 52 104 L62 108 L67 118 L67 170 L36 170 Z" fill="#1a3a9a"/>
-    <path d="M104 108 Q98 102 88 104 L78 108 L73 118 L73 170 L104 170 Z" fill="#1a3a9a"/>
-    <path d="M62 108 L70 106 L78 108 L73 118 L70 122 L67 118 Z" fill="#e8a0b0"/>
-    <!-- holding book -->
-    <rect x="90" y="118" width="28" height="40" rx="3" fill="#f6d77a"/>
-    <rect x="90" y="118" width="28" height="40" rx="3" fill="none" stroke="#c8a030" stroke-width="1"/>
-    <rect x="90" y="118" width="8" height="40" rx="3" fill="#c8a030"/>
-    <text x="102" y="136" font-size="6" font-family="Georgia,serif" fill="#4a3800" font-weight="bold" text-anchor="middle">KIZZY</text>
-    <text x="102" y="145" font-size="5" font-family="Georgia,serif" fill="#6a5810" text-anchor="middle">EDU</text>
-    <!-- arm holding book -->
-    <path d="M73 128 Q80 128 90 125" fill="none" stroke="#1a3a9a" stroke-width="10" stroke-linecap="round"/>
-    <!-- other arm -->
-    <path d="M67 120 Q52 128 46 140" fill="none" stroke="#1a3a9a" stroke-width="10" stroke-linecap="round"/>
-    <!-- legs -->
-    <rect x="54" y="168" width="12" height="30" rx="5" fill="#1a3a9a"/>
-    <rect x="74" y="168" width="12" height="30" rx="5" fill="#1a3a9a"/>
-    <ellipse cx="60" cy="197" rx="9" ry="3.5" fill="#0a0a0a"/>
-    <rect x="66" y="193" width="3" height="8" rx="1" fill="#222"/>
-    <ellipse cx="80" cy="197" rx="9" ry="3.5" fill="#0a0a0a"/>
-    <rect x="86" y="193" width="3" height="8" rx="1" fill="#222"/>
-  </svg>
-</div>
-
-<!-- LIBRARY SHELVES -->
-<div class="library" id="library"></div>
-
-<!-- COVER CARD (floating) -->
-<div class="cover-card" id="coverCard">
-  <div class="cover-top" id="coverTop">
-    <div class="cover-emblem" id="coverEmblem">K</div>
-    <div class="cover-badge" id="coverBadge">REASONING</div>
-    <div class="cover-slot" id="coverSlotLabel">SLOT 001</div>
-  </div>
-  <div class="cover-body">
-    <div class="cover-title" id="coverTitle">—</div>
-    <div class="cover-model" id="coverModel">—</div>
-    <div class="cover-meta">
-      <div class="meta-item"><label>PROVIDER</label><span id="coverProvider">—</span></div>
-      <div class="meta-item"><label>DOMAIN</label><span id="coverDomain">—</span></div>
-      <div class="meta-item"><label>HOURS TRAINED</label><span id="coverHours">—</span></div>
-      <div class="meta-item"><label>CONVERSATIONS</label><span id="coverConvos">—</span></div>
-    </div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.5" id="coverNotes"></div>
-    <div class="cover-actions">
-      <button class="cover-btn primary" onclick="loadModel()">📖 Load to Dr Jekyll</button>
-      <button class="cover-btn ghost" onclick="hideCard()">✕ Close</button>
-    </div>
-  </div>
-</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
 
 <script>
-// ── Domain classification ──
-const DOMAIN_MAP = {
-  reasoning:   { color:'#0d4a1a', accent:'#39ff14', label:'Reasoning',   icon:'⚡' },
-  language:    { color:'#4a3800', accent:'#f6d77a', label:'Language',    icon:'📝' },
-  vision:      { color:'#2a0d4a', accent:'#b97cff', label:'Vision',      icon:'👁' },
-  audio:       { color:'#4a0d2a', accent:'#ff6eb4', label:'Audio',       icon:'🎵' },
-  engineering: { color:'#0d2a4a', accent:'#5ec9ff', label:'Engineering', icon:'⚙️' },
+const PER_PAGE = 12;
+const G = (c, s) => `linear-gradient(${c} 1px,transparent 1px) 0 0/${s} ${s},linear-gradient(90deg,${c} 1px,transparent 1px) 0 0/${s} ${s}`;
+const ART = {
+  ring: (a) => `radial-gradient(circle at 70% 55%,transparent 0 22%,${a} 22% 23%,transparent 23% 34%,${a}66 34% 34.6%,transparent 35%),${G('rgba(255,255,255,.07)', '14px')}`,
+  barcode: (a, f) => `repeating-linear-gradient(90deg,${f} 0 2px,transparent 2px 9px)`,
+  grid: () => `${G('rgba(238,244,255,.18)', '20px')},${G('rgba(238,244,255,.07)', '5px')}`,
+  dots: (a, f) => `radial-gradient(circle,${f} 0 1.6px,transparent 2px) 0 0/12px 12px`,
+  beam: (a) => `repeating-linear-gradient(0deg,transparent 0 10px,${a}59 10px 11px),linear-gradient(90deg,transparent 48%,${a} 48% 52%,transparent 52%)`,
+  blocks: () => `linear-gradient(90deg,transparent 20%,rgba(255,255,255,.9) 20% 30%,transparent 30% 45%,rgba(255,255,255,.9) 45% 55%,transparent 55% 70%,rgba(255,255,255,.9) 70% 80%,transparent 80%) 0 50%/100% 40% no-repeat`,
+  hatch: (a) => `repeating-linear-gradient(45deg,transparent 0 12px,${a}80 12px 13px),repeating-linear-gradient(-45deg,transparent 0 12px,rgba(250,250,250,.12) 12px 13px)`,
+  bars: (a) => `repeating-linear-gradient(0deg,${a} 0 3px,transparent 3px 9px) 0 50%/100% 60% no-repeat`,
+  orbit: (a) => `radial-gradient(circle at 50% 55%,${a} 0 20%,transparent 20.5%),radial-gradient(circle at 50% 55%,transparent 0 30%,${a}59 30% 30.6%,transparent 31% 42%,${a}2e 42% 42.5%,transparent 43%)`,
 };
+const PROVIDER = { nvidia: 'NVIDIA API', ollama: 'LOCAL', openrouter: 'OPENROUTER', vultr: 'VULTR' };
+const S = { all: [], fam: null, filter: 'all', q: '', page: 1, dir: 0 };
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function classifyDomain(slot) {
-  const m = (slot.model || '').toLowerCase();
-  const p = (slot.persona || '').toLowerCase();
-  if (m.includes('whisper')||m.includes('audio')||p.includes('audio')) return 'audio';
-  if (m.includes('vision')||m.includes('vl')||m.includes('clip')||p.includes('vision')||p.includes('image')) return 'vision';
-  if (m.includes('coder')||m.includes('code')||m.includes('starcoder')||p.includes('engineer')||p.includes('code')) return 'engineering';
-  if (m.includes('reason')||m.includes('think')||m.includes('r1')||m.includes('o1')||p.includes('reason')) return 'reasoning';
-  return 'language';
+function sizeOf(model) {
+  const m = /(?:^|[-_/:])(\d+(?:\.\d+)?)([bmt])(?![a-z])/i.exec(model.replace(/^[^/]*\//, ''));
+  return m ? m[1] + m[2].toUpperCase() : null;
+}
+function mins(n) { n = Math.round(n || 0); return n >= 60 ? `${Math.floor(n / 60)}h ${String(n % 60).padStart(2, '0')}m` : `${n}m`; }
+
+function toBook(slot, i) {
+  const id = slot.model.toLowerCase();
+  const f = S.fam.families.find((x) => id.includes(x.match)) || { ...S.fam.fallback, name: slot.persona || slot.model };
+  return {
+    ...f, slot,
+    size: sizeOf(slot.model) || f.size || '—',
+    vol: 'VOL. ' + String(i + 1).padStart(2, '0'),
+    full: [f.name, f.ver].filter(Boolean).join(' '),
+    provider: PROVIDER[slot.provider] || String(slot.provider || '').toUpperCase(),
+    trained: slot.training_minutes || 0,
+  };
 }
 
-// ── Sample data (shows when /api/library is unreachable) ──
-function makeSamples() {
-  const samples = [
-    {slot:1, persona:'Professor DeepSeek', model:'deepseek-ai/deepseek-v3-0324:free', provider:'openrouter', notes:'Primary build agent. 3 dispatches WO-1. Pardoned.', use_count:47, training_hours:12},
-    {slot:2, persona:'Dr. Kizzy Vision', model:'nvidia/llama-3.2-90b-vision-instruct', provider:'nvidia', notes:'Visual inspection pipeline. Moondream integration pending.', use_count:8, training_hours:3},
-    {slot:3, persona:'Aria Voice', model:'kokoro-tts', provider:'local', notes:'Voice output for Task mode. Auto-speak daemon.', use_count:120, training_hours:0},
-    {slot:4, persona:'Mz Pi Overseer', model:'meta/llama-3.3-70b-instruct', provider:'nvidia', notes:'Floor foreman. RACI · Consulted. Hard-wired locked role.', use_count:200, training_hours:24},
-    {slot:5, persona:'Relay Router', model:'deepseek-ai/deepseek-v3-0324:free', provider:'openrouter', notes:'Rate-limit fallback. Rest timer 2 min max.', use_count:63, training_hours:6},
-    {slot:6, persona:'Highclere Diffusion', model:'stable-diffusion-xl', provider:'local', notes:'ComfyUI render node. HCL-001 rendering.', use_count:3, training_hours:0},
-    {slot:7, persona:'The Judge', model:'jev-typesafe', provider:'local', notes:'System One typed questions. Director governance.', use_count:18, training_hours:8},
-    {slot:8, persona:'Code Inspector', model:'qwen2.5-coder-32b', provider:'nvidia', notes:'Source review. Planned for Mz Pi check pipeline.', use_count:5, training_hours:2},
-  ];
-  const out = samples.map(s=>({...s,empty:false}));
-  for(let i=out.length+1;i<=100;i++) out.push({slot:i,empty:true});
-  return out;
+function cover(b) {
+  return `<div class="cover" style="--bg:${b.bg};--fg:${b.fg};--accent:${b.accent};--line:${b.line};--art:${(ART[b.art] || ART.grid)(b.accent, b.fg)}">
+    <div class="press"><span>KIZZY EDU PRESS</span><span>${b.vol}</span></div>
+    <div class="art"></div>
+    <div class="field">${esc(b.field)}</div>
+    <div class="title">${esc(b.full)}</div>
+    <div class="size">${esc(b.size)}</div>
+    <div class="foot"><b>${esc(b.house)}</b><span>${esc(b.edition)}</span></div>
+  </div>`;
 }
 
-let allBooks = [];
-let activeFilter = 'all';
-let selectedSlot = null;
+function visible() {
+  const q = S.q.trim().toLowerCase();
+  return S.all.filter((b) =>
+    (S.filter === 'all' || b.slot.provider === S.filter) &&
+    (!q || `${b.full} ${b.size} ${b.house} ${b.slot.model} ${b.slot.persona}`.toLowerCase().includes(q)));
+}
 
-async function loadShelf() {
+function render() {
+  const list = visible();
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  S.page = Math.min(S.page, pages);
+  const shown = list.slice((S.page - 1) * PER_PAGE, S.page * PER_PAGE);
+  const shelf = $('shelf');
+  shelf.className = 'shelf' + (S.dir > 0 ? ' inR' : S.dir < 0 ? ' inL' : '');
+  shelf.innerHTML = shown.length ? shown.map((b, i) => `
+    <article class="book" data-slot="${b.slot.slot}" style="animation-delay:${i * 60}ms">
+      ${cover(b)}
+      <div class="under"><span>${esc(b.full)} ${esc(b.size)}</span><span>${esc(b.provider)}</span></div>
+      <div class="prog live"><i></i></div>
+      <div class="tag">training · ${mins(b.trained)}</div>
+    </article>`).join('') : '<div class="empty">Nothing on the shelf matches.</div>';
+  void shelf.offsetWidth;
+  S.dir = 0;
+
+  const nums = pages <= 7 ? [...Array(pages)].map((_, i) => i + 1)
+    : S.page <= 4 ? [1, 2, 3, 4, 5, '…', pages]
+    : S.page >= pages - 3 ? [1, '…', pages - 4, pages - 3, pages - 2, pages - 1, pages]
+    : [1, '…', S.page - 1, S.page, S.page + 1, '…', pages];
+  $('pager').innerHTML = `<button class="pg" data-go="${S.page - 1}" ${S.page === 1 ? 'disabled' : ''} aria-label="Previous">‹</button>` +
+    nums.map((n) => n === '…' ? '<button class="pg" disabled>…</button>' : `<button class="pg${n === S.page ? ' on' : ''}" data-go="${n}">${n}</button>`).join('') +
+    `<button class="pg" data-go="${S.page + 1}" ${S.page === pages ? 'disabled' : ''} aria-label="Next">›</button>`;
+
+  const counts = { all: S.all.length };
+  for (const b of S.all) counts[b.slot.provider] = (counts[b.slot.provider] || 0) + 1;
+  $('chips').innerHTML = Object.keys(counts).map((k) =>
+    `<button class="chip${S.filter === k ? ' on' : ''}" data-f="${k}">${k === 'all' ? 'All' : PROVIDER[k] ? PROVIDER[k].replace(' API', '') : k} ${counts[k]}</button>`).join('');
+}
+
+function go(n) {
+  const pages = Math.max(1, Math.ceil(visible().length / PER_PAGE));
+  if (n < 1 || n > pages || n === S.page) return;
+  S.dir = n > S.page ? 1 : -1; S.page = n; render();
+}
+
+function open(slotNo) {
+  const b = S.all.find((x) => x.slot.slot === slotNo);
+  if (!b) return;
+  const s = b.slot;
+  $('drawer').innerHTML = `
+    <div class="top"><span>ON THE SHELF · SLOT ${s.slot}</span><button class="x" id="dx" aria-label="Close">✕</button></div>
+    <div class="mini">${cover(b)}</div>
+    <div><h2>${esc(b.full)} ${esc(b.size)}</h2><div class="meta">${esc(s.model)}</div></div>
+    ${s.notes ? `<div class="note">${esc(s.notes)}</div>` : ''}
+    <dl class="kv">
+      <dt>Persona</dt><dd>${esc(s.persona)}</dd>
+      <dt>Runs on</dt><dd>${esc(b.provider)}</dd>
+      <dt>Publisher</dt><dd>${esc(b.house || '—')}</dd>
+      <dt>Placed</dt><dd>${s.placed ? new Date(s.placed).toLocaleDateString() : '—'}</dd>
+      <dt>Training time</dt><dd>${mins(b.trained)}</dd>
+      <dt>Uses</dt><dd>${s.use_count || 0}</dd>
+      <dt>Last used</dt><dd>${s.last_used ? new Date(s.last_used).toLocaleString() : 'not yet'}</dd>
+    </dl>`;
+  $('drawer').classList.add('on'); $('scrim').classList.add('on');
+  $('dx').onclick = close;
+}
+function close() { $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); }
+
+function stats() {
+  const t = S.all.reduce((a, b) => a + b.trained, 0);
+  $('sOn').textContent = S.all.length;
+  $('sFam').textContent = new Set(S.all.map((b) => b.id)).size;
+  $('sTrain').textContent = mins(t);
+  $('sUses').textContent = S.all.reduce((a, b) => a + (b.slot.use_count || 0), 0);
+  $('statusLine').textContent = `${S.all.length} on shelf · ${mins(t)} trained`;
+}
+
+async function load() {
   try {
-    const r = await fetch('/api/library');
-    if (!r.ok) throw new Error();
-    allBooks = await r.json();
-  } catch {
-    allBooks = makeSamples();
-  }
-  renderShelves();
-  updateStats();
-}
-
-function domainFor(book) {
-  return book.empty ? 'empty' : classifyDomain(book);
-}
-
-function updateStats() {
-  const occ = allBooks.filter(b=>!b.empty);
-  document.getElementById('statOccupied').textContent = occ.length;
-  ['reasoning','language','vision','audio','engineering'].forEach(d=>{
-    document.getElementById('s-'+d).textContent = occ.filter(b=>classifyDomain(b)===d).length;
-  });
-  document.getElementById('s-empty').textContent = allBooks.filter(b=>b.empty).length;
-}
-
-function filterBooks() {
-  renderShelves();
-}
-
-function setFilter(f, el) {
-  activeFilter = f;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  el.classList.add('active');
-  renderShelves();
-}
-
-function renderShelves() {
-  const q = (document.getElementById('searchInput').value||'').toLowerCase().trim();
-  let books = allBooks.filter(b => {
-    if (b.empty) return activeFilter === 'all';
-    const domain = classifyDomain(b);
-    if (activeFilter !== 'all' && domain !== activeFilter) return false;
-    if (q) return (b.persona||'').toLowerCase().includes(q)||(b.model||'').toLowerCase().includes(q)||(b.provider||'').toLowerCase().includes(q);
-    return true;
-  });
-
-  const lib = document.getElementById('library');
-  lib.innerHTML = '';
-
-  // Chunk into rows of 20
-  const BOOKS_PER_ROW = 20;
-  const occupied = books.filter(b=>!b.empty);
-  const empty = books.filter(b=>b.empty);
-  const ordered = [...occupied, ...empty];
-
-  for (let r=0; r<Math.ceil(ordered.length/BOOKS_PER_ROW); r++) {
-    const row = ordered.slice(r*BOOKS_PER_ROW, (r+1)*BOOKS_PER_ROW);
-    if (!row.length) continue;
-    const unit = document.createElement('div');
-    unit.className = 'shelf-unit';
-    const lbl = document.createElement('div');
-    lbl.className = 'shelf-label';
-    lbl.textContent = r===0 ? '── Occupied Staff ──' : r===Math.floor(occupied.length/BOOKS_PER_ROW) ? '── Open Slots ──' : '';
-    if (lbl.textContent) unit.appendChild(lbl);
-    const board = document.createElement('div');
-    board.className = 'shelf-board';
-    row.forEach(b => board.appendChild(makeBook(b)));
-    unit.appendChild(board);
-    lib.appendChild(unit);
+    const [fam, shelf] = await Promise.all([
+      fetch('/kizzy-edu-covers.json').then((r) => r.json()),
+      fetch('/api/library').then((r) => r.json()),
+    ]);
+    S.fam = fam;
+    S.all = shelf.filter((s) => !s.empty && s.model).map(toBook);
+    stats(); render();
+  } catch (e) {
+    $('statusLine').textContent = 'shelf offline';
+    $('shelf').innerHTML = `<div class="empty">Could not reach the shelf (${esc(e.message)}).</div>`;
   }
 }
 
-function makeBook(book) {
-  const el = document.createElement('div');
-  el.className = 'book' + (book.empty ? ' empty' : '');
-  const domain = book.empty ? 'language' : classifyDomain(book);
-  const dm = DOMAIN_MAP[domain];
-  el.classList.add('d-' + domain);
-  const height = book.empty ? 100 : 110 + Math.min((book.training_hours||0)*2, 60);
-  el.style.minHeight = height + 'px';
-  if (!book.empty) {
-    el.addEventListener('click', e => { e.stopPropagation(); showCard(book, el, dm); });
-  }
-  const spine = document.createElement('div');
-  spine.className = 'spine';
-  spine.style.background = `linear-gradient(90deg,rgba(0,0,0,.5) 0%,${dm.color} 10%,${dm.color} 90%,rgba(255,255,255,.1) 100%)`;
-  if (!book.empty) {
-    const title = document.createElement('div');
-    title.className = 'spine-title';
-    title.textContent = (book.persona || `Slot ${book.slot}`);
-    const dot = document.createElement('div');
-    dot.className = 'spine-domain-dot';
-    dot.style.background = dm.accent;
-    const num = document.createElement('div');
-    num.className = 'spine-num';
-    num.textContent = String(book.slot).padStart(3,'0');
-    spine.appendChild(title);
-    spine.appendChild(dot);
-    spine.appendChild(num);
-  }
-  el.appendChild(spine);
-  return el;
-}
-
-function showCard(book, el, dm) {
-  if (selectedSlot === book.slot) { hideCard(); return; }
-  selectedSlot = book.slot;
-  document.querySelectorAll('.book.selected').forEach(b=>b.classList.remove('selected'));
-  el.classList.add('selected');
-  const card = document.getElementById('coverCard');
-  const top = document.getElementById('coverTop');
-  top.style.background = `linear-gradient(135deg,${dm.color},#0a0a10)`;
-  document.getElementById('coverEmblem').textContent = dm.icon;
-  document.getElementById('coverBadge').textContent = dm.label.toUpperCase();
-  document.getElementById('coverBadge').style.color = dm.accent;
-  document.getElementById('coverSlotLabel').textContent = `SLOT ${String(book.slot).padStart(3,'0')}`;
-  document.getElementById('coverTitle').textContent = book.persona || '—';
-  document.getElementById('coverTitle').style.color = dm.accent;
-  document.getElementById('coverModel').textContent = book.model || '—';
-  document.getElementById('coverProvider').textContent = (book.provider||'unknown').toUpperCase();
-  document.getElementById('coverDomain').textContent = dm.label;
-  document.getElementById('coverDomain').style.color = dm.accent;
-  document.getElementById('coverHours').textContent = (book.training_hours || 0) + 'h';
-  document.getElementById('coverConvos').textContent = book.use_count || 0;
-  document.getElementById('coverNotes').textContent = book.notes || 'No notes on file.';
-  // position near the clicked book
-  const rect = el.getBoundingClientRect();
-  const cardW = 300, cardH = 380;
-  let left = rect.left + rect.width + 8;
-  let top2 = rect.bottom - cardH;
-  if (left + cardW > window.innerWidth) left = rect.left - cardW - 8;
-  if (top2 < 10) top2 = 10;
-  card.style.left = left + 'px';
-  card.style.top = Math.max(10, top2) + 'px';
-  card.classList.add('visible');
-}
-
-function hideCard() {
-  selectedSlot = null;
-  document.getElementById('coverCard').classList.remove('visible');
-  document.querySelectorAll('.book.selected').forEach(b=>b.classList.remove('selected'));
-}
-
-function loadModel() {
-  hideCard();
-  // In production: POST to /api/jekyll/set-model, then redirect
-  alert('Opening in Dr Jekyll... (wire to /api/jekyll/set-model in production)');
-}
-
-document.addEventListener('click', e => {
-  if (!e.target.closest('.book') && !e.target.closest('.cover-card')) hideCard();
+$('pager').onclick = (e) => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) go(+g.dataset.go); };
+$('chips').onclick = (e) => { const c = e.target.closest('[data-f]'); if (c) { S.filter = c.dataset.f; S.page = 1; render(); } };
+$('shelf').onclick = (e) => { const b = e.target.closest('.book'); if (b) open(+b.dataset.slot); };
+$('q').oninput = (e) => { S.q = e.target.value; S.page = 1; render(); };
+$('scrim').onclick = close;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') close();
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') go(S.page + 1);
+  if (e.key === 'ArrowLeft') go(S.page - 1);
 });
-
-loadShelf();
+const tick = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+tick(); setInterval(tick, 30000);
+load();
 </script>
+<script src="/kizzy-follow.js"></script>
+<script src="/kizzy-nav.js"></script>
+</body>
+</html>

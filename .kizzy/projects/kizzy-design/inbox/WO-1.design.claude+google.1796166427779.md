@@ -92,26 +92,22 @@ Reusable CSS custom properties + component classes derived from DESIGN.md:
 - `.kz-btn-primary` / `.kz-btn-ghost` — button variants
 
 ### D4 — Google Stitch taste-design pass on `web/index.html`
-Run the taste-design quality gate against the main workspace:
-- Upgrade any `Inter` font → `Outfit`
-- Replace pure `#000000` blacks → `#060608`
-- Remove generic equal-width card grids → asymmetric layouts
-- Add staggered `animation-delay` cascade to list items
-- Animate only via `transform` / `opacity`
+Kizzi Design has a free hand on the main workspace: any typeface, color, layout or motion that makes it strongest.
+The reference for the look is the Kizzy Edu Press design (`web/kizzy-edu.html`, 2026-12-01).
 - Add Kizzi Design character avatar to the workspace header
 
 ---
 
-## Checks (Mz Pi verifies all 6)
+## Checks (Mz Pi verifies all 6; design choices are Kizzi Design's own)
 
 | # | Check | Pass Condition |
 |---|-------|----------------|
 | 1 | DESIGN.md exists | File at `.kizzy/DESIGN.md`, valid YAML frontmatter, all 6 prose sections |
 | 2 | Color tokens complete | All Material 3 role names present, all values valid hex |
 | 3 | Kizzy Edu page renders | `web/kizzy-edu.html` loads, shows textbook shelf layout |
-| 4 | Books have correct metadata | Each book spine shows title + creator + domain color |
+| 4 | Books have correct metadata | Each Press cover shows family, size, publisher and field; one design per family |
 | 5 | Component classes present | `.kizzy-components.css` exports all 7 component classes |
-| 6 | No slop | No `Inter`, no `#ffffff` pure white backgrounds, no equal-3-card grids, no generic blue buttons |
+| 6 | House rules | No two-letter word, nothing pointing at Hugging Face |
 
 ---
 

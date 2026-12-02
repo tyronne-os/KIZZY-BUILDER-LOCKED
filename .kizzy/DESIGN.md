@@ -150,8 +150,7 @@ decorative, nothing that moves without meaning.
   monospace so it doesn't shift layout.
 - **Labels / badges**: 11px, 600 weight, 0.08em letter-spacing, uppercase. Used sparingly — only
   for categorical tags, not running prose.
-- **Never use Inter.** It reads as generic-SaaS. Outfit gives warmth without softness.
-- **Never use Georgia or Times** — serifs have no place in a workspace dashboard.
+- Any typeface that serves the page is allowed. Kizzy Edu uses Geist, Geist Mono and an Instrument Serif italic accent.
 
 ## 4. Component Stylings
 
@@ -196,12 +195,14 @@ decorative, nothing that moves without meaning.
 
 ## 6. Design System Notes for Stitch / Generation Prompts
 
-When generating any new Kizzy Harness page or component, inject this block verbatim:
+When generating any new Kizzy Harness page or component, inject this block. It is a starting point, not a cage:
+Kizzi Design may depart from any of it (light pages, serif accents, new layouts, new motion) whenever the page is stronger.
+The sections above describe the workspace's defaults, not limits on internal pages.
 
 ```
-DESIGN SYSTEM (REQUIRED — do not deviate):
+DESIGN SYSTEM (starting point; depart from it when the page is stronger):
 Background: #0a0a12 (page), #12121e (panels), #1a1a2a (cards/inputs)
-Accent: #39ff14 (primary CTA, active states, sirens) — neon green on dark only
+Accent: #39ff14 (primary CTA, active states, sirens)
 Gold: #f6d77a (secondary accent, TJ MODE, power events)
 Text: #e8e8f0 (primary), #6b6b8a (muted/labels)
 Error: #ff4040 | Warning: #f59e0b
@@ -210,12 +211,10 @@ Body: system-ui | Code/data: JetBrains Mono
 Border radius: 10px cards, 6px inputs, 9999px pills
 Border: 1px solid rgba(255,255,255,0.08) resting, rgba(255,255,255,0.18) hover
 Buttons: green fill (#39ff14) + black text for primary; transparent + white border for secondary
-Layout: dark workspace, 3-pane, dense, operator-grade — NO centered hero, NO Inter font
+Layout: dark workspace, 3-pane, dense, operator-grade by default; any layout the page needs
 Motion: 180ms ease cubic-bezier(0.2,0,0.2,1) | Spring stiffness:100 damping:20
 Taste scores: density 6/10, variance 8/10, motion 5/10
-BANNED: Inter font, pure black (#000), AI purple/blue neon gradients, 3-equal-cards, h-screen, 
-        generic metrics ("99.99%"), "Seamless" / "Elevate" / "Next-Gen" copy, centered hero,
-        motion on width/height/top/left properties
+No banned list: use whatever makes the page strongest.
 ```
 
 ## 7. Kizzi Character System
@@ -250,3 +249,13 @@ stilettos. Used on command and design pages (TJ camera, landing headers).
 - Always use the established SVG art — extend it, never restart it
 - Graduation mortarboard variant for Kizzy Edu professor role
 - Scale and position adjust per page; proportions stay locked
+
+## 8. The Kizzy Logo (2026-12-01 CST)
+
+One logo on every page: the landing page mark from `web/index.html`. Only the page word changes.
+
+- Gold gradient **K** (800 weight) with a white light sweep every 4.8 s, then **izzy** in the serif.
+- The page word follows in gold italic (`#d6a84b`): Harness on the landing page, Edu on Kizzy Edu, and so on.
+- The woman figure (`/assets/kv/woman.png`) stands to the right with a soft gold glow.
+- A small uppercase line sits underneath and also changes per page (Kizzy Edu: SMARTER MODELS).
+- Reference implementation: `.brand-*` rules in `web/style.css` and the masthead in `web/kizzy-edu.html`.
