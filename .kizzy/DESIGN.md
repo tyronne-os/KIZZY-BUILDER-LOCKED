@@ -255,6 +255,6 @@ stilettos. Used on command and design pages (TJ camera, landing headers).
 One logo on every page: the landing page mark from `web/index.html`. Only the page word changes.
 
 - Gold gradient **K** (800 weight) with a white light sweep every 4.8 s, then **izzy** in the serif.
-- The page word follows in gold italic (`#d6a84b`): Harness on the landing page, Edu on Kizzy Edu, and so on.
+- The page word follows in white italic (`#fff`): Harness on the landing page, Edu on Kizzy Edu, and so on.
 - A small uppercase line sits underneath and also changes per page (Kizzy Edu: SMARTER MODELS).
 - Reference implementation: `.brand-*` rules in `web/style.css` and the masthead in `web/kizzy-edu.html`.
