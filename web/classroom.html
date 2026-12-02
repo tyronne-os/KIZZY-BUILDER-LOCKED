@@ -220,6 +220,52 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--u
     </div>
   </div>
 
+  <!-- CREW GROUP CHAT -->
+  <div class="gpu-panel" id="crewPanel" style="gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px">THE CREW — ALWAYS IN THIS ROOM</div>
+        <div style="font-family:'Georgia',serif;font-size:18px;font-style:italic;color:var(--text)">DeepSeek · Fine-Tune Agent · Neocortex</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px">Model weights · architecture · Neocortex memory — all three respond</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="slot-pill pill-blue">DeepSeek R1</span>
+        <span class="slot-pill pill-gold">Fine-Tune</span>
+        <span class="slot-pill pill-green">Neocortex</span>
+      </div>
+    </div>
+
+    <!-- Active crew list -->
+    <div id="crewRoster" style="display:flex;flex-direction:column;gap:8px"></div>
+
+    <!-- Chat input -->
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <textarea id="crewInput" placeholder="Ask the crew about weights, training, architecture, Neocortex..."
+        style="flex:1;resize:none;height:72px;padding:10px 14px;border-radius:10px;
+          background:var(--s2);border:1px solid var(--border);color:var(--text);
+          font-family:var(--mono);font-size:11px;line-height:1.5;outline:none;
+          transition:border-color .2s"
+        onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();window._crewSend()}"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button onclick="window._crewSend()" style="padding:10px 18px;border-radius:10px;
+          background:linear-gradient(135deg,rgba(94,201,255,.15),rgba(94,201,255,.06));
+          border:1px solid rgba(94,201,255,.4);color:var(--blue);
+          font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;cursor:pointer">
+          ASK CREW
+        </button>
+        <button onclick="window._crewClear()" style="padding:6px 18px;border-radius:10px;
+          background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--muted);
+          font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;cursor:pointer">
+          CLEAR
+        </button>
+      </div>
+    </div>
+
+    <!-- Thread -->
+    <div id="crewThread" style="display:flex;flex-direction:column;gap:14px;max-height:420px;overflow-y:auto;
+      padding:4px 0"></div>
+  </div>
+
 </div>
 
 <script src="/kizzy-nav.js"></script>
@@ -492,6 +538,147 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--u
   poll().then(() => {
     if (S.status === 'off') log('Ready. GPU not running.');
   });
+
+})();
+</script>
+
+<!-- CREW GROUP CHAT SCRIPT -->
+<script>
+(function () {
+  /* ── Crew members — always in this room ── */
+  const CREW = [
+    {
+      id: 'deepseek',
+      name: 'DeepSeek R1',
+      role: 'Reasoning · Architecture · Weights',
+      color: '#5ec9ff',
+      model: 'deepseek-ai/deepseek-r1',
+      system: 'You are a deep reasoning assistant specializing in neural network architecture, model weights, training pipelines, and fine-tuning strategy. You are part of a crew helping train and deploy staff models on the Kizzy Harness platform. Be direct, precise, and technical. Keep responses tight.',
+    },
+    {
+      id: 'finetune',
+      name: 'Fine-Tune Agent',
+      role: 'Training · Evaluation · Pipeline',
+      color: '#f6d77a',
+      model: 'nvidia/llama-3.1-nemotron-70b-instruct',
+      system: 'You are a fine-tuning specialist. You help design and execute model training pipelines, evaluate checkpoints, design LoRA and full-fine-tune strategies, and interpret training metrics. You are part of a standing crew in the Kizzy Classroom. Be concise and practical.',
+    },
+    {
+      id: 'neocortex',
+      name: 'Neocortex',
+      role: 'Memory · Context · Recall',
+      color: '#ff6eb4',
+      model: 'nvidia/llama-3.3-70b-instruct',
+      system: 'You are the Neocortex — the memory and context layer of the Beryl Labs system. You help with long-term context, recall across sessions, and connecting information from different parts of the project. You understand the full Kizzy Harness stack. Be the connective tissue of the conversation.',
+    },
+  ];
+
+  /* ── Render roster chips ── */
+  const roster = document.getElementById('crewRoster');
+  if (roster) {
+    roster.style.display = 'flex';
+    roster.style.flexDirection = 'row';
+    roster.style.gap = '8px';
+    roster.style.flexWrap = 'wrap';
+    for (const m of CREW) {
+      const chip = document.createElement('div');
+      chip.style.cssText = `display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;
+        background:rgba(10,10,22,.6);border:1px solid rgba(255,255,255,.1);flex:1;min-width:200px`;
+      chip.innerHTML = `
+        <div style="width:8px;height:8px;border-radius:50%;background:${m.color};flex-shrink:0;
+          box-shadow:0 0 8px ${m.color}"></div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:${m.color}">${m.name}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#6b6b8a;margin-top:2px">${m.role}</div>
+        </div>`;
+      roster.append(chip);
+    }
+  }
+
+  /* ── Thread state ── */
+  const thread = document.getElementById('crewThread');
+  const history = []; // shared context
+
+  function appendBubble(who, text, color) {
+    if (!thread) return;
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;flex-direction:column;gap:4px';
+    const label = document.createElement('div');
+    label.style.cssText = `font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;
+      letter-spacing:.1em;color:${color};text-transform:uppercase`;
+    label.textContent = who;
+    const bubble = document.createElement('div');
+    bubble.style.cssText = `font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;
+      padding:12px 16px;border-radius:10px;background:rgba(10,10,22,.7);
+      border:1px solid rgba(255,255,255,.08);color:#e8e8f0;white-space:pre-wrap`;
+    bubble.textContent = text;
+    wrap.append(label, bubble);
+    thread.append(wrap);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function appendUserBubble(text) {
+    if (!thread) return;
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;justify-content:flex-end';
+    const bubble = document.createElement('div');
+    bubble.style.cssText = `font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;
+      padding:10px 14px;border-radius:10px;background:rgba(246,215,122,.08);
+      border:1px solid rgba(246,215,122,.2);color:#f6d77a;max-width:85%;white-space:pre-wrap`;
+    bubble.textContent = text;
+    wrap.append(bubble);
+    thread.append(wrap);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  /* ── Ask one crew member ── */
+  async function askMember(member, question) {
+    const msgs = [
+      { role: 'system', content: member.system },
+      ...history.slice(-10),
+      { role: 'user', content: question },
+    ];
+    const r = await fetch('/api/relay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: member.model, messages: msgs, max_tokens: 600 }),
+    });
+    const d = await r.json();
+    return d.content?.[0]?.text || d.choices?.[0]?.message?.content || d.error || '(no response)';
+  }
+
+  /* ── Send to whole crew ── */
+  window._crewSend = async function () {
+    const inp = document.getElementById('crewInput');
+    const q = inp?.value?.trim();
+    if (!q) return;
+    inp.value = '';
+    inp.disabled = true;
+    appendUserBubble(q);
+    history.push({ role: 'user', content: q });
+
+    // Ask all three in parallel
+    const results = await Promise.allSettled(CREW.map((m) => askMember(m, q)));
+    for (let i = 0; i < CREW.length; i++) {
+      const m = CREW[i];
+      const res = results[i];
+      const text = res.status === 'fulfilled' ? res.value : `(error: ${res.reason?.message || 'failed'})`;
+      appendBubble(m.name, text, m.color);
+      history.push({ role: 'assistant', content: `[${m.name}]: ${text}` });
+    }
+    inp.disabled = false;
+    inp.focus();
+  };
+
+  window._crewClear = function () {
+    if (thread) thread.innerHTML = '';
+    history.length = 0;
+  };
+
+  /* ── Greet the crew on load ── */
+  setTimeout(() => {
+    appendBubble('CLASSROOM', 'Crew is standing by — DeepSeek R1, Fine-Tune Agent, Neocortex. All three respond to every question. Ctrl+Enter to send.', '#6b6b8a');
+  }, 500);
 
 })();
 </script>
