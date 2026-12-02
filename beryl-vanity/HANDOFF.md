@@ -1163,3 +1163,31 @@ Fix: keep one source for the pending turn — either do not push to `history` be
 How to avoid: when a function takes a question argument and also reads a conversation buffer, make the buffer the only place a turn is written, and have the function append nothing it was given.
 
 Two behaviors worth knowing rather than fixing: an individual member's failure is contained, because the sends use `Promise.allSettled` and a rejected member renders as `(error: …)` while the other two still print; and the shared `history` means every member sees the other members' answers on the following turn, since each reply is pushed back prefixed with `[Name]:`. That cross-talk is deliberate per the "shared context" comment, but it means answers are not independent between turns.
+
+## 2026-12-01 20:32 CST: change notes up to b5ba530
+
+## Part 1 — Handoff
+
+### What changed and why
+
+Three commits land on `feat/beryl-studio-preview`. Two of them (v1.0.136, v1.0.137) only write documents. The third (v1.0.144) records the classroom work and preserves the theory behind it. The code change is one page and one new script.
+
+**`web/classroom.html`** gains a room bar at the top of the frame: two tabs, GEN EDU and Dr. Jekyll, each with a count span, and a Single/Dual toggle on the right. Below the bar a `.split` grid holds the shelf section (`#rmRoom`, containing `#rmTitle`, `#rmSub`, `#rmNote`, `#rmGrid`) and a session aside (`#courtPlay`, containing `#cpTitle`, `#cpClose`, `#cpEmpty`, `#cpFrame`). The aside is `display:none` in single view and becomes a second column of at most 420px when `.split` carries `.dual`. The crew group chat panel was moved out of the frame: the diff adds a closing `</div>` before it and removes the closing `</div>` that used to sit just before the scripts. A `<script src="/classroom-rooms.js">` tag is added ahead of the nav scripts.
+
+**`web/classroom-rooms.js`** is new and does the work. It fetches `/kizzy-edu-covers.json` and `/api/library` in parallel, keeps only slots that are not empty and have a model, and turns each into a book object carrying a cover palette, a stage, a size parsed out of the model name, a volume number, a provider label and a training time. It paints one cover per book into `#rmGrid`, with a stage bar at the foot of each cover (PLACED, ORIENTATION, VACCINATION, BG CHECK, DEPLOYED shown as `● ACTIVE`, QUARANTINE). GEN EDU lists every book; Dr. Jekyll lists only books whose stage is `deployed` or `quarantine`. Clicking a book sets the session iframe to `/dr-jekyll.html?model=…&tutor=1&slot=…`, unhides it, marks the book selected, and switches the layout to dual. The close button blanks the iframe back to `about:blank` and restores the placeholder. Room and view are written to `localStorage` under `kizzy.classroom.view` and `kizzy.classroom.room`, each write wrapped in try/catch for private windows. The module exposes `window.KizzyRooms` with `setRoom`, `setView`, `openBook`, `clearPlay` and `state`.
+
+**Why.** The lead log entry for 2026-12-01 20:02 records the request: the classroom should open on the two rooms, GEN EDU and Dr. Jekyll, with a Single or Dual toggle over the students' book covers; opening a book should put the session beside the shelf in dual view or fold back to one panel; the main face of the room should be the book cover, not the powered-up panel. The GPU panel was moved off the main face for the same reason.
+
+**`docs/SHIFT_HANDOFF.md`** is regenerated at 08:31 PM CST: the ahead count goes from 0 to 2, the last-commit line is updated, three commits are added to the list, three older ones fall off it, and a new section, INCOMING THEORY — CLASSROOM REDESIGN, is appended. That section states the two-classroom split, that the book cover is the centrepiece of a 1-on-1 session, that what happens inside a book is immutable (Python replaced with Rust in some cases, weights reshaped by fine-tuning, a Podman image becoming the new person), and the pipeline for when curriculum arrives: curriculum draft, apply to model in Classroom, output Podman image, upload. It ends with an instruction not to redesign `classroom.html` until TJ brings the curriculum draft.
+
+**`docs/KIZZY_LEAD_LOG.md`** gains the 20:02 entry describing the pickup after the previous worker stopped at its limit, the result, the two changed files, and a last-check line that greps for the ids `rmGrid`, `viewToggle`, `cpFrame`, `roomTabs`, `roomName`.
+
+### How to continue
+
+The shell is in place and the theory is written down. The next move is the one the theory section names: wait for TJ's curriculum draft, then apply it to a model in the classroom, then produce the Podman image. Do not redesign `classroom.html` before that draft arrives — the page as it stands is the shell the curriculum is meant to drop into.
+
+Before any of that, verify the page in a browser. The lead log says the markup was checked for balance and duplicate ids and the new script passed its syntax check, but that the page could not be seen on screen. Two things in the diff will show up the moment it is opened: the `.stage-bar` rule in `classroom.html` is missing its closing brace, and the `⇥ single` button does not actually return the layout to single. Both are described in the section below.
+
+The page depends on three endpoints: `/kizzy-edu-covers.json` for the cover families, `/api/library` for the shelf slots, and `/dr-jekyll.html` for the session iframe. If the shelf renders empty, check those three before touching the script. `window.KizzyRooms` is available in the console for driving the page by hand — `KizzyRooms.setRoom('jekyll')`, `KizzyRooms.setView('dual')`, `KizzyRooms.openBook(<slot>)`, `KizzyRooms.clearPlay()`.
+
+The handoff document's own bookkeeping needs a pass. It says two commits are ahead of main but lists three above `c38debc`; the list is not in time order (`44a6560` at 20:46 sits below `05b863e` at 19:48); the "Last" line names `baee513` at 20:30 while a later commit is listed beneath it;
