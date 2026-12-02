@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 23:10 CST: v1.0.155
+5 files changed, 375 insertions(+), 159 deletions(-)
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `docs/DEEPSEEK_BRIEFING.md`
+- changed `docs/SHIFT_HANDOFF.md`
+- changed `tools/tests/firstwall.test.mjs`
+- added `tools/tests/mzpi-protocol.test.mjs`
+
 ## 2026-12-01 23:09 CST: v1.0.154
 18 files changed, 943 insertions(+), 106 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`

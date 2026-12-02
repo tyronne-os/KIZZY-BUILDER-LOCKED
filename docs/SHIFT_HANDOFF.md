@@ -1,20 +1,20 @@
-# SHIFT HANDOFF — Dec 1, 2026, 11:09 PM CST
+# SHIFT HANDOFF — Dec 1, 2026, 11:10 PM CST
 > Nurse-to-nurse: read this first. Everything else is in git log and the pipeline.
 
 ---
 
 ## 🔀 Branch & Git
 - Branch : feat/beryl-studio-preview
-- Ahead  : 20 commits not yet merged to main
-- Last   : 7ea0ae0 Investigative report, security investigation, network defense plan, RACI module, WO-4 and WO-5, review and netdefense agents
+- Ahead  : 21 commits not yet merged to main
+- Last   : 2681e9b 2026-12-01 23:09 CST: v1.0.154: ledger.json, ledger.json, breed.py and 15 more
 
 ```
+2681e9b 2026-12-01 23:09 CST: v1.0.154: ledger.json, ledger.json, breed.py and 15 more
 7ea0ae0 Investigative report, security investigation, network defense plan, RACI module, WO-4 and WO-5, review and netdefense agents
 714dd0a 2026-12-01 23:05 CST: v1.0.153: ledger.json, ledger.json, test_bench_ablation.py and 6 more
 7974cf0 2026-12-01 23:01 CST: v1.0.152: ledger.json, ledger.json, bench.py and 9 more
 00c5696 2026-12-01 22:49 CST: v1.0.151: ledger.json, KIZZY_LEAD_LOG.md, SHIFT_HANDOFF.md
 b3c9d9b Ashley: fixed work line with code review after build; close writes done/WO-n with the review copy attached; state command
-e4ec473 2026-12-01 22:46 CST: v1.0.150: ledger.json, ledger.json, cli.py and 7 more
 ```
 
 ---
