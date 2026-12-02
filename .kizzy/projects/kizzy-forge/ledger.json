@@ -1,10 +1,10 @@
 {
   "project": "kizzy-forge",
   "seal": {
-    "at": "2026-12-01 15:47 CST",
+    "at": "2026-12-01 22:02 CST",
     "by": "TJ",
     "files": {
-      "MASTER.md": "a9d4b20c95646d791d87a312cd6a264798b8e79c36c4d0fea528c1066ba07296",
+      "MASTER.md": "630a5198f4ae734fe2b49d8c9492c72f5528bbbbf6b246d903fabc4a3d4bad3e",
       "WO-1.md": "e690aea275c284bffedc20f3450c5fcb6d7822e3d7f76e4c9eae389a174189d5",
       "WO-2.md": "1e71242332f93ecc614b03e80870f286d7fbe02755aac79043c7fce1ad0883ca",
       "WO-3.md": "c1efc26bb4846a095f195bbde12679a298bc7c9ec14b78f63e6eeec86b812ba0",
@@ -88,6 +88,14 @@
     {
       "at": "2026-12-01 21:20 CST",
       "what": "check WO-5: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:02 CST",
+      "what": "resealed by TJ; amended: MASTER.md"
+    },
+    {
+      "at": "2026-12-01 22:03 CST",
+      "what": "check all: 12/30 pass"
     }
   ],
   "results": {
@@ -95,241 +103,241 @@
       "id": "WO1.1",
       "wo": 1,
       "ok": true,
-      "ms": 1785,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 1884,
+      "at": "2026-12-01 22:02 CST",
       "tail": ""
     },
     "WO1.2": {
       "id": "WO1.2",
       "wo": 1,
       "ok": true,
-      "ms": 1989,
-      "at": "2026-12-01 21:20 CST",
-      "tail": ".......                                                                  [100%]\n7 passed in 1.27s\n"
+      "ms": 1900,
+      "at": "2026-12-01 22:02 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.20s\n"
     },
     "WO1.3": {
       "id": "WO1.3",
       "wo": 1,
       "ok": true,
-      "ms": 2038,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "........                                                                 [100%]\n8 passed in 1.30s\n"
+      "ms": 1928,
+      "at": "2026-12-01 22:02 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.23s\n"
     },
     "WO1.4": {
       "id": "WO1.4",
       "wo": 1,
       "ok": true,
-      "ms": 1978,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.28s\n"
+      "ms": 1910,
+      "at": "2026-12-01 22:02 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.22s\n"
     },
     "WO1.5": {
       "id": "WO1.5",
       "wo": 1,
       "ok": true,
-      "ms": 1989,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "...                                                                      [100%]\n3 passed in 1.29s\n"
+      "ms": 1942,
+      "at": "2026-12-01 22:02 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.24s\n"
     },
     "WO1.6": {
       "id": "WO1.6",
       "wo": 1,
       "ok": true,
-      "ms": 6,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 9,
+      "at": "2026-12-01 22:02 CST",
       "tail": ""
     },
     "WO2.1": {
       "id": "WO2.1",
       "wo": 2,
       "ok": true,
-      "ms": 1928,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 1957,
+      "at": "2026-12-01 22:03 CST",
       "tail": "...                                                                      [100%]\n3 passed in 1.23s\n"
     },
     "WO2.2": {
       "id": "WO2.2",
       "wo": 2,
       "ok": true,
-      "ms": 2003,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "....                                                                     [100%]\n4 passed in 1.26s\n"
+      "ms": 2026,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "....                                                                     [100%]\n4 passed in 1.28s\n"
     },
     "WO2.3": {
       "id": "WO2.3",
       "wo": 2,
       "ok": true,
-      "ms": 2862,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 2.13s\n"
+      "ms": 3219,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 2.43s\n"
     },
     "WO2.4": {
       "id": "WO2.4",
       "wo": 2,
       "ok": false,
-      "ms": 2207,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "        target = dials.make_dial(model, a, b, \"warm\", out_dir=\"dials_out\")\n>       assert target.exists()\nE       AssertionError: assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/tmp/pytest-of-nola2027/pytest-47/m0/tiny/dials_out/warm.gguf').exists\n\ntests/test_dials.py:51: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_dials.py::test_control_vector_round_trip - FileNotFoundErro...\nFAILED tests/test_dials.py::test_make_dial_writes_gguf_and_record - Assertion...\n2 failed, 9 passed in 1.45s\n"
+      "ms": 2178,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "        target = dials.make_dial(model, a, b, \"warm\", out_dir=\"dials_out\")\n>       assert target.exists()\nE       AssertionError: assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/tmp/pytest-of-nola2027/pytest-58/m0/tiny/dials_out/warm.gguf').exists\n\ntests/test_dials.py:51: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_dials.py::test_control_vector_round_trip - FileNotFoundErro...\nFAILED tests/test_dials.py::test_make_dial_writes_gguf_and_record - Assertion...\n2 failed, 9 passed in 1.42s\n"
     },
     "WO2.5": {
       "id": "WO2.5",
       "wo": 2,
       "ok": true,
-      "ms": 2343,
-      "at": "2026-12-01 21:20 CST",
-      "tail": ": 0, 'strength': 1.7562348727818908, 'span': 1}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 21:20:42,452] Trial 5 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.8346096047342539, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 21:20:42,527] Trial 6 finished with value: 0.0 and parameters: {'layer': 0, 'strength': 0.3962029781697576, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 21:20:42,601] Trial 7 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.6268483563184857, 'span': 2}. Best is trial 0 with value: 0.0.\n2.33 s 242688 KB\n"
+      "ms": 2588,
+      "at": "2026-12-01 22:03 CST",
+      "tail": ": 0, 'strength': 1.7562348727818908, 'span': 1}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 22:03:11,090] Trial 5 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.8346096047342539, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 22:03:11,167] Trial 6 finished with value: 0.0 and parameters: {'layer': 0, 'strength': 0.3962029781697576, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 22:03:11,250] Trial 7 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.6268483563184857, 'span': 2}. Best is trial 0 with value: 0.0.\n2.58 s 242636 KB\n"
     },
     "WO2.6": {
       "id": "WO2.6",
       "wo": 2,
       "ok": false,
-      "ms": 251,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 274,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_paths.py\n\n"
     },
     "WO3.1": {
       "id": "WO3.1",
       "wo": 3,
       "ok": false,
-      "ms": 224,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 242,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_config.py\n\n"
     },
     "WO3.2": {
       "id": "WO3.2",
       "wo": 3,
       "ok": false,
-      "ms": 234,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 225,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_tokenizer.py\n\n"
     },
     "WO3.3": {
       "id": "WO3.3",
       "wo": 3,
       "ok": false,
-      "ms": 218,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 225,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_train.py\n\n"
     },
     "WO3.4": {
       "id": "WO3.4",
       "wo": 3,
       "ok": false,
-      "ms": 227,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 223,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_finetune.py\n\n"
     },
     "WO3.5": {
       "id": "WO3.5",
       "wo": 3,
       "ok": false,
-      "ms": 24,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "/home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/bin/python: No module named forge.train\nCommand exited with non-zero status 1\n0.01 s 10320 KB\n"
+      "ms": 33,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "/home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/bin/python: No module named forge.train\nCommand exited with non-zero status 1\n0.02 s 11984 KB\n"
     },
     "WO3.6": {
       "id": "WO3.6",
       "wo": 3,
       "ok": false,
-      "ms": 220,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 250,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_checkpoint_safety.py\n\n"
     },
     "WO4.1": {
       "id": "WO4.1",
       "wo": 4,
       "ok": false,
-      "ms": 233,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 241,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_export.py\n\n"
     },
     "WO4.2": {
       "id": "WO4.2",
       "wo": 4,
       "ok": false,
-      "ms": 230,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 265,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_quantize.py\n\n"
     },
     "WO4.3": {
       "id": "WO4.3",
       "wo": 4,
       "ok": false,
-      "ms": 250,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 260,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_shelf.py\n\n"
     },
     "WO4.4": {
       "id": "WO4.4",
       "wo": 4,
       "ok": false,
-      "ms": 235,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 255,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_ledger.py\n\n"
     },
     "WO4.5": {
       "id": "WO4.5",
       "wo": 4,
       "ok": false,
-      "ms": 217,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 254,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_replay.py\n\n"
     },
     "WO4.6": {
       "id": "WO4.6",
       "wo": 4,
       "ok": false,
-      "ms": 220,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 247,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_key_safety.py\n\n"
     },
     "WO5.1": {
       "id": "WO5.1",
       "wo": 5,
       "ok": false,
-      "ms": 240,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 224,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_bench.py\n\n"
     },
     "WO5.2": {
       "id": "WO5.2",
       "wo": 5,
       "ok": false,
-      "ms": 225,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 236,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_bench_ablation.py\n\n"
     },
     "WO5.3": {
       "id": "WO5.3",
       "wo": 5,
       "ok": false,
-      "ms": 229,
-      "at": "2026-12-01 21:20 CST",
+      "ms": 248,
+      "at": "2026-12-01 22:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_breed.py\n\n"
     },
     "WO5.4": {
       "id": "WO5.4",
       "wo": 5,
       "ok": false,
-      "ms": 25,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "/home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/bin/python: No module named forge.cli\nCommand exited with non-zero status 1\n0.01 s 10248 KB\n"
+      "ms": 54,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "not built yet: forge/breed.py (WO-5). Nothing was run.\nCommand exited with non-zero status 3\n0.04 s 13952 KB\n"
     },
     "WO5.5": {
       "id": "WO5.5",
       "wo": 5,
-      "ok": false,
-      "ms": 228,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_cli.py\n\n"
+      "ok": true,
+      "ms": 2228,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "...............                                                          [100%]\n15 passed in 1.50s\n"
     },
     "WO5.6": {
       "id": "WO5.6",
       "wo": 5,
-      "ok": false,
-      "ms": 240,
-      "at": "2026-12-01 21:20 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_cli_refusals.py\n\n"
+      "ok": true,
+      "ms": 2292,
+      "at": "2026-12-01 22:03 CST",
+      "tail": "...........................................................              [100%]\n59 passed in 1.54s\n"
     }
   },
   "strikes": {}
