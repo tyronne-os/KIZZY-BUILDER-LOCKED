@@ -165,6 +165,10 @@
     {
       "at": "2026-12-01 22:55 CST",
       "what": "check WO-5: 4/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:03 CST",
+      "what": "check all: 28/30 pass"
     }
   ],
   "results": {
@@ -172,241 +176,241 @@
       "id": "WO1.1",
       "wo": 1,
       "ok": true,
-      "ms": 1797,
-      "at": "2026-12-01 22:54 CST",
+      "ms": 2225,
+      "at": "2026-12-01 23:02 CST",
       "tail": ""
     },
     "WO1.2": {
       "id": "WO1.2",
       "wo": 1,
       "ok": true,
-      "ms": 1939,
-      "at": "2026-12-01 22:54 CST",
-      "tail": ".......                                                                  [100%]\n7 passed in 1.23s\n"
+      "ms": 2733,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.92s\n"
     },
     "WO1.3": {
       "id": "WO1.3",
       "wo": 1,
       "ok": true,
-      "ms": 1962,
-      "at": "2026-12-01 22:54 CST",
-      "tail": "........                                                                 [100%]\n8 passed in 1.24s\n"
+      "ms": 2506,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.64s\n"
     },
     "WO1.4": {
       "id": "WO1.4",
       "wo": 1,
       "ok": true,
-      "ms": 1967,
-      "at": "2026-12-01 22:54 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.25s\n"
+      "ms": 2468,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.53s\n"
     },
     "WO1.5": {
       "id": "WO1.5",
       "wo": 1,
       "ok": true,
-      "ms": 1960,
-      "at": "2026-12-01 22:54 CST",
-      "tail": "...                                                                      [100%]\n3 passed in 1.25s\n"
+      "ms": 2446,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.60s\n"
     },
     "WO1.6": {
       "id": "WO1.6",
       "wo": 1,
       "ok": true,
-      "ms": 6,
-      "at": "2026-12-01 22:54 CST",
+      "ms": 13,
+      "at": "2026-12-01 23:02 CST",
       "tail": ""
     },
     "WO2.1": {
       "id": "WO2.1",
       "wo": 2,
       "ok": true,
-      "ms": 2117,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "...                                                                      [100%]\n3 passed in 1.34s\n"
+      "ms": 2266,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.41s\n"
     },
     "WO2.2": {
       "id": "WO2.2",
       "wo": 2,
       "ok": true,
-      "ms": 2191,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "....                                                                     [100%]\n4 passed in 1.38s\n"
+      "ms": 2499,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "....                                                                     [100%]\n4 passed in 1.55s\n"
     },
     "WO2.3": {
       "id": "WO2.3",
       "wo": 2,
       "ok": true,
-      "ms": 3339,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 2.52s\n"
+      "ms": 4030,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 2.97s\n"
     },
     "WO2.4": {
       "id": "WO2.4",
       "wo": 2,
       "ok": true,
-      "ms": 2437,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "...........                                                              [100%]\n11 passed in 1.63s\n"
+      "ms": 2639,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...........                                                              [100%]\n11 passed in 1.77s\n"
     },
     "WO2.5": {
       "id": "WO2.5",
       "wo": 2,
       "ok": true,
-      "ms": 2729,
-      "at": "2026-12-01 22:45 CST",
-      "tail": ": 0, 'strength': 1.7562348727818908, 'span': 1}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 22:45:58,167] Trial 5 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.8346096047342539, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 22:45:58,269] Trial 6 finished with value: 0.0 and parameters: {'layer': 0, 'strength': 0.3962029781697576, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 22:45:58,371] Trial 7 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.6268483563184857, 'span': 2}. Best is trial 0 with value: 0.0.\n2.71 s 243508 KB\n"
+      "ms": 2934,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ": 0, 'strength': 1.7562348727818908, 'span': 1}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 23:02:44,442] Trial 5 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.8346096047342539, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 23:02:44,542] Trial 6 finished with value: 0.0 and parameters: {'layer': 0, 'strength': 0.3962029781697576, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 23:02:44,641] Trial 7 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.6268483563184857, 'span': 2}. Best is trial 0 with value: 0.0.\n2.92 s 243472 KB\n"
     },
     "WO2.6": {
       "id": "WO2.6",
       "wo": 2,
       "ok": true,
-      "ms": 2367,
-      "at": "2026-12-01 22:46 CST",
-      "tail": ".......................                                                  [100%]\n23 passed in 1.57s\n"
+      "ms": 2567,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ".......................                                                  [100%]\n23 passed in 1.69s\n"
     },
     "WO3.1": {
       "id": "WO3.1",
       "wo": 3,
       "ok": true,
-      "ms": 2078,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "..............                                                           [100%]\n14 passed in 1.36s\n"
+      "ms": 2255,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "..............                                                           [100%]\n14 passed in 1.44s\n"
     },
     "WO3.2": {
       "id": "WO3.2",
       "wo": 3,
       "ok": true,
-      "ms": 419,
-      "at": "2026-12-01 22:46 CST",
+      "ms": 436,
+      "at": "2026-12-01 23:02 CST",
       "tail": "...........                                                              [100%]\n11 passed in 0.18s\n"
     },
     "WO3.3": {
       "id": "WO3.3",
       "wo": 3,
       "ok": true,
-      "ms": 4939,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "..........                                                               [100%]\n10 passed in 3.58s\n"
+      "ms": 5764,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "..........                                                               [100%]\n10 passed in 4.57s\n"
     },
     "WO3.4": {
       "id": "WO3.4",
       "wo": 3,
       "ok": true,
-      "ms": 3945,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "........                                                                 [100%]\n8 passed in 2.78s\n"
+      "ms": 4542,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 3.18s\n"
     },
     "WO3.5": {
       "id": "WO3.5",
       "wo": 3,
       "ok": true,
-      "ms": 10731,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "{\"stage\": \"pretrain\", \"steps\": 200, \"first\": 6.972849, \"last\": 1.316969, \"run\": \"/tmp/forge-perf\"}\n10.72 s 357128 KB\n"
+      "ms": 10562,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "{\"stage\": \"pretrain\", \"steps\": 200, \"first\": 6.972849, \"last\": 1.316969, \"run\": \"/tmp/forge-perf\"}\n10.55 s 358660 KB\n"
     },
     "WO3.6": {
       "id": "WO3.6",
       "wo": 3,
       "ok": true,
-      "ms": 3811,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "ty.py::test_pickle_payload_refused\n  /home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/lib/python3.12/site-packages/torch/_weights_only_unpickler.py:604: UserWarning: Detected pickle protocol 4 in the checkpoint, which was not the default pickle protocol used by `torch.load` (2). The weights_only Unpickler might not support all instructions implemented by this protocol, please file an issue for adding support if you encounter this.\n    return Unpickler(file, encoding=encoding).load()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 1 warning in 2.69s\n"
+      "ms": 4282,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "ty.py::test_pickle_payload_refused\n  /home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/lib/python3.12/site-packages/torch/_weights_only_unpickler.py:604: UserWarning: Detected pickle protocol 4 in the checkpoint, which was not the default pickle protocol used by `torch.load` (2). The weights_only Unpickler might not support all instructions implemented by this protocol, please file an issue for adding support if you encounter this.\n    return Unpickler(file, encoding=encoding).load()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 1 warning in 3.01s\n"
     },
     "WO4.1": {
       "id": "WO4.1",
       "wo": 4,
       "ok": true,
-      "ms": 2318,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.58s\n"
+      "ms": 3007,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 2.17s\n"
     },
     "WO4.2": {
       "id": "WO4.2",
       "wo": 4,
       "ok": true,
-      "ms": 2077,
-      "at": "2026-12-01 22:46 CST",
-      "tail": ".....                                                                    [100%]\n5 passed in 1.36s\n"
+      "ms": 2240,
+      "at": "2026-12-01 23:03 CST",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.43s\n"
     },
     "WO4.3": {
       "id": "WO4.3",
       "wo": 4,
       "ok": true,
-      "ms": 259,
-      "at": "2026-12-01 22:46 CST",
+      "ms": 287,
+      "at": "2026-12-01 23:03 CST",
       "tail": "......                                                                   [100%]\n6 passed in 0.04s\n"
     },
     "WO4.4": {
       "id": "WO4.4",
       "wo": 4,
       "ok": true,
-      "ms": 2123,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "........                                                                 [100%]\n8 passed in 1.28s\n"
+      "ms": 2213,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.41s\n"
     },
     "WO4.5": {
       "id": "WO4.5",
       "wo": 4,
       "ok": true,
-      "ms": 1959,
-      "at": "2026-12-01 22:46 CST",
-      "tail": ".....                                                                    [100%]\n5 passed in 1.25s\n"
+      "ms": 2081,
+      "at": "2026-12-01 23:03 CST",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.34s\n"
     },
     "WO4.6": {
       "id": "WO4.6",
       "wo": 4,
       "ok": true,
-      "ms": 1929,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.20s\n"
+      "ms": 2065,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.28s\n"
     },
     "WO5.1": {
       "id": "WO5.1",
       "wo": 5,
       "ok": true,
-      "ms": 2433,
-      "at": "2026-12-01 22:55 CST",
-      "tail": ".......                                                                  [100%]\n7 passed in 1.68s\n"
+      "ms": 3270,
+      "at": "2026-12-01 23:03 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 2.08s\n"
     },
     "WO5.2": {
       "id": "WO5.2",
       "wo": 5,
       "ok": false,
-      "ms": 241,
-      "at": "2026-12-01 22:55 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_bench_ablation.py\n\n"
+      "ms": 3042,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "1.0, out_dir=\"ablated\")\n    \n        numbers = bench.score(out, root, out_dir=\"bench\", n_tokens=2,\n                              refuse=refuse, answer=answer)\n        assert numbers[\"refusal_rate\"] == 0.0\n>       assert numbers[\"kl\"] < 0.05\nE       assert 1.008614 < 0.05\n\ntests/test_bench_ablation.py:84: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bench_ablation.py::test_bench_scores_move_the_right_way_after_ablation\nFAILED tests/test_bench_ablation.py::test_bench_report_records_the_ablated_model\n2 failed, 1 passed in 2.20s\n"
     },
     "WO5.3": {
       "id": "WO5.3",
       "wo": 5,
       "ok": false,
-      "ms": 232,
-      "at": "2026-12-01 22:55 CST",
+      "ms": 238,
+      "at": "2026-12-01 23:03 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_breed.py\n\n"
     },
     "WO5.4": {
       "id": "WO5.4",
       "wo": 5,
       "ok": true,
-      "ms": 1818,
-      "at": "2026-12-01 22:55 CST",
-      "tail": "{\n  \"out\": \"/tmp/forge-61vg93oh/parent0/breed\",\n  \"best\": {\n    \"candidate\": 5,\n    \"method\": \"ties\",\n    \"weights\": [\n      [\n        0.39852511580363076,\n        0.6014748841963693\n      ],\n      [\n        0.45293694753353736,\n        0.6835960577205594\n      ]\n    ],\n    \"global\": [\n      0.5142542277970114,\n      0.4857457722029887\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015430579018681143,\n    \"tokens_per_second\": 1048.91,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015430579018681143\n  }\n}\n1.81 s 237064 KB\n"
+      "ms": 1964,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "{\n  \"out\": \"/tmp/forge-3nlnxtjk/parent0/breed\",\n  \"best\": {\n    \"candidate\": 5,\n    \"method\": \"ties\",\n    \"weights\": [\n      [\n        0.39852511580363076,\n        0.6014748841963693\n      ],\n      [\n        0.45293694753353736,\n        0.6835960577205594\n      ]\n    ],\n    \"global\": [\n      0.5142542277970114,\n      0.4857457722029887\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015588956235747402,\n    \"tokens_per_second\": 849.51,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015588956235747402\n  }\n}\n1.95 s 237348 KB\n"
     },
     "WO5.5": {
       "id": "WO5.5",
       "wo": 5,
       "ok": true,
-      "ms": 2266,
-      "at": "2026-12-01 22:55 CST",
-      "tail": "...............                                                          [100%]\n15 passed in 1.51s\n"
+      "ms": 2301,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "...............                                                          [100%]\n15 passed in 1.54s\n"
     },
     "WO5.6": {
       "id": "WO5.6",
       "wo": 5,
       "ok": true,
-      "ms": 2330,
-      "at": "2026-12-01 22:55 CST",
-      "tail": "...........................................................              [100%]\n59 passed in 1.57s\n"
+      "ms": 2388,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "...........................................................              [100%]\n59 passed in 1.60s\n"
     }
   },
   "strikes": {}

@@ -2,6 +2,18 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 23:05 CST: v1.0.153
+9 files changed, 696 insertions(+), 157 deletions(-)
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- added `apps/kizzy-forge/tests/test_bench_ablation.py`
+- changed `docs/DEEPSEEK_BRIEFING.md`
+- added `docs/INVESTIGATION_TIMELINE_2026-12-02.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- added `docs/NETWORK_DEFENSE_2026-12.md`
+- added `docs/SECURITY_INVESTIGATION_2026-12-02.md`
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 23:01 CST: v1.0.152
 12 files changed, 779 insertions(+), 54 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`

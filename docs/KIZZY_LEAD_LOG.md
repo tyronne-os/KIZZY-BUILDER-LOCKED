@@ -114,3 +114,11 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: apps/kizzy-forge/forge/bench.py, apps/kizzy-forge/forge/breed.py, apps/kizzy-forge/forge/cli.py
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && cat tests/test_cli.py)
+
+## 2026-12-01 23:02 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 2) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/tests/test_bench.py, apps/kizzy-forge/tests/test_cli.py, apps/kizzy-forge/tests/_exp_ablate.py, apps/kizzy-forge/tests/test_ablate_effect.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && .venv/bin/python - <<'EOF' 2>&1 | tail -12
+import tempfile
+from pathlib im)
