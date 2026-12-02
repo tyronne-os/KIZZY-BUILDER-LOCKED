@@ -130,6 +130,29 @@ def cmd_dial(args) -> int:
 
 # ── not built yet: honest stop ─────────────────────────────────────────
 
+def cmd_verify(args) -> int:
+    from . import ledger
+    gpu_gate(args)
+    root = local_model(args.model)
+    led = ledger.read(root)
+    res = ledger.verify_model(root, led)
+    for name in sorted((led.get("artifacts") or {})):
+        f = root / name
+        if f.is_file():
+            res.setdefault("artifacts", []).append(ledger.verify_file(f, led))
+    print(json.dumps(res, indent=2))
+    return 0 if res["ok"] else 1
+
+
+def cmd_replay(args) -> int:
+    from . import ledger
+    gpu_gate(args)
+    root = local_model(args.model)
+    res = ledger.replay(ledger.read(root))
+    print(json.dumps(res, indent=2))
+    return 0 if res["ok"] else 1
+
+
 def not_built(wo: str, module: str):
     def run(args) -> int:
         gpu_gate(args)
@@ -160,9 +183,9 @@ COMMANDS = [
     ("breed", "Evolve merge recipes (linear, SLERP, TIES) across 2-8 parents.",
      "kizzy breed --tiny --candidates 8 --seed 1 --out breed", None, ("WO-5", "forge/breed.py")),
     ("verify", "Check a model folder against its signed forge.ledger.json.",
-     "kizzy verify --model ./ablated", None, ("WO-4", "forge/ledger.py")),
+     "kizzy verify --model ./ablated", cmd_verify, None),
     ("replay", "Re-run every step in a ledger and confirm the same hashes come out.",
-     "kizzy replay --model ./ablated --out replay", None, ("WO-4", "forge/ledger.py")),
+     "kizzy replay --model ./ablated --out replay", cmd_replay, None),
 ]
 
 

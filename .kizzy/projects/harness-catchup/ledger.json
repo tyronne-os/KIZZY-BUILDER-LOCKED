@@ -13,6 +13,10 @@
     {
       "at": "2026-12-01 22:29 CST",
       "what": "check WO-3: 4/4 pass"
+    },
+    {
+      "at": "2026-12-01 22:46 CST",
+      "what": "check WO-3: 4/4 pass"
     }
   ],
   "results": {
@@ -156,32 +160,32 @@
       "id": "WO3.1",
       "wo": 3,
       "ok": true,
-      "ms": 10210,
-      "at": "2026-12-01 22:29 CST",
+      "ms": 12247,
+      "at": "2026-12-01 22:45 CST",
       "tail": "PASS add returns ok\nPASS add returns one memory\nPASS search returns ok\nPASS search finds the memory\nPASS get_all returns ok\nPASS get_all has the memory\nPASS search is scoped to the session\nPASS delete_all returns ok\nPASS session is empty after delete\nmem0 roundtrip: all pass\n"
     },
     "WO3.2": {
       "id": "WO3.2",
       "wo": 3,
       "ok": true,
-      "ms": 15031,
-      "at": "2026-12-01 22:29 CST",
+      "ms": 15088,
+      "at": "2026-12-01 22:46 CST",
       "tail": "PASS guard names all four node types\nPASS search returns ok\nPASS clean memory still returns\nPASS search never returns ManualProduct\nPASS search never returns ManualRule\nPASS search never returns InvariantSpec\nPASS search never returns CrewAuthority\nPASS get_all never returns ManualProduct\nPASS get_all never returns ManualRule\nPASS get_all never returns InvariantSpec\nPASS get_all never returns CrewAuthority\nmem0 isolation: all pass\n"
     },
     "WO3.3": {
       "id": "WO3.3",
       "wo": 3,
       "ok": true,
-      "ms": 41,
-      "at": "2026-12-01 22:29 CST",
+      "ms": 43,
+      "at": "2026-12-01 22:46 CST",
       "tail": "PASS session id accepts letters, digits, dash, underscore\nPASS session id refuses empty, long, spaces, slashes\nPASS add refuses a bad session id\nPASS add refuses empty text\nPASS add refuses text over 2000 characters\nPASS add passes a good call through\nPASS search refuses a bad session id\nPASS search refuses empty query\nPASS search refuses a bad limit\nPASS search defaults the limit to 5\nPASS search is scoped to the session\nPASS a bridge failure answers 503, not a crash\nmem0 routes: all pass\n"
     },
     "WO3.4": {
       "id": "WO3.4",
       "wo": 3,
       "ok": true,
-      "ms": 44,
-      "at": "2026-12-01 22:29 CST",
+      "ms": 50,
+      "at": "2026-12-01 22:46 CST",
       "tail": "PASS client source holds no outside hub address\nPASS client source holds no two-letter word\nPASS embedder and model point at the local endpoint\nPASS telemetry is off\nPASS input goes in on stdin, not through shell quotes\nPASS store path is outside the repository\nPASS store path is under the home folder\nmem0 config: all pass\n"
     }
   },

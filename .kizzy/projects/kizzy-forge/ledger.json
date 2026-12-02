@@ -141,6 +141,14 @@
     {
       "at": "2026-12-01 22:43 CST",
       "what": "check WO-4: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:44 CST",
+      "what": "check WO-4: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:45 CST",
+      "what": "check WO-4: 6/6 pass"
     }
   ],
   "results": {
@@ -292,49 +300,49 @@
       "id": "WO4.1",
       "wo": 4,
       "ok": true,
-      "ms": 2619,
-      "at": "2026-12-01 22:43 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.68s\n"
+      "ms": 2292,
+      "at": "2026-12-01 22:45 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.39s\n"
     },
     "WO4.2": {
       "id": "WO4.2",
       "wo": 4,
-      "ok": false,
-      "ms": 232,
-      "at": "2026-12-01 22:43 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_quantize.py\n\n"
+      "ok": true,
+      "ms": 2411,
+      "at": "2026-12-01 22:45 CST",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.45s\n"
     },
     "WO4.3": {
       "id": "WO4.3",
       "wo": 4,
-      "ok": false,
-      "ms": 232,
-      "at": "2026-12-01 22:43 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_shelf.py\n\n"
+      "ok": true,
+      "ms": 301,
+      "at": "2026-12-01 22:45 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 0.04s\n"
     },
     "WO4.4": {
       "id": "WO4.4",
       "wo": 4,
-      "ok": false,
-      "ms": 244,
-      "at": "2026-12-01 22:43 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_ledger.py\n\n"
+      "ok": true,
+      "ms": 2102,
+      "at": "2026-12-01 22:45 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.32s\n"
     },
     "WO4.5": {
       "id": "WO4.5",
       "wo": 4,
-      "ok": false,
-      "ms": 241,
-      "at": "2026-12-01 22:43 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_replay.py\n\n"
+      "ok": true,
+      "ms": 2415,
+      "at": "2026-12-01 22:45 CST",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.68s\n"
     },
     "WO4.6": {
       "id": "WO4.6",
       "wo": 4,
-      "ok": false,
-      "ms": 241,
-      "at": "2026-12-01 22:43 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_key_safety.py\n\n"
+      "ok": true,
+      "ms": 1964,
+      "at": "2026-12-01 22:45 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.22s\n"
     },
     "WO5.1": {
       "id": "WO5.1",

@@ -2,6 +2,19 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 22:46 CST: v1.0.150
+10 files changed, 764 insertions(+), 37 deletions(-)
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- changed `apps/kizzy-forge/forge/cli.py`
+- added `apps/kizzy-forge/forge/ledger.py`
+- added `apps/kizzy-forge/tests/test_key_safety.py`
+- added `apps/kizzy-forge/tests/test_ledger.py`
+- added `apps/kizzy-forge/tests/test_replay.py`
+- added `apps/kizzy-forge/tests/test_shelf.py`
+- added `apps/kizzy-forge/tests/test_verify.py`
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 22:43 CST: v1.0.149
 31 files changed, 2349 insertions(+), 234 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`
