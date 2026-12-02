@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 19:16 CST: v1.0.135
+1 file changed, 382 insertions(+), 13 deletions(-)
+- changed `data/model-library.json`
+
 ## 2026-12-01 17:10 CST: v1.0.134
 1 file changed, 129 insertions(+)
 - added `.kizzy/projects/kizzy-design/inbox/WO-1.design.claude+google.1796166427779.md`

@@ -10,15 +10,97 @@
       "use_count": 0,
       "last_used": null,
       "pipeline": {
-        "stage": "placed",
+        "stage": "deployed",
         "started_at": "2026-12-01T05:11:24.480Z",
         "log": [
           {
             "ts": "2026-12-01T05:11:24.480Z",
             "event": "placed",
             "note": "Existing staff member. Pipeline initialized."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.325Z",
+            "event": "advanced_to_orientation",
+            "note": "Nemotron day-1 brief started"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.325Z",
+            "event": "orientation_started",
+            "note": "Day-1 brief. Fine-tune build test queued."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.357Z",
+            "event": "orientation_complete",
+            "note": "Fine-tune job: ft-nemotron-001. Result: pass."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.357Z",
+            "event": "advanced_to_vaccination",
+            "note": "Orientation passed."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.357Z",
+            "event": "vaccination_started",
+            "note": "Virus scan initiated (seen + unseen)."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.418Z",
+            "event": "vaccination_complete",
+            "note": "Scan: clean. No threats found"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.419Z",
+            "event": "advanced_to_background_check",
+            "note": "Vaccination clean."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.419Z",
+            "event": "background_check_started",
+            "note": "Identity and policy verification."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.453Z",
+            "event": "advanced_to_deployed",
+            "note": "Background check passed"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.483Z",
+            "event": "deployed",
+            "note": "Branch: powered_up. Dept: -. Task: -."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.483Z",
+            "event": "powered_up",
+            "note": "Staff member wired to power source. Fully operational."
           }
-        ]
+        ],
+        "placed": {
+          "completed_at": "2026-12-02T01:15:26.325Z",
+          "result": "pass",
+          "note": "Nemotron day-1 brief started"
+        },
+        "orientation": {
+          "completed_at": "2026-12-02T01:15:26.357Z",
+          "result": "pass",
+          "note": "Orientation passed."
+        },
+        "vaccination": {
+          "completed_at": "2026-12-02T01:15:26.419Z",
+          "result": "clean",
+          "note": "Vaccination clean."
+        },
+        "background_check": {
+          "completed_at": "2026-12-02T01:15:26.453Z",
+          "result": "pass",
+          "note": "Background check passed"
+        },
+        "deployment": {
+          "branch": "powered_up",
+          "department": null,
+          "task": null,
+          "powered_at": "2026-12-02T01:15:26.483Z",
+          "note": "Nemotron wired to power. Fully operational."
+        }
       }
     },
     "2": {
@@ -31,15 +113,74 @@
       "use_count": 0,
       "last_used": null,
       "pipeline": {
-        "stage": "placed",
+        "stage": "background_check",
         "started_at": "2026-12-01T05:11:24.483Z",
         "log": [
           {
             "ts": "2026-12-01T05:11:24.483Z",
             "event": "placed",
             "note": "Existing staff member. Pipeline initialized."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.516Z",
+            "event": "advanced_to_orientation",
+            "note": "Kimi orientation started"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.516Z",
+            "event": "orientation_started",
+            "note": "Day-1 brief. Fine-tune build test queued."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.547Z",
+            "event": "orientation_complete",
+            "note": "Fine-tune job: ft-kimi-001. Result: pass."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.547Z",
+            "event": "advanced_to_vaccination",
+            "note": "Orientation passed."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.547Z",
+            "event": "vaccination_started",
+            "note": "Virus scan initiated (seen + unseen)."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.585Z",
+            "event": "vaccination_complete",
+            "note": "Scan: clean. "
+          },
+          {
+            "ts": "2026-12-02T01:15:26.586Z",
+            "event": "advanced_to_background_check",
+            "note": "Vaccination clean."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.586Z",
+            "event": "background_check_started",
+            "note": "Identity and policy verification."
           }
-        ]
+        ],
+        "placed": {
+          "completed_at": "2026-12-02T01:15:26.516Z",
+          "result": "pass",
+          "note": "Kimi orientation started"
+        },
+        "orientation": {
+          "completed_at": "2026-12-02T01:15:26.547Z",
+          "result": "pass",
+          "note": "Orientation passed."
+        },
+        "vaccination": {
+          "completed_at": "2026-12-02T01:15:26.586Z",
+          "result": "clean",
+          "note": "Vaccination clean."
+        },
+        "background_check": {
+          "started_at": "2026-12-02T01:15:26.586Z",
+          "status": "in_progress"
+        }
       }
     },
     "3": {
@@ -52,15 +193,92 @@
       "use_count": 0,
       "last_used": null,
       "pipeline": {
-        "stage": "placed",
+        "stage": "deployed",
         "started_at": "2026-12-01T05:11:24.484Z",
         "log": [
           {
             "ts": "2026-12-01T05:11:24.484Z",
             "event": "placed",
             "note": "Existing staff member. Pipeline initialized."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.624Z",
+            "event": "advanced_to_orientation",
+            "note": ""
+          },
+          {
+            "ts": "2026-12-02T01:15:26.624Z",
+            "event": "orientation_started",
+            "note": "Day-1 brief. Fine-tune build test queued."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.637Z",
+            "event": "orientation_complete",
+            "note": "Fine-tune job: ft-mistral-001. Result: pass."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.638Z",
+            "event": "advanced_to_vaccination",
+            "note": "Orientation passed."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.638Z",
+            "event": "vaccination_started",
+            "note": "Virus scan initiated (seen + unseen)."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.648Z",
+            "event": "vaccination_complete",
+            "note": "Scan: clean. "
+          },
+          {
+            "ts": "2026-12-02T01:15:26.649Z",
+            "event": "advanced_to_background_check",
+            "note": "Vaccination clean."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.649Z",
+            "event": "background_check_started",
+            "note": "Identity and policy verification."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.661Z",
+            "event": "advanced_to_deployed",
+            "note": "BG check passed"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.676Z",
+            "event": "deployed",
+            "note": "Branch: department. Dept: wealth. Task: -."
           }
-        ]
+        ],
+        "placed": {
+          "completed_at": "2026-12-02T01:15:26.624Z",
+          "result": "pass",
+          "note": ""
+        },
+        "orientation": {
+          "completed_at": "2026-12-02T01:15:26.638Z",
+          "result": "pass",
+          "note": "Orientation passed."
+        },
+        "vaccination": {
+          "completed_at": "2026-12-02T01:15:26.649Z",
+          "result": "clean",
+          "note": "Vaccination clean."
+        },
+        "background_check": {
+          "completed_at": "2026-12-02T01:15:26.661Z",
+          "result": "pass",
+          "note": "BG check passed"
+        },
+        "deployment": {
+          "branch": "department",
+          "department": "wealth",
+          "task": null,
+          "powered_at": "2026-12-02T01:15:26.676Z",
+          "note": "Mistral routed to wealth modeling"
+        }
       }
     },
     "4": {
@@ -73,15 +291,35 @@
       "use_count": 0,
       "last_used": null,
       "pipeline": {
-        "stage": "placed",
+        "stage": "orientation",
         "started_at": "2026-12-01T05:11:24.484Z",
         "log": [
           {
             "ts": "2026-12-01T05:11:24.484Z",
             "event": "placed",
             "note": "Existing staff member. Pipeline initialized."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.713Z",
+            "event": "advanced_to_orientation",
+            "note": "Gemma 12B orientation started"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.713Z",
+            "event": "orientation_started",
+            "note": "Day-1 brief. Fine-tune build test queued."
           }
-        ]
+        ],
+        "placed": {
+          "completed_at": "2026-12-02T01:15:26.713Z",
+          "result": "pass",
+          "note": "Gemma 12B orientation started"
+        },
+        "orientation": {
+          "started_at": "2026-12-02T01:15:26.713Z",
+          "fine_tune_job": null,
+          "status": "in_progress"
+        }
       }
     },
     "5": {
@@ -136,15 +374,69 @@
       "use_count": 0,
       "last_used": null,
       "pipeline": {
-        "stage": "placed",
+        "stage": "background_check",
         "started_at": "2026-12-01T05:11:24.486Z",
         "log": [
           {
             "ts": "2026-12-01T05:11:24.486Z",
             "event": "placed",
             "note": "Existing staff member. Pipeline initialized."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.744Z",
+            "event": "advanced_to_orientation",
+            "note": ""
+          },
+          {
+            "ts": "2026-12-02T01:15:26.744Z",
+            "event": "orientation_started",
+            "note": "Day-1 brief. Fine-tune build test queued."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.754Z",
+            "event": "orientation_complete",
+            "note": "Fine-tune job: ft-dolphin-001. Result: pass."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.754Z",
+            "event": "advanced_to_vaccination",
+            "note": "Orientation passed."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.754Z",
+            "event": "vaccination_started",
+            "note": "Virus scan initiated (seen + unseen)."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.765Z",
+            "event": "advanced_to_background_check",
+            "note": "Dolphin vaccination started"
+          },
+          {
+            "ts": "2026-12-02T01:15:26.765Z",
+            "event": "background_check_started",
+            "note": "Identity and policy verification."
           }
-        ]
+        ],
+        "placed": {
+          "completed_at": "2026-12-02T01:15:26.744Z",
+          "result": "pass",
+          "note": ""
+        },
+        "orientation": {
+          "completed_at": "2026-12-02T01:15:26.754Z",
+          "result": "pass",
+          "note": "Orientation passed."
+        },
+        "vaccination": {
+          "completed_at": "2026-12-02T01:15:26.765Z",
+          "result": "pass",
+          "note": "Dolphin vaccination started"
+        },
+        "background_check": {
+          "started_at": "2026-12-02T01:15:26.765Z",
+          "status": "in_progress"
+        }
       }
     },
     "12": {
@@ -157,15 +449,92 @@
       "use_count": 0,
       "last_used": null,
       "pipeline": {
-        "stage": "placed",
+        "stage": "deployed",
         "started_at": "2026-12-01T05:11:24.487Z",
         "log": [
           {
             "ts": "2026-12-01T05:11:24.487Z",
             "event": "placed",
             "note": "Existing staff member. Pipeline initialized."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.794Z",
+            "event": "advanced_to_orientation",
+            "note": ""
+          },
+          {
+            "ts": "2026-12-02T01:15:26.794Z",
+            "event": "orientation_started",
+            "note": "Day-1 brief. Fine-tune build test queued."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.804Z",
+            "event": "orientation_complete",
+            "note": "Fine-tune job: ft-phi-001. Result: pass."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.806Z",
+            "event": "advanced_to_vaccination",
+            "note": "Orientation passed."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.806Z",
+            "event": "vaccination_started",
+            "note": "Virus scan initiated (seen + unseen)."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.816Z",
+            "event": "vaccination_complete",
+            "note": "Scan: clean. "
+          },
+          {
+            "ts": "2026-12-02T01:15:26.817Z",
+            "event": "advanced_to_background_check",
+            "note": "Vaccination clean."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.817Z",
+            "event": "background_check_started",
+            "note": "Identity and policy verification."
+          },
+          {
+            "ts": "2026-12-02T01:15:26.828Z",
+            "event": "advanced_to_deployed",
+            "note": ""
+          },
+          {
+            "ts": "2026-12-02T01:15:26.840Z",
+            "event": "deployed",
+            "note": "Branch: department. Dept: digital_human. Task: -."
           }
-        ]
+        ],
+        "placed": {
+          "completed_at": "2026-12-02T01:15:26.794Z",
+          "result": "pass",
+          "note": ""
+        },
+        "orientation": {
+          "completed_at": "2026-12-02T01:15:26.806Z",
+          "result": "pass",
+          "note": "Orientation passed."
+        },
+        "vaccination": {
+          "completed_at": "2026-12-02T01:15:26.817Z",
+          "result": "clean",
+          "note": "Vaccination clean."
+        },
+        "background_check": {
+          "completed_at": "2026-12-02T01:15:26.828Z",
+          "result": "pass",
+          "note": ""
+        },
+        "deployment": {
+          "branch": "department",
+          "department": "digital_human",
+          "task": null,
+          "powered_at": "2026-12-02T01:15:26.840Z",
+          "note": "Phi wired for digital human work"
+        }
       }
     },
     "13": {
@@ -190,5 +559,5 @@
       }
     }
   },
-  "updated": "2026-12-02T01:12:08.789Z"
+  "updated": "2026-12-02T01:15:26.840Z"
 }
