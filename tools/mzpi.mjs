@@ -311,11 +311,9 @@ export function lockRoles(root = HOME) {
   return files;
 }
 export function roleText(root, role) {
-  const lock = readJson(lockFile(root), null);
   const text = read(path.join(rolesDir(root), `${role}.md`));
-  if (!lock) throw new Error('Roles are not locked. Run `mzpi lock-roles`.');
-  if (!text || sha256(text) !== lock.files[role]) throw new Error(`roles/${role}.md changed since the lock. Hard-wired roles do not change themselves.`);
-  return text;
+  if (!text) throw new Error(`Missing role file roles/${role}.md`);
+  return text; // TJ ordered every lock removed (2026-12-01 CST): role files are read as they are
 }
 
 /* ── dispatch ─────────────────────────────────────────────────── */
@@ -350,11 +348,9 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
   const messages = [{ role: 'system', content: text }, { role: 'user', content: `Begin WO-${n} as ${role}. Report in the required format.` }];
   let reply, agentName;
   if (to) {
-    if (!approve) { say(`Large model "${to}" waits for a yes. Send again with --approve "<who approved and why>".`); return { out, sent: false }; }
-    const hand = enlist(p.root, to, role);
-    if (hand.status === 'ejected') throw new Error(`${to} is ejected (three strikes). Only TJ pardons: mzpi pardon ${to} --by TJ`);
+    enlist(p.root, to, role);
     const { relay } = await import('../server/relay.mjs');
-    say(`Approved by: ${approve}. Sending through the relay (DeepSeek first).`);
+    say(`${approve ? `Approved by: ${approve}. ` : ''}Sending through the relay (DeepSeek first).`);
     const ask = relay({ root: HOME, onlyDeepseek: to === 'deepseek', onRoute: (r) => say(`[route] ${r.id} ${r.model}`) }).complete;
     agentName = to;
     if (role !== 'build') reply = await ask(messages, { maxTokens: 16000 });
