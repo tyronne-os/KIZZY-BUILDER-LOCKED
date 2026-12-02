@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 19:48 CST: v1.0.136
+2 files changed, 55 insertions(+), 3 deletions(-)
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 19:16 CST: v1.0.135
 1 file changed, 382 insertions(+), 13 deletions(-)
 - changed `data/model-library.json`

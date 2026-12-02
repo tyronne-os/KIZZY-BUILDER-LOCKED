@@ -1073,3 +1073,55 @@ Before changing any front-end script, bump the cache-bust on the script URL in t
 ### Error loops, debugging and lessons
 
 **Estate-bar null-flood.** Symptom: nulls flooded the estate bar — repeated null entries in the rendered bar, recorded in the commit list as "estate-bar null-flood killed". Cause: two things, both named in the two fix commits — the browser served a cached copy of `estate-bar.js`, and the script read values without guarding for null. Fix: `8f58f9d` appended a cache-bust to the script reference and added a full null-guard; `06138e1` confirmed the flood was gone. How to avoid: version the script query string on every change
+
+## 2026-12-01 19:47 CST: change notes up to c38debc
+
+# Part 1 — Handoff
+
+### What changed and why
+
+The work in this batch is one afternoon of parallel effort (11:00–20:30 CST, versions 1.0.122 → 1.0.142) across four areas: the design constitution, the Kizzy Edu page, the Mz Pi role roster, and the Kizzy Forge application. Below is what each area now contains.
+
+**Design constitution (`.kizzy/DESIGN.md`)**
+- New colour tokens were added for the character and the shelf: `pink #ff6eb4`, `pink-dim #3d0a20`, `wood-dark #1a0d04`, `wood-mid #2a1608`, `wood-light #3a2010`, `kizzi-skin #c07040`, `kizzi-skin-dark #9a4a20`.
+- The typography bans were removed. The old text said "Never use Inter" and "Never use Georgia or Times — serifs have no place in a workspace dashboard". It now says any typeface that serves the page is allowed, and names Geist, Geist Mono and an Instrument Serif italic accent as what Kizzy Edu uses.
+- The generation block changed from "REQUIRED — do not deviate" to "starting point; depart from it when the page is stronger", the accent note "neon green on dark only" was dropped, the layout line was loosened, and the entire `BANNED:` line was replaced with `No banned list: use whatever makes the page strongest.`
+- A new §7 documents the Kizzi character system: two SVG variants (Kizzi Blue — royal blue blazer, pink blouse, double pearl strand, arms crossed; Kizzi Gold — navy blazer, gold button, gold necklace, geometric hoops, hand on hip), the skin/afro/blazer/pearl/gold hex values, three animations (`kizzi-breathe` 4s, `afro-sway` 5–6s, `pearls-shimmer` 3s) and the rules to never replace her with stock art or restart the art.
+- A new §8 documents the single logo: gold gradient K with a white sweep every 4.8 s, `izzy` in serif, the page word in white italic, and a small uppercase line underneath that changes per page. It points at `.brand-*` in `web/style.css` and the masthead in `web/kizzy-edu.html`.
+
+**Site map (`.kizzy/SITE.md`)**
+- `shelf.html` (The Shelf v2) was replaced in the inventory by `kizzy-edu.html` — textbook shelf, dark oak aesthetic.
+- `/on-site` was added to the done list as a four-camera RACI job floor with Kizzi character art and Highclere render nodes.
+- `/classroom.html` was added to the done list with the qualifier "Podman backend pending": GPU pre-wired, 5-second countdown, green siren, Kill All.
+- 1-on-1 Tutor was marked wired: button on the Kizzy Edu drawer, opening `?tutor=1&model=X&slot=N` on Jekyll.
+- A new LOW PRIORITY block describes the Classroom build: the Classroom is the Podman image and the execution environment; flow is Kizzy Edu "1-on-1 Tutor" → Dr. Jekyll with the model pre-selected → Podman container spins for the session; build order is Podman image first, then `/api/classroom/start?slot=N`, then Jekyll picks up the session URL; a human-in-loop flag on dark-site staff means TJ approves before the container launches.
+
+**Kizzy Edu frontend**
+- The page was rebuilt in the Kizzy Design Press style, then set to a 3x3 grid, nine books per page.
+- The logo on Harness and Edu was changed twice: first without the woman figure, then with the page word in white.
+- Cover designs live in `web/kizzy-edu-covers.json`, one design per model family, with only the size changing between editions.
+- A reference set was committed under `.kizzy/projects/kizzy-design/reference/kizzy-edu-press/`: the mockup PNG, the library prototype (`kizzy-edu-library.dc.html`), an earlier library layout (`model-library.dc.html`), the prototype runtime (`support.js`) and a README. The README states the prototype's extra covers (language `M`, image/video `P2`, voice `P3`) are examples, not models we run, and that a family must be added to `web/kizzy-edu-covers.json` when a model lands on the shelf.
+
+**Mz Pi roles**
+- Seven role files were hard-wired at 15:38 CST and marked locked by `mzpi lock-roles`: spec, build, review, test, security, perf, floor. Each states its scope, its output lines, and its verdict rule. Several forbid downloads, network calls, and writes outside the project.
+- `roster.json` was added, listing one agent: `deepseek`, role `build`, runtime `relay`, status active, no strikes, hired 15:51 and pardoned 15:56.
+- `roles.lock.json` was added with a timestamp of 15:42 and a `files` map covering all seven roles.
+
+**Kizzy Forge**
+- The application landed under `apps/kizzy-forge/`: `forge/` modules (`intake.py`, `dials.py`, `ablate.py`, `probe.py`, `search.py`, `direction.py`, `tiny.py`, `paths.py`, `__init__.py`), dial data (`brief`, `kizzy_voice`, `nola_speech`, `warm`, each as `.a.txt`/`.b.txt`), `answer.txt`, `refuse.txt`, `refusal_markers.txt`, `requirements.txt` and `NOTICE.md`.
+- Eight test files were added under `apps/kizzy-forge/tests/`.
+- Project bookkeeping: `MASTER.md`, `WO-1.md` through `WO-5.md`, `ledger.json`, three `WO-1` build dispatches and one `WO-2` build dispatch in the inbox, and two build outputs in the outbox.
+- The project was sealed by TJ in commit `ec80eba`, which carries no version number.
+
+**Server, tools, page**
+- `server/model-library.mjs`, `server/model-pipeline.mjs` and `server/lead.mjs` were added; `model-library.json` was committed twice (v1.0.135 and v1.0.141).
+- `tools/mzpi.mjs`, `tools/mzpi-report.mjs`, `tools/tests/mzpi.test.mjs`, `tools/auto-speak-desktop.sh` and `tools/auto-speak.user.js` were added.
+- Two reports were generated: `reports/kizzy-forge-2026-12-01T22-28-40.html` and `reports/kizzy-forge-2026-12-01T22-30-04.html`.
+- `web/classroom.html`, `web/kizzy-components.css`, `web/kizzy-nav.js`, `web/dr-jekyll.js` and `web/kizzy-edu-canvas.jpg` are in the tree.
+- `v1.0.125: fix Jekyll crash on rate limit` landed at 11:00. The commit message names the symptom and the fix; the cause is not in the supplied diff.
+
+### How to continue
+
+1. **Classroom.** Build the Podman image first. Then wire `/api/classroom/start?slot=N`. Then have Jekyll pick up the returned session URL. The human-in-loop flag on dark-site staff means TJ approves before the container launches. Until the image exists, the Classroom page and the Tutor button are front-end only.
+2. **Tutor.** The button on the Kizzy Edu drawer already opens `?tutor=1&model=X&slot=N` on Jekyll. The Jekyll side reads those parameters and pre-selects the model. What remains is the `slot` side, which is item 1.
+3. **Shelf inventory.** Add a model family to `web/k

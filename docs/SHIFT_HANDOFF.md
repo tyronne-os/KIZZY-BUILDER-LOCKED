@@ -1,4 +1,4 @@
-# SHIFT HANDOFF — Dec 1, 2026, 07:46 PM CST
+# SHIFT HANDOFF — Dec 1, 2026, 07:48 PM CST
 > Nurse-to-nurse: read this first. Everything else is in git log and the pipeline.
 
 ---
@@ -6,15 +6,15 @@
 ## 🔀 Branch & Git
 - Branch : feat/beryl-studio-preview
 - Ahead  : 0 commits not yet merged to main
-- Last   : c38debc 2026-12-01 20:30 CST: v1.0.142: Classroom page + BERYL nav redesign
+- Last   : 44a6560 2026-12-01 20:46 CST: v1.0.143: Crew group chat + shift handoff system
 
 ```
+44a6560 2026-12-01 20:46 CST: v1.0.143: Crew group chat + shift handoff system
 c38debc 2026-12-01 20:30 CST: v1.0.142: Classroom page + BERYL nav redesign
 326c6fc 2026-12-01 20:05 CST: v1.0.141: 1-on-1 Tutor, dark site flags, internal deploy branches
 1b8592b 2026-12-01 19:16 CST: v1.0.135: model-library.json
 687055b 2026-12-01 19:40 CST: v1.0.140: Shelf staff training pipeline
 cffcbee 2026-12-01 19:20 CST: v1.0.139: logo page word in white on Harness and Edu
-ac8af64 2026-12-01 19:15 CST: v1.0.138: logo without the woman figure on Harness and Edu
 ```
 
 ---
