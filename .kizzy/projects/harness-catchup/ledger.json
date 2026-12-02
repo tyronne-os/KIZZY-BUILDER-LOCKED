@@ -73,6 +73,50 @@
     {
       "at": "2026-12-01 23:19 CST",
       "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-01 23:20 CST",
+      "what": "OVERDUE WO5.5 by 1 min (role review, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "WO-2 review not completed (WO2.5): router to GPU plan and dashboard written"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-02 00:11 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO2.5 by 28 min (role review, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO2.4 by 13 min (role test, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO5.1 by 43 min (role test, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO5.2 by 28 min (role test, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO5.3 by 13 min (role test, agent kizzy-code-review-agent)"
     }
   ],
   "results": {
@@ -80,136 +124,136 @@
       "id": "WO1.1",
       "wo": 1,
       "ok": true,
-      "ms": 333,
-      "at": "2026-12-01 23:19 CST",
-      "tail": " from the log after a restart\nPASS status counts strikes in the last hour\nPASS GET /api/firstwall/status answers from the wall\nPASS the cross-site prober is banned\nPASS Kizzy's own page on the same browser still passes\nPASS On-Site and Kizzy page polling (9300 requests in 30 min) is never refused\nPASS and never struck or banned\nPASS the board polled from a script without browser labels is not refused either\nPASS the gate costs 0.0041 ms a request on average (budget 2 ms)\nPASS 99 in 100 requests clear the gate in 0.0353 ms (budget 2 ms)\n  slowest single request: 11.599 ms (one outlier in 2000)\n"
+      "ms": 404,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "d from the log after a restart\nPASS status counts strikes in the last hour\nPASS GET /api/firstwall/status answers from the wall\nPASS the cross-site prober is banned\nPASS Kizzy's own page on the same browser still passes\nPASS On-Site and Kizzy page polling (9300 requests in 30 min) is never refused\nPASS and never struck or banned\nPASS the board polled from a script without browser labels is not refused either\nPASS the gate costs 0.0052 ms a request on average (budget 2 ms)\nPASS 99 in 100 requests clear the gate in 0.0161 ms (budget 2 ms)\n  slowest single request: 8.893 ms (one outlier in 2000)\n"
     },
     "WO1.2": {
       "id": "WO1.2",
       "wo": 1,
       "ok": true,
-      "ms": 884,
-      "at": "2026-12-01 23:19 CST",
-      "tail": "rst line of the upgrade handler\nPASS the server still binds to 127.0.0.1 only\nPASS the private server came up\nPASS the live server listens on 127.0.0.1 only (127.0.0.1:44467)\nPASS an ordinary page passes the wall\nPASS and carries the security headers\nPASS the first two probes of /.env get a plain 404\nPASS the third probe has its socket destroyed with no reply\nPASS the banned test client is cut off from every page\nPASS a different client still gets in\nPASS /api/firstwall/status shows the ban\nPASS and the strikes of the last hour\nPASS data log has the strikes and the ban, each with Central time\n"
+      "ms": 852,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "rst line of the upgrade handler\nPASS the server still binds to 127.0.0.1 only\nPASS the private server came up\nPASS the live server listens on 127.0.0.1 only (127.0.0.1:44971)\nPASS an ordinary page passes the wall\nPASS and carries the security headers\nPASS the first two probes of /.env get a plain 404\nPASS the third probe has its socket destroyed with no reply\nPASS the banned test client is cut off from every page\nPASS a different client still gets in\nPASS /api/firstwall/status shows the ban\nPASS and the strikes of the last hour\nPASS data log has the strikes and the ban, each with Central time\n"
     },
     "WO1.3": {
       "id": "WO1.3",
       "wo": 1,
       "ok": true,
-      "ms": 640,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 665,
+      "at": "2026-12-01 23:22 CST",
       "tail": "son data file (/kv-lenses.json) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS api route (/api/experts) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS api route the board polls (/api/tether/live) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS wall status (/api/firstwall/status) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS not found (/no-such-page.html) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [404]\nPASS refused probe (/.env) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [404]\n"
     },
     "WO1.4": {
       "id": "WO1.4",
       "wo": 1,
       "ok": true,
-      "ms": 768,
-      "at": "2026-12-01 23:19 CST",
-      "tail": "PASS finds a shell command built from request data\nPASS finds a write to a path taken from the request\nPASS finds pickle, yaml.load and torch.load without weights_only\nPASS accepts the safe loads\nPASS finds hub addresses\nPASS a clean file has no findings\nPASS the command exits 1 on findings\nPASS and prints file:line for each\nPASS and stamps its summary with Central time\nPASS --only hub narrows to hub addresses\nPASS the real tree (348 files) has no findings\nPASS the scan took 0.3 s (budget 60 s)\n2026-12-01 23:19 CST  seccheck: 0 findings in 348 files (all rules; server web tools apps) in 0.3 s\n"
+      "ms": 836,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "PASS finds a shell command built from request data\nPASS finds a write to a path taken from the request\nPASS finds pickle, yaml.load and torch.load without weights_only\nPASS accepts the safe loads\nPASS finds hub addresses\nPASS a clean file has no findings\nPASS the command exits 1 on findings\nPASS and prints file:line for each\nPASS and stamps its summary with Central time\nPASS --only hub narrows to hub addresses\nPASS the real tree (351 files) has no findings\nPASS the scan took 0.3 s (budget 60 s)\n2026-12-01 23:22 CST  seccheck: 0 findings in 351 files (all rules; server web tools apps) in 0.3 s\n"
     },
     "WO1.5": {
       "id": "WO1.5",
       "wo": 1,
       "ok": true,
-      "ms": 103,
-      "at": "2026-12-01 23:19 CST",
-      "tail": "2026-12-01 23:19 CST  seccheck: 0 findings in 141 files (hub; server web) in 0.1 s\n"
+      "ms": 113,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "2026-12-01 23:22 CST  seccheck: 0 findings in 143 files (hub; server web) in 0.1 s\n"
     },
     "WO1.6": {
       "id": "WO1.6",
       "wo": 1,
       "ok": true,
-      "ms": 549,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 653,
+      "at": "2026-12-01 23:22 CST",
       "tail": ""
     },
     "WO2.1": {
       "id": "WO2.1",
       "wo": 2,
       "ok": true,
-      "ms": 56,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 65,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS seven pages are swept\nPASS budgets are the ones in the work order\nPASS a clean sweep has no misses\nPASS the file is dated\nPASS the dated json exists\nPASS all seven pages are in the file\nPASS scores and vitals are kept\nPASS report.md has a row per page\nPASS report.md says all inside budget\nPASS a slow page is a miss\nPASS a low score is a miss\nPASS a shifting page is a miss\nPASS a blocked page is a miss\nPASS latest reads the newest file\nPASS latest on an empty folder is null\n"
     },
     "WO2.2": {
       "id": "WO2.2",
       "wo": 2,
       "ok": false,
-      "ms": 54,
-      "at": "2026-12-01 23:19 CST",
-      "tail": "OVER BUDGET:\nindex.html: performance 45 < 80\nindex.html: CLS 0.727 >= 0.1\non-site.html: CLS 0.128 >= 0.1\nclassroom.html: performance 57 < 80\nclassroom.html: LCP 5039 ms >= 2500 ms\nclassroom.html: CLS 0.213 >= 0.1\nkizzy-edu.html: performance 69 < 80\nkizzy-edu.html: LCP 5558 ms >= 2500 ms\nshelf.html: performance 77 < 80\nshelf.html: TBT 504 ms >= 300 ms\ndr-jekyll.html: performance 41 < 80\ndr-jekyll.html: LCP 6657 ms >= 2500 ms\ndr-jekyll.html: CLS 0.537 >= 0.1\nkrewe.html: performance 70 < 80\nkrewe.html: LCP 2706 ms >= 2500 ms\n"
+      "ms": 60,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "OVER BUDGET:\nindex.html: performance 24 < 80\nindex.html: CLS 0.44 >= 0.1\nindex.html: TBT 909 ms >= 300 ms\non-site.html: performance 75 < 80\non-site.html: CLS 0.23 >= 0.1\nclassroom.html: performance 54 < 80\nclassroom.html: LCP 5560 ms >= 2500 ms\nclassroom.html: CLS 0.311 >= 0.1\nkizzy-edu.html: performance 69 < 80\nkizzy-edu.html: LCP 5409 ms >= 2500 ms\nshelf.html: performance 74 < 80\nshelf.html: TBT 579 ms >= 300 ms\ndr-jekyll.html: performance 38 < 80\ndr-jekyll.html: LCP 6506 ms >= 2500 ms\ndr-jekyll.html: CLS 0.645 >= 0.1\n"
     },
     "WO2.3": {
       "id": "WO2.3",
       "wo": 2,
       "ok": false,
-      "ms": 45,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 53,
+      "at": "2026-12-02 00:11 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO2.4": {
       "id": "WO2.4",
       "wo": 2,
       "ok": false,
-      "ms": 39,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 49,
+      "at": "2026-12-02 00:11 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO2.5": {
       "id": "WO2.5",
       "wo": 2,
       "ok": false,
-      "ms": 37,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 50,
+      "at": "2026-12-02 00:11 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO2.6": {
       "id": "WO2.6",
       "wo": 2,
       "ok": true,
-      "ms": 59,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 47,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS\n"
     },
     "WO2.7": {
       "id": "WO2.7",
       "wo": 2,
       "ok": true,
-      "ms": 47,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 43,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS\n"
     },
     "WO2.8": {
       "id": "WO2.8",
       "wo": 2,
       "ok": true,
-      "ms": 58,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 62,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS\n"
     },
     "WO2.9": {
       "id": "WO2.9",
       "wo": 2,
       "ok": true,
-      "ms": 52,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 47,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS\n"
     },
     "WO2.10": {
       "id": "WO2.10",
       "wo": 2,
       "ok": true,
-      "ms": 47,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 38,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS\n"
     },
     "WO2.11": {
       "id": "WO2.11",
       "wo": 2,
       "ok": true,
-      "ms": 64,
-      "at": "2026-12-01 23:19 CST",
+      "ms": 45,
+      "at": "2026-12-02 00:11 CST",
       "tail": "PASS\n"
     },
     "WO3.1": {
@@ -584,5 +628,18 @@
       "due": "2026-12-02 00:20 CST",
       "due_ms": 1796192430462
     }
-  }
+  },
+  "sections": [
+    {
+      "at": "2026-12-01 23:22 CST",
+      "wo": 2,
+      "station": "review",
+      "completed": false,
+      "failing": [
+        "WO2.5"
+      ],
+      "next": "review",
+      "note": "router to GPU plan and dashboard written"
+    }
+  ]
 }

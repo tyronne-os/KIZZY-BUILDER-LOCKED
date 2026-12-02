@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kizzy Security: router to GPU account</title>
+<style>
+  :root{--bg:#0a0a12;--s1:#12121e;--s2:#1a1a2a;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);--fg:#e8e8f0;--fg2:#a0a0c0;--mut:#6b6b8a;--green:#39ff14;--amber:#f59e0b;--red:#ff4040;--violet:#b97cff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:64px 20px 60px}
+  h1{font-size:18px;margin:0 0 4px;letter-spacing:.04em}
+  .sub{color:var(--mut);font-size:12px;margin-bottom:18px}
+  .overall{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+  .dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 12px currentColor;background:currentColor}
+  .GREEN{color:var(--green)}.AMBER{color:var(--amber)}.RED{color:var(--red)}
+  .layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:18px}
+  .card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .card h2{font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:8px;color:var(--fg)}
+  .card p{margin:0;color:var(--fg2);font-size:12px}
+  .card .det{margin-top:8px;color:var(--mut);font-size:11px;white-space:pre-wrap;word-break:break-word}
+  .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:500}
+  .panel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  .panel h3{font-size:12px;margin:0 0 8px;color:var(--fg2);letter-spacing:.06em;text-transform:uppercase}
+  ul{margin:0;padding-left:18px;color:var(--fg2);font-size:12px}
+  li{margin:3px 0}
+  .pill{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:1px 8px;font-size:11px;color:var(--fg2);margin:2px 4px 2px 0}
+  .muted{color:var(--mut)}
+  #stamp{color:var(--mut);font-size:11px}
+</style>
+</head>
+<body>
+<h1>Security: router to GPU account</h1>
+<div class="sub">Five layers, one light each. Read-only: this page takes no commands and listens on nothing. <span id="stamp"></span></div>
+
+<div class="overall"><span id="odot" class="dot AMBER"></span><div><div id="otext">loading…</div><div class="muted" id="oreason" style="font-size:12px"></div></div></div>
+
+<div class="layers" id="layers"></div>
+
+<div class="cols">
+  <div>
+    <div class="panel"><h3>Live events (newest first)</h3><table id="events"><thead><tr><th>when</th><th>source</th><th>what</th></tr></thead><tbody></tbody></table></div>
+    <div class="panel"><h3>Bans in force</h3><table id="bans"><thead><tr><th>source</th><th>address</th><th>reason</th><th>left</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Needs TJ at the keyboard</h3><ul id="needstj"></ul></div>
+    <div class="panel"><h3>Security experts</h3><div id="agents"></div></div>
+    <div class="panel"><h3>Work in progress</h3><div id="wip"></div></div>
+    <div class="panel"><h3>Sources</h3><div id="sources"></div></div>
+  </div>
+</div>
+
+<script src="/kizzy-nav.js"></script>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const light = (l) => `<span class="dot ${esc(l)}" style="width:10px;height:10px"></span>`;
+
+function render(d) {
+  document.getElementById('stamp').textContent = d.at ? `as of ${d.at}` : '';
+  const od = document.getElementById('odot');
+  od.className = `dot ${d.overall?.light || 'AMBER'}`;
+  document.getElementById('otext').innerHTML = `${light(d.overall?.light)} <b>${esc(d.overall?.light || 'AMBER')}</b>`;
+  document.getElementById('oreason').textContent = d.overall?.reason || '';
+
+  document.getElementById('layers').innerHTML = (d.layers || []).map((l) => `
+    <div class="card"><h2>${light(l.light)} ${esc(l.name)}</h2><p>${esc(l.reason)}</p>
+    <div class="det">${esc(Object.entries(l.detail || {}).map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('\n'))}</div></div>`).join('');
+
+  const ev = document.querySelector('#events tbody');
+  ev.innerHTML = (d.events || []).length ? d.events.map((e) => `<tr><td class="muted">${esc(e.at)}</td><td>${esc(e.source)}</td><td>${esc(e.text)}</td></tr>`).join('') : '<tr><td colspan="3" class="muted">nothing recorded</td></tr>';
+
+  const bn = document.querySelector('#bans tbody');
+  bn.innerHTML = (d.bans || []).length ? d.bans.map((b) => `<tr><td>${esc(b.source)}</td><td>${esc(b.address)}</td><td>${esc(b.reason)}</td><td>${esc(b.left)}</td></tr>`).join('') : '<tr><td colspan="4" class="muted">no bans in force</td></tr>';
+
+  const tj = document.getElementById('needstj');
+  tj.innerHTML = (d.needsTJ || []).length ? d.needsTJ.map((x) => `<li>${esc(x)}</li>`).join('') : '<li class="muted">nothing waiting on TJ</li>';
+
+  document.getElementById('agents').innerHTML = (d.agents || []).length ? d.agents.map((a) => `<span class="pill">${esc(a)}</span>`).join('') : '<span class="muted">none found</span>';
+
+  document.getElementById('wip').innerHTML = (d.wip || []).length ? d.wip.map((w) => `<div style="margin-bottom:6px"><b>WO-${w.wo}</b> ${esc(w.title)}: ${w.passing}/${w.total} pass</div>`).join('') : '<span class="muted">no security work orders in the ledger</span>';
+
+  document.getElementById('sources').innerHTML = Object.entries(d.sources || {}).map(([k, v]) => `<span class="pill" style="${v === 'ok' ? '' : 'color:var(--amber)'}">${esc(k)}: ${esc(v)}</span>`).join('');
+}
+
+async function tick() {
+  try {
+    const r = await fetch('/api/security/dashboard', { cache: 'no-store' });
+    render(await r.json());
+  } catch (e) {
+    document.getElementById('otext').textContent = 'the dashboard could not be read: ' + e.message;
+  }
+}
+tick();
+setInterval(tick, 15000);
+</script>
+</body>
+</html>

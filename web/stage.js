@@ -12,9 +12,13 @@
   if (!actions || !head || !workspace || !chat) return;
 
   // While the preview is hidden, its controls (Storyville lights, BERYL button) live in a slim strip.
-  const strip = document.createElement('div');
-  strip.id = 'stageStrip';
-  workspace.before(strip);
+  let strip = q('#stageStrip');
+  if (!strip) {
+    strip = document.createElement('div');
+    strip.id = 'stageStrip';
+    workspace.before(strip);
+  }
+  strip.removeAttribute('aria-hidden');
 
   const toggle = document.createElement('button');
   toggle.id = 'stageToggle';

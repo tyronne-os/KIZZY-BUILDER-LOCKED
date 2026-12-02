@@ -5,6 +5,7 @@
  */
 import { hfOff } from './nohf.mjs'; // first: nothing may reach Hugging Face
 import { firstWall, firstWallUpgrade } from './firstwall.mjs'; // the first wall: every request passes it before any route
+import { send as sendStaticGz } from './staticgzip.mjs'; // gzip and ETag for web/ files
 import http from 'node:http';
 import { hfVideoClient } from './hfvideo.mjs';
 import { sight } from './sight.mjs';
@@ -116,6 +117,7 @@ import { bootstrapExisting, advanceStage, completeOrientation, completeVaccinati
 import * as mem0Client from './mem0-client.mjs';
 import { handleAdd as mem0Add, handleSearch as mem0Search } from './mem0-api.mjs';
 import { statusResponse as netdefenseStatus } from '../tools/netdefense.mjs';
+import { dashboard as securityDashboard } from './securitydash.mjs';
 
 const execFileAsync = promisify(execFile);
 function shellQuote(s) { return `'${String(s ?? '').replace(/'/g, `'\\''`)}'`; }
@@ -2032,16 +2034,14 @@ const MIME = { '.jpg': 'image/jpeg',
   '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
 };
 
-async function serveStatic(res, pathname) {
+async function serveStatic(res, pathname, req) {
   const rel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   const abs = path.resolve(WEB, rel);
   if (!abs.startsWith(WEB + path.sep) && abs !== path.join(WEB, 'index.html')) {
     return json(res, 403, { error: 'forbidden' });
   }
   try {
-    const data = await fsp.readFile(abs);
-    res.writeHead(200, { 'content-type': MIME[path.extname(abs)] || 'application/octet-stream', 'cache-control': 'no-cache' });
-    res.end(data);
+    await sendStaticGz({ res, req, abs, mime: MIME[path.extname(abs)] || 'application/octet-stream', cacheControl: 'no-cache' });
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain' });
     res.end('not found');
@@ -2237,6 +2237,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && p === '/api/mem0/search') {
       const out = mem0Search(mem0Client, await body(req, 64 * 1024));
       return json(res, out.status, out.body);
+    }
+
+    /* ── security dashboard (five layers, router to GPU account): read-only, never throws ── */
+    if (req.method === 'GET' && p === '/api/security/dashboard') {
+      const out = await securityDashboard();
+      return json(res, 200, out);
     }
 
     /* ── network defense status (WO-4): reads ~/.local/share/kizzy/netdefense.json only ── */
@@ -5533,7 +5539,7 @@ if (req.method === 'POST' && p === '/api/experts') {
       }
     }
 
-    if (req.method === 'GET') return await serveStatic(res, p);
+    if (req.method === 'GET') return await serveStatic(res, p, req);
     return json(res, 404, { error: 'not found' });
   } catch (e) {
     if (!res.headersSent) return json(res, 500, { error: String(e.message || e) });

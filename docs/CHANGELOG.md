@@ -2,6 +2,78 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-02 01:30 CST: v1.0.157
+69 files changed, 1314 insertions(+), 85 deletions(-)
+- added `.kizzy/projects/harness-catchup/OVERDUE.md`
+- added `.kizzy/projects/harness-catchup/SECTIONS.md`
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `beryl-vanity/HANDOFF.md`
+- changed `data/studio.json`
+- added `data/webperf/2026-12-02_0513.json`
+- added `data/webperf/2026-12-02_0520.json`
+- added `data/webperf/2026-12-02_0521.json`
+- added `data/webperf/report.md`
+- changed `docs/DEEPSEEK_BRIEFING.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- changed `server/server.mjs`
+- added `server/staticgzip.mjs`
+- added `tools/.section-snippet.mjs`
+- added `tools/_cls.mjs`
+- added `tools/_cls2.mjs`
+- added `tools/_cls3.mjs`
+- added `tools/_cls4.mjs`
+- added `tools/_cls5.mjs`
+- added `tools/_cls6.mjs`
+- added `tools/_kids.mjs`
+- added `tools/_lcp.mjs`
+- added `tools/_lcp2.mjs`
+- added `tools/_lhaudit.mjs`
+- added `tools/_lhdetail.mjs`
+- added `tools/_lhdiag.mjs`
+- added `tools/_lhdir.mjs`
+- added `tools/_lhdump.mjs`
+- added `tools/_lhshift.mjs`
+- added `tools/_lhshift2.mjs`
+- added `tools/_navpad.mjs`
+- added `tools/_patch.mjs`
+- added `tools/_porttest.sh`
+- added `tools/_strip.mjs`
+- added `tools/_strip2.mjs`
+- added `tools/_wpblk.mjs`
+- added `tools/_wperfdiag.mjs`
+- added `tools/_wpframes.mjs`
+- added `tools/_wppad.mjs`
+- added `tools/_wprc.mjs`
+- added `tools/_wpshift.mjs`
+- changed `tools/mzpi.mjs`
+- added `tools/tests/securitydash.test.mjs`
+- changed `web/app.js`
+- added `web/assets/kizzy-face-184.jpg`
+- added `web/assets/kizzy-task-face-tight-700.jpg`
+- added `web/assets/kizzy-tj-184.jpg`
+- added `web/assets/kizzy-tj-700.jpg`
+- changed `web/classroom.html`
+- changed `web/dr-jekyll.html`
+- changed `web/dr-jekyll.js`
+- changed `web/holla-mix.html`
+- changed `web/holla-tools.html`
+- changed `web/holla.html`
+- changed `web/index.html`
+- changed `web/kizzy-agent.js`
+- changed `web/kizzy-edu.html`
+- changed `web/kizzy-follow.js`
+- changed `web/krewe.html`
+- changed `web/library.html`
+- changed `web/on-site.html`
+- changed `web/report.html`
+- added `web/security.html`
+- changed `web/stage.js`
+- changed `web/studio.html`
+- changed `web/style.css`
+- changed `web/tj-team.html`
+- changed `web/vanity-backend.html`
+
 ## 2026-12-01 23:11 CST: v1.0.156
 4 files changed, 122 insertions(+), 56 deletions(-)
 - changed `docs/SHIFT_HANDOFF.md`

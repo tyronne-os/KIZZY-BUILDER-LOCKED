@@ -2,7 +2,7 @@
    Ears: local faster-whisper (/api/stt). Voice: speak(), the Kokoro voice from Voice Studio. No browser speech, ever.
    Mode: Kizzy Rhythm on the server decides Task or TJ by the clock and by the home time TJ tells her. */
 (() => {
-  const FACE = { task: '/assets/kizzy-task-face-tight.jpg', tj: '/assets/kizzy-tj.jpg' };
+  const FACE = { task: '/assets/kizzy-face-184.jpg', tj: '/assets/kizzy-tj-184.jpg' };
   const K = { on: false, ctx: null, stream: null, node: null, floor: 0.01, speech: [], pre: [], talking: false,
     silentMs: 0, speechMs: 0, busy: false, dictating: false, lastAdded: '', rh: null, mode: null, prepping: false, rate: 48000 };
   const $q = (s, r = document) => r.querySelector(s);

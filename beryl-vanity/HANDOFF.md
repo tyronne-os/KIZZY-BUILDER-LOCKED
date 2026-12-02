@@ -1234,3 +1234,32 @@ Do not put notes you want to keep into `docs/SHIFT_HANDOFF.md`. It carries the f
 **Problem: the two dials tests fail on every run.**
 Symptom: `WO2.4` reports `2 failed, 9 passed`, with `assert target.exists()` false for `/tmp/pytest-of-nola2027/pytest-47/m0/tiny/dials_out/warm.gguf`, and `test_control_vector_round_trip` raising `FileNotFoundError`.
 Cause, as far as the tail shows: `dials.make_dial(model, a, b
+
+## 2026-12-01 23:24 CST: change notes up to 98900e4
+
+### Commits
+- 98900e4 Handoff and manual updated; security team, network defense, first wall, protocol, RACI, report, DeepSeek tether work from 2026-12-01
+- 405fd77 2026-12-01 23:11 CST: v1.0.156: SHIFT_HANDOFF.md, firstwall.mjs, server.mjs and 1 more
+- e25cdde Ashley: spec gate, activate, ETAs and clock, mzpi new/protocol, spec-review phase; doctrine and briefing updated
+- d922804 2026-12-01 23:10 CST: v1.0.155: ledger.json, DEEPSEEK_BRIEFING.md, SHIFT_HANDOFF.md and 2 more
+- 2681e9b 2026-12-01 23:09 CST: v1.0.154: ledger.json, ledger.json, breed.py and 15 more
+- 7ea0ae0 Investigative report, security investigation, network defense plan, RACI module, WO-4 and WO-5, review and netdefense agents
+- 714dd0a 2026-12-01 23:05 CST: v1.0.153: ledger.json, ledger.json, test_bench_ablation.py and 6 more
+- 7974cf0 2026-12-01 23:01 CST: v1.0.152: ledger.json, ledger.json, bench.py and 9 more
+- 00c5696 2026-12-01 22:49 CST: v1.0.151: ledger.json, KIZZY_LEAD_LOG.md, SHIFT_HANDOFF.md
+- b3c9d9b Ashley: fixed work line with code review after build; close writes done/WO-n with the review copy attached; state command
+- e4ec473 2026-12-01 22:46 CST: v1.0.150: ledger.json, ledger.json, cli.py and 7 more
+- f0f644a 2026-12-01 22:43 CST: v1.0.149: ledger.json, ledger.json, config.py and 28 more
+- bc9a2a3 2026-12-01 22:20 CST: v1.0.148: ledger.json, DEEPSEEK_BRIEFING.md, SHIFT_HANDOFF.md
+- 5bedf42 On-Site shows the file DeepSeek has open, live; tether tracks files written by shell steps
+- 16818e4 Brief DeepSeek: only TJ can stop him; memory layer first; tether carries on past 60 steps
+- 92b6245 2026-12-01 22:11 CST: v1.0.147: SHIFT_HANDOFF.md
+- 8d9797b Remove every remaining lock in Ashley: role hash lock, ejection block, approval wait
+- 84f62fb 2026-12-01 22:07 CST: v1.0.146: SHIFT_HANDOFF.md
+- 14c3124 Remove all project seals on TJ's order; Ashley runs unlocked
+- c3d91fa 2026-12-01 22:03 CST: v1.0.145: ledger.json, DEEPSEEK_BRIEFING.md, SHIFT_HANDOFF.md
+- 9082624 2026-12-01 21:59 CST: v1.0.144: SHIFT_HANDOFF.md
+- e293598 Name the command line kizzy, not forge
+- c7ec718 DeepSeek tethered to On-Site; memory work order rewritten around mem0; briefing generator
+- 9bf3736 2026-12-01 21:42 CST: v1.0.143: kizzy-forge-agent.md, kizzy-memory-agent.md, kizzy-security-agent.md and 15 more
+- d7cae97 2026-12-01 21:23 CST: v1.0.142: NOTICE.md, HANDOFF.md, KIZZY_LEAD_LOG.md and 6 more

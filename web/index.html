@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Kizzy Harness — local agent workspace</title>
@@ -8,14 +9,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" />
 <link rel="stylesheet" href="/style.css" />
-<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');</script>
+<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');
+try { if (!localStorage.getItem('kzShowAll')) document.documentElement.classList.add('kz-hands');
+if (localStorage.getItem('kizzy.fold.settings') !== '0') document.documentElement.classList.add('kz-fold-settings'); } catch {}</script>
 <style>html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
 html.kz-shot [class*="chatItem"], html.kz-shot [class*="chat-item"], html.kz-shot .kzCaption, html.kz-shot #kzCaption, html.kz-shot textarea,
 html.kz-shot img, html.kz-shot video, html.kz-shot iframe { visibility: hidden !important; }
 html.kz-shot [style*="background-image"] { background-image: none !important; }</style>
 <style>header:has(kz-nav){position:relative;z-index:60;overflow:visible}</style>
 </head>
-<body>
+<body class="stage-idle kz-claude">
 <div id="app">
 
   <!-- ── TOPBAR ─────────────────────────────────────────────── -->
@@ -62,6 +65,8 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
   </header>
 
   <!-- ── MAIN 3-PANE LAYOUT ─────────────────────────────────── -->
+  <div id="stageStrip" aria-hidden="true"></div>
+
   <main id="workspace">
 
     <!-- LEFT: CHAT (tabbed) -->
@@ -638,7 +643,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 
       <div class="voice-hero">
         <div class="avatar-stage">
-          <img alt="Kizzy" class="kizzy-avatar" id="kizzyAvatar" src="/assets/kizzy-task-face-tight.jpg" />
+          <img alt="Kizzy" class="kizzy-avatar" id="kizzyAvatar" src="/assets/kizzy-task-face-tight-700.jpg" fetchpriority="high" width="1400" height="1400" />
         </div>
         <div class="voice-wave" id="voiceWave" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span>

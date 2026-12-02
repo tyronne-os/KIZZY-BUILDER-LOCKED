@@ -1126,7 +1126,7 @@ details.kwMenu,details.showMeBar,details.refImagesBar{margin-top:4px}
 .panehead.center-head{height:auto;min-height:max-content;padding-top:8px;padding-bottom:8px;flex-shrink:0}
 
 /* ── Stage layout: preview hidden until there is work (stage.js) ─────────── */
-#stageStrip{display:none;justify-content:center;border-bottom:1px solid var(--line);padding:6px 12px;background:var(--bg2)}
+#stageStrip{display:none;justify-content:center;border-bottom:1px solid var(--line);padding:6px 12px;background:var(--bg2);min-height:51px;box-sizing:border-box}
 body.stage-idle #stageStrip{display:flex}
 body.stage-idle .center-pane,body.stage-idle #divider{display:none}
 body.stage-idle #chatpane{flex:1 1 55%!important;max-width:none}
@@ -1344,7 +1344,7 @@ body.kz-claude .composer.kc .kc-tabs button{padding:6px 4px;font-size:11.5px}
 body.kz-claude .composer.kc .kc-suggest{display:none!important}
 body.kz-hands #modelBtn,body.kz-hands #presetBtn,
 body.kz-hands #stageToggle,body.kz-hands #openUtilities,body.kz-hands #openVultr,body.kz-hands #openBeryl,body.kz-hands #openKizzyStudio,body.kz-hands #dvSettings,
-body.kz-hands #chatTabs,body.kz-hands #chatpane .headtools,
+body.kz-hands #chatTabs,body.kz-hands #chatpane .headtools,html.kz-hands #chatTabs,html.kz-hands #chatpane .headtools,
 body.kz-hands .composer.kc #kzTools,body.kz-hands .composer.kc #composerModelWrap{display:none!important}
 body.kz-hands .composer.kc .kc-card{flex-direction:row;align-items:flex-end;flex-wrap:wrap}
 body.kz-hands .composer.kc .kc-write{flex:1 1 0;min-width:0}

@@ -134,3 +134,39 @@ from pathlib im)
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: tools/webperf.mjs, .kizzy/DESIGN.md, tools/tests/webperf.test.mjs, server/server.mjs
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && sed -n '3495,3525p' server/server.mjs)
+
+## 2026-12-01 23:24 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 2) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: web/krewe.html, web/dr-jekyll.html, web/dr-jekyll.js
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && ls -la web/app.js web/composer.js web/livevoice.js web/stage.js web/neocortex.js web/projec)
+
+## 2026-12-01 23:32 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 3) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: tools/_lhdetail.mjs, tools/_lcp.mjs, tools/_cls.mjs, tools/_navpad.mjs, tools/_kids.mjs
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && sed -n '60,70p' web/index.html; echo ====; grep -n '#stageStrip' web/style.css)
+
+## 2026-12-01 23:42 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 4) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: web/index.html, web/stage.js, web/style.css
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && grep -n 'isFolded\|function fold\|kzFold' web/app.js | head -20)
+
+## 2026-12-01 23:53 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 5) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: nothing
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && grep -n "appendChild(st\|<style\|createElement('style')" web/dr-jekyll.js | head -20)
+
+## 2026-12-02 00:14 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 6) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: nothing
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && curl -s -o /dev/null -w 'gfonts %{http_code} %{time_total}s\n' --max-time 10 'https://fonts)
+
+## 2026-12-02 00:21 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 7) Re-read docs/DEEPSEEK_BRIEFING.md first (run node tools/deepseek-brief.mjs): it changes while you work. First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING
+- Result:  <｜DSML｜ calls> <｜DSML｜ invoke name="run"> <｜DSML｜ parameter name="args" string="false">{"command": "cd ~/KIZZY-BUILDER-LOCKED && node tools/_wpbody.mjs 2>&1 | head -45"}</｜DSML｜ parameter> <｜DSML｜ parameter name="tool" string="true">run</｜DSML｜ parameter> </｜DSML｜ invoke> </｜DSML｜ calls>
+- Changed: tools/_wperfdiag.mjs, tools/_wpshift.mjs, web/dr-jekyll.html
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && node tools/webperf.mjs --budget 2>&1 | tail -45)

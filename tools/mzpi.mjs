@@ -168,6 +168,32 @@ export function check(p, { only, timeoutMs = 10 * 60e3, run = runShell } = {}) {
   return out;
 }
 
+/* TJ, 2026-12-02 CST: "whenever a section of code is completed". Ashley hears it through the CLI: `mzpi section <project> <WO> [station] [--note "what"]`.
+   She runs that station's checks herself, writes a dated line (Central time) into the project's SECTIONS.md and the ledger, and says the next station on LINE.
+   It never blocks an agent and never edits the spec. A station that has not passed is reported as not completed. */
+export function sectionDone(p, n, stationArg, { note: why = '', run = runShell } = {}) {
+  const o = p.orders.find((x) => x.n === n);
+  if (!o) throw new Error(`No WO-${n} in ${p.name}.`);
+  const l0 = ledger(p);
+  const station = stationArg || LINE.find((st) => st !== 'shipped' && !o.index.filter((r) => r.role === st).every((r) => l0.results?.[r.id]?.ok)) || 'shipped';
+  if (!LINE.includes(station)) throw new Error(`No station "${station}". Stations: ${LINE.join(' > ')}`);
+  const items = o.index.filter((r) => r.role === station);
+  const rows = items.length ? check(p, { only: n, run }).filter((r) => items.some((i) => i.id === r.id)) : [];
+  const failing = rows.filter((r) => !r.ok).map((r) => r.id);
+  const when = central();
+  const completed = !failing.length;
+  const next = LINE[LINE.indexOf(station) + 1] || 'nothing left';
+  const file = path.join(p.dir, 'SECTIONS.md');
+  const line = `- ${when}  WO-${n}  ${station}  ${completed ? `completed (${rows.length ? rows.map((r) => r.id).join(', ') + ' pass' : 'no items in this station'})` : `NOT completed (${failing.join(', ')} failing)`}${why ? `  ${why}` : ''}  next: ${completed ? next : station}`;
+  if (!fs.existsSync(file)) fs.writeFileSync(file, `# ${p.name}: sections as they are completed\n\nWritten by Ashley from \`mzpi section\`; newest at the end.\n\n`);
+  fs.appendFileSync(file, `${line}\n`);
+  const l = ledger(p);
+  l.sections = [...(l.sections || []), { at: when, wo: n, station, completed, failing, next: completed ? next : station, note: why }];
+  note(l, `WO-${n} ${station} ${completed ? 'completed' : `not completed (${failing.join(', ')})`}${why ? `: ${why}` : ''}`);
+  writeJson(p.ledgerFile, l);
+  return { station, completed, failing, next: completed ? next : station, line, file };
+}
+
 export function runShell(cmd, { cwd, timeoutMs }) {
   if (!fs.existsSync(cwd)) return { status: 1, output: `workdir ${cwd} does not exist yet` };
   const r = spawnSync('bash', ['-c', cmd], { cwd, timeout: timeoutMs, encoding: 'utf8', env: { ...process.env, MZPI: '1' } });
@@ -699,6 +725,7 @@ export const COMMANDS = {
   eta: { use: 'mzpi eta <project> <item ID> <minutes>', teaches: 'index', does: 'Overrides one item\'s estimated time (defaults: spec 10, build 30, review 10, test 15, security 20, perf 15 minutes) and recomputes every due time after it.' },
   clock: { use: 'mzpi clock <project>', teaches: 'index', does: 'Ashley holds the clock: every open item with its due time and minutes left, or OVERDUE by N min. Each newly late item is written once to OVERDUE.md and the ledger. It never blocks work.' },
   close: { use: 'mzpi close <project> <WO number>', teaches: 'index, proof', does: 'Ashley marks a section done: runs every check, requires the code review reply, then writes done/WO-<n>/ with ASHLEY.md, STATE.json, checks/ and a copy of the code review.' },
+  section: { use: 'mzpi section <project> <WO> [station] [--note "what"]', teaches: 'proof, index', does: 'TJ ordered: whenever a section of code is completed, tell Ashley. She runs that station checks herself, writes a dated line (Central time) into the project SECTIONS.md and the ledger, and names the next station on the fixed line. A station that has not passed is reported as not completed. She never blocks work.' },
   state: { use: 'mzpi state <project>', teaches: 'index', does: 'Where each work order sits on the fixed line (spec, build, review, test, security, perf, shipped), code reviews attached, and which sections Ashley has closed.' },
   board: { use: 'mzpi board <project>', teaches: 'index', does: 'The assembly line: each work order, its station, items passing, strikes.' },
   dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--phase spec] [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --phase spec (review role) is the Code Review Agent reading the SPEC and its checks before any code starts; its reply is WO-<n>.spec-review.<agent>.<ts>.md. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Ashley inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
@@ -740,7 +767,7 @@ export function doc() {
 function flag(args, name) { const i = args.indexOf(`--${name}`); return i < 0 ? undefined : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); }
 
 export async function main(argv, say = console.log) {
-  const [cmd, a1, a2] = argv;
+  const [cmd, a1, a2, a3] = argv;
   if (!cmd || cmd === 'doctrine' || cmd === 'help' || cmd === '--help') {
     say('ASHLEY. Lower 9th. Oldest of ten. She does not take your word for it.\n');
     DOCTRINE.forEach((d, i) => say(`${String(i + 1).padStart(2)}. ${d.rule}`));
@@ -815,6 +842,7 @@ export async function main(argv, say = console.log) {
     say(`WO-${a2} closed. Written to ${path.relative(p.root, r.dir)}/ (ASHLEY.md, STATE.json, checks/, review/ with ${r.state.review.length} code review copy).`);
     return true;
   }
+  if (cmd === 'section') { const r = sectionDone(p, Number(a2), a3 && !a3.startsWith('--') ? a3 : undefined, { note: flag(argv, 'note') || '' }); say(`${r.completed ? 'COMPLETED' : 'NOT COMPLETED'}  WO-${a2}  ${r.station}${r.failing.length ? `  failing: ${r.failing.join(', ')}` : ''}`); say(`next: ${r.next}`); say(`written to ${path.relative(p.root, r.file)}`); return r.completed; }
   if (cmd === 'state') {
     say(`${p.name}   line: ${LINE.join(' > ')}`);
     for (const r of stateOf(p)) say(`WO-${r.wo}  at ${r.station.padEnd(8)} ${r.passing}/${r.total} pass  reviews ${r.reviews}  ${r.activated ? `${r.retroactive ? 'activated (retro)' : 'activated'} due ${r.due}` : 'NOT ACTIVATED'}  ${r.closed ? `CLOSED ${r.closed.at}` : r.ready ? 'ready to close' : 'open'}  ${r.title.replace(/^WO-\d+\s*/, '')}`);

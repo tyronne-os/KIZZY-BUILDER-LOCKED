@@ -186,9 +186,9 @@ async function boot() {
   const img = $('#kizzyAvatar');
   const selectVal = $('#vcExpert') ? $('#vcExpert').value : '';
   if (selectVal === 'tj') {
-    img.src = '/assets/kizzy-tj.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-tj-700.jpg?t=' + Date.now();
   } else {
-    img.src = '/assets/kizzy-task-face-tight.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-task-face-tight-700.jpg?t=' + Date.now();
   }
 }
 
@@ -3182,14 +3182,14 @@ function setVoiceMode(mode) {
   const sel = $('#vcExpert');
   const showMe = $('#vcShowMe');
   if (mode === 'tj') {
-    img.src = '/assets/kizzy-tj.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-tj-700.jpg?t=' + Date.now();
     vc.expert = 'tj';
     if (sel) sel.value = 'tj';
     btnTask.classList.remove('on'); btnTJ.classList.add('on');
     if (showMe) showMe.classList.add('visible');
     toast('TJ MODE — uncensored premium voice agent', '');
   } else {
-    img.src = '/assets/kizzy-task-face-tight.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-task-face-tight-700.jpg?t=' + Date.now();
     vc.expert = 'task';
     if (sel) sel.value = 'task';
     btnTask.classList.add('on'); btnTJ.classList.remove('on');

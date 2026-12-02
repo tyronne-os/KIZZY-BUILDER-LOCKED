@@ -1,11 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Jekyll</title>
 <link rel="stylesheet" href="studio.css">
-<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');</script>
+<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');
+/* TJ, 2026-12-01: the composer panel's space is reserved before first paint, so the page does not jump when it opens. */
+if (localStorage.getItem('jkSideOpen') !== '0') document.documentElement.classList.add('jk-sideon');
+/* TJ, 2026-12-01: the history panel is hidden from the first paint too; the script used to click Hide after load, which shifted the page. */
+document.documentElement.classList.add('jk-nohist');</script>
 <style>
 html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
 html.kz-shot [class*="chatItem"], html.kz-shot [class*="chat-item"], html.kz-shot .kzCaption, html.kz-shot #kzCaption, html.kz-shot textarea,
@@ -16,9 +21,20 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }
 :root { --jk-acid:#39ff14; --jk-acid-dim:rgba(57,255,20,.14); --jk-warn:#ff4444; }
 body { background:#000 !important; }
 .topbar { background:#000 !important; border-bottom-color:#1a1a1a !important; }
+/* 2026-12-02 CST: the topbar is hidden by script; hide it before first paint so the page does not jump. */
+header.topbar { display:none !important; }
 .params { background:#000 !important; border-right-color:#1a1a1a !important; }
 .dock   { background:#000 !important; border-top-color:#1a1a1a !important; }
 .history{ background:#000 !important; border-left-color:#1a1a1a !important; }
+
+/* TJ, 2026-12-01: reserve the composer panel's width from the first paint (was set by script after load, which shifted the page). */
+html.jk-sideon #work { padding-right: min(25vw,400px); }
+/* TJ, 2026-12-01: history panel hidden before first paint (same result as the Hide button, without the jump). */
+html.jk-nohist .work { grid-template-columns: 300px minmax(0,1fr) 0 !important; }
+html.jk-nohist.noParams .work { grid-template-columns: 0 minmax(0,1fr) 0 !important; }
+html.jk-nohist .history { display: none !important; }
+@media (max-width:1150px){ html.jk-nohist .work { grid-template-columns: 260px minmax(0,1fr) 0 !important; } }
+@media (max-width:860px){ html.jk-sideon #work { padding-right: 0; } }
 
 /* Jekyll brand */
 .jk-brand { font:700 15px/1 monospace; letter-spacing:.12em; color:var(--jk-acid); text-shadow:0 0 10px rgba(57,255,20,.35); }

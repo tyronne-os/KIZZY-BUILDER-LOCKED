@@ -98,7 +98,7 @@ html.kz-shot #kzf .log{visibility:hidden}
     $('.panel').style.display = S.open ? '' : 'none';
     box.classList.toggle('tj', S.mode === 'tj');
     dock();
-    $('.face').src = S.mode === 'tj' ? '/assets/kizzy-tj.jpg' : '/assets/kizzy-task-face-tight.jpg';
+    $('.face').src = S.mode === 'tj' ? '/assets/kizzy-tj-184.jpg' : '/assets/kizzy-face-184.jpg';
     const st = S.server, tj = S.mode === 'tj';
     const colour = !tj ? '#37d35c' : st?.ready && !st.warming ? '#37d35c' : st?.up ? '#ffb020' : '#e0453a';
     $('.dot').style.background = colour; $('.dot').style.color = colour;
