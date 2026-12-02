@@ -1,20 +1,20 @@
-# SHIFT HANDOFF — Dec 1, 2026, 10:03 PM CST
+# SHIFT HANDOFF — Dec 1, 2026, 10:07 PM CST
 > Nurse-to-nurse: read this first. Everything else is in git log and the pipeline.
 
 ---
 
 ## 🔀 Branch & Git
 - Branch : feat/beryl-studio-preview
-- Ahead  : 5 commits not yet merged to main
-- Last   : 9082624 2026-12-01 21:59 CST: v1.0.144: SHIFT_HANDOFF.md
+- Ahead  : 7 commits not yet merged to main
+- Last   : 14c3124 Remove all project seals on TJ's order; Ashley runs unlocked
 
 ```
+14c3124 Remove all project seals on TJ's order; Ashley runs unlocked
+c3d91fa 2026-12-01 22:03 CST: v1.0.145: ledger.json, DEEPSEEK_BRIEFING.md, SHIFT_HANDOFF.md
 9082624 2026-12-01 21:59 CST: v1.0.144: SHIFT_HANDOFF.md
 e293598 Name the command line kizzy, not forge
 c7ec718 DeepSeek tethered to On-Site; memory work order rewritten around mem0; briefing generator
 9bf3736 2026-12-01 21:42 CST: v1.0.143: kizzy-forge-agent.md, kizzy-memory-agent.md, kizzy-security-agent.md and 15 more
-d7cae97 2026-12-01 21:23 CST: v1.0.142: NOTICE.md, HANDOFF.md, KIZZY_LEAD_LOG.md and 6 more
-dec5a2c 2026-12-01 21:15 CST: v1.0.145: On-Site live spec board + Ashley rename + check API
 ```
 
 ---

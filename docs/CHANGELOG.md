@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 22:07 CST: v1.0.146
+1 file changed, 5 insertions(+), 5 deletions(-)
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 22:03 CST: v1.0.145
 3 files changed, 117 insertions(+), 117 deletions(-)
 - changed `.kizzy/projects/kizzy-forge/ledger.json`
