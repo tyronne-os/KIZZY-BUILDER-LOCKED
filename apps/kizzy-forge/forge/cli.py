@@ -1,4 +1,4 @@
-"""forge: one command line for the whole shop (intake .. replay)."""
+"""kizzy: the Kizzy command line (intake .. replay)."""
 
 from __future__ import annotations
 
@@ -144,30 +144,30 @@ def not_built(wo: str, module: str):
 
 COMMANDS = [
     ("intake", "Load a local safetensors model on CPU and report its layout, layers and size.",
-     "forge intake --model ./models/tiny", cmd_intake, None),
+     "kizzy intake --model ./models/tiny", cmd_intake, None),
     ("probe", "Capture hidden states for a prompt file; writes probe.npy and probe.manifest.json.",
-     "forge probe --model ./models/tiny --prompts prompts.txt --out probe", cmd_probe, None),
+     "kizzy probe --model ./models/tiny --prompts prompts.txt --out probe", cmd_probe, None),
     ("ablate", "Find the refusal direction, search layer/strength under a KL limit, write an ablated copy.",
-     "forge ablate --model ./models/tiny --trials 8 --kl-max 0.2 --out ablated", cmd_ablate, None),
+     "kizzy ablate --model ./models/tiny --trials 8 --kl-max 0.2 --out ablated", cmd_ablate, None),
     ("dial", "Turn two contrast prompt sets into a llama.cpp control vector (<name>.gguf).",
-     "forge dial --model ./models/tiny --starter warm --out dials", cmd_dial, None),
+     "kizzy dial --model ./models/tiny --starter warm --out dials", cmd_dial, None),
     ("train", "Pretrain, SFT or DPO a model from config presets and a local corpus.",
-     "forge train --tiny --preset tiny --corpus corpus.txt --out run1", None, ("WO-3", "forge/train.py")),
+     "kizzy train --tiny --preset tiny --corpus corpus.txt --out run1", None, ("WO-3", "forge/train.py")),
     ("export", "Convert trained weights to GGUF (f16, Q8_0, Q4_K_M); --shelf registers it.",
-     "forge export --model ./run1 --quant Q4_K_M --out gguf", None, ("WO-4", "forge/export.py")),
+     "kizzy export --model ./run1 --quant Q4_K_M --out gguf", None, ("WO-4", "forge/export.py")),
     ("bench", "Score refusal rate, KL, perplexity, tokens/sec, peak memory; writes report.md/json.",
-     "forge bench --model ./ablated --out bench", None, ("WO-5", "forge/bench.py")),
+     "kizzy bench --model ./ablated --out bench", None, ("WO-5", "forge/bench.py")),
     ("breed", "Evolve merge recipes (linear, SLERP, TIES) across 2-8 parents.",
-     "forge breed --tiny --candidates 8 --seed 1 --out breed", None, ("WO-5", "forge/breed.py")),
+     "kizzy breed --tiny --candidates 8 --seed 1 --out breed", None, ("WO-5", "forge/breed.py")),
     ("verify", "Check a model folder against its signed forge.ledger.json.",
-     "forge verify --model ./ablated", None, ("WO-4", "forge/ledger.py")),
+     "kizzy verify --model ./ablated", None, ("WO-4", "forge/ledger.py")),
     ("replay", "Re-run every step in a ledger and confirm the same hashes come out.",
-     "forge replay --model ./ablated --out replay", None, ("WO-4", "forge/ledger.py")),
+     "kizzy replay --model ./ablated --out replay", None, ("WO-4", "forge/ledger.py")),
 ]
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="forge", description="Kizzy Forge: local model shop. " + COMMON_REFUSALS)
+    p = argparse.ArgumentParser(prog="kizzy", description="Kizzy CLI: local models. " + COMMON_REFUSALS)
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
     for name, what, example, fn, missing in COMMANDS:
         status = "" if fn else f" [not built yet: {missing[1]}, {missing[0]}]"

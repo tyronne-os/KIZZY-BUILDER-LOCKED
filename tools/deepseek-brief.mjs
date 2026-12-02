@@ -69,7 +69,7 @@ ${remaining.map((r, i) => `${i + 1}. **${r.id}** ${r.state} — ${r.deliverable}
 ## Known facts that are not on a check yet
 - The server (\`server/server.mjs\`) binds to 127.0.0.1 only.
 - \`.kizzy/DESIGN.md\` has no \`tertiary\` color; the design spec asks for \`#b97cff\`.
-- Forge CLI \`forge/cli.py\` exists with ten subcommands; train, export, bench, breed, verify and replay stop with "not built yet" until their modules exist. 74 CLI tests pass.
+- The Kizzy CLI (command \`kizzy\`, code in forge/cli.py) has ten subcommands; train, export, bench, breed, verify and replay stop with "not built yet" until their modules exist. 74 CLI tests pass.
 - mem0 (TJ's memory project) is installed; \`server/mem0-client.mjs\` exists; no server route calls it; cognee and graphiti are not installed.
 - Outside model hubs are still named in about 60 places in server/ and web/ (provider entries, token reads, download URLs). TJ said there is none in this project and will give the word on removal; Security WO1.5 covers it.
 

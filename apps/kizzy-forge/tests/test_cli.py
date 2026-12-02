@@ -1,4 +1,4 @@
-"""WO5.5: forge has ten subcommands, each with teaching help."""
+"""WO5.5: kizzy has ten subcommands, each with teaching help."""
 
 import subprocess
 import sys
@@ -21,7 +21,7 @@ def test_help_teaches(name, capsys):
     assert e.value.code == 0
     text = capsys.readouterr().out
     assert "Refuses:" in text
-    assert "Example:" in text and f"forge {name}" in text
+    assert "Example:" in text and f"kizzy {name}" in text
 
 
 def test_intake_tiny_runs(capsys):
