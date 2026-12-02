@@ -26,7 +26,7 @@ Never repeat color / font / theme info outside of that injection — DESIGN.md i
 server/              Node.js HTTP server (server.mjs) — all API routes, static serving
 web/                 Frontend — vanilla JS, no build tooling
   index.html         Main 3-pane workspace (THE home page)
-  shelf.html         The Shelf — Kindle-style model workforce (v2, 2026-12-01)
+  kizzy-edu.html     Kizzy Edu — textbook shelf, each model is a college academic book (2026-12-01)
   dr-jekyll.html     Dr. Jekyll Chat — model testing, DeepSeek default
   krewe.html         Krewe Observatory — status dashboard, mission runner
   holla.html         HOLLA voice studio
@@ -45,7 +45,8 @@ tools/               Dev tools, test runners
 ## Live Sitemap
 
 - [x] `/` → `index.html` — 3-pane workspace (v1 complete 2026-11-29)
-- [x] `/shelf.html` → The Shelf v2 — Kindle bookshelf model workforce (2026-12-01)
+- [x] `/kizzy-edu.html` → Kizzy Edu — textbook shelf model workforce, dark oak aesthetic (2026-12-01)
+- [x] `/on-site` → ON SITE — 4-camera RACI job floor, Kizzi character art, Highclere render nodes (2026-12-01)
 - [x] `/dr-jekyll.html` → Jekyll Chat — model chat with DeepSeek default (2026-12-01)
 - [x] `/krewe.html` → Krewe Observatory — status + mission runner
 - [x] `/holla.html` → HOLLA — voice studio

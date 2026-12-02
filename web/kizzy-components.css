@@ -1,0 +1,403 @@
+/* kizzy-components.css — Kizzy Design component library
+   Source of truth: .kizzy/DESIGN.md
+   Updated: 2026-12-01 CST
+   Usage: <link rel="stylesheet" href="kizzy-components.css"> on any Kizzy page */
+
+/* ── TOKENS ── */
+:root {
+  --kz-bg:          #060608;
+  --kz-surface-0:   #0a0a10;
+  --kz-surface-1:   #0f0f1a;
+  --kz-surface-2:   #1a1a2a;
+  --kz-border:      rgba(255,255,255,.08);
+  --kz-border-hi:   rgba(255,255,255,.18);
+  --kz-text:        #e8e8f0;
+  --kz-muted:       #6b6b8a;
+  --kz-green:       #39ff14;
+  --kz-gold:        #f6d77a;
+  --kz-red:         #ff4040;
+  --kz-blue:        #5ec9ff;
+  --kz-purple:      #b97cff;
+  --kz-pink:        #ff6eb4;
+  --kz-warning:     #f59e0b;
+  --kz-wood-dark:   #1a0d04;
+  --kz-wood-mid:    #2a1608;
+  --kz-wood-light:  #3a2010;
+  --kz-mono:        'JetBrains Mono', monospace;
+  --kz-ui:          'Outfit', system-ui, sans-serif;
+  --kz-serif:       'Playfair Display', Georgia, serif;
+  --kz-radius:      10px;
+  --kz-radius-sm:   6px;
+  --kz-radius-pill: 9999px;
+  --kz-ease:        cubic-bezier(.2,0,.2,1);
+  --kz-dur:         180ms;
+}
+
+/* ── RESET (scope to .kz-* only) ── */
+.kz-nav, .kz-cam, .kz-badge, .kz-ticker, .kz-render-panel,
+.kz-job-row, .kz-btn-primary, .kz-btn-ghost, .kz-shelf-board {
+  box-sizing: border-box;
+  font-family: var(--kz-ui);
+}
+
+/* ── NAV ── */
+.kz-nav {
+  display: flex;
+  align-items: center;
+  background: var(--kz-surface-0);
+  border-bottom: 1px solid var(--kz-border);
+  height: 44px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  gap: 0;
+}
+.kz-nav::-webkit-scrollbar { display: none; }
+
+.kz-nav-brand {
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -1px;
+  padding-right: 20px;
+  border-right: 1px solid var(--kz-border);
+  margin-right: 4px;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--kz-green), var(--kz-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.kz-nav-link {
+  padding: 0 14px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--kz-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color var(--kz-dur) var(--kz-ease),
+              border-color var(--kz-dur) var(--kz-ease);
+  letter-spacing: .5px;
+  text-decoration: none;
+}
+.kz-nav-link:hover { color: var(--kz-text); }
+.kz-nav-link.active { color: var(--kz-green); border-bottom-color: var(--kz-green); }
+
+/* ── BADGE CHIPS ── */
+.kz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--kz-radius-pill);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--kz-mono);
+  letter-spacing: .5px;
+  border: 1px solid;
+}
+.kz-badge-green  { background: rgba(57,255,20,.15);  color: var(--kz-green);  border-color: rgba(57,255,20,.3); }
+.kz-badge-gold   { background: rgba(246,215,122,.12); color: var(--kz-gold);   border-color: rgba(246,215,122,.3); }
+.kz-badge-blue   { background: rgba(94,201,255,.12);  color: var(--kz-blue);   border-color: rgba(94,201,255,.3); }
+.kz-badge-purple { background: rgba(185,124,255,.12); color: var(--kz-purple); border-color: rgba(185,124,255,.3); }
+.kz-badge-pink   { background: rgba(255,110,180,.12); color: var(--kz-pink);   border-color: rgba(255,110,180,.3); }
+.kz-badge-red    { background: rgba(255,64,64,.12);   color: var(--kz-red);    border-color: rgba(255,64,64,.3); }
+
+/* ── CAMERA PANEL ── */
+.kz-cam {
+  position: relative;
+  overflow: hidden;
+  background: #030308;
+  cursor: pointer;
+}
+.kz-cam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px,
+              rgba(0,0,0,.12) 2px, rgba(0,0,0,.12) 4px);
+  z-index: 10;
+}
+.kz-cam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%);
+  z-index: 11;
+}
+.kz-cam-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+}
+.kz-cam-id {
+  font-family: var(--kz-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,.7);
+  letter-spacing: 2px;
+}
+
+/* ── TICKER ── */
+.kz-ticker {
+  background: var(--kz-surface-0);
+  border-top: 1px solid var(--kz-border);
+  display: flex;
+  align-items: center;
+  height: 32px;
+  overflow: hidden;
+}
+.kz-ticker-label {
+  padding: 0 14px;
+  font-family: var(--kz-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--kz-pink);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  border-right: 1px solid var(--kz-border);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.kz-ticker-track {
+  flex: 1;
+  overflow: hidden;
+}
+.kz-ticker-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: kz-ticker-scroll 50s linear infinite;
+}
+@keyframes kz-ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.kz-tick-item {
+  padding: 0 32px;
+  font-family: var(--kz-mono);
+  font-size: 11px;
+  color: var(--kz-muted);
+}
+
+/* ── RENDER PANEL (Highclere drawer) ── */
+.kz-render-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--kz-surface-0);
+  border-top: 2px solid var(--kz-pink);
+  padding: 20px 24px;
+  transform: translateY(100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.kz-render-panel.open { transform: translateY(0); }
+
+/* ── JOB ROW ── */
+.kz-job-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-surface-1);
+  border: 1px solid var(--kz-border);
+  margin-bottom: 6px;
+}
+.kz-job-id {
+  font-family: var(--kz-mono);
+  font-size: 10px;
+  color: var(--kz-gold);
+  font-weight: 700;
+  width: 70px;
+}
+.kz-job-prompt {
+  font-size: 11px;
+  color: var(--kz-text);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kz-job-bar-wrap {
+  width: 120px;
+  height: 6px;
+  background: var(--kz-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kz-job-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--kz-pink), var(--kz-purple));
+}
+.kz-job-status {
+  font-family: var(--kz-mono);
+  font-size: 10px;
+  width: 80px;
+  text-align: right;
+}
+.kz-status-rendering { color: var(--kz-pink); animation: kz-blink 1.5s infinite; }
+.kz-status-queued    { color: var(--kz-gold); }
+.kz-status-done      { color: var(--kz-green); }
+
+/* ── BUTTONS ── */
+.kz-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: var(--kz-radius-sm);
+  font-family: var(--kz-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  border: none;
+  background: var(--kz-green);
+  color: #000;
+  transition: opacity var(--kz-dur) var(--kz-ease),
+              box-shadow var(--kz-dur) var(--kz-ease);
+}
+.kz-btn-primary:hover {
+  opacity: .9;
+  box-shadow: 0 0 16px rgba(57,255,20,.35);
+}
+
+.kz-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: var(--kz-radius-sm);
+  font-family: var(--kz-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--kz-text);
+  border: 1px solid var(--kz-border);
+  transition: border-color var(--kz-dur) var(--kz-ease),
+              background var(--kz-dur) var(--kz-ease);
+}
+.kz-btn-ghost:hover {
+  border-color: var(--kz-border-hi);
+  background: var(--kz-surface-1);
+}
+
+.kz-btn-pink {
+  background: linear-gradient(135deg, var(--kz-pink), var(--kz-purple));
+  color: #fff;
+  border: none;
+}
+.kz-btn-pink:hover { opacity: .85; box-shadow: none; }
+
+/* ── SHELF BOARD (Kizzy Edu) ── */
+.kz-shelf-board {
+  background: linear-gradient(180deg, var(--kz-wood-mid) 0%, var(--kz-wood-dark) 60%, #0d0702 100%);
+  border-top: 3px solid var(--kz-wood-light);
+  border-bottom: 4px solid #0d0702;
+  box-shadow: 0 6px 24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,200,100,.08);
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 10px 10px 0;
+  min-height: 160px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+.kz-shelf-board::-webkit-scrollbar { display: none; }
+
+/* ── SIREN INDICATOR ── */
+.kz-siren {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.kz-siren-on     { background: var(--kz-green);   box-shadow: 0 0 8px var(--kz-green); animation: kz-siren-pulse 1.4s ease-in-out infinite; }
+.kz-siren-warm   { background: var(--kz-warning);  box-shadow: 0 0 8px var(--kz-warning); animation: kz-siren-pulse .8s ease-in-out infinite; }
+.kz-siren-fault  { background: var(--kz-red);      box-shadow: 0 0 8px var(--kz-red); animation: kz-siren-pulse .4s ease-in-out infinite; }
+.kz-siren-off    { background: #3a3a55; }
+
+/* ── STAT TILE ── */
+.kz-stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  background: var(--kz-surface-0);
+  border: 1px solid var(--kz-border);
+  border-radius: var(--kz-radius);
+}
+.kz-stat-val {
+  font-family: var(--kz-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+.kz-stat-lbl {
+  font-size: 10px;
+  color: var(--kz-muted);
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+/* ── CARD ── */
+.kz-card {
+  background: var(--kz-surface-2);
+  border: 1px solid var(--kz-border);
+  border-radius: var(--kz-radius);
+  transition: border-color var(--kz-dur) var(--kz-ease),
+              transform var(--kz-dur) var(--kz-ease);
+}
+.kz-card:hover {
+  border-color: var(--kz-border-hi);
+  transform: translateY(-2px);
+}
+
+/* ── FORM ELEMENTS ── */
+.kz-input, .kz-select, .kz-textarea {
+  background: var(--kz-surface-1);
+  border: 1px solid var(--kz-border);
+  color: var(--kz-text);
+  padding: 8px 12px;
+  border-radius: var(--kz-radius-sm);
+  font-family: var(--kz-mono);
+  font-size: 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color var(--kz-dur) var(--kz-ease);
+}
+.kz-input:focus, .kz-select:focus, .kz-textarea:focus {
+  border-color: rgba(57,255,20,.5);
+}
+.kz-textarea { resize: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes kz-blink        { 0%,100%{opacity:1} 50%{opacity:.2} }
+@keyframes kz-siren-pulse  { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.6; transform:scale(1.15)} }
+@keyframes kz-breathe      { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-4px) scale(1.01)} }
+@keyframes kz-afro-sway    { 0%,100%{transform:rotate(0) scaleX(1)} 50%{transform:rotate(.5deg) scaleX(1.015)} }
+@keyframes kz-pearls-shine { 0%,100%{opacity:.85} 50%{opacity:1} }
+@keyframes kz-robot-bob    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes kz-job-progress { 0%{width:0%} 20%{width:15%} 60%{width:62%} 100%{width:88%} }

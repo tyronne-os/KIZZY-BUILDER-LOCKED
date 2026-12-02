@@ -25,6 +25,13 @@ colors:
   ollama: '#60a5fa'
   openrouter: '#a78bfa'
   vultr: '#009bde'
+  pink: '#ff6eb4'
+  pink-dim: '#3d0a20'
+  wood-dark: '#1a0d04'
+  wood-mid: '#2a1608'
+  wood-light: '#3a2010'
+  kizzi-skin: '#c07040'
+  kizzi-skin-dark: '#9a4a20'
   siren-on: '#39ff14'
   siren-warm: '#f59e0b'
   siren-fault: '#ff4040'
@@ -210,3 +217,36 @@ BANNED: Inter font, pure black (#000), AI purple/blue neon gradients, 3-equal-ca
         generic metrics ("99.99%"), "Seamless" / "Elevate" / "Next-Gen" copy, centered hero,
         motion on width/height/top/left properties
 ```
+
+## 7. Kizzi Character System
+
+Kizzi is the visual face of Kizzy Harness. She appears as a consistent SVG character across all
+pages — never stock art, never replaced, never photorealistic. She is a 3D-animated-style Black
+woman with a large natural afro. Two canonical variants:
+
+**Kizzi Blue (friendly / overseer):** Royal blue blazer, pink blouse visible at collar, pearl
+necklace (double strand), gold stud earrings, arms crossed, warm confident smile. Used on
+oversight and check pages (Mz Pi camera, Kizzy Edu librarian).
+
+**Kizzi Gold (power / director):** Navy blazer with single gold button, gold statement necklace,
+large geometric gold hoop earrings, hand on hip, bold plum lips, black clutch in other hand,
+stilettos. Used on command and design pages (TJ camera, landing headers).
+
+**Character tokens:**
+- Skin: `#c07040` base, `#9a4a20` shadow
+- Afro: `#1a0e08` outer mass, `#221208` inner, `#2a1810` texture nodes
+- Blazer (blue): `#1a3a9a` body, `#152f80` lapels
+- Blazer (navy): `#152880` body, `#101e60` lapels
+- Pearls: `#f8f4ee` with `#d4c8b0` stroke
+- Gold jewelry: `#f6d77a` with `#c8a830` shadow
+
+**Animation:**
+- Body: `kizzi-breathe` — 4s ease-in-out translateY(-4px) + scale(1.01)
+- Afro: `afro-sway` — 5–6s ease-in-out rotate(0.5deg) + scaleX(1.015)
+- Pearls: `pearls-shimmer` — 3s ease-in-out opacity .85→1
+
+**Rules:**
+- Never replace Kizzi with an image placeholder or generic avatar
+- Always use the established SVG art — extend it, never restart it
+- Graduation mortarboard variant for Kizzy Edu professor role
+- Scale and position adjust per page; proportions stay locked
