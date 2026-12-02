@@ -102,3 +102,9 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: apps/kizzy-forge/forge/export.py, apps/kizzy-forge/forge/shelf.py, apps/kizzy-forge/tests/test_export.py, apps/kizzy-forge/forge/finetune.py
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && .venv/bin/python -m pytest -q tests/test_finetune.py tests/test_checkpoint)
+
+## 2026-12-01 22:46 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Carry on with the same task. (round 4) First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING.md with read_file. It lists every work order, what Ashley has passed and what remains. If the task does
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/forge/train.py, apps/kizzy-forge/forge/finetune.py, apps/kizzy-forge/tests/test_checkpoint_safety.py, apps/kizzy-forge/tests/test_quantize.py, apps/kizzy-forge/tests/test_shelf.py, apps/kizzy-forge/forge/ledger.py, apps/kizzy-forge/tests/test_ledger.py, apps/kizzy-forge/tests/test_verify.py, apps/kizzy-forge/tests/test_replay.py, apps/kizzy-forge/tests/test_key_safety.py, apps/kizzy-forge/forge/cli.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && sed -n '1,110p' forge/model.py && echo ==== && sed -n '1,62p' forge/tiny.p)

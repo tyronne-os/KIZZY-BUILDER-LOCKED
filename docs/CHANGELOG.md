@@ -2,6 +2,12 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 22:49 CST: v1.0.151
+3 files changed, 97 insertions(+), 87 deletions(-)
+- changed `.kizzy/projects/kizzy-forge/ledger.json`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 22:46 CST: v1.0.150
 10 files changed, 764 insertions(+), 37 deletions(-)
 - changed `.kizzy/projects/harness-catchup/ledger.json`

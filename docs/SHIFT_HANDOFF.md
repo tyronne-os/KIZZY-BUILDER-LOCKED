@@ -1,20 +1,20 @@
-# SHIFT HANDOFF — Dec 1, 2026, 10:46 PM CST
+# SHIFT HANDOFF — Dec 1, 2026, 10:49 PM CST
 > Nurse-to-nurse: read this first. Everything else is in git log and the pipeline.
 
 ---
 
 ## 🔀 Branch & Git
 - Branch : feat/beryl-studio-preview
-- Ahead  : 14 commits not yet merged to main
-- Last   : f0f644a 2026-12-01 22:43 CST: v1.0.149: ledger.json, ledger.json, config.py and 28 more
+- Ahead  : 16 commits not yet merged to main
+- Last   : b3c9d9b Ashley: fixed work line with code review after build; close writes done/WO-n with the review copy attached; state command
 
 ```
+b3c9d9b Ashley: fixed work line with code review after build; close writes done/WO-n with the review copy attached; state command
+e4ec473 2026-12-01 22:46 CST: v1.0.150: ledger.json, ledger.json, cli.py and 7 more
 f0f644a 2026-12-01 22:43 CST: v1.0.149: ledger.json, ledger.json, config.py and 28 more
 bc9a2a3 2026-12-01 22:20 CST: v1.0.148: ledger.json, DEEPSEEK_BRIEFING.md, SHIFT_HANDOFF.md
 5bedf42 On-Site shows the file DeepSeek has open, live; tether tracks files written by shell steps
 16818e4 Brief DeepSeek: only TJ can stop him; memory layer first; tether carries on past 60 steps
-92b6245 2026-12-01 22:11 CST: v1.0.147: SHIFT_HANDOFF.md
-8d9797b Remove every remaining lock in Ashley: role hash lock, ejection block, approval wait
 ```
 
 ---
