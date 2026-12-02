@@ -97,12 +97,14 @@ export function createTether({ root, dataDir, central = () => new Date().toISOSt
     ].filter(Boolean).join('\n');
   }
 
-  async function assign({ text, agent } = {}) {
+  async function assign({ text, agent, _keep } = {}) {
     const task = String(text || '').trim();
     if (!task) throw new Error('say what DeepSeek should do');
     if (rec?.status === 'working') throw new Error('DeepSeek is already working. Stop it or wait.');
     const ctl = new AbortController();
-    rec = { id: 'deepseek', status: 'working', task: task.slice(0, 300), agent: agent || null, brain: null, project: null, wo: null, item: null, page: null, url: null, doing: 'getting started', thought: '', answer: null, changed: [], since: central(), updated: central(), steps: 0, step: 0, log: [] };
+    const carried = _keep ? { task: _keep.task, since: _keep.since, steps: _keep.steps, rounds: _keep.rounds, log: _keep.log, project: _keep.project, wo: _keep.wo, item: _keep.item, page: _keep.page, url: _keep.url, brain: _keep.brain } : null;
+    rec = { id: 'deepseek', status: 'working', task: (carried?.task || task).slice(0, 300), agent: agent || null, brain: null, project: null, wo: null, item: null, page: null, url: null, doing: 'getting started', thought: '', answer: null, changed: [], since: carried?.since || central(), updated: central(), steps: 0, step: 0, log: [] };
+    if (carried) { Object.assign(rec, carried, { status: 'working', doing: 'carrying on', updated: central() }); }
     stopper = ctl;
     emit('status', `Task given to DeepSeek: ${task.slice(0, 140)}`);
     /* Runs in the background; the board follows it. */
@@ -110,6 +112,13 @@ export function createTether({ root, dataDir, central = () => new Date().toISOSt
       .then(() => run({ task: compose({ text: task, agent }), send: onEvent, signal: ctl.signal }))
       .catch((e) => onEvent({ type: 'error', text: String(e.message || e) }))
       .finally(() => {
+        /* Kizzy Lead stops after 60 steps and says so; keep going until TJ stops it (20 rounds at most). */
+        if (!ctl.signal.aborted && rec && /^I used all \d+ steps/.test(rec.answer || '') && (rec.rounds || 1) < 20) {
+          const rounds = (rec.rounds || 1) + 1; const keep = rec;
+          stopper = null; keep.status = 'idle';
+          setTimeout(() => { keep.rounds = rounds; rec = keep; assign({ text: `Carry on with the same task. (round ${rounds})`, agent: keep.agent, _keep: keep }).catch(() => {}); }, 500);
+          return;
+        }
         if (rec?.status === 'working') { rec.status = ctl.signal.aborted ? 'stopped' : 'idle'; rec.doing = ctl.signal.aborted ? 'stopped by TJ' : 'finished, waiting for TJ'; emit('status', rec.doing); }
         stopper = null;
       });
