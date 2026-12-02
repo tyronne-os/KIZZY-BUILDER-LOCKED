@@ -5,6 +5,10 @@
     {
       "at": "2026-12-01 22:07 CST",
       "what": "check all: 5/21 pass"
+    },
+    {
+      "at": "2026-12-01 22:17 CST",
+      "what": "check WO-3: 0/4 pass"
     }
   ],
   "results": {
@@ -148,32 +152,32 @@
       "id": "WO3.1",
       "wo": 3,
       "ok": false,
-      "ms": 30,
-      "at": "2026-12-01 22:07 CST",
+      "ms": 55,
+      "at": "2026-12-01 22:17 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO3.2": {
       "id": "WO3.2",
       "wo": 3,
       "ok": false,
-      "ms": 30,
-      "at": "2026-12-01 22:07 CST",
+      "ms": 48,
+      "at": "2026-12-01 22:17 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO3.3": {
       "id": "WO3.3",
       "wo": 3,
       "ok": false,
-      "ms": 30,
-      "at": "2026-12-01 22:07 CST",
+      "ms": 44,
+      "at": "2026-12-01 22:17 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO3.4": {
       "id": "WO3.4",
       "wo": 3,
       "ok": false,
-      "ms": 30,
-      "at": "2026-12-01 22:07 CST",
+      "ms": 52,
+      "at": "2026-12-01 22:17 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     }
   },
