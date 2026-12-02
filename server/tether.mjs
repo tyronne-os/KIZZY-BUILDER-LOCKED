@@ -6,6 +6,7 @@
    Only a one-line description of each step is kept. Tool results are never stored. */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const MAX_LOG = 40;
@@ -37,10 +38,11 @@ export function createTether({ root, dataDir, central = () => new Date().toISOSt
   /* Pull project / work order / item out of any text a step touched. */
   function aim(text) {
     const s = String(text || '');
+    const known = (n) => fs.existsSync(path.join(root, '.kizzy', 'projects', n, 'MASTER.md'));
     const proj = /\.kizzy\/projects\/([a-z0-9-]+)\/(?:MASTER|WO-(\d+))/.exec(s);
-    if (proj) { rec.project = proj[1]; if (proj[2]) { rec.wo = Number(proj[2]); rec.item = null; } }
+    if (proj && known(proj[1])) { rec.project = proj[1]; if (proj[2]) { rec.wo = Number(proj[2]); rec.item = null; } }
     const check = /mzpi(?:\.mjs)?\s+(?:check|board)\s+([a-z0-9-]+)(?:\s+(\d+))?/.exec(s);
-    if (check) { rec.project = check[1]; if (check[2]) { rec.wo = Number(check[2]); rec.item = null; } }
+    if (check && known(check[1])) { rec.project = check[1]; if (check[2]) { rec.wo = Number(check[2]); rec.item = null; } }
     const id = /\bWO(\d+)\.(\d+)\b/.exec(s);
     if (id) { rec.item = id[0]; rec.wo = Number(id[1]); }
     if (/designcheck|webperf|loadtest|firstwall|seccheck|mem0/.test(s) && !rec.project) rec.project = 'harness-catchup';
@@ -64,6 +66,11 @@ export function createTether({ root, dataDir, central = () => new Date().toISOSt
         if (PATH_TOOLS.has(e.tool) && detail) {
           const f = rel(detail);
           if (f) { rec.page = f; rec.url = f.startsWith('web/') ? '/' + f.slice(4) : null; }
+        } else if (e.tool === 'run') {
+          /* shell steps that write or run a file make that file his page */
+          const m = /(?:cat\s*>>?|tee\s+(?:-a\s+)?|sed\s+-i\S*(?:\s+'[^']*'|\s+"[^"]*")+\s+|node\s+|python3?\s+(?:-I\s+)?|bash\s+)(?!-)(~?[\w./-]+\.(?:mjs|js|py|html|css|md|json|sh))/.exec(detail);
+          const f = m && rel(m[1].replace(/^~\//, os.homedir() + '/'));
+          if (f && !f.startsWith('..')) { rec.page = f; rec.url = f.startsWith('web/') ? '/' + f.slice(4) : null; }
         } else if (e.tool === 'look') {
           const page = detail.split(/\s/)[0] || 'app';
           rec.page = `screen: ${page}`; rec.url = LOOK_PAGES[page] || null;

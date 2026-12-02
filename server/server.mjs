@@ -3920,6 +3920,19 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (p.startsWith('/api/tether/')) {
       if (req.method === 'GET' && p === '/api/tether/live') return json(res, 200, tether.live());
       if (req.method === 'GET' && p === '/api/tether/stream') return tether.subscribe(res);
+      if (req.method === 'GET' && p === '/api/tether/file') {
+        const want = String(new URL(req.url, 'http://x').searchParams.get('path') || '');
+        const abs = path.resolve(ROOT, want);
+        const relp = path.relative(ROOT, abs);
+        const okDir = /^(server|web|tools|docs|apps|skills|\.kizzy|\.claude)\//.test(relp);
+        const secret = /(^|\/)(\.env|settings|neocortex|secrets?|tokens?|keys?|chats?|voices?)[^/]*$|\.(pem|key|gguf|safetensors)$|\/\.venv\/|node_modules/i.test(relp);
+        if (relp.startsWith('..') || !okDir || secret) return json(res, 403, { ok: false, error: 'not a project file I can show' });
+        try {
+          const st = await fsp.stat(abs);
+          if (!st.isFile() || st.size > 300000) return json(res, 404, { ok: false, error: 'not a readable file' });
+          return json(res, 200, { ok: true, path: relp, size: st.size, mtime: st.mtimeMs, text: await fsp.readFile(abs, 'utf8') });
+        } catch { return json(res, 404, { ok: false, error: 'file does not exist yet' }); }
+      }
       if (req.method === 'POST' && p === '/api/tether/assign') {
         const b = await body(req);
         const agent = /^kizzy-[a-z-]+-agent$/.test(String(b.agent || '')) ? b.agent : undefined;

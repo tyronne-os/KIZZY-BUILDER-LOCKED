@@ -100,6 +100,9 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .ds-chip{padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.03)}
 .ds-chip b{color:var(--muted);font-weight:700;margin-right:6px;letter-spacing:.1em}
 .ds-chip a{color:var(--blue);text-decoration:none}
+.ds-file{border:1px solid var(--border);border-radius:10px;background:var(--s0);overflow:hidden}
+.ds-filehead{display:flex;justify-content:space-between;padding:6px 12px;font-family:var(--mono);font-size:10px;color:var(--blue);border-bottom:1px solid var(--hair)}
+.ds-file pre{margin:0;padding:10px 12px;max-height:340px;overflow:auto;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--text);white-space:pre;tab-size:2}
 .ds-doing{font-family:var(--mono);font-size:12px;color:var(--text);min-height:18px;word-break:break-all}
 .ds-log{font-family:var(--mono);font-size:9.5px;color:var(--muted);max-height:130px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 .ds-log .fail{color:var(--red)}.ds-log .ok{color:var(--green)}
@@ -150,6 +153,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
   <div class="ds-panel" id="dsPanel">
     <div class="ds-head"><span class="ds-dot" id="dsDot"></span><b>DEEPSEEK · LIVE</b><span id="dsBrain"></span><span class="sp"></span><span id="dsState">not started</span></div>
     <div class="ds-aim" id="dsAim"></div>
+    <div class="ds-file"><div class="ds-filehead"><span id="dsFileName">—</span><span id="dsFileMeta"></span></div><pre id="dsFile">(the file DeepSeek has open shows here, live)</pre></div>
     <div class="ds-doing" id="dsDoing">Nothing running. Give DeepSeek a task here, or type /ds in the Kizzy composer.</div>
     <div class="ds-log" id="dsLog"></div>
     <div class="ds-send">
@@ -433,6 +437,7 @@ function paintDs() {
     aim.append(chip('PROJECT', r.project || '—'), chip('WO', r.wo ? 'WO-' + r.wo : '—'), chip('ITEM', r.item || '—'), chip('PAGE', r.page || '—', r.url));
     if (r.agent) aim.append(chip('AGENT', r.agent));
   }
+  paintFile();
   document.getElementById('dsDoing').textContent = r ? (r.status === 'idle' && r.answer ? r.answer : r.doing) : 'Nothing running. Give DeepSeek a task here, or type /ds in the Kizzy composer.';
   const log = document.getElementById('dsLog'); log.replaceChildren();
   for (const e of (r?.log || []).slice(-10).reverse()) {
@@ -441,6 +446,20 @@ function paintDs() {
   }
   markNow();
 }
+let fileShown = '', fileTimer = null;
+async function paintFile() {
+  const pg = ds?.page;
+  if (!pg || pg.startsWith('screen:')) return;
+  const r = await fetch('/api/tether/file?path=' + encodeURIComponent(pg)).then(x => x.json()).catch(() => null);
+  const pre = document.getElementById('dsFile');
+  document.getElementById('dsFileName').textContent = pg;
+  if (!r?.ok) { pre.textContent = r?.error || 'cannot read'; document.getElementById('dsFileMeta').textContent = ''; return; }
+  const lines = r.text.split('\n');
+  const body = lines.map((l, i) => String(i + 1).padStart(3) + '  ' + l).join('\n');
+  if (body !== fileShown) { const atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 30; pre.textContent = body; fileShown = body; if (atEnd) pre.scrollTop = pre.scrollHeight; }
+  document.getElementById('dsFileMeta').textContent = `${lines.length} lines · ${r.size} bytes · saved ${new Date(r.mtime).toLocaleTimeString('en-US', { timeZone: 'America/Chicago' })} CST`;
+}
+setInterval(() => { if (ds?.status === 'working') paintFile(); }, 2500);
 function pullStatus() {
   if (Date.now() - lastStatusPull < 4000) return; lastStatusPull = Date.now();
   fetch('/api/ashley/status').then(r => r.json()).then(d => { absorb(d); render(); }).catch(() => {});
