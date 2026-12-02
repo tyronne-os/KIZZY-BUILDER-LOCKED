@@ -54,8 +54,8 @@ tools/               Dev tools, test runners
 - [ ] `/flow.html` → React Flow canvas — visual backend node graph (IN PROGRESS)
 - [ ] LULU White landing page → `/lulu.html` (HIGH PRIORITY)
 - [ ] LULU companion chat UI → separate repo, shadcn/ui stack
-- [ ] The Classroom → `/api/classroom/start?slot=N` → Podman container + Dr. Jekyll session
-- [ ] 1-on-1 Tutor → wired (button on Kizzy Edu drawer, `?tutor=1&model=X&slot=N` on Jekyll); Classroom backend pending
+- [x] `/classroom.html` → The Classroom — GPU pre-wired, 5-sec countdown, green siren, Kill All (2026-12-01); Podman backend pending
+- [x] 1-on-1 Tutor → wired (button on Kizzy Edu drawer, `?tutor=1&model=X&slot=N` on Jekyll); Classroom backend pending
 
 ---
 
