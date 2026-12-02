@@ -112,6 +112,19 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .ds-send input{flex:1;background:var(--s0);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:var(--mono);font-size:11px}
 .wo-card.now{border-color:rgba(94,201,255,.7);box-shadow:0 0 0 1px rgba(94,201,255,.25),0 0 24px rgba(94,201,255,.12)}
 .check-row.now{border-color:rgba(94,201,255,.8);background:rgba(94,201,255,.08)}
+.raci{background:var(--s1);border:1px solid rgba(246,215,122,.25);border-radius:14px;padding:16px 20px}
+.raci h3,.cra h3{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.raci table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:10.5px}
+.raci th{color:var(--muted);text-align:left;padding:4px 8px;font-weight:700;letter-spacing:.1em;border-bottom:1px solid var(--hair)}
+.raci td{padding:5px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+.raci td[contenteditable]{outline:none;border-radius:4px;cursor:text}
+.raci td[contenteditable]:focus{background:rgba(246,215,122,.08);box-shadow:inset 0 0 0 1px rgba(246,215,122,.5)}
+.raci td.saved{background:rgba(57,255,20,.1)}
+.raci .pj{color:var(--blue)}
+.cra{background:var(--s1);border:1px solid rgba(167,139,250,.3);border-radius:14px;padding:14px 20px;font-family:var(--mono);font-size:10.5px}
+.cra .rows{display:flex;flex-direction:column;gap:3px;color:var(--text)}
+.wo-due{font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:99px;border:1px solid var(--hair);color:var(--muted);white-space:nowrap}
+.wo-due.late{color:var(--red);border-color:rgba(255,64,64,.5);background:rgba(255,64,64,.07)}
 </style>
 </head>
 <body>
@@ -151,6 +164,8 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
     Ashley is the only one who can flip it green.
   </div>
 
+  <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em"><a href="/report-2026-12-02.html" style="color:var(--gold)">▸ INVESTIGATIVE REPORT · what failed, who, how, RACI, security investigation</a></div>
+
   <!-- DeepSeek, tethered -->
   <div class="ds-panel" id="dsPanel">
     <div class="ds-head"><span class="ds-dot" id="dsDot"></span><b>DEEPSEEK · LIVE</b><span id="dsBrain"></span><span class="sp"></span><span id="dsState">not started</span></div>
@@ -163,6 +178,15 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
       <button class="run-btn" id="dsGo" onclick="dsAssign()">SEND</button>
       <button class="run-btn" onclick="dsStop()">STOP</button>
     </div>
+  </div>
+
+  <!-- Code Review Agent -->
+  <div class="cra" id="craPanel"><h3>CODE REVIEW AGENT · spec reviewed with its tests before any code, code reviewed after build, copy attached when Ashley closes a section</h3><div class="rows" id="craRows">loading…</div></div>
+
+  <!-- RACI, unrestricted -->
+  <div class="raci" id="raciPanel">
+    <h3>RACI · R responsible · A accountable · C consulted · I informed · click any cell to edit, no restrictions</h3>
+    <table><thead><tr><th>PROJECT</th><th>WO</th><th>WORK ORDER</th><th>R</th><th>A</th><th>C</th><th>I</th></tr></thead><tbody id="raciBody"></tbody></table>
   </div>
 
   <!-- Legend -->
@@ -267,6 +291,7 @@ const PROJECTS = [
 /* ── State ── */
 const results = {}; // { 'kizzy-forge:WO1.1': { pass, time, err } }
 const blocked = {}; // { project: reason }
+const planMap = {}; // { 'project:wo': plan from Ashley }
 const stateMap = {}; // { 'project:wo': { station, reviews, closed, ready } }
 const key = (proj, id) => `${proj}:${id}`;
 function absorb(d) {
@@ -274,6 +299,7 @@ function absorb(d) {
     if (!run) continue;
     if (run.project) blocked[run.project] = run.blocked || '';
     for (const st of (run.state || [])) stateMap[`${run.project}:${st.wo}`] = st;
+    for (const [w, pl] of Object.entries(run.plan || {})) planMap[`${run.project}:${w}`] = pl;
     for (const it of (run.items || [])) results[key(it.project, it.id)] = { pass: it.pass, time: it.time, at: it.at, err: it.err || '' };
   }
 }
@@ -319,6 +345,7 @@ function render() {
         <span class="wo-num">WO-${wo.wo}</span>
         <span class="wo-title">${wo.title}${wo.agent ? `<span class="wo-agent">${wo.agent}</span>` : ''}</span>
         ${(() => { const st = stateMap[`${proj.id}:${wo.wo}`]; if (!st) return ''; return st.closed ? `<span class="wo-state done">CLOSED ✔ review attached</span>` : `<span class="wo-state">at ${st.station.toUpperCase()}${st.ready ? ' · ready to close' : ''} · reviews ${st.reviews}</span>`; })()}
+        ${(() => { const pl = planMap[`${proj.id}:${wo.wo}`]; if (!pl?.due) return ''; const late = Date.parse(pl.due.replace(' CST', '').replace(' ', 'T') + '-06:00') < Date.now() && passing < total; return `<span class="wo-due ${late ? 'late' : ''}">${late ? 'OVERDUE · ' : 'due '}${pl.due.slice(11)}</span>`; })()}
         <span class="wo-score ${scoreClass}">${scoreLabel}</span>
         <button class="run-btn" style="padding:4px 12px;font-size:9px" onclick="event.stopPropagation();runWo('${proj.id}',${wo.wo},this)">RUN</button>
         <span class="wo-chevron">▼</span>`;
@@ -361,6 +388,7 @@ function render() {
   }
 
   markNow();
+  paintCra();
 
   // Epic progress
   const pct = totalChecks ? Math.round((totalPass / totalChecks) * 100) : 0;
@@ -415,6 +443,40 @@ fetch('/api/ashley/status')
     document.getElementById('epicTime').textContent = ats.length ? `Ashley last ran: ${ats.at(-1)}` : 'Never run';
   })
   .catch(() => render()); // render scaffolded state even if API not up
+
+/* ── RACI + Code Review Agent ── */
+async function loadRaci() {
+  const d = await fetch('/api/raci').then(r => r.json()).catch(() => null);
+  const body = document.getElementById('raciBody'); if (!body || !d) return; body.replaceChildren();
+  for (const r of d.rows) {
+    const tr = document.createElement('tr');
+    const cell = (text, cls) => { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; return td; };
+    tr.append(cell(r.project, 'pj'), cell('WO-' + r.wo), cell(r.title));
+    for (const f of ['R', 'A', 'C', 'I']) {
+      const td = cell(r[f]); td.contentEditable = 'true'; td.spellcheck = false;
+      td.addEventListener('blur', async () => {
+        if (td.textContent === r[f]) return;
+        r[f] = td.textContent;
+        const out = await fetch('/api/raci', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ row: { project: r.project, wo: r.wo, [f]: r[f] } }) }).then(x => x.json()).catch(() => ({}));
+        if (out.ok) { td.classList.add('saved'); setTimeout(() => td.classList.remove('saved'), 900); }
+      });
+      td.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); td.blur(); } });
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+}
+function paintCra() {
+  const box = document.getElementById('craRows'); if (!box) return; box.replaceChildren();
+  for (const [k, st] of Object.entries(stateMap)) {
+    const [proj, wo] = k.split(':');
+    const d = document.createElement('div');
+    const plan = planMap[k];
+    d.textContent = `${proj} WO-${wo}   spec review: ${plan?.spec_review ? (plan.retroactive ? 'retroactive (none existed)' : plan.spec_review) : 'NOT YET: no code until it is reviewed'}   code reviews attached: ${st.reviews}   ${st.closed ? 'CLOSED' : 'at ' + st.station.toUpperCase()}`;
+    box.append(d);
+  }
+}
+loadRaci();
 
 /* ── DeepSeek tether ── */
 let ds = null, lastStatusPull = 0;

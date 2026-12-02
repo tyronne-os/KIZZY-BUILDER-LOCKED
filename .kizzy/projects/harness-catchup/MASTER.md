@@ -9,7 +9,7 @@ written: 2026-12-01 21:40 CST
 # Harness Catch-up: everything that was missed on 2026-12-01
 
 ## Why this exists
-Three pieces of the day's work were never put on the board: the Security Agent, Web Performance Testing (with the
+Five pieces of the day's work were never put on the board: the Security Agent, Web Performance Testing (with the
 Kizzy Design finish), and the Memory Layer (mem0). This project puts each one under Ashley.
 A deliverable is done only when its check passes under `mzpi check harness-catchup <n>`. An agent saying "done"
 counts for nothing.
@@ -24,7 +24,7 @@ counts for nothing.
 - First responder rule: no agent starts the next item while the one before it has a red X.
 
 ## Scope
-1. Security Agent. The server is the first wall. Every request passes a gate that throttles, rejects and bans
+1. Security Agent (first wall in the server). The server is the first wall. Every request passes a gate that throttles, rejects and bans
    probes and attacks before any route runs; a scanner audits our own code for secrets, injection and hub
    addresses. Elimination means the attacker is cut off: connection dropped, address banned, ban escalates,
    every event logged. It never attacks back.
@@ -55,8 +55,18 @@ counts for nothing.
 | C10 | Isolation proof: text naming ManualProduct, ManualRule, InvariantSpec or CrewAuthority never comes back from search | WO-3 |
 | C11 | Server routes /api/mem0/add and /api/mem0/search, session-scoped, behind the first wall | WO-3 |
 | C12 | mem0 config and store path contain no outside hub address; store lives outside the repo | WO-3 |
+| C16 | tools/netdefense/ helpers: inspect.sh (no sudo), apply-baseline.sh with --dry-run, whitelist.yaml, suricata.yaml.diff; nothing runs sudo by itself | WO-4 |
+| C17 | tools/netdefense.mjs exposure check: no non-loopback TCP listener, ufw enabled with default incoming DROP | WO-4 |
+| C18 | Suricata eve.json and CrowdSec decision parser plus GET /api/netdefense/status and an On-Site Network Defense panel | WO-4 |
+| C19 | Deployed state proven by tools/netdefense/inspect.sh --verify: ufw deny incoming, pinned gateway, arpwatch, Suricata and CrowdSec with the nftables bouncer all active (needs TJ's sudo steps) | WO-4 |
+| C20 | Project protocol: docs/PROJECT_PROTOCOL.md, mzpi new, spec with tests activated and reviewed before code | WO-5 |
+| C21 | Ashley's estimated completion times and on-time enforcement: mzpi eta and clock, OVERDUE.md, due times on the On-Site board | WO-5 |
+| C22 | RACI for every work order, unrestricted and editable on the On-Site page; Code Review Agent shown with its spec and code reviews | WO-5 |
+| C23 | The 2026-12-02 investigative report with RACI, security investigation and timeline, written to docs/ and served on the board | WO-5 |
 
 ## Work orders
 - WO-1 Security Agent: first wall and internal code (C1, C2, C3, C4)
 - WO-2 Web Performance Testing and Kizzy Design (C5, C6, C7, C8, C13, C14, C15)
 - WO-3 Memory Layer: mem0 (C9, C10, C11, C12)
+- WO-4 Network Intrusion Defense: lock down incoming (C16, C17, C18, C19)
+- WO-5 Protocol, RACI, estimated times and the report (C20, C21, C22, C23)
