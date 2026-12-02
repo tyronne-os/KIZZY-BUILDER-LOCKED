@@ -37,7 +37,8 @@ export const SECURITY_HEADERS = {
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
     "media-src 'self' data: blob: https:",
-    "connect-src 'self' ws://127.0.0.1:* ws://localhost:* http://127.0.0.1:* http://localhost:* https:",
+    /* http: because the Dr. Jekyll lab streams from its rented server's own address (web/dr-jekyll.js). */
+    "connect-src 'self' ws://127.0.0.1:* ws://localhost:* http: https:",
     "frame-src 'self' blob: data: http: https:",
     "worker-src 'self' blob:",
     "object-src 'none'",

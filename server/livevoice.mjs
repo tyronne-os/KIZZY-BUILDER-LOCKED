@@ -7,9 +7,11 @@ import os from 'node:os';
 import WebSocket from 'ws';
 
 export const SPACE_ID = 'AIBRUH/kizzy-live-voice';
-const SPACE_URL = 'wss://aibruh-kizzy-live-voice.hf.space/live';
-const HTTP_URL = 'https://aibruh-kizzy-live-voice.hf.space';
-const HUB = `https://huggingface.co/api/spaces/${SPACE_ID}`;
+/* TJ, 2026-11-29: nothing points at Hugging Face. The hosted voice Space addresses were removed by the first wall
+   audit (2026-12-01 23:50 CST); calls run locally with an NVIDIA mind (server/tjcall.mjs). */
+const OFF = 'Hugging Face is switched off in Kizzy (TJ, 2026-11-29). Live calls run on this computer.';
+const SPACE_URL = '';
+const HTTP_URL = '';
 const IDLE_PAUSE_MS = 10 * 60 * 1000;
 const SAMPLE_LINE = 'Well hey there. I was just thinking about you. Come sit with me a while and tell me how your day went, because I want to hear all of it, the good parts and the hard parts.';
 const STARTERS = [['heart', 'Heart', 'af_heart'], ['bella', 'Bella', 'af_bella'], ['nicole', 'Nicole', 'af_nicole']];
@@ -78,10 +80,8 @@ export function liveVoice({ dataDir, fallbackToken }) {
     return d;
   }
 
-  async function hub(method, suffix, body) {
-    const r = await fetch(`${HUB}${suffix}`, { method, headers: { ...auth(), 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw new Error(r.status === 401 ? 'Hugging Face login expired: run "hf auth login"' : `Hugging Face answered ${r.status}`);
-    return r.json().catch(() => ({}));
+  async function hub() {
+    throw new Error(OFF);
   }
 
   async function status() {
@@ -177,6 +177,7 @@ export function liveVoice({ dataDir, fallbackToken }) {
         const voice = d.voices.find((x) => x.id === d.active) || d.voices[0];
         const ref = voice ? (await fsp.readFile(audioPath(voice.id))).toString('base64') : undefined;
         const { system, history } = buildStart(msg, voice);
+        if (!SPACE_URL) throw new Error(OFF);
         upstream = new WebSocket(SPACE_URL, { headers: auth(), maxPayload: 20 * 1024 * 1024 });
         upstream.on('open', () => upstream.send(JSON.stringify({ type: 'start', system, history, ref, temperature: voice?.temperature ?? 0.8 })));
         upstream.on('message', (m, bin) => {

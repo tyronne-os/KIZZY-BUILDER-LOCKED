@@ -115,6 +115,7 @@ import { getShelf, assign as libraryAssign, remove as libraryRemove, logUse as l
 import { bootstrapExisting, advanceStage, completeOrientation, completeVaccination, deploy, getPipeline, getPipelineAll, DEPARTMENTS } from './model-pipeline.mjs';
 import * as mem0Client from './mem0-client.mjs';
 import { handleAdd as mem0Add, handleSearch as mem0Search } from './mem0-api.mjs';
+import { statusResponse as netdefenseStatus } from '../tools/netdefense.mjs';
 
 const execFileAsync = promisify(execFile);
 function shellQuote(s) { return `'${String(s ?? '').replace(/'/g, `'\\''`)}'`; }
@@ -169,7 +170,7 @@ const DEFAULT_SETTINGS = {
     },
     huggingface: {
       label: 'Hugging Face Router',
-      baseUrl: 'https://router.huggingface.co/v1',
+      baseUrl: '', // TJ, 2026-11-29: nothing points at Hugging Face (hub address removed, first wall audit 2026-12-01 CST)
       apiKey: 'HF_TOKEN_REDACTED',
       model: 'meta-llama/Llama-3.3-70B-Instruct',
     },
@@ -329,14 +330,8 @@ async function discoverKaggleTunnel({ apply = true, account = 'primary', ghPath 
   const repoPath = ghPath || ghPathForTag(acct.tag);
   try {
     /* The private HF vault first (read with this computer's `hf auth login`), then the older GitHub file. */
+    /* The hub vault read was removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 CST). */
     let info = logTunnels[acct.id]?.info || null;
-    if (!info) try {
-      const token = (await fsp.readFile(path.join(os.homedir(), '.cache/huggingface/token'), 'utf8')).trim();
-      const v = await fetch(`https://huggingface.co/datasets/AIBRUH/beryl-vanity-vault/resolve/main/${repoPath}`, {
-        headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000),
-      });
-      if (v.ok) info = await v.json();
-    } catch {}
     if (!info) {
       if (!gh) return { ok: false, error: 'no tunnel info yet', account };
       const r = await fetch(`https://api.github.com/repos/tyronne-os/KIZZY-BUILDER-LOCKED/contents/${repoPath}`, {
@@ -2180,6 +2175,7 @@ function ensureVoice() {
 }
 
 const server = http.createServer(async (req, res) => {
+  if (!firstWall(req, res)) return; // throttled, rejected, banned or answered by the wall (server/firstwall.mjs)
   const url = new URL(req.url, `http://${req.headers.host}`);
   const p = url.pathname;
 
@@ -2240,6 +2236,12 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'POST' && p === '/api/mem0/search') {
       const out = mem0Search(mem0Client, await body(req, 64 * 1024));
+      return json(res, out.status, out.body);
+    }
+
+    /* ── network defense status (WO-4): reads ~/.local/share/kizzy/netdefense.json only ── */
+    if (req.method === 'GET' && p === '/api/netdefense/status') {
+      const out = netdefenseStatus();
       return json(res, out.status, out.body);
     }
 
@@ -2346,7 +2348,7 @@ const server = http.createServer(async (req, res) => {
     /* Our own Loft GPU wins while it is up; otherwise the free Space. */
     const loftUp = loftGpuInst?.target();
     if (loftUp) loftGpuInst.touch();
-    const liteSpace = loftUp?.url || settings.providers?.beryl?.liteUrl || 'https://aibruh-beryl-lite.hf.space';
+    const liteSpace = loftUp?.url || settings.providers?.beryl?.liteUrl || ''; // no hub Space default (first wall audit 2026-12-01 CST)
     /* flagship = paid Pro, lite = free with sound, standard = free silent Wan. Paid only when asked for by name. */
     const berylEngine = (b) => (['flagship', 'lite', 'standard'].includes(b.engine) ? b.engine : b.flagship === true ? 'flagship' : 'lite');
     const berylLastFrame = async (video) => {
@@ -3023,8 +3025,9 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/gallery/usb' && req.method === 'POST') {
       const b = await body(req);
       // Never wipe/format automatically — mirror only into a mounted USB folder.
-      const target = String(b.path || '').trim();
-      if (!target || !path.isAbsolute(target)) return json(res, 400, { ok: false, error: 'absolute USB mount path required' });
+      const target = path.resolve(String(b.path || '').trim() || '/');
+      /* First wall audit, 2026-12-01 23:45 CST: only a mounted drive, never an arbitrary folder on this computer. */
+      if (!['/media/', '/run/media/', '/mnt/'].some((m) => target.startsWith(m))) return json(res, 400, { ok: false, error: 'USB mount path required (under /media, /run/media or /mnt)' });
       try {
         await fsp.mkdir(target, { recursive: true });
         const src = path.join(ROOT, 'data', 'gallery');
@@ -3106,11 +3109,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/beryl/engines' && req.method === 'GET') {
       let hfToken = '';
       try { hfToken = (await fsp.readFile(path.join(os.homedir(), '.cache/huggingface/token'), 'utf8')).trim(); } catch {}
-      let space = 'unknown';
-      try {
-        const r = await fetch('https://huggingface.co/api/spaces/AIBRUH/beryl-vanity', { headers: { authorization: `Bearer ${hfToken}` }, signal: AbortSignal.timeout(8000) });
-        if (r.ok) space = (await r.json()).runtime?.stage || 'unknown';
-      } catch {}
+      const space = 'SWITCHED OFF'; // hub Space lookup removed (TJ, 2026-11-29; first wall audit 2026-12-01 CST)
       return json(res, 200, { ok: true,
         flagship: hfToken ? { state: lastFlagshipFallback ? 'partial' : 'ready', detail: lastFlagshipFallback ? `Last render fell back to RTX PRO 6000: ${lastFlagshipFallback.why}` : 'Signed in. H200 first, RTX PRO 6000 as fallback.' }
                           : { state: 'fault', detail: 'Not signed in: run hf auth login once.' },
@@ -3504,6 +3503,12 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'GET' && p === '/api/ashley/status') {
         const runs = await ashley('status', ...ASHLEY_PROJECTS);
         return json(res, 200, { runs: Array.isArray(runs) ? runs : [runs] });
+      }
+
+      /* harness-catchup WO2.4: the newest Lighthouse sweep, for the On-Site panel */
+      if (req.method === 'GET' && p === '/api/webperf/latest') {
+        const { latest } = await import('./webperf-latest.mjs');
+        return json(res, 200, latest());
       }
     }
 
@@ -4412,9 +4417,10 @@ if (req.method === 'POST' && p === '/api/experts') {
 
     /* ── Hugging Face private storage sync ── */
     const HF_TOKEN = settings.providers?.huggingface?.apiKey || 'HF_TOKEN_REDACTED';
-    const HF_API = 'https://huggingface.co/api';
+    const HF_API = ''; // hub address removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 CST)
 
     async function hfRequest(path, opts = {}) {
+      if (!HF_API) throw new Error('Hugging Face is switched off in Kizzy (TJ, 2026-11-29)');
       const r = await fetch(`${HF_API}${path}`, {
         headers: { ...(opts.headers || {}), authorization: `Bearer ${HF_TOKEN}` },
         ...opts,
@@ -5594,6 +5600,7 @@ function tjCallBrain() {
 }
 
 server.on('upgrade', (req, socket, head) => {
+  if (!firstWallUpgrade(req, socket)) return; // banned or probing clients lose the socket here too
   /* Every WebSocket: loopback Host only, and a browser Origin (when sent) must be Kizzy itself. */
   const wsHost = String(req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(wsHost)) return socket.destroy();

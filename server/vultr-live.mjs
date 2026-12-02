@@ -65,7 +65,9 @@ apt-get install -y -qq git python3-venv libopus-dev curl zstd rsync
 command -v nvidia-smi >/dev/null || fail "no NVIDIA driver on this image"
 nvidia-smi || fail "the GPU is not answering"
 say "installing PersonaPlex"
-GIT_LFS_SKIP_SMUDGE=1 git clone -q https://huggingface.co/brianmatzelle/personaplex-7b-v1-bnb-4bit /opt/pplex
+# TJ, 2026-11-29: nothing points at Hugging Face. PersonaPlex was published only there, so its address was removed
+# (first wall audit, 2026-12-01 23:55 CST) and this server stops here until TJ names another source.
+fail "PersonaPlex has no source outside Hugging Face, which is switched off in Kizzy"
 python3 -m venv /opt/ppenv
 /opt/ppenv/bin/pip install -q --upgrade pip
 /opt/ppenv/bin/pip install -q torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
@@ -221,7 +223,14 @@ export const HIGHCLERE = {
 /* TJ CPU test: TJ mode's own model on a rented CPU server of ours, reached only through the SSH tunnel.
    Ollama listens on the server's own loopback; nothing about it is public. */
 export const TJCPU_PORT = 18434;
-export const TJCPU_BASE = 'hf.co/bartowski/mlabonne_gemma-3-12b-it-abliterated-GGUF:Q4_K_M'; // Gemma 3 12B, unfiltered, sees pictures
+/* TJ, 2026-11-29: nothing in Kizzy's code points at Hugging Face. The brains these servers pull used to be hub
+   addresses (Gemma 3 12B and Qwen3.5 27B GGUFs); they were removed by the first wall audit (2026-12-01 23:55 CST).
+   Which model each rented brain pulls is now TJ's choice, kept outside the project in ~/.config/kizzy/tj-models.json
+   ({"tjcpu": "...", "tjtalk": "...", "tjbig": "..."}). Without that file every brain pulls the Ollama library
+   model TJSMALL already uses. */
+const LIBRARY_BRAIN = 'huihui_ai/qwen3.5-abliterated:9b';
+const brainOf = (k) => { try { return String(JSON.parse(fs.readFileSync(path.join(os.homedir(), '.config', 'kizzy', 'tj-models.json'), 'utf8'))[k] || '') || LIBRARY_BRAIN; } catch { return LIBRARY_BRAIN; } };
+export const TJCPU_BASE = brainOf('tjcpu');
 export function tjCpuInit(root, base = TJCPU_BASE) {
   const modelfile = `FROM ${base}\nPARAMETER num_ctx 24576\nPARAMETER temperature 0.8\n`;
   return `#!/bin/bash
@@ -268,7 +277,7 @@ export const TJCPU = {
 /* TJ talker: our own GPU server running the same live-voice app as the Space (typed or spoken words in, her voice
    out, sentence by sentence), with a model that can see. Reached only through the SSH tunnel. */
 export const TJTALK_PORT = 18860;
-export const TJTALK_MODEL = 'hf.co/bartowski/mlabonne_gemma-3-12b-it-abliterated-GGUF:Q4_K_M';
+export const TJTALK_MODEL = brainOf('tjtalk');
 export function tjTalkInit(root) {
   const app = fs.readFileSync(path.join(root, 'voice-space', 'app.py'), 'utf8');
   const modelfile = `FROM ${TJTALK_MODEL}\nPARAMETER num_ctx 8192\n`;
@@ -312,7 +321,7 @@ export const TJTALK = {
 
 /* The second brain for TJ mode (TJ's test, 2026-11-28): Huihui Qwen3.5 27B on an A40. Same server, same everything
    else; only the model and the card differ. TJ allowed up to $1.80 an hour for this test. */
-export const TJBIG_BASE = 'hf.co/mradermacher/Huihui-Qwen3.5-27B-abliterated-GGUF:Q4_K_M';
+export const TJBIG_BASE = brainOf('tjbig');
 export const TJBIG = { ...TJCPU, planKey: 'a40', bootMin: 40, capHourly: 1.8, userData: ({ root }) => tjCpuInit(root, TJBIG_BASE) };
 
 /* The smaller brother of the big brain (TJ's test, 2026-11-28 CST): Huihui Qwen3.5 9B, 6.6 GB, on the usual A16.

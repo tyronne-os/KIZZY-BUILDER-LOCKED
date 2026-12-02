@@ -53,12 +53,8 @@
   function parseModelUrl(raw) {
     raw = raw.trim();
     if (!raw) return null;
-    // HuggingFace: https://huggingface.co/{org}/{repo}
-    const hfM = raw.match(/huggingface\.co\/([^/\s]+\/[^/\s]+)/i);
-    if (hfM) {
-      const slug = hfM[1];
-      return { name: slug, source: 'HuggingFace', slug, vram: estimateVram(slug) };
-    }
+    // Model hub links are refused: TJ, 2026-11-29, nothing points at Hugging Face (first wall audit 2026-12-01 CST).
+    if (/huggingface\.co|hf\.co\/|\.hf\.space/i.test(raw)) return null;
     // Ollama: https://ollama.com/library/{model}:{tag}
     const ollamaM = raw.match(/ollama\.com\/(?:library\/)?([^/\s?#]+)/i);
     if (ollamaM) {
@@ -109,6 +105,7 @@
       const raw = document.getElementById('jkUrlInput')?.value || '';
       _parsedModel = parseModelUrl(raw);
       const info = document.getElementById('jkModelInfo');
+      if (!_parsedModel && raw.trim()) jkLog('Hugging Face is switched off in Kizzy. Use an Ollama library name.', 'err');
       if (!_parsedModel || !info) return;
       document.getElementById('jkMiName').textContent = _parsedModel.name;
       document.getElementById('jkMiVram').textContent = `~${_parsedModel.vram} GB`;

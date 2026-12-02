@@ -1,0 +1,11 @@
+{
+ "deployed": true,
+ "generated": "2026-12-01 23:40 CST",
+ "generatedEpoch": 1796190000,
+ "ufw": {"active": true, "defaultIncoming": "deny", "logging": "on (medium)"},
+ "arpPin": {"gateway": "192.168.1.254", "mac": "f8:9b:6e:7b:12:b1", "permanent": true},
+ "services": {"ufw": "active", "arpwatch": "active", "suricata": "active", "crowdsec": "active", "crowdsec-firewall-bouncer": "active"},
+ "suricata": {"alertsLastHour": 3, "recent": [{"time": "2026-12-01T23:30:00.000000-0600", "src": "192.168.1.65", "dest": "192.168.1.79", "dest_port": 3389, "proto": "TCP", "sid": 2001569, "signature": "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection", "severity": 2}]},
+ "crowdsec": {"bans": 2, "decisions": [{"value": "192.168.1.65", "scenario": "crowdsecurity/iptables-scan-multi_ports", "duration": "3h59m", "origin": "crowdsec"}, {"value": "192.168.1.66", "scenario": "crowdsecurity/suricata-major-severity", "duration": "3h10m", "origin": "crowdsec"}]},
+ "arpwatch": ["2026-12-01T23:01:00-0600 zorin arpwatch: new station 192.168.1.65 d8:13:99:f4:67:9c wlo1"]
+}

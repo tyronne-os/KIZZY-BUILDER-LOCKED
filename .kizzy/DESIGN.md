@@ -8,6 +8,7 @@ colors:
   on-primary: '#000000'
   secondary: '#f6d77a'
   on-secondary: '#1a1200'
+  tertiary: '#b97cff'
   surface: '#0a0a12'
   surface-1: '#12121e'
   surface-2: '#1a1a2a'

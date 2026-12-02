@@ -1315,3 +1315,20 @@ None of v1.0.69–71 touched the running server. After restarting Kizzy, the fir
 **How to use it.** Read it first at the start of a shift, top to bottom. The Branch & Git block gives the branch and any unmerged commits; the pipeline block gives one line per filled slot with stage and, where set, the department it was deployed to; the Open Items block mirrors the unchecked boxes in `.kizzy/SITE.md`.
 
 **Expected result as committed.** Branch `feat/beryl-studio-preview`, 0 commits ahead of main, last commit shown as `c38debc` v1.0.142. Nine staff: 3 deployed, 2 in background check, 1 in orientation, 3 placed. Three open items: the `/flow.html` React Flow canvas, the LULU White landing page, and the LULU companion chat UI in a separate repo. Note that the `Last` line names the commit before the one that contains this file, so a freshly regenerated copy will differ there.
+
+
+## Ashley's protocol, the tether, RACI and the security work (2026-12-01 23:20 CST)
+
+**What it is.** The rules TJ set on 2026-12-01 for every project, built into Ashley and the Kizzy board. See `docs/PROJECT_PROTOCOL.md` (print: `node tools/mzpi.mjs protocol`), `docs/REPORT_2026-12-02.md` (the investigative report), `docs/NETWORK_DEFENSE_2026-12.md` and `docs/SECURITY_INVESTIGATION_2026-12-02.md`.
+
+**How to use it.**
+1. Start a project: `node tools/mzpi.mjs new <project>`. Write the work orders with their checks. Get the spec reviewed (`dispatch <project> <n> --role review --phase spec --send --to deepseek`), then `activate <project> <n>`. Only then does code start.
+2. Watch the clock: `node tools/mzpi.mjs clock <project>`; late items go to the project's `OVERDUE.md`. `mzpi eta <project> <ID> <minutes>` changes one time.
+3. Finish a section: get the code review, then `node tools/mzpi.mjs close <project> <n>`. Ashley runs every check herself and writes `done/WO-<n>/` with `ASHLEY.md`, `STATE.json`, `checks/` and an exact copy of the code review. `node tools/mzpi.mjs state <project>` shows where each section sits.
+4. Hand work to DeepSeek: type `/ds <task>` in the Kizzy composer or use the box on `/on-site.html`; `/ds stop` stops him. The page shows his project, work order, item, open file and steps. Regenerate his briefing with `node tools/deepseek-brief.mjs`.
+5. RACI: `/on-site.html`, click any cell to edit; no restrictions. Data: `.kizzy/RACI.json`.
+6. Lock down the computer: `bash tools/netdefense/apply-baseline.sh --dry-run`, then follow `tools/netdefense/INSTALL.md` (sudo steps are TJ's).
+
+**Expected result.** `node tools/mzpi.mjs state harness-catchup` lists five work orders with their station on the fixed line; the On-Site page shows RED or GREEN per check and `CLOSED` once a section has its code review copy attached. WO4.7 (all network layers deployed) stays red until TJ has run the sudo steps.
+
+**If it does not work.** Ashley refuses `close` with the missing item named: a failing check, or no `WO-<n>.review.*.md` in the project inbox. A restart of the Kizzy server is needed for new routes; it cuts a running DeepSeek task off, and he continues from the files on disk. Nothing in Ashley blocks a run: if she does, that is a bug.

@@ -125,6 +125,11 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .cra .rows{display:flex;flex-direction:column;gap:3px;color:var(--text)}
 .wo-due{font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:99px;border:1px solid var(--hair);color:var(--muted);white-space:nowrap}
 .wo-due.late{color:var(--red);border-color:rgba(255,64,64,.5);background:rgba(255,64,64,.07)}
+.nd{background:var(--s1);border:1px solid rgba(57,255,20,.2);border-radius:14px;padding:14px 20px;font-family:var(--mono);font-size:10.5px}
+.nd h3{margin:0 0 10px;font-size:10px;letter-spacing:.16em;color:var(--green);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nd .badge{padding:2px 10px;border-radius:99px;border:1px solid;font-size:9px}
+.nd .badge.on{color:var(--green);border-color:rgba(57,255,20,.4)}.nd .badge.off{color:var(--red);border-color:rgba(255,64,64,.4)}
+.nd .grid{display:flex;flex-wrap:wrap;gap:6px}.nd .note{color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
@@ -182,6 +187,9 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 
   <!-- Code Review Agent -->
   <div class="cra" id="craPanel"><h3>CODE REVIEW AGENT · spec reviewed with its tests before any code, code reviewed after build, copy attached when Ashley closes a section</h3><div class="rows" id="craRows">loading…</div></div>
+
+  <!-- Network Defense (harness-catchup WO-4): reads /api/netdefense/status only -->
+  <div class="nd" id="ndPanel"><h3>NETWORK DEFENSE · LAN INTRUSION <span class="badge off" id="ndBadge">NOT DEPLOYED</span><span id="ndAt" style="color:var(--muted);font-weight:400"></span></h3><div class="grid" id="ndGrid"></div><div class="note" id="ndNote">loading…</div></div>
 
   <!-- RACI, unrestricted -->
   <div class="raci" id="raciPanel">
@@ -477,6 +485,27 @@ function paintCra() {
   }
 }
 loadRaci();
+
+/* ── Network Defense panel (WO-4) ── */
+async function loadNetDefense() {
+  const d = await fetch('/api/netdefense/status').then(r => r.json()).catch(() => null);
+  const badge = document.getElementById('ndBadge'), grid = document.getElementById('ndGrid'), note = document.getElementById('ndNote');
+  if (!badge) return;
+  const on = !!d?.deployed;
+  badge.textContent = on ? 'DEPLOYED' : 'NOT DEPLOYED'; badge.className = 'badge ' + (on ? 'on' : 'off');
+  document.getElementById('ndAt').textContent = d?.generated ? '· ' + d.generated + (d.stale ? ' · STALE' : '') : '';
+  grid.replaceChildren();
+  const L = d?.layers || {};
+  const yes = (v) => v ? 'ON' : 'OFF';
+  grid.append(chip('UFW', d?.layers ? `${yes(L.ufw)} · deny in · log ${d.ufw?.logging || '?'}` : '—'),
+    chip('ARP PIN', d?.layers ? yes(L.arpPin) : '—'), chip('ARPWATCH', d?.layers ? yes(L.arpwatch) : '—'),
+    chip('SURICATA ALERTS 1H', d?.layers ? `${d.suricata.alertsLastHour}${L.suricata ? '' : ' · OFF'}` : '—'),
+    chip('CROWDSEC BANS', d?.layers ? `${d.crowdsec.bans}${L.crowdsec && L.bouncer ? '' : ' · OFF'}` : '—'));
+  note.textContent = d?.layers
+    ? (d.crowdsec.decisions || []).slice(0, 5).map(x => `ban ${x.value} ${x.scenario || ''} ${x.duration || ''}`).join('   ') || 'No bans right now.'
+    : 'Nothing installed yet. TJ runs the root steps in tools/netdefense/INSTALL.md; never blocked: router 192.168.1.254, this computer 192.168.1.79.';
+}
+loadNetDefense(); setInterval(loadNetDefense, 60000);
 
 /* ── DeepSeek tether ── */
 let ds = null, lastStatusPull = 0;

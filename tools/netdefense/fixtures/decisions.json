@@ -1,0 +1,7 @@
+[
+ {"id": 1, "scenario": "crowdsecurity/iptables-scan-multi_ports", "source": {"ip": "192.168.1.65", "scope": "Ip", "value": "192.168.1.65"},
+  "decisions": [{"id": 11, "origin": "crowdsec", "type": "ban", "scope": "Ip", "value": "192.168.1.65", "duration": "3h59m", "scenario": "crowdsecurity/iptables-scan-multi_ports"}]},
+ {"id": 2, "scenario": "crowdsecurity/suricata-major-severity", "source": {"ip": "192.168.1.66", "scope": "Ip", "value": "192.168.1.66"},
+  "decisions": [{"id": 12, "origin": "crowdsec", "type": "ban", "scope": "Ip", "value": "192.168.1.66", "duration": "3h10m", "scenario": "crowdsecurity/suricata-major-severity"},
+                {"id": 13, "origin": "cscli", "type": "captcha", "scope": "Ip", "value": "192.168.1.67", "duration": "1h", "scenario": "manual"}]}
+]

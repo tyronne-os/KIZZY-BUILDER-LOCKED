@@ -10,7 +10,11 @@ export function flagTrials({ dataDir, fetchImpl = fetch }) {
   const write = (all) => fs.writeFileSync(file, all.map((r) => JSON.stringify(r)).join('\n') + (all.length ? '\n' : ''), { mode: 0o600 });
 
   async function prices() {
-    const r = await fetchImpl('https://huggingface.co/api/jobs/hardware', { signal: AbortSignal.timeout(20000) });
+    /* TJ, 2026-11-29: nothing points at Hugging Face, so the hub price list address was removed (2026-12-01 23:50 CST).
+       A price list can still be handed in (tests do), or named in KIZZY_GPU_PRICE_LIST. */
+    const list = process.env.KIZZY_GPU_PRICE_LIST || '';
+    if (!list && fetchImpl === fetch) throw new Error('no GPU price list: Hugging Face is switched off in Kizzy (TJ, 2026-11-29)');
+    const r = await fetchImpl(list, { signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`price list answered ${r.status}`);
     return Object.fromEntries((await r.json()).map((h) => {
       const unit = h.unitCostUSD ?? (h.unitCostMicroUSD || 0) / 1e6;

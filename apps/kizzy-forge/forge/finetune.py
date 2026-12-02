@@ -126,9 +126,10 @@ def fine_tune(model: nn.Module, tokenizer: tok.Tokenizer, steps: int = 10, batch
 
 def _safe_load(path: str | Path, **kw):
     """Read a checkpoint with weights_only pinned on, so no code can run."""
-    kw["weights_only"] = True
-    # torch.serialization.load is the same reader with weights_only pinned on.
-    return torch.serialization.load(path, **kw)
+    kw.pop("weights_only", None)
+    # torch.serialization.load is the same reader; weights_only=True is written out so an audit can see it
+    # (bandit B614, first wall audit 2026-12-01 23:20 CST).
+    return torch.serialization.load(path, weights_only=True, **kw)
 
 
 def save_adapters(model: nn.Module, run: str | Path, name: str = "adapters.pt") -> Path:

@@ -53,6 +53,26 @@
     {
       "at": "2026-12-01 23:11 CST",
       "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:17 CST",
+      "what": "check WO-4: 6/7 pass"
+    },
+    {
+      "at": "2026-12-01 23:17 CST",
+      "what": "check WO-2: 5/11 pass"
+    },
+    {
+      "at": "2026-12-01 23:19 CST",
+      "what": "check WO-2.1: 0/0 pass"
+    },
+    {
+      "at": "2026-12-01 23:19 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:19 CST",
+      "what": "check WO-2: 7/11 pass"
     }
   ],
   "results": {
@@ -60,136 +80,136 @@
       "id": "WO1.1",
       "wo": 1,
       "ok": true,
-      "ms": 400,
-      "at": "2026-12-01 23:11 CST",
-      "tail": " from the log after a restart\nPASS status counts strikes in the last hour\nPASS GET /api/firstwall/status answers from the wall\nPASS the cross-site prober is banned\nPASS Kizzy's own page on the same browser still passes\nPASS On-Site and Kizzy page polling (9300 requests in 30 min) is never refused\nPASS and never struck or banned\nPASS the board polled from a script without browser labels is not refused either\nPASS the gate costs 0.0049 ms a request on average (budget 2 ms)\nPASS 99 in 100 requests clear the gate in 0.0159 ms (budget 2 ms)\n  slowest single request: 13.893 ms (one outlier in 2000)\n"
+      "ms": 333,
+      "at": "2026-12-01 23:19 CST",
+      "tail": " from the log after a restart\nPASS status counts strikes in the last hour\nPASS GET /api/firstwall/status answers from the wall\nPASS the cross-site prober is banned\nPASS Kizzy's own page on the same browser still passes\nPASS On-Site and Kizzy page polling (9300 requests in 30 min) is never refused\nPASS and never struck or banned\nPASS the board polled from a script without browser labels is not refused either\nPASS the gate costs 0.0041 ms a request on average (budget 2 ms)\nPASS 99 in 100 requests clear the gate in 0.0353 ms (budget 2 ms)\n  slowest single request: 11.599 ms (one outlier in 2000)\n"
     },
     "WO1.2": {
       "id": "WO1.2",
       "wo": 1,
-      "ok": false,
-      "ms": 36,
-      "at": "2026-12-01 23:11 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 884,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "rst line of the upgrade handler\nPASS the server still binds to 127.0.0.1 only\nPASS the private server came up\nPASS the live server listens on 127.0.0.1 only (127.0.0.1:44467)\nPASS an ordinary page passes the wall\nPASS and carries the security headers\nPASS the first two probes of /.env get a plain 404\nPASS the third probe has its socket destroyed with no reply\nPASS the banned test client is cut off from every page\nPASS a different client still gets in\nPASS /api/firstwall/status shows the ban\nPASS and the strikes of the last hour\nPASS data log has the strikes and the ban, each with Central time\n"
     },
     "WO1.3": {
       "id": "WO1.3",
       "wo": 1,
-      "ok": false,
-      "ms": 37,
-      "at": "2026-12-01 23:11 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 640,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "son data file (/kv-lenses.json) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS api route (/api/experts) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS api route the board polls (/api/tether/live) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS wall status (/api/firstwall/status) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS not found (/no-such-page.html) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [404]\nPASS refused probe (/.env) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [404]\n"
     },
     "WO1.4": {
       "id": "WO1.4",
       "wo": 1,
-      "ok": false,
-      "ms": 32,
-      "at": "2026-12-01 23:11 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 768,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "PASS finds a shell command built from request data\nPASS finds a write to a path taken from the request\nPASS finds pickle, yaml.load and torch.load without weights_only\nPASS accepts the safe loads\nPASS finds hub addresses\nPASS a clean file has no findings\nPASS the command exits 1 on findings\nPASS and prints file:line for each\nPASS and stamps its summary with Central time\nPASS --only hub narrows to hub addresses\nPASS the real tree (348 files) has no findings\nPASS the scan took 0.3 s (budget 60 s)\n2026-12-01 23:19 CST  seccheck: 0 findings in 348 files (all rules; server web tools apps) in 0.3 s\n"
     },
     "WO1.5": {
       "id": "WO1.5",
       "wo": 1,
-      "ok": false,
-      "ms": 31,
-      "at": "2026-12-01 23:11 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 103,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "2026-12-01 23:19 CST  seccheck: 0 findings in 141 files (hub; server web) in 0.1 s\n"
     },
     "WO1.6": {
       "id": "WO1.6",
       "wo": 1,
-      "ok": false,
-      "ms": 41,
-      "at": "2026-12-01 23:11 CST",
-      "tail": "/home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/bin/python: No module named bandit\n"
+      "ok": true,
+      "ms": 549,
+      "at": "2026-12-01 23:19 CST",
+      "tail": ""
     },
     "WO2.1": {
       "id": "WO2.1",
       "wo": 2,
-      "ok": false,
-      "ms": 32,
-      "at": "2026-12-01 23:02 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 56,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "PASS seven pages are swept\nPASS budgets are the ones in the work order\nPASS a clean sweep has no misses\nPASS the file is dated\nPASS the dated json exists\nPASS all seven pages are in the file\nPASS scores and vitals are kept\nPASS report.md has a row per page\nPASS report.md says all inside budget\nPASS a slow page is a miss\nPASS a low score is a miss\nPASS a shifting page is a miss\nPASS a blocked page is a miss\nPASS latest reads the newest file\nPASS latest on an empty folder is null\n"
     },
     "WO2.2": {
       "id": "WO2.2",
       "wo": 2,
       "ok": false,
-      "ms": 45,
-      "at": "2026-12-01 23:02 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ms": 54,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "OVER BUDGET:\nindex.html: performance 45 < 80\nindex.html: CLS 0.727 >= 0.1\non-site.html: CLS 0.128 >= 0.1\nclassroom.html: performance 57 < 80\nclassroom.html: LCP 5039 ms >= 2500 ms\nclassroom.html: CLS 0.213 >= 0.1\nkizzy-edu.html: performance 69 < 80\nkizzy-edu.html: LCP 5558 ms >= 2500 ms\nshelf.html: performance 77 < 80\nshelf.html: TBT 504 ms >= 300 ms\ndr-jekyll.html: performance 41 < 80\ndr-jekyll.html: LCP 6657 ms >= 2500 ms\ndr-jekyll.html: CLS 0.537 >= 0.1\nkrewe.html: performance 70 < 80\nkrewe.html: LCP 2706 ms >= 2500 ms\n"
     },
     "WO2.3": {
       "id": "WO2.3",
       "wo": 2,
       "ok": false,
-      "ms": 50,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 45,
+      "at": "2026-12-01 23:19 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO2.4": {
       "id": "WO2.4",
       "wo": 2,
       "ok": false,
-      "ms": 50,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 39,
+      "at": "2026-12-01 23:19 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO2.5": {
       "id": "WO2.5",
       "wo": 2,
       "ok": false,
-      "ms": 32,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 37,
+      "at": "2026-12-01 23:19 CST",
       "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
     },
     "WO2.6": {
       "id": "WO2.6",
       "wo": 2,
       "ok": true,
-      "ms": 45,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 59,
+      "at": "2026-12-01 23:19 CST",
       "tail": "PASS\n"
     },
     "WO2.7": {
       "id": "WO2.7",
       "wo": 2,
-      "ok": false,
-      "ms": 40,
-      "at": "2026-12-01 23:02 CST",
-      "tail": "FAIL: color role tertiary missing or not a 6-digit hex\n"
+      "ok": true,
+      "ms": 47,
+      "at": "2026-12-01 23:19 CST",
+      "tail": "PASS\n"
     },
     "WO2.8": {
       "id": "WO2.8",
       "wo": 2,
       "ok": true,
-      "ms": 39,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 58,
+      "at": "2026-12-01 23:19 CST",
       "tail": "PASS\n"
     },
     "WO2.9": {
       "id": "WO2.9",
       "wo": 2,
       "ok": true,
-      "ms": 44,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 52,
+      "at": "2026-12-01 23:19 CST",
       "tail": "PASS\n"
     },
     "WO2.10": {
       "id": "WO2.10",
       "wo": 2,
       "ok": true,
-      "ms": 40,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 47,
+      "at": "2026-12-01 23:19 CST",
       "tail": "PASS\n"
     },
     "WO2.11": {
       "id": "WO2.11",
       "wo": 2,
       "ok": true,
-      "ms": 46,
-      "at": "2026-12-01 23:02 CST",
+      "ms": 64,
+      "at": "2026-12-01 23:19 CST",
       "tail": "PASS\n"
     },
     "WO3.1": {
@@ -227,58 +247,58 @@
     "WO4.1": {
       "id": "WO4.1",
       "wo": 4,
-      "ok": false,
-      "ms": 7,
-      "at": "2026-12-01 23:10 CST",
-      "tail": "bash: tools/netdefense/inspect.sh: No such file or directory\n"
+      "ok": true,
+      "ms": 134,
+      "at": "2026-12-01 23:17 CST",
+      "tail": ""
     },
     "WO4.2": {
       "id": "WO4.2",
       "wo": 4,
-      "ok": false,
-      "ms": 6,
-      "at": "2026-12-01 23:10 CST",
-      "tail": "bash: tools/tests/netdefense-dryrun.test.sh: No such file or directory\n"
+      "ok": true,
+      "ms": 135,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "PASS dry run exits 0\nPASS dry run says so\nPASS sysctl hardening listed\nPASS ufw default deny incoming and logging medium listed\nPASS ARP pin and dispatcher listed\nPASS gateway MAC printed for TJ to confirm\nPASS no block rule for any address\nPASS nothing changed (sysctl.d, dispatcher, ufw config, ARP, kernel values)\nPASS refuses without root\nPASS refusal changed nothing\nPASS rollback dry run lists the undo and changes nothing\nnetdefense dry run: all pass\n"
     },
     "WO4.3": {
       "id": "WO4.3",
       "wo": 4,
-      "ok": false,
-      "ms": 41,
-      "at": "2026-12-01 23:10 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 50,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "without root and has --dry-run\nPASS apply-baseline pins only after the MAC is confirmed\nPASS INSTALL never registers or enrolls CrowdSec with an outside service\nPASS INSTALL copies the allowlist before CrowdSec starts blocking\nPASS INSTALL marks every step for TJ and has a rollback for every step\nPASS Suricata diff: HOME_NET is this computer, interface wlo1, profile low, local.rules, detection only\nPASS Suricata diff hunks are well formed\nPASS a CrowdSec ban on the router or this computer is flagged\nPASS exposure fails on a LAN TCP listener and passes loopback only\nnetdefense safety: all pass\n"
     },
     "WO4.4": {
       "id": "WO4.4",
       "wo": 4,
-      "ok": false,
-      "ms": 36,
-      "at": "2026-12-01 23:10 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 52,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "WARN  UDP listener reachable from the LAN: 0.0.0.0:47354\nWARN  UDP listener reachable from the LAN: 224.0.0.251:5353\nWARN  UDP listener reachable from the LAN: 0.0.0.0:5353\nWARN  UDP listener reachable from the LAN: [::]:39846\nWARN  UDP listener reachable from the LAN: [::]:5353\nPASS  no non-loopback TCP listener; ufw enabled, default incoming DROP\n"
     },
     "WO4.5": {
       "id": "WO4.5",
       "wo": 4,
-      "ok": false,
-      "ms": 37,
-      "at": "2026-12-01 23:10 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 80,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "PASS counts only alert events and skips bad lines\nPASS alerts in the last hour\nPASS top signature and top source\nPASS the local rogue DHCP rule is seen\nPASS CrowdSec bans counted, captcha left out\nPASS no protected address banned in the sample\nPASS flat decision arrays and empty output are accepted\nPASS CLI prints the same summary as JSON\nnetdefense parse: all pass\n"
     },
     "WO4.6": {
       "id": "WO4.6",
       "wo": 4,
-      "ok": false,
-      "ms": 33,
-      "at": "2026-12-01 23:10 CST",
-      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+      "ok": true,
+      "ms": 42,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "PASS status file path is ~/.local/share/kizzy/netdefense.json\nPASS absent file answers deployed false\nPASS a broken file answers deployed false, not a crash\nPASS fixture answers deployed true with the numbers\nPASS one inactive layer means NOT deployed\nPASS an old file is marked stale\nPASS server.mjs wires GET /api/netdefense/status to this handler\nPASS the handler runs no command and writes nothing\nnetdefense route: all pass\n"
     },
     "WO4.7": {
       "id": "WO4.7",
       "wo": 4,
       "ok": false,
-      "ms": 6,
-      "at": "2026-12-01 23:10 CST",
-      "tail": "bash: tools/netdefense/inspect.sh: No such file or directory\n"
+      "ms": 70,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "Kizzy network defense verify, 2026-12-01 23:17 CST\nOK       ufw enabled, default incoming DROP\nMISSING  gateway 192.168.1.254 ARP entry pinned (permanent, f8:9b:6e:7b:12:b1)\nMISSING  arpwatch active\nMISSING  suricata active\nMISSING  crowdsec active\nMISSING  crowdsec-firewall-bouncer (nftables) active\nNOTE     ufw logging is 'low', plan wants medium (scan log for CrowdSec)\n5 layer(s) missing. TJ: see tools/netdefense/INSTALL.md.\n"
     }
   },
   "strikes": {},

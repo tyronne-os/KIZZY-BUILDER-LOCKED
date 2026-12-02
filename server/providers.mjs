@@ -14,7 +14,7 @@ const FILE = path.join(DIR, 'providers.json');
 const SESSION = crypto.randomUUID();
 
 export const PROVIDERS = {
-  huggingface: { label: 'Hugging Face', aliases: 'hf inference router', models: 'https://router.huggingface.co/v1/models', chat: 'https://router.huggingface.co/v1/chat/completions', hint: 'Token from huggingface.co/settings/tokens', editable: false },
+  /* The Hugging Face router was removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 23:50 CST). */
   'nvidia-nim': { label: 'NVIDIA NGC NIM', aliases: 'nvidia developer ngc nim build', models: 'https://integrate.api.nvidia.com/v1/models', chat: 'https://integrate.api.nvidia.com/v1/chat/completions', hint: 'nvapi- key from build.nvidia.com', editable: true },
   'nvidia-enterprise': { label: 'NVIDIA Enterprise', aliases: 'nvidia ai enterprise exclusive', models: 'https://integrate.api.nvidia.com/v1/models', chat: 'https://integrate.api.nvidia.com/v1/chat/completions', hint: 'Your Enterprise key (and endpoint, if you were given one)', editable: true },
   'opencode-go': { label: 'OpenCode Go', aliases: 'opencode go subscription', models: 'https://opencode.ai/inference/go/v1/models', chat: 'https://opencode.ai/inference/go/openai/v1/chat/completions', hint: 'Key from your OpenCode console', editable: false },
@@ -42,7 +42,6 @@ const paidBlocked = (id, model) => { if (PROVIDERS[id]?.freeOnly && !isFreeModel
 
 const COSTS = {
   openrouter: 'Free models only. Free providers may log or train on what is sent',
-  huggingface: 'Monthly credits come with Pro; use beyond them is billed to your Hugging Face account',
   'nvidia-nim': 'Developer program access has usage limits; check build.nvidia.com',
   'nvidia-enterprise': 'Covered by your NVIDIA Enterprise agreement; check its terms',
   'opencode-go': 'Your OpenCode Go subscription, with usage limits',

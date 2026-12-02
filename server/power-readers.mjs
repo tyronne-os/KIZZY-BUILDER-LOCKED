@@ -62,12 +62,10 @@ export function powerReaders({ kaggleStatus, legacyKaggle, kaggleUrl }) {
     },
     voice: {
       label: 'HF live voice',
+      /* TJ, 2026-11-29: nothing points at Hugging Face; the hosted voice Space is off and its address was removed
+         (first wall audit, 2026-12-01 23:50 CST). */
       async read() {
-        const token = fs.readFileSync(path.join(os.homedir(), '.cache/huggingface/token'), 'utf8').trim();
-        const rt = await getJson('https://huggingface.co/api/spaces/AIBRUH/kizzy-live-voice/runtime', token);
-        const on = /^RUNNING|BUILDING|APP_STARTING/.test(rt.stage);
-        const hardware = rt.hardware?.current || rt.hardware?.requested || '';
-        return { state: on ? 'active' : 'inactive', detail: on ? hardware : String(rt.stage).toLowerCase(), gpu: on ? hardware : '', hourly: on ? VOICE_HOURLY : 0 };
+        return { state: 'inactive', detail: 'Hugging Face is switched off', gpu: '', hourly: 0 };
       },
     },
     runway: {

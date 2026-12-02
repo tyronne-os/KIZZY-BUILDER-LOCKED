@@ -35,10 +35,20 @@ def payload(gguf: str | Path, slot: int, persona: str | None = None,
     }
 
 
+def _loopback(url: str) -> str:
+    """Only plain http to Kizzy on 127.0.0.1:8099 is ever opened: no file:, no other host.
+    (bandit B310, first wall audit 2026-12-01 23:20 CST)"""
+    if not url.startswith(f"{BASE}/"):
+        raise ValueError(f"refusing to open {url!r}: only {BASE} is allowed")
+    return url
+
+
 def server_answers(timeout: float = TIMEOUT) -> bool:
     """True only when the Kizzy server replies to a plain GET on the library."""
     try:
-        with urllib.request.urlopen(f"{BASE}/api/library", timeout=timeout) as r:
+        url = _loopback(f"{BASE}/api/library")
+        # B310 reviewed: _loopback lets through only plain http to 127.0.0.1:8099.
+        with urllib.request.urlopen(url, timeout=timeout) as r:  # nosec B310
             return 200 <= r.status < 300
     except (urllib.error.URLError, OSError, ValueError):
         return False
@@ -62,13 +72,14 @@ def register(gguf: str | Path, slot: int, *, shelf: bool = False,
         out["reason"] = f"no server answering at {BASE}"
         return out
     req = urllib.request.Request(
-        f"{BASE}/api/library/{int(slot)}",
+        _loopback(f"{BASE}/api/library/{int(slot)}"),
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        # B310 reviewed: req was built through _loopback.
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310
             out["reply"] = json.loads(r.read().decode("utf-8") or "{}")
             out["posted"] = 200 <= r.status < 300
             out["reason"] = "posted" if out["posted"] else f"server said {r.status}"
