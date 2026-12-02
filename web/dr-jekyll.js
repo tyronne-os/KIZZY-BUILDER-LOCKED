@@ -576,7 +576,42 @@
           if (!groups.length) return;
           nvPick.replaceChildren(dsGroup, ...groups);  // keep DeepSeek at top
           nvPick.value = window.jkNvidiaModel = dsGroup.firstChild.value;
+          applyTutorParams(nvPick);  // apply after catalog loads
         }).catch(() => {});
+        applyTutorParams(nvPick);  // apply immediately from fixed options too
+      }
+
+      function applyTutorParams(nvPick) {
+        const sp = new URLSearchParams(location.search);
+        const rawModel = sp.get('model');
+        const isTutor  = sp.get('tutor') === '1';
+        const slot     = sp.get('slot');
+        if (rawModel && nvPick) {
+          // try exact match first, then nvidia-nim/ prefix
+          const tryVals = [rawModel, `nvidia-nim/${rawModel}`];
+          for (const v of tryVals) {
+            const opt = Array.from(nvPick.options).find(o => o.value === v);
+            if (opt) { nvPick.value = window.jkNvidiaModel = opt.value; break; }
+          }
+          // if no option exists, inject one so the selection holds
+          if (!nvPick.value || (nvPick.value !== rawModel && nvPick.value !== `nvidia-nim/${rawModel}`)) {
+            const name = rawModel.split('/').pop().replace(/[-_]/g,' ');
+            const opt = new Option(`★ ${name}`, rawModel, true, true);
+            nvPick.prepend(opt);
+            nvPick.value = window.jkNvidiaModel = rawModel;
+          }
+        }
+        if (isTutor) {
+          const label = document.getElementById('jkChatModelLabel');
+          if (label && !document.getElementById('tutorBanner')) {
+            const banner = document.createElement('div');
+            banner.id = 'tutorBanner';
+            banner.style.cssText = 'margin-top:8px;padding:7px 12px;background:#1a1a0a;border:1px solid rgba(246,215,122,.3);border-radius:6px;font:700 10px/1.4 monospace;color:#f6d77a;letter-spacing:.06em';
+            const modelName = (rawModel || '').split('/').pop().replace(/[-_]/g,' ').toUpperCase();
+            banner.textContent = `1-ON-1 TUTOR · ${modelName || 'STAFF MEMBER'} · SLOT ${slot || '?'} — Confirm capability before deployment.`;
+            label.closest('.jk-chat-model').after(banner);
+          }
+        }
       }
     }
 

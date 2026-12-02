@@ -54,6 +54,8 @@ tools/               Dev tools, test runners
 - [ ] `/flow.html` → React Flow canvas — visual backend node graph (IN PROGRESS)
 - [ ] LULU White landing page → `/lulu.html` (HIGH PRIORITY)
 - [ ] LULU companion chat UI → separate repo, shadcn/ui stack
+- [ ] The Classroom → `/api/classroom/start?slot=N` → Podman container + Dr. Jekyll session
+- [ ] 1-on-1 Tutor → wired (button on Kizzy Edu drawer, `?tutor=1&model=X&slot=N` on Jekyll); Classroom backend pending
 
 ---
 
@@ -74,6 +76,13 @@ tools/               Dev tools, test runners
 - Remotion video: ComfyUI stills → polished demo videos
 
 ### LOW PRIORITY
+- **The Classroom** (Podman container → Dr. Jekyll integration)
+  - The Classroom IS the Podman image — the actual execution environment for 1-on-1 tutor sessions
+  - Flow: Kizzy Edu "1-on-1 Tutor" button → Dr. Jekyll (model pre-selected) → Podman container spins for that session
+  - Dr. Jekyll becomes the interface; the Podman image is the compute sandbox
+  - From there the model gets shaped into what it needs to be, then deployed
+  - Build order: Podman image first → wire `/api/classroom/start?slot=N` → Jekyll picks up session URL
+  - Human-in-loop flag on dark site staff (Lulu) means TJ approves before the container launches
 - Podman uncensored-coder container
 - MiniMind fine-tuning pipeline on Kizzy task schemas
 - OpenRouter key wiring via add-key.sh

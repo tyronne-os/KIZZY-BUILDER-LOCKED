@@ -35,10 +35,15 @@ function save(db) {
 const STAGES = ['placed', 'orientation', 'vaccination', 'background_check', 'deployed'];
 
 export const DEPARTMENTS = {
-  highclere:    { label: 'Kizzy Highclere', desc: 'Custom Highclere models', color: '#f6d77a' },
-  digital_human:{ label: 'Digital Human',   desc: 'Custom digital-human models', color: '#ff6eb4' },
-  wealth:       { label: 'Wealth',          desc: 'Trading & sports modeling', color: '#39ff14' },
-  market:       { label: 'Market',          desc: 'Market penetration', color: '#5ec9ff' },
+  /* External — leave the building */
+  highclere:    { label: 'Kizzy Highclere', desc: 'Custom Highclere models',          color: '#f6d77a', internal: false },
+  digital_human:{ label: 'Digital Human',   desc: 'Custom digital-human models',      color: '#ff6eb4', internal: false },
+  wealth:       { label: 'Wealth',          desc: 'Trading & sports modeling',        color: '#39ff14', internal: false },
+  market:       { label: 'Market',          desc: 'Market penetration',               color: '#5ec9ff', internal: false },
+  /* Internal — stay in the building */
+  engineering:  { label: 'Engineering',     desc: 'Internal engineering team',        color: '#a78bfa', internal: true },
+  security:     { label: 'Security',        desc: 'Internal security & audit',        color: '#ff4040', internal: true },
+  lulu:         { label: 'LULU',            desc: 'Dark site — companion staff',      color: '#ff6eb4', internal: true, dark_site: true, human_loop: true },
 };
 
 /* Boot pipeline on a slot — called by assign() after placement.
@@ -142,7 +147,10 @@ export function deploy(slot, { branch, department, task, note = '' } = {}) {
   }
 
   // branch: 'department' | 'task_learning' | 'powered_up'
-  s.pipeline.deployment = { branch: branch || 'powered_up', department: department || null, task: task || null, powered_at: ts, note };
+  const deptMeta = department ? DEPARTMENTS[department] : null;
+  const dark_site = deptMeta?.dark_site || false;
+  const human_loop = deptMeta?.human_loop || false;
+  s.pipeline.deployment = { branch: branch || 'powered_up', department: department || null, task: task || null, powered_at: ts, note, dark_site, human_loop };
   s.pipeline.log.push({ ts, event: 'deployed', note: `Branch: ${branch}. Dept: ${department || '-'}. Task: ${task || '-'}.` });
 
   if (branch === 'powered_up' || !branch) {

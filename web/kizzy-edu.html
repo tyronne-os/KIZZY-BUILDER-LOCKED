@@ -122,6 +122,16 @@ body{margin:0;min-height:100dvh;background:#12061f var(--canvas) center/cover fi
 .pl-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .pl-row span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--sc,var(--muted))}
 .pl-row b{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--sc,#e8e8f0)}
+/* 1-on-1 Tutor */
+.tutor-row{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.tutor-btn{display:block;width:100%;padding:11px 16px;border-radius:8px;background:#1a1a2a;border:1px solid rgba(255,255,255,.15);color:#e8e8f0;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-align:center;cursor:pointer;text-decoration:none;transition:border-color .18s,background .18s}
+.tutor-btn:hover{border-color:var(--gold-2);background:#222236}
+.tutor-btn.human-loop{border-color:rgba(255,64,64,.4);color:#ff9090}
+.tutor-btn.human-loop:hover{border-color:#ff4040;background:#1a0a0a}
+.tutor-warn{margin-top:6px;font-family:var(--mono);font-size:10px;color:#ff6060;letter-spacing:.04em;text-align:center}
+/* dark site / human loop badges */
+.dark-site-badge{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;color:#ff6eb4;border:1px solid rgba(255,110,180,.3);padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.human-loop-badge{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#ff9090;background:rgba(255,64,64,.1);border:1px solid rgba(255,64,64,.25);padding:5px 10px;border-radius:4px;margin-bottom:10px;line-height:1.4}
 .under{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
 .under span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .under span:last-child{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);white-space:nowrap}
@@ -335,13 +345,21 @@ function pipelineSection(b) {
       <div class="pl-label">${m.label}</div>
     </div>`;
   }).join('');
-  const dept = pl.deployment?.department;
-  const deptStr = dept ? ` · ${dept.replace('_',' ').toUpperCase()}` : '';
+  const dep = pl.deployment || {};
+  const dept = dep.department;
+  const deptStr = dept ? ` · ${dept.replace(/_/g,' ').toUpperCase()}` : '';
+  const isDarkSite = dep.dark_site || false;
+  const isHumanLoop = dep.human_loop || false;
   const log = (pl.log || []).slice(-4).reverse().map(e =>
     `<div class="pl-log-row"><span>${new Date(e.ts).toLocaleString()}</span><span>${esc(e.note || e.event)}</span></div>`
   ).join('');
+  const humanBadge = isHumanLoop
+    ? `<div class="human-loop-badge">⚠ HUMAN IN LOOP — any interaction with humans requires approval</div>` : '';
+  const darkBadge = isDarkSite
+    ? `<div class="dark-site-badge">◉ DARK SITE STAFF</div>` : '';
   return `<div class="pl-wrap">
     <div class="pl-head">PIPELINE <span style="color:${curMeta.color}">${curMeta.label}${deptStr}</span></div>
+    ${darkBadge}${humanBadge}
     <div class="pl-track">${steps}</div>
     ${log ? `<div class="pl-log">${log}</div>` : ''}
   </div>`;
@@ -365,7 +383,16 @@ function open(slotNo) {
       <dt>Uses</dt><dd>${s.use_count || 0}</dd>
       <dt>Last used</dt><dd>${s.last_used ? new Date(s.last_used).toLocaleString() : 'not yet'}</dd>
     </dl>
-    ${pipelineSection(b)}`;
+    ${pipelineSection(b)}
+    <div class="tutor-row">
+      <a class="tutor-btn${b.slot.pipeline?.deployment?.human_loop ? ' human-loop' : ''}"
+         href="/dr-jekyll.html?model=${encodeURIComponent(s.model)}&tutor=1&slot=${s.slot}"
+         target="_blank">
+        ${b.slot.pipeline?.deployment?.human_loop ? '⚠ ' : ''}1-on-1 Tutor session
+      </a>
+      ${b.slot.pipeline?.deployment?.human_loop
+        ? `<div class="tutor-warn">Human approval required before this session begins.</div>` : ''}
+    </div>`;
   $('drawer').classList.add('on'); $('scrim').classList.add('on');
   $('dx').onclick = close;
 }
