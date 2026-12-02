@@ -8,7 +8,18 @@
       "placed": "2026-12-01T05:11:24.480Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.480Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.480Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "2": {
       "model": "moonshotai/kimi-k3.1-pro",
@@ -18,7 +29,18 @@
       "placed": "2026-12-01T05:11:24.483Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.483Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.483Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "3": {
       "model": "mistralai/mistral-large-4-1t-a52b",
@@ -28,7 +50,18 @@
       "placed": "2026-12-01T05:11:24.484Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.484Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.484Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "4": {
       "model": "google/gemma-3-12b-it",
@@ -38,7 +71,18 @@
       "placed": "2026-12-01T05:11:24.484Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.484Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.484Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "5": {
       "model": "google/gemma-3-4b-it",
@@ -48,7 +92,18 @@
       "placed": "2026-12-01T05:11:24.485Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.485Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.485Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "6": {
       "model": "bigcode/starcoder2-15b",
@@ -58,7 +113,18 @@
       "placed": "2026-12-01T05:11:24.486Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.486Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.486Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "11": {
       "model": "dolphin3-qwen2.5-3b:latest",
@@ -68,7 +134,18 @@
       "placed": "2026-12-01T05:11:24.486Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.486Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.486Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "12": {
       "model": "phi-4-mini-heretic:latest",
@@ -78,7 +155,18 @@
       "placed": "2026-12-01T05:11:24.487Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.487Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.487Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     },
     "13": {
       "model": "moondream:latest",
@@ -88,8 +176,19 @@
       "placed": "2026-12-01T05:11:24.488Z",
       "training_minutes": 0,
       "use_count": 0,
-      "last_used": null
+      "last_used": null,
+      "pipeline": {
+        "stage": "placed",
+        "started_at": "2026-12-01T05:11:24.488Z",
+        "log": [
+          {
+            "ts": "2026-12-01T05:11:24.488Z",
+            "event": "placed",
+            "note": "Existing staff member. Pipeline initialized."
+          }
+        ]
+      }
     }
   },
-  "updated": "2026-12-01T05:44:52.403Z"
+  "updated": "2026-12-02T01:12:08.789Z"
 }

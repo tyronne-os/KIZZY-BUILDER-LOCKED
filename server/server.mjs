@@ -109,6 +109,7 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { verifyModels, gate, QUARANTINE_DIR } from './integrity.mjs';
 import { getShelf, assign as libraryAssign, remove as libraryRemove, logUse as libraryLogUse } from './model-library.mjs';
+import { bootstrapExisting, advanceStage, completeOrientation, completeVaccination, deploy, getPipeline, getPipelineAll, DEPARTMENTS } from './model-pipeline.mjs';
 
 const execFileAsync = promisify(execFile);
 function shellQuote(s) { return `'${String(s ?? '').replace(/'/g, `'\\''`)}'`; }
@@ -3388,6 +3389,45 @@ const server = http.createServer(async (req, res) => {
       const b = await body(req);
       libraryLogUse(slot, b.durationMs || 0);
       return json(res, 200, { ok: true });
+    }
+
+    /* ── Model Pipeline (Shelf Training) ────────────────────────── */
+    if (req.method === 'POST' && p === '/api/pipeline/bootstrap') {
+      const n = bootstrapExisting();
+      return json(res, 200, { bootstrapped: n });
+    }
+    if (req.method === 'GET' && p === '/api/pipeline') {
+      return json(res, 200, { departments: DEPARTMENTS, staff: getPipelineAll() });
+    }
+    if (req.method === 'GET' && p.startsWith('/api/pipeline/')) {
+      const slot = p.split('/')[3];
+      const pl = getPipeline(slot);
+      if (!pl) return json(res, 404, { error: 'no pipeline for slot' });
+      return json(res, 200, pl);
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/advance')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const stage = advanceStage(slot, b);
+      return json(res, 200, { stage });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/orientation')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const stage = completeOrientation(slot, b);
+      return json(res, 200, { stage });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/vaccination')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const stage = completeVaccination(slot, b);
+      return json(res, 200, { stage });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/deploy')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const pl = deploy(slot, b);
+      return json(res, 200, pl);
     }
 
     /* ── Dispatch: auto-route to best NIM model by task type ──── */

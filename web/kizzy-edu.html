@@ -96,6 +96,32 @@ body{margin:0;min-height:100dvh;background:#12061f var(--canvas) center/cover fi
 .size{margin-top:1cqw;font-size:26cqw;font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--accent)}
 .foot{margin-top:auto;padding-top:3cqw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:4.4cqw;letter-spacing:.08em}
 .foot b{font-weight:700}.foot span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-bar{position:absolute;bottom:0;left:0;right:0;font-family:var(--mono);font-size:3.4cqw;font-weight:700;letter-spacing:.12em;text-align:center;padding:2.2cqw 0;border-top:1px solid;background:rgba(6,6,8,.72);backdrop-filter:blur(2px)}
+.stage-bar.deployed{animation:stagePulse 2.4s ease-in-out infinite}
+@keyframes stagePulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* pipeline drawer */
+.pl-wrap{margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+.pl-head{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.pl-track{display:flex;gap:0;align-items:center;margin-bottom:12px}
+.pl-step{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.pl-step+.pl-step::before{content:'';position:absolute;top:6px;right:50%;left:-50%;height:1px;background:rgba(255,255,255,.12)}
+.pl-step.done .pl-dot{background:#39ff14;border-color:#39ff14;box-shadow:0 0 6px #39ff14}
+.pl-step.done::before{background:#39ff14;opacity:.5}
+.pl-step.active .pl-dot{background:var(--sc,#f6d77a);border-color:var(--sc,#f6d77a);box-shadow:0 0 10px var(--sc,#f6d77a);animation:stagePulse 1.6s ease-in-out infinite}
+.pl-step.future .pl-dot{background:transparent;border-color:rgba(255,255,255,.18)}
+.pl-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid;position:relative;z-index:1;flex-shrink:0}
+.pl-label{font-family:var(--mono);font-size:8px;letter-spacing:.08em;margin-top:5px;color:var(--muted);text-align:center;white-space:nowrap}
+.pl-step.active .pl-label{color:#e8e8f0;font-weight:700}
+.pl-step.done .pl-label{color:#39ff14}
+.pl-log{display:flex;flex-direction:column;gap:4px}
+.pl-log-row{display:flex;gap:8px;font-size:10px;font-family:var(--mono)}
+.pl-log-row span:first-child{color:var(--muted);white-space:nowrap;flex-shrink:0}
+.pl-log-row span:last-child{color:#a0a0c0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* pipeline mini-board (right rail) */
+.pl-mini{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.pl-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.pl-row span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--sc,var(--muted))}
+.pl-row b{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--sc,#e8e8f0)}
 .under{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
 .under span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .under span:last-child{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);white-space:nowrap}
@@ -175,6 +201,7 @@ body{margin:0;min-height:100dvh;background:#12061f var(--canvas) center/cover fi
         <div class="stat"><b id="sTrain">0m</b><span>Trained</span></div>
         <div class="stat"><b id="sUses">0</b><span>Uses</span></div>
       </div>
+      <div class="pl-mini" id="plMini"></div>
     </aside>
   </div>
 </div>
@@ -207,9 +234,21 @@ function sizeOf(model) {
 }
 function mins(n) { n = Math.round(n || 0); return n >= 60 ? `${Math.floor(n / 60)}h ${String(n % 60).padStart(2, '0')}m` : `${n}m`; }
 
+const PIPELINE_STAGE = {
+  placed:          { label: 'PLACED',       color: '#6b6b8a' },
+  orientation:     { label: 'ORIENTATION',  color: '#f6d77a' },
+  vaccination:     { label: 'VACCINATION',  color: '#5ec9ff' },
+  background_check:{ label: 'BG CHECK',     color: '#ff8c42' },
+  deployed:        { label: 'DEPLOYED',     color: '#39ff14' },
+  quarantine:      { label: 'QUARANTINE',   color: '#ff4040' },
+};
+function stageOf(slot) {
+  return slot.pipeline?.stage || 'placed';
+}
 function toBook(slot, i) {
   const id = slot.model.toLowerCase();
   const f = S.fam.families.find((x) => id.includes(x.match)) || { ...S.fam.fallback, name: slot.persona || slot.model };
+  const stage = stageOf(slot);
   return {
     ...f, slot,
     size: sizeOf(slot.model) || f.size || '—',
@@ -217,10 +256,15 @@ function toBook(slot, i) {
     full: [f.name, f.ver].filter(Boolean).join(' '),
     provider: PROVIDER[slot.provider] || String(slot.provider || '').toUpperCase(),
     trained: slot.training_minutes || 0,
+    stage, stageMeta: PIPELINE_STAGE[stage] || PIPELINE_STAGE.placed,
   };
 }
 
 function cover(b) {
+  const sc = b.stageMeta.color;
+  const stageBar = b.stage !== 'deployed'
+    ? `<div class="stage-bar" style="color:${sc};border-color:${sc}40">${b.stageMeta.label}</div>`
+    : `<div class="stage-bar deployed" style="color:${sc};border-color:${sc}40">● ACTIVE</div>`;
   return `<div class="cover" style="--bg:${b.bg};--fg:${b.fg};--accent:${b.accent};--line:${b.line};--art:${(ART[b.art] || ART.grid)(b.accent, b.fg)}">
     <div class="press"><span>KIZZY EDU PRESS</span><span>${b.vol}</span></div>
     <div class="art"></div>
@@ -228,6 +272,7 @@ function cover(b) {
     <div class="title">${esc(b.full)}</div>
     <div class="size">${esc(b.size)}</div>
     <div class="foot"><b>${esc(b.house)}</b><span>${esc(b.edition)}</span></div>
+    ${stageBar}
   </div>`;
 }
 
@@ -275,6 +320,33 @@ function go(n) {
   S.dir = n > S.page ? 1 : -1; S.page = n; render();
 }
 
+const STAGE_ORDER = ['placed','orientation','vaccination','background_check','deployed'];
+function pipelineSection(b) {
+  const pl = b.slot.pipeline;
+  if (!pl) return '';
+  const cur = pl.stage || 'placed';
+  const curMeta = PIPELINE_STAGE[cur] || PIPELINE_STAGE.placed;
+  const steps = STAGE_ORDER.map((st, i) => {
+    const done = STAGE_ORDER.indexOf(cur) > i;
+    const active = cur === st;
+    const m = PIPELINE_STAGE[st];
+    return `<div class="pl-step ${done ? 'done' : active ? 'active' : 'future'}" style="${active ? `--sc:${m.color}` : ''}">
+      <div class="pl-dot"></div>
+      <div class="pl-label">${m.label}</div>
+    </div>`;
+  }).join('');
+  const dept = pl.deployment?.department;
+  const deptStr = dept ? ` · ${dept.replace('_',' ').toUpperCase()}` : '';
+  const log = (pl.log || []).slice(-4).reverse().map(e =>
+    `<div class="pl-log-row"><span>${new Date(e.ts).toLocaleString()}</span><span>${esc(e.note || e.event)}</span></div>`
+  ).join('');
+  return `<div class="pl-wrap">
+    <div class="pl-head">PIPELINE <span style="color:${curMeta.color}">${curMeta.label}${deptStr}</span></div>
+    <div class="pl-track">${steps}</div>
+    ${log ? `<div class="pl-log">${log}</div>` : ''}
+  </div>`;
+}
+
 function open(slotNo) {
   const b = S.all.find((x) => x.slot.slot === slotNo);
   if (!b) return;
@@ -292,7 +364,8 @@ function open(slotNo) {
       <dt>Training time</dt><dd>${mins(b.trained)}</dd>
       <dt>Uses</dt><dd>${s.use_count || 0}</dd>
       <dt>Last used</dt><dd>${s.last_used ? new Date(s.last_used).toLocaleString() : 'not yet'}</dd>
-    </dl>`;
+    </dl>
+    ${pipelineSection(b)}`;
   $('drawer').classList.add('on'); $('scrim').classList.add('on');
   $('dx').onclick = close;
 }
@@ -304,6 +377,13 @@ function stats() {
   $('sFam').textContent = new Set(S.all.map((b) => b.id)).size;
   $('sTrain').textContent = mins(t);
   $('sUses').textContent = S.all.reduce((a, b) => a + (b.slot.use_count || 0), 0);
+  // Pipeline mini-board
+  const stageCounts = {};
+  for (const b of S.all) stageCounts[b.stage] = (stageCounts[b.stage] || 0) + 1;
+  $('plMini').innerHTML = Object.entries(stageCounts).map(([st, n]) => {
+    const m = PIPELINE_STAGE[st] || PIPELINE_STAGE.placed;
+    return `<div class="pl-row" style="--sc:${m.color}"><span>${m.label}</span><b>${n}</b></div>`;
+  }).join('');
   $('statusLine').textContent = `${S.all.length} on shelf · ${mins(t)} trained`;
 }
 

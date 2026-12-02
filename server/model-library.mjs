@@ -3,6 +3,7 @@
    Each slot tracks provider, persona, training hours, use count, and last conversation. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { initPipeline } from './model-pipeline.mjs';
 
 const DATA = path.resolve('data/model-library.json');
 
@@ -51,7 +52,9 @@ export function assign(slot, { model, provider, persona, notes } = {}) {
     training_minutes: existing.training_minutes || 0,
     use_count: existing.use_count || 0,
     last_used: existing.last_used || null,
+    pipeline: existing.pipeline || null,
   };
+  if (!db.slots[slot].pipeline) initPipeline(slot, db);
   save(db);
   return db.slots[slot];
 }
