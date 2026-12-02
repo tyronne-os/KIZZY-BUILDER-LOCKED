@@ -12,16 +12,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const DOCTRINE = [
-  { id: 'scripture', rule: 'The spec is scripture.', why: 'Once a project is sealed, MASTER.md and every work order are hashed. If one byte changes, nothing runs until TJ reseals it, and the reseal is written in the ledger.', by: 'seal, check, dispatch' },
+  { id: 'scripture', rule: 'The spec comes first.', why: 'Every work order is written with its checks, reviewed by the Code Review Agent and activated before any code starts. Nothing is locked: TJ ordered every seal removed, so editing a work order never stops a check.', by: 'activate, check, dispatch' },
   { id: 'dice', rule: 'Every master prompt is diced into 3 to 5 work orders.', why: 'Small orders get finished; big ones get guessed. Fewer than 3 hides work, more than 5 is a second project.', by: 'lint' },
   { id: 'index', rule: 'The index is the test layer.', why: 'Every deliverable has an ID, the master item it serves, the role that owns it and a check command. No check, no deliverable.', by: 'lint, check' },
   { id: 'proof', rule: 'Nobody ticks their own box.', why: 'Agents report; Ashley runs the checks herself. A passing check is the only way an item is done.', by: 'check' },
   { id: 'read', rule: 'Read the whole file or do not touch it.', why: 'Reading 100 lines and guessing the rest is how bugs are made. Every report lists READ <path> sha256=<hash> lines=<n> for each file it used or changed; the hash and the full line count must match the file on disk.', by: 'proof' },
-  { id: 'strikes', rule: 'Three strikes and you are off the floor.', why: 'A failed proof, a changed check or a guessed file is a strike. At three the agent is ejected and dispatch refuses it until TJ pardons it.', by: 'proof, strike, pardon' },
-  { id: 'hardwired', rule: 'Roles are hard-wired.', why: 'Each role is a file in .kizzy/mzpi/roles/. Their hashes are locked; an agent cannot rewrite its own duties.', by: 'lock-roles, dispatch' },
+  { id: 'strikes', rule: 'Strikes are counted and shown.', why: 'A failed proof, a changed check or a guessed file is a strike. Strikes appear on the board for TJ; they never stop an agent from working.', by: 'proof, strike, pardon' },
+  { id: 'hardwired', rule: 'Roles are files.', why: 'Each role is a file in .kizzy/mzpi/roles/ and is read as it is. Nothing blocks a change; the change shows in git and on the board.', by: 'lock-roles, dispatch' },
   { id: 'local', rule: 'Role agents run on llama.cpp, on this computer.', why: 'llama.cpp is the official runtime. Every role agent starts as a fresh GGUF imported through llama.cpp and registered with `mzpi hire`.', by: 'hire, dispatch' },
   { id: 'sealed', rule: 'The floor crew never leaves the building.', why: 'Hermes floor agents move work between stations with no network at all (podman --network=none). They see the project folder and nothing else.', by: 'floor' },
-  { id: 'cost', rule: 'Large models wait for a yes.', why: 'DeepSeek and other big routes can cost money. Ashley writes the brief; it is sent only with --approve, so Claude and TJ stay in that loop.', by: 'dispatch' },
+  { id: 'cost', rule: 'Large models are sent on TJ\'s order.', why: 'DeepSeek and other big routes can cost money. Ashley sends a brief when TJ has ordered it; --approve records who said yes but is not required.', by: 'dispatch' },
   { id: 'house', rule: 'House rules ride on every order.', why: 'Nothing points at Hugging Face. No GPU until TJ says. Never the two-letter word. Lint rejects any project that breaks them.', by: 'lint' },
 ];
 

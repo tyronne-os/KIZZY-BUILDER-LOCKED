@@ -177,6 +177,14 @@
     {
       "at": "2026-12-01 23:08 CST",
       "what": "check WO-5: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "retroactive activation: WO-1, WO-2, WO-3, WO-4, WO-5"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "check WO-5: 6/6 pass"
     }
   ],
   "results": {
@@ -376,50 +384,312 @@
       "id": "WO5.1",
       "wo": 5,
       "ok": true,
-      "ms": 2413,
-      "at": "2026-12-01 23:08 CST",
-      "tail": ".......                                                                  [100%]\n7 passed in 1.59s\n"
+      "ms": 2675,
+      "at": "2026-12-01 23:10 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.85s\n"
     },
     "WO5.2": {
       "id": "WO5.2",
       "wo": 5,
       "ok": true,
-      "ms": 2695,
-      "at": "2026-12-01 23:08 CST",
-      "tail": "...                                                                      [100%]\n3 passed in 1.94s\n"
+      "ms": 3094,
+      "at": "2026-12-01 23:10 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 2.16s\n"
     },
     "WO5.3": {
       "id": "WO5.3",
       "wo": 5,
       "ok": true,
-      "ms": 2635,
-      "at": "2026-12-01 23:08 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.91s\n"
+      "ms": 2972,
+      "at": "2026-12-01 23:10 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 2.19s\n"
     },
     "WO5.4": {
       "id": "WO5.4",
       "wo": 5,
       "ok": true,
-      "ms": 1888,
-      "at": "2026-12-01 23:08 CST",
-      "tail": "{\n  \"out\": \"/tmp/forge-n81at580/parent0/breed\",\n  \"best\": {\n    \"candidate\": 5,\n    \"method\": \"ties\",\n    \"weights\": [\n      [\n        0.39852511580363076,\n        0.6014748841963693\n      ],\n      [\n        0.45293694753353736,\n        0.6835960577205594\n      ]\n    ],\n    \"global\": [\n      0.5,\n      0.5\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015566903631892896,\n    \"tokens_per_second\": 1124.02,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015566903631892896\n  }\n}\n1.88 s 246000 KB\n"
+      "ms": 2069,
+      "at": "2026-12-01 23:10 CST",
+      "tail": "{\n  \"out\": \"/tmp/forge-jt3qcaqj/parent0/breed\",\n  \"best\": {\n    \"candidate\": 7,\n    \"method\": \"slerp\",\n    \"weights\": [\n      [\n        0.21501208167691052,\n        0.7849879183230895\n      ],\n      [\n        0.5,\n        0.5\n      ]\n    ],\n    \"global\": [\n      0.5,\n      0.5\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.01600526173225622,\n    \"tokens_per_second\": 986.01,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.01600526173225622\n  }\n}\n2.06 s 245896 KB\n"
     },
     "WO5.5": {
       "id": "WO5.5",
       "wo": 5,
       "ok": true,
-      "ms": 2261,
-      "at": "2026-12-01 23:08 CST",
-      "tail": "...............                                                          [100%]\n15 passed in 1.53s\n"
+      "ms": 2418,
+      "at": "2026-12-01 23:10 CST",
+      "tail": "...............                                                          [100%]\n15 passed in 1.63s\n"
     },
     "WO5.6": {
       "id": "WO5.6",
       "wo": 5,
       "ok": true,
-      "ms": 2548,
-      "at": "2026-12-01 23:08 CST",
-      "tail": "...........................................................              [100%]\n59 passed in 1.73s\n"
+      "ms": 2684,
+      "at": "2026-12-01 23:10 CST",
+      "tail": "...........................................................              [100%]\n59 passed in 1.71s\n"
     }
   },
-  "strikes": {}
+  "strikes": {},
+  "plan": {
+    "1": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO1.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.2",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.3",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.5",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.4",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "2": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO2.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.3",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.4",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.5",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "3": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO3.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.2",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.3",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.4",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.5",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "4": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO4.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.4",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.5",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.3",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "5": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO5.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.5",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.3",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.4",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    }
+  }
 }

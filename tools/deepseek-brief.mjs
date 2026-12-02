@@ -13,7 +13,7 @@ const PROJECTS = [
   { name: 'kizzy-forge', agent: 'kizzy-forge-agent', morning: true },
   { name: 'harness-catchup', agent: null, morning: false },
 ];
-const AGENT_OF = { 'harness-catchup': { 1: 'kizzy-security-agent', 2: 'kizzy-webperf-agent', 3: 'kizzy-memory-agent' } };
+const AGENT_OF = { 'harness-catchup': { 1: 'kizzy-security-agent', 2: 'kizzy-webperf-agent', 3: 'kizzy-memory-agent', 4: 'kizzy-netdefense-agent', 5: 'kizzy-code-review-agent' } };
 const ledgerOf = (p) => { try { return JSON.parse(fs.readFileSync(p.ledgerFile, 'utf8')); } catch { return { results: {}, seal: null }; } };
 
 const remaining = [];
@@ -63,6 +63,15 @@ Every open item below shows its due time. A work order that is "not activated" i
 **Nothing can stop you except TJ.** There are no seals, no role locks, no ejections and no approval waits anywhere in this project. Ashley (\`tools/mzpi.mjs\`) and the \`kizzy\` CLI exist to check and run your work, never to hold it up: if either one blocks you, that is a bug in it. Fix the bug and keep going. Do not stop to ask permission for ordinary work. Stop only when TJ says stop.
 TJ's own standing rules still apply (they are TJ's, not obstacles): ask before spending money, deleting, publishing or pushing; never read or print keys, chats, voices or neocortex files; nothing points at an outside model hub; never write the two-letter word.
 **Tonight's focus (TJ): the memory layer.** TJ's memory project is mem0. Start with harness-catchup WO-3 (\`.kizzy/projects/harness-catchup/WO-3.md\`), then work the rest of the list below in order. Everything you need to know about what exists is in WO-3 and this file; if something is not in the repo, put it under "Open questions" in your answer instead of inventing it.
+
+## WHO OWNS WHAT RIGHT NOW (one writer per file; check this before you edit)
+- harness-catchup WO-1 (server/firstwall.mjs, tools/seccheck.mjs, tools/tests/firstwall*.mjs and sec*.mjs): the **Security Agent**. Do not write these files.
+- harness-catchup WO-4 (tools/netdefense/, tools/netdefense.mjs, /api/netdefense): the **Network Defense agent**. Do not write these.
+- tools/mzpi.mjs, tools/ashley-json.mjs, docs/PROJECT_PROTOCOL.md: Ashley's protocol work. Read and run them freely; do not rewrite them.
+- server/server.mjs and web/on-site.html: several agents edit them. Re-read before every edit and use small exact-string replacements, never a whole-file rewrite.
+
+## NETWORK LOCKDOWN (TJ's order)
+TJ ordered the computer locked down against intrusion from the Wi-Fi. The plan is docs/NETWORK_DEFENSE_2026-12.md and WO-4. You cannot run sudo: the Network Defense agent writes the scripts and TJ runs the sudo steps. Your part: when WO-4's tools exist, run \`node tools/netdefense.mjs exposure\` and \`bash tools/netdefense/inspect.sh\`, and report the result.
 
 ## THE LINE (hard-coded in Ashley, TJ 2026-12-01)
 Every work order goes through these stations in this fixed order: **spec > build > review > test > security > perf > shipped**.
