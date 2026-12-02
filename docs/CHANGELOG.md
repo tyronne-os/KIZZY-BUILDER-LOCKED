@@ -2,6 +2,27 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 21:42 CST: v1.0.143
+18 files changed, 744 insertions(+), 76 deletions(-)
+- added `.kizzy/agents/kizzy-forge-agent.md`
+- added `.kizzy/agents/kizzy-memory-agent.md`
+- added `.kizzy/agents/kizzy-security-agent.md`
+- added `.kizzy/agents/kizzy-webperf-agent.md`
+- added `.kizzy/projects/harness-catchup/MASTER.md`
+- added `.kizzy/projects/harness-catchup/WO-1.md`
+- added `.kizzy/projects/harness-catchup/WO-2.md`
+- added `.kizzy/projects/harness-catchup/WO-3.md`
+- changed `apps/kizzy-forge/forge/__init__.py`
+- added `apps/kizzy-forge/forge/cli.py`
+- added `apps/kizzy-forge/pyproject.toml`
+- added `apps/kizzy-forge/tests/test_cli.py`
+- added `apps/kizzy-forge/tests/test_cli_refusals.py`
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/SHIFT_HANDOFF.md`
+- changed `server/server.mjs`
+- added `tools/ashley-json.mjs`
+- changed `web/on-site.html`
+
 ## 2026-12-01 21:23 CST: v1.0.142
 9 files changed, 64 insertions(+), 64 deletions(-)
 - changed `apps/kizzy-forge/NOTICE.md`

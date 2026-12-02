@@ -3456,48 +3456,27 @@ const server = http.createServer(async (req, res) => {
 
     /* ── Ashley (Mz Pi) live check API ──────────────────────────── */
     if (p.startsWith('/api/ashley/')) {
-      const { execSync } = await import('node:child_process');
-      const FORGE = path.join(ROOT, 'apps', 'kizzy-forge');
-      const checkWo = (project, wo) => {
-        try {
-          const out = execSync(
-            `node ${path.join(ROOT, 'tools', 'mzpi.mjs')} check ${project} ${wo} --json`,
-            { cwd: ROOT, encoding: 'utf8', timeout: 120000 }
-          );
-          return JSON.parse(out);
-        } catch (e) {
-          // mzpi doesn't support --json yet; parse human output
-          const lines = (e.stdout || e.message || '').split('\n');
-          const items = [];
-          for (const line of lines) {
-            const m = line.match(/^(PASS|FAIL)\s+(WO\S+|D\d+)\s+([\d.]+)s\s*(.*)?$/);
-            if (m) items.push({ id: m[2], pass: m[1]==='PASS', time: m[3]+'s', err: m[4]||'' });
-          }
-          return { items };
-        }
-      };
+      const { execFile } = await import('node:child_process');
+      const ASHLEY_PROJECTS = ['kizzy-forge', 'harness-catchup'];
+      const ashley = (...args) => new Promise((resolve) => {
+        execFile('node', [path.join(ROOT, 'tools', 'ashley-json.mjs'), ...args], { cwd: ROOT, timeout: 20 * 60e3, maxBuffer: 8e6 },
+          (err, stdout) => { try { resolve(JSON.parse(stdout)); } catch { resolve({ blocked: err?.message || 'Ashley gave no answer', items: [] }); } });
+      });
 
       if (req.method === 'POST' && p === '/api/ashley/check-all') {
-        const all = [];
-        const projects = ['kizzy-forge'];
-        for (const proj of projects) {
-          for (let wo = 1; wo <= 5; wo++) {
-            const r = checkWo(proj, wo);
-            all.push(...(r.items||[]));
-          }
-        }
-        return json(res, 200, { items: all, last_run: new Date().toISOString() });
+        const runs = await Promise.all(ASHLEY_PROJECTS.map((name) => ashley('check', name)));
+        return json(res, 200, { runs, last_run: new Date().toISOString() });
       }
 
-      const woMatch = p.match(/^\/api\/ashley\/check\/([^/]+)\/(\d+)$/);
-      if (req.method === 'POST' && woMatch) {
-        const [, project, woNum] = woMatch;
-        const r = checkWo(project, parseInt(woNum));
-        return json(res, 200, { ...r, last_run: new Date().toISOString() });
+      const woMatch = p.match(/^\/api\/ashley\/check\/([a-z0-9-]+)\/(\d+)$/);
+      if (req.method === 'POST' && woMatch && ASHLEY_PROJECTS.includes(woMatch[1])) {
+        const r = await ashley('check', woMatch[1], woMatch[2]);
+        return json(res, 200, { runs: [r], last_run: new Date().toISOString() });
       }
 
       if (req.method === 'GET' && p === '/api/ashley/status') {
-        return json(res, 200, { items: [], last_run: null, note: 'No cached run. Click RUN ALL.' });
+        const runs = await ashley('status', ...ASHLEY_PROJECTS);
+        return json(res, 200, { runs: Array.isArray(runs) ? runs : [runs] });
       }
     }
 
