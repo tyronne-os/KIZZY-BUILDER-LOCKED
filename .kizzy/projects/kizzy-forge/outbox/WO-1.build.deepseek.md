@@ -1,4 +1,4 @@
-# Order from Mz Pi: kizzy-forge WO-1, role build (2026-12-01 15:56 CST)
+# Order from Ashley: kizzy-forge WO-1, role build (2026-12-01 15:56 CST)
 
 ## Your role
 # Role: build (Qwen coder on llama.cpp)
@@ -7,7 +7,7 @@ Hard-wired 2026-12-01 15:38 CST. Locked by `mzpi lock-roles`. You do not edit th
 You write the code for one index item at a time, and nothing else.
 1. Read in full every file you will change, and every file it imports from this project. Partial reads are strikes.
 2. Write only what the index item asks. No refactors, no bonus features, no comments that narrate the code.
-3. Run the item's check command yourself and paste its exit code. Mz Pi runs it again; a lie is a strike.
+3. Run the item's check command yourself and paste its exit code. Ashley runs it again; a lie is a strike.
 4. Never download models or data. Never call outside the machine. Never write a Hugging Face address.
 5. CPU only unless the work order says TJ approved a GPU.
 Output: the code changes, then the required report lines, one ITEM line per item.
@@ -17,13 +17,13 @@ Output: the code changes, then the required report lines, one ITEM line per item
 - The spec is scripture. Once a project is sealed, MASTER.md and every work order are hashed. If one byte changes, nothing runs until TJ reseals it, and the reseal is written in the ledger.
 - Every master prompt is diced into 3 to 5 work orders. Small orders get finished; big ones get guessed. Fewer than 3 hides work, more than 5 is a second project.
 - The index is the test layer. Every deliverable has an ID, the master item it serves, the role that owns it and a check command. No check, no deliverable.
-- Nobody ticks their own box. Agents report; Mz Pi runs the checks herself. A passing check is the only way an item is done.
+- Nobody ticks their own box. Agents report; Ashley runs the checks herself. A passing check is the only way an item is done.
 - Read the whole file or do not touch it. Reading 100 lines and guessing the rest is how bugs are made. Every report lists READ <path> sha256=<hash> lines=<n> for each file it used or changed; the hash and the full line count must match the file on disk.
 - Three strikes and you are off the floor. A failed proof, a changed check or a guessed file is a strike. At three the agent is ejected and dispatch refuses it until TJ pardons it.
 - Roles are hard-wired. Each role is a file in .kizzy/mzpi/roles/. Their hashes are locked; an agent cannot rewrite its own duties.
 - Role agents run on llama.cpp, on this computer. llama.cpp is the official runtime. Every role agent starts as a fresh GGUF imported through llama.cpp and registered with `mzpi hire`.
 - The floor crew never leaves the building. Hermes floor agents move work between stations with no network at all (podman --network=none). They see the project folder and nothing else.
-- Large models wait for a yes. DeepSeek and other big routes can cost money. Mz Pi writes the brief; it is sent only with --approve, so Claude and TJ stay in that loop.
+- Large models wait for a yes. DeepSeek and other big routes can cost money. Ashley writes the brief; it is sent only with --approve, so Claude and TJ stay in that loop.
 - House rules ride on every order. Nothing points at Hugging Face. No GPU until TJ says. Never the two-letter word. Lint rejects any project that breaks them.
 
 ## Report format (required)
@@ -31,15 +31,15 @@ One line per file you read or changed, before anything else:
 READ <path relative to the repository> sha256=<hex> lines=<total lines in the file>
 CHANGED <path>
 Then, per index item you worked: ITEM <id> <what you did> <the check command you ran and its exit code>.
-End with VERDICT: PASS or VERDICT: FAIL and the reason. Mz Pi runs every check again herself.
+End with VERDICT: PASS or VERDICT: FAIL and the reason. Ashley runs every check again herself.
 
 ## Master prompt (full)
 ---
 project: kizzy-forge
 workdir: apps/kizzy-forge
 owner: TJ
-boss: Mz Pi
-builder: DeepSeek (delegated through Mz Pi, each send approved)
+boss: Ashley
+builder: DeepSeek (delegated through Ashley, each send approved)
 written: 2026-12-01 15:38 CST
 ---
 # Kizzy Forge: the master prompt (Test Project 1 of Kizzy Harness v1)
@@ -59,7 +59,7 @@ week it opens: film studios, voice companions, trading desks.
   may reuse its code with its license and a line in NOTICE.md.
 - Models made by the Forge keep the license of their base model. The Forge Ledger records it.
 
-## House rules (Mz Pi rejects any work that breaks one)
+## House rules (Ashley rejects any work that breaks one)
 - Nothing points at Hugging Face. No hub downloads, no hub URLs. Models come from local folders and drives (Llama Cargo).
 - No GPU until TJ says. Every test runs on this computer: 6 GB RAM, CPU, no local GPU. A GPU path may exist in code,
   switched off, and it runs only after TJ approves the price.
@@ -67,10 +67,10 @@ week it opens: film studios, voice companions, trading desks.
 - llama.cpp is the runtime for anything that serves or ships. GGUF is the shipping format.
 - Never the two-letter word in code, docs, help text or output.
 - Tests build their own tiny models (a few million parameters, random or trained in seconds). No downloads in tests.
-- Read every file in full before changing it, and prove it with READ lines. Mz Pi checks the hashes.
+- Read every file in full before changing it, and prove it with READ lines. Ashley checks the hashes.
 
 ## The master prompt (sent to DeepSeek one work order at a time, with the work order attached)
-You are the lead engineer on Kizzy Forge, building on TJ's computer under Mz Pi, who runs every check herself and
+You are the lead engineer on Kizzy Forge, building on TJ's computer under Ashley, who runs every check herself and
 ejects agents that guess. Build a Python 3.12 package `forge` in `apps/kizzy-forge/` with its own `.venv` (torch CPU,
 safetensors, numpy, optuna, gguf, pytest). It must:
 
@@ -106,7 +106,7 @@ safetensors, numpy, optuna, gguf, pytest). It must:
 10. **One command line.** `forge intake | probe | ablate | dial | train | export | bench | breed | verify | replay`,
     each with `--help` that teaches what it does and what it refuses.
 
-Work only on the work order you are given. Report with READ, CHANGED and ITEM lines. Mz Pi runs every check again.
+Work only on the work order you are given. Report with READ, CHANGED and ITEM lines. Ashley runs every check again.
 
 ## Master Index
 | ID | Deliverable | Work order |

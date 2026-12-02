@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Mz Pi (2026-12-01 15:38 CST): the floor boss of Kizzy Harness. The CLI is the doc: every rule lives in this file,
+/* Ashley (2026-12-01 15:38 CST): the floor boss of Kizzy Harness. The CLI is the doc: every rule lives in this file,
    every command teaches the rule it enforces, and docs/MZ_PI.md is printed from here (`mzpi doc`), never hand-written.
    Projects live in .kizzy/projects/<name>/: MASTER.md (master prompt + master index) and WO-1.md .. WO-5.md
    (work orders, each with its own index). The index is the test layer: an item is done only when its check passes. */
@@ -15,13 +15,13 @@ export const DOCTRINE = [
   { id: 'scripture', rule: 'The spec is scripture.', why: 'Once a project is sealed, MASTER.md and every work order are hashed. If one byte changes, nothing runs until TJ reseals it, and the reseal is written in the ledger.', by: 'seal, check, dispatch' },
   { id: 'dice', rule: 'Every master prompt is diced into 3 to 5 work orders.', why: 'Small orders get finished; big ones get guessed. Fewer than 3 hides work, more than 5 is a second project.', by: 'lint' },
   { id: 'index', rule: 'The index is the test layer.', why: 'Every deliverable has an ID, the master item it serves, the role that owns it and a check command. No check, no deliverable.', by: 'lint, check' },
-  { id: 'proof', rule: 'Nobody ticks their own box.', why: 'Agents report; Mz Pi runs the checks herself. A passing check is the only way an item is done.', by: 'check' },
+  { id: 'proof', rule: 'Nobody ticks their own box.', why: 'Agents report; Ashley runs the checks herself. A passing check is the only way an item is done.', by: 'check' },
   { id: 'read', rule: 'Read the whole file or do not touch it.', why: 'Reading 100 lines and guessing the rest is how bugs are made. Every report lists READ <path> sha256=<hash> lines=<n> for each file it used or changed; the hash and the full line count must match the file on disk.', by: 'proof' },
   { id: 'strikes', rule: 'Three strikes and you are off the floor.', why: 'A failed proof, a changed check or a guessed file is a strike. At three the agent is ejected and dispatch refuses it until TJ pardons it.', by: 'proof, strike, pardon' },
   { id: 'hardwired', rule: 'Roles are hard-wired.', why: 'Each role is a file in .kizzy/mzpi/roles/. Their hashes are locked; an agent cannot rewrite its own duties.', by: 'lock-roles, dispatch' },
   { id: 'local', rule: 'Role agents run on llama.cpp, on this computer.', why: 'llama.cpp is the official runtime. Every role agent starts as a fresh GGUF imported through llama.cpp and registered with `mzpi hire`.', by: 'hire, dispatch' },
   { id: 'sealed', rule: 'The floor crew never leaves the building.', why: 'Hermes floor agents move work between stations with no network at all (podman --network=none). They see the project folder and nothing else.', by: 'floor' },
-  { id: 'cost', rule: 'Large models wait for a yes.', why: 'DeepSeek and other big routes can cost money. Mz Pi writes the brief; it is sent only with --approve, so Claude and TJ stay in that loop.', by: 'dispatch' },
+  { id: 'cost', rule: 'Large models wait for a yes.', why: 'DeepSeek and other big routes can cost money. Ashley writes the brief; it is sent only with --approve, so Claude and TJ stay in that loop.', by: 'dispatch' },
   { id: 'house', rule: 'House rules ride on every order.', why: 'Nothing points at Hugging Face. No GPU until TJ says. Never the two-letter word. Lint rejects any project that breaks them.', by: 'lint' },
 ];
 
@@ -224,7 +224,7 @@ export function foreman(root, { onVeto } = {}) {
       const cov = seen.get(f) || new Set();
       const missing = total - [...cov].filter((n) => n <= total).length;
       if (missing <= 0) return undefined;
-      const v = `Mz Pi: ${missing} of ${total} lines of ${args.path} were never read. Read the whole file or do not touch it. Strike.`;
+      const v = `Ashley: ${missing} of ${total} lines of ${args.path} were never read. Read the whole file or do not touch it. Strike.`;
       vetoes.push(v);
       onVeto?.(v);
       return v;
@@ -330,10 +330,10 @@ export function brief(p, n, role) {
   if (!o) throw new Error(`No WO-${n} in ${p.name}.`);
   const law = DOCTRINE.map((d) => `- ${d.rule} ${d.why}`).join('\n');
   return [
-    `# Order from Mz Pi: ${p.name} WO-${n}, role ${role} (${central()})`,
+    `# Order from Ashley: ${p.name} WO-${n}, role ${role} (${central()})`,
     `## Your role\n${roleText(p.root, role)}`,
     `## The law on this floor\n${law}`,
-    `## Report format (required)\nOne line per file you read or changed, before anything else:\nREAD <path relative to the repository> sha256=<hex> lines=<total lines in the file>\nCHANGED <path>\nThen, per index item you worked: ITEM <id> <what you did> <the check command you ran and its exit code>.\nEnd with VERDICT: PASS or VERDICT: FAIL and the reason. Mz Pi runs every check again herself.`,
+    `## Report format (required)\nOne line per file you read or changed, before anything else:\nREAD <path relative to the repository> sha256=<hex> lines=<total lines in the file>\nCHANGED <path>\nThen, per index item you worked: ITEM <id> <what you did> <the check command you ran and its exit code>.\nEnd with VERDICT: PASS or VERDICT: FAIL and the reason. Ashley runs every check again herself.`,
     `## Master prompt (full)\n${p.master}`,
     `## Your work order (full)\n${o.text}`,
   ].join('\n\n');
@@ -367,7 +367,7 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
     agentName = to;
     if (role !== 'build') reply = await ask(messages, { maxTokens: 16000 });
     else {
-      /* A builder needs hands: the harness builder (server/lead.mjs) reads, writes and runs, with Mz Pi inside its loop. */
+      /* A builder needs hands: the harness builder (server/lead.mjs) reads, writes and runs, with Ashley inside its loop. */
       const { lead } = await import('../server/lead.mjs');
       const stop = new AbortController();
       const boss = foreman(p.root, { onVeto: (v) => {
@@ -380,7 +380,7 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
       for (let round = 1; round <= rounds && !stop.signal.aborted; round++) {
         const task = round === 1
           ? `Build WO-${n} of ${p.name} exactly as your order says, inside ${path.relative(p.root, p.workdir)}/. Run each index check yourself as you go. Answer when every check passes, or when you are stuck and need TJ.`
-          : `Carry on with WO-${n}. Mz Pi ran the index checks herself; these fail:\n${fails.map((r) => `${r.id}: ${r.tail.trim().split('\n').slice(-3).join(' | ')}`).join('\n')}`;
+          : `Carry on with WO-${n}. Ashley ran the index checks herself; these fail:\n${fails.map((r) => `${r.id}: ${r.tail.trim().split('\n').slice(-3).join(' | ')}`).join('\n')}`;
         say(`Round ${round} of ${rounds}.`);
         await lead({ task, authority: `TJ approved WO-${n}: ${approve}`, self: text, root: p.root, signal: stop.signal, watch: boss,
           complete: (_id, _model, msgs, o) => ask(msgs, o),
@@ -390,12 +390,12 @@ export async function dispatch(p, n, { role, to, approve, send = false, rounds =
           } }).catch((e) => answers.push(`Round ${round} stopped: ${e.message}`));
         const resting = /No route answered/.test(answers.at(-1) || '') ? Math.max(...[...answers.at(-1).matchAll(/resting (\d+) min/g)].map((m) => Number(m[1])), 1) : 0;
         if (resting && round < rounds) {
-          say(`  Every route is resting; Mz Pi waits ${resting} min before the next round.`);
+          say(`  Every route is resting; Ashley waits ${resting} min before the next round.`);
           await new Promise((ok) => setTimeout(ok, Math.min(resting, 10) * 60e3 + 5e3));
         }
         const rows = check(p, { only: n });
         fails = rows.filter((r) => !r.ok);
-        say(`Mz Pi ran WO-${n}: ${rows.length - fails.length}/${rows.length} pass.`);
+        say(`Ashley ran WO-${n}: ${rows.length - fails.length}/${rows.length} pass.`);
         if (!fails.length) break;
       }
       reply = `${boss.report()}\n\n${answers.join('\n\n')}\n\nVETOES ${boss.vetoes.length}\nVERDICT: ${fails.length ? `FAIL (${fails.map((r) => r.id).join(', ')})` : 'PASS'}`;
@@ -445,7 +445,7 @@ export const COMMANDS = {
   seal: { use: 'mzpi seal <project> --by TJ [--reseal]', teaches: 'scripture', does: 'Hashes the master prompt and every work order. After this, the spec is scripture.' },
   check: { use: 'mzpi check <project> [WO number]', teaches: 'index, proof', does: 'Runs every index check herself and records pass or fail. Exit code 0 only when all pass.' },
   board: { use: 'mzpi board <project>', teaches: 'index', does: 'The assembly line: each work order, its station, items passing, strikes.' },
-  dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Mz Pi inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
+  dispatch: { use: 'mzpi dispatch <project> <WO number> --role <role> [--send] [--to deepseek --approve "<who, why>" --rounds 3]', teaches: 'hardwired, local, cost, read, proof', does: 'Writes the full brief for one role on one work order. --send gives it to the hired llama.cpp agent; --to sends it to a large model only with --approve. A build order runs in the harness builder with Ashley inside its loop: she vetoes edits to files not read in full, runs the checks after each round, and writes the read proof herself.' },
   proof: { use: 'mzpi proof <report.md> [--agent <name>]', teaches: 'read, strikes', does: 'Checks the READ lines in an agent report against the files on disk. A failed proof is a strike.' },
   hire: { use: 'mzpi hire <name> --role <role> --gguf <file> [--url http://127.0.0.1:8070/v1]', teaches: 'local', does: 'Registers a fresh llama.cpp agent from a local GGUF (checks the GGUF header and its sha256).' },
   roster: { use: 'mzpi roster', teaches: 'strikes', does: 'Lists every agent, role, model hash, status and strikes.' },
@@ -462,19 +462,19 @@ export function teach(topic) {
   if (ROLES[topic]) return `Role ${topic}: ${ROLES[topic]}.\nHard-wired in .kizzy/mzpi/roles/${topic}.md; staffed by ${topic === 'floor' ? 'a Hermes model, sealed with no network' : 'a fresh Qwen coder GGUF on llama.cpp'}.`;
   const c = COMMANDS[topic];
   if (c) return `${c.use}\n${c.does}\nTeaches: ${c.teaches === 'all' ? 'every rule' : c.teaches.split(', ').map((id) => DOCTRINE.find((x) => x.id === id)?.rule).join(' ')}`;
-  return `Mz Pi does not know "${topic}". Rules: ${DOCTRINE.map((x) => x.id).join(', ')}. Roles: ${Object.keys(ROLES).join(', ')}. Commands: ${Object.keys(COMMANDS).join(', ')}.`;
+  return `Ashley does not know "${topic}". Rules: ${DOCTRINE.map((x) => x.id).join(', ')}. Roles: ${Object.keys(ROLES).join(', ')}. Commands: ${Object.keys(COMMANDS).join(', ')}.`;
 }
 
 export function doc() {
   return [
-    `# Mz Pi: the floor boss of Kizzy Harness`,
+    `# Ashley: the floor boss of Kizzy Harness`,
     `Printed by \`node tools/mzpi.mjs doc\` on ${central()}. Do not edit this file; change tools/mzpi.mjs and print it again.`,
-    `Mz Pi runs the assembly line: spec-driven build, code review, testing, security audit and performance. She does not take an agent's word for anything. She runs every check herself.`,
+    `Ashley runs the assembly line: spec-driven build, code review, testing, security audit and performance. She does not take an agent's word for anything. She runs every check herself.`,
     `## The law`, ...DOCTRINE.map((d, i) => `${i + 1}. **${d.rule}** ${d.why} *Enforced by: ${d.by}.*`),
     `## Stations`, STATIONS.join(' → '),
     `## Roles (hard-wired)`, ...Object.entries(ROLES).map(([k, v]) => `- **${k}**: ${v}. File: \`.kizzy/mzpi/roles/${k}.md\`.`),
     `## Project layout`,
-    '```\n.kizzy/projects/<name>/\n  MASTER.md      master prompt + "## Master Index" (ID | Deliverable | Work order)\n  WO-1.md..WO-5  one work order each + "## Index" (ID | Deliverable | Serves | Role | Check)\n  ledger.json    seal hashes, check results, events (Central time)\n  outbox/        briefs Mz Pi wrote\n  inbox/         agent replies\n```',
+    '```\n.kizzy/projects/<name>/\n  MASTER.md      master prompt + "## Master Index" (ID | Deliverable | Work order)\n  WO-1.md..WO-5  one work order each + "## Index" (ID | Deliverable | Serves | Role | Check)\n  ledger.json    seal hashes, check results, events (Central time)\n  outbox/        briefs Ashley wrote\n  inbox/         agent replies\n```',
     `## Commands`, ...Object.values(COMMANDS).map((c) => `- \`${c.use}\`: ${c.does}`),
     `## Order of work`,
     '1. Write MASTER.md and its work orders.\n2. `mzpi lint` until clean.\n3. TJ reads it; `mzpi seal <project> --by TJ`.\n4. `mzpi dispatch` each work order by role; agents report with READ lines.\n5. `mzpi check` runs the index. Only a passing check moves an item.\n6. `mzpi board` until every work order shows shipped.',
@@ -486,7 +486,7 @@ function flag(args, name) { const i = args.indexOf(`--${name}`); return i < 0 ? 
 export async function main(argv, say = console.log) {
   const [cmd, a1, a2] = argv;
   if (!cmd || cmd === 'doctrine' || cmd === 'help' || cmd === '--help') {
-    say('MZ PI. Lower 9th. Oldest of ten. She does not take your word for it.\n');
+    say('ASHLEY. Lower 9th. Oldest of ten. She does not take your word for it.\n');
     DOCTRINE.forEach((d, i) => say(`${String(i + 1).padStart(2)}. ${d.rule}`));
     say('\nCommands:'); Object.values(COMMANDS).forEach((c) => say(`  ${c.use}`));
     say('\n`mzpi teach <rule|role|command>` to learn one.');

@@ -4,7 +4,7 @@ Hard-wired 2026-12-01 15:38 CST. Locked by `mzpi lock-roles`. You do not edit th
 You write the code for one index item at a time, and nothing else.
 1. Read in full every file you will change, and every file it imports from this project. Partial reads are strikes.
 2. Write only what the index item asks. No refactors, no bonus features, no comments that narrate the code.
-3. Run the item's check command yourself and paste its exit code. Mz Pi runs it again; a lie is a strike.
+3. Run the item's check command yourself and paste its exit code. Ashley runs it again; a lie is a strike.
 4. Never download models or data. Never call outside the machine. Never write a Hugging Face address.
 5. CPU only unless the work order says TJ approved a GPU.
 Output: the code changes, then the required report lines, one ITEM line per item.

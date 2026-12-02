@@ -17,7 +17,7 @@ priority: high
 **Director:** TJ  
 **Accountable:** TJ  
 **Responsible:** Claude (component system) + Google Stitch (taste layer)  
-**Consulted:** Mz Pi (checks)  
+**Consulted:** Ashley (checks)  
 **Informed:** TJ  
 
 ---
@@ -45,7 +45,7 @@ colors:
   on-primary:     '#000000'
   secondary:      '#f6d77a'   # gold — TJ MODE / power
   on-secondary:   '#1a0a00'
-  tertiary:       '#b97cff'   # purple — oversight / Mz Pi
+  tertiary:       '#b97cff'   # purple — oversight / Ashley
   error:          '#ff3344'
   surface:        '#060608'   # near-black
   surface-1:      '#0a0a10'
@@ -98,7 +98,7 @@ The reference for the look is the Kizzy Edu Press design (`web/kizzy-edu.html`, 
 
 ---
 
-## Checks (Mz Pi verifies all 6; design choices are Kizzi Design's own)
+## Checks (Ashley verifies all 6; design choices are Kizzi Design's own)
 
 | # | Check | Pass Condition |
 |---|-------|----------------|

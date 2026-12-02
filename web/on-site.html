@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On Site — Kizzy Spec Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060608;--s0:#0a0a10;--s1:#0f0f1a;--s2:#1a1a2a;
+  --hair:rgba(255,255,255,.07);--border:rgba(255,255,255,.10);
+  --text:#e8e8f0;--muted:#6b6b8a;
+  --gold:#f6d77a;--green:#39ff14;--red:#ff4040;--blue:#5ec9ff;--pink:#ff6eb4;--purple:#a78bfa;
+  --mono:'JetBrains Mono',monospace;--ui:'Outfit',system-ui,sans-serif;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:48px;background:var(--s0);border-bottom:1px solid var(--hair)}
+.brand{font-family:'Georgia',serif;font-size:28px}
+.brand-k{background:linear-gradient(135deg,#f6d77a,#e8b830,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+.brand-page{font-style:italic;color:#fff;font-weight:600;margin-left:.15em}
+.brand-sub{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--gold);margin-left:14px;align-self:flex-end;padding-bottom:5px}
+
+.frame{max-width:1100px;margin:32px auto;padding:0 24px;display:flex;flex-direction:column;gap:24px}
+
+/* ── Epic header ── */
+.epic-bar{display:flex;align-items:center;gap:20px;padding:20px 24px;
+  background:var(--s1);border:1px solid var(--border);border-radius:14px}
+.epic-title{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.epic-name{font-family:'Georgia',serif;font-size:22px;font-style:italic;color:var(--text)}
+.epic-pct{font-family:var(--mono);font-size:40px;font-weight:900;color:var(--gold);line-height:1;margin-left:auto}
+.epic-pct-lbl{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em}
+.progress-track{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),#1aff60);transition:width .8s ease}
+.progress-fill.warn{background:linear-gradient(90deg,var(--gold),#ffb830)}
+.progress-fill.danger{background:linear-gradient(90deg,var(--red),#ff6060)}
+.ashley-badge{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.12em;
+  padding:4px 12px;border-radius:99px;border:1px solid rgba(167,139,250,.4);
+  color:var(--purple);background:rgba(167,139,250,.08)}
+
+/* ── Project section ── */
+.project-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);
+  text-transform:uppercase;padding:4px 0;border-bottom:1px solid var(--hair);margin-bottom:4px}
+
+/* ── Work order card ── */
+.wo-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.wo-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;
+  border-bottom:1px solid var(--hair);user-select:none}
+.wo-head:hover{background:rgba(255,255,255,.02)}
+.wo-num{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.wo-title{font-family:var(--ui);font-size:14px;font-weight:600;color:var(--text);flex:1}
+.wo-score{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
+.score-pass{color:var(--green);border-color:rgba(57,255,20,.35);background:rgba(57,255,20,.06)}
+.score-fail{color:var(--red);border-color:rgba(255,64,64,.35);background:rgba(255,64,64,.06)}
+.score-part{color:var(--gold);border-color:rgba(246,215,122,.35);background:rgba(246,215,122,.06)}
+.wo-chevron{font-family:var(--mono);font-size:10px;color:var(--muted);transition:transform .2s}
+.wo-card.open .wo-chevron{transform:rotate(180deg)}
+.wo-body{display:none;padding:12px 18px;display:flex;flex-direction:column;gap:6px}
+.wo-card:not(.open) .wo-body{display:none}
+
+/* ── Check row ── */
+.check-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;
+  background:rgba(255,255,255,.02);border:1px solid var(--hair)}
+.check-icon{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+.check-id{font-family:var(--mono);font-size:9px;font-weight:700;color:var(--muted);width:44px;flex-shrink:0}
+.check-name{font-family:var(--mono);font-size:10px;color:var(--text);flex:1}
+.check-time{font-family:var(--mono);font-size:9px;color:var(--muted);white-space:nowrap}
+.check-err{font-family:var(--mono);font-size:9px;color:var(--red);margin-top:4px;padding-left:74px;
+  line-height:1.4;white-space:pre-wrap;word-break:break-all}
+
+/* ── Last run ── */
+.last-run{font-family:var(--mono);font-size:9px;color:var(--muted);padding:8px 10px;text-align:right}
+.run-btn{padding:6px 16px;border-radius:8px;background:transparent;
+  border:1px solid rgba(255,255,255,.12);color:var(--muted);
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;
+  cursor:pointer;transition:all .2s}
+.run-btn:hover{border-color:rgba(246,215,122,.4);color:var(--gold)}
+.run-btn.running{border-color:rgba(57,255,20,.4);color:var(--green);animation:spin-fade .8s ease-in-out infinite}
+@keyframes spin-fade{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── Legend ── */
+.legend{display:flex;gap:16px;font-family:var(--mono);font-size:9px;color:var(--muted);align-items:center}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+
+/* ── Ashley rule box ── */
+.ashley-rule{padding:14px 18px;background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.2);
+  border-radius:12px;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--muted)}
+.ashley-rule strong{color:var(--purple)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:baseline;gap:0">
+    <span class="brand"><span class="brand-k">K</span><span style="font-family:'Georgia',serif;font-weight:400;color:#f0ebe2">izzy</span><span class="brand-page"> On Site</span></span>
+    <span class="brand-sub">LIVE SPEC · ASHLEY VERIFIED</span>
+  </div>
+  <kz-nav></kz-nav>
+</div>
+
+<div class="frame">
+
+  <!-- Epic progress bar -->
+  <div class="epic-bar" id="epicBar">
+    <div>
+      <div class="epic-title">KIZZY FORGE EPIC</div>
+      <div class="epic-name">Model Weights · Fine-Tune · Trait Dials</div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;min-width:260px">
+        <div class="progress-track"><div class="progress-fill danger" id="epicFill" style="width:0%"></div></div>
+        <div class="ashley-badge">ASHLEY VERIFIED</div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div class="epic-pct" id="epicPct">—</div>
+      <div class="epic-pct-lbl">CHECKS PASSING</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:4px" id="epicTime">Never run</div>
+    </div>
+  </div>
+
+  <!-- Ashley rule -->
+  <div class="ashley-rule">
+    <strong>ASHLEY'S RULE:</strong> A task is not complete when an agent says it is.
+    A task is complete only when Ashley's check passes. ❌ = blocked.
+    No agent progresses to the next task while the previous one has a red X.
+    Ashley is the only one who can flip it green.
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span><span class="legend-dot" style="background:var(--green)"></span>PASS — Ashley verified</span>
+    <span><span class="legend-dot" style="background:var(--gold)"></span>PARTIAL — some checks passing</span>
+    <span><span class="legend-dot" style="background:var(--red)"></span>FAIL — blocked, do not advance</span>
+    <span><span class="legend-dot" style="background:var(--muted)"></span>NOT RUN</span>
+  </div>
+
+  <!-- Work orders render here -->
+  <div id="woBoard"></div>
+
+  <!-- Run all button -->
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0">
+    <div style="font-family:var(--mono);font-size:9px;color:var(--muted)" id="lastRunAll">Ashley has not run all checks yet this session.</div>
+    <button class="run-btn" id="btnRunAll" onclick="runAll()">▶ RUN ALL — ASHLEY CHECK</button>
+  </div>
+
+</div>
+
+<script src="/kizzy-nav.js"></script>
+<script>
+/* ── Work order definitions ── */
+const PROJECTS = [
+  {
+    id: 'kizzy-forge',
+    label: 'KIZZY FORGE — apps/kizzy-forge',
+    wos: [
+      { wo: 1, title: 'Intake & Probe', checks: [
+        { id:'WO1.1', name:'Intake loads GGUF from local path only' },
+        { id:'WO1.2', name:'Probe returns hidden states, shape correct' },
+        { id:'WO1.3', name:'Stream memory stays under limit' },
+        { id:'WO1.4', name:'Tiny model loads under 2GB peak' },
+        { id:'WO1.5', name:'No path escape from user arguments' },
+        { id:'WO1.6', name:'House rules: no two-letter word, no HF' },
+      ]},
+      { wo: 2, title: 'Ablation & Trait Dials', checks: [
+        { id:'WO2.1', name:'Directions: difference-of-means, unit length' },
+        { id:'WO2.2', name:'Ablation: orthogonalize removes direction, base untouched' },
+        { id:'WO2.3', name:'Search: Optuna study respects KL limit' },
+        { id:'WO2.4', name:'Trait Dials: GGUF control vector writes + round-trip' },
+        { id:'WO2.5', name:'Perf: ablation search <3min, <2GB' },
+        { id:'WO2.6', name:'Security: test_paths.py — no path escape' },
+      ]},
+      { wo: 3, title: 'Trainer & Fine-tune', checks: [
+        { id:'WO3.1', name:'Config presets — param counts exact' },
+        { id:'WO3.2', name:'Local BPE tokenizer from corpus.txt' },
+        { id:'WO3.3', name:'Pretrain + SFT + DPO lower loss; resume works' },
+        { id:'WO3.4', name:'Fine-tune + CPU adapters; GPU blocked without TJ flag' },
+        { id:'WO3.5', name:'Perf: tiny pretrain + fine-tune <4min, <3GB' },
+        { id:'WO3.6', name:'Security: checkpoints load safe, no path escape' },
+      ]},
+      { wo: 4, title: 'Export & Shelf', checks: [
+        { id:'WO4.1', name:'Export GGUF from trained weights' },
+        { id:'WO4.2', name:'Quantization (Q4, Q8) writes correct format' },
+        { id:'WO4.3', name:'Shelf sync — model lands in model-library.json' },
+        { id:'WO4.4', name:'Ledger tracks every operation with timestamp' },
+        { id:'WO4.5', name:'Replay: re-run from ledger produces same output' },
+        { id:'WO4.6', name:'Security: key safety — no secrets in ledger' },
+      ]},
+      { wo: 5, title: 'Bench & CLI', checks: [
+        { id:'WO5.1', name:'Bench: perplexity and throughput on tiny model' },
+        { id:'WO5.2', name:'Bench ablation: before/after metrics diff' },
+        { id:'WO5.3', name:'Breed: combine two directions into one' },
+        { id:'WO5.4', name:'Perf: full bench run <2min' },
+        { id:'WO5.5', name:'CLI: all commands parse and dispatch' },
+        { id:'WO5.6', name:'CLI: refusal markers enforced on output' },
+      ]},
+    ],
+  },
+  {
+    id: 'kizzy-design',
+    label: 'KIZZY DESIGN — UI System',
+    wos: [
+      { wo: 1, title: 'UI Design System — Kizzy Harness', checks: [
+        { id:'D1', name:'DESIGN.md exists, valid YAML, all 6 prose sections' },
+        { id:'D2', name:'Kizzy Edu renders textbook shelf layout' },
+        { id:'D3', name:'kizzy-components.css has all 7 component classes' },
+        { id:'D4', name:'Taste-design pass on index.html — Kizzi avatar, layout fixes' },
+        { id:'D5', name:'No two-letter word in any UI copy' },
+        { id:'D6', name:'Nothing pointing at Hugging Face' },
+      ]},
+    ],
+  },
+];
+
+/* ── State ── */
+const results = {}; // { 'WO1.1': { pass, time, err } }
+
+/* ── Render board ── */
+function render() {
+  const board = document.getElementById('woBoard');
+  board.innerHTML = '';
+  let totalChecks = 0, totalPass = 0;
+
+  for (const proj of PROJECTS) {
+    const pLabel = document.createElement('div');
+    pLabel.className = 'project-label';
+    pLabel.textContent = proj.label;
+    board.append(pLabel);
+
+    for (const wo of proj.wos) {
+      const passing = wo.checks.filter(c => results[c.id]?.pass).length;
+      const total   = wo.checks.length;
+      const hasRun  = wo.checks.some(c => results[c.id] !== undefined);
+      totalChecks += total;
+      totalPass   += passing;
+
+      let scoreClass = 'score-fail', scoreLabel = `${passing}/${total} ❌ BLOCKED`;
+      if (!hasRun) { scoreClass = ''; scoreLabel = `${total} checks · NOT RUN`; }
+      else if (passing === total) { scoreClass = 'score-pass'; scoreLabel = `${passing}/${total} ✅ ASHLEY PASS`; }
+      else if (passing > 0) { scoreClass = 'score-part'; scoreLabel = `${passing}/${total} ⚠ PARTIAL`; }
+
+      const card = document.createElement('div');
+      card.className = 'wo-card';
+      card.id = `wo-${proj.id}-${wo.wo}`;
+
+      const head = document.createElement('div');
+      head.className = 'wo-head';
+      head.innerHTML = `
+        <span class="wo-num">WO-${wo.wo}</span>
+        <span class="wo-title">${wo.title}</span>
+        <span class="wo-score ${scoreClass}">${scoreLabel}</span>
+        <button class="run-btn" style="padding:4px 12px;font-size:9px" onclick="event.stopPropagation();runWo('${proj.id}',${wo.wo},this)">RUN</button>
+        <span class="wo-chevron">▼</span>`;
+      head.addEventListener('click', () => { card.classList.toggle('open'); });
+
+      const body = document.createElement('div');
+      body.className = 'wo-body';
+
+      for (const c of wo.checks) {
+        const r = results[c.id];
+        const icon  = !r ? '○' : r.pass ? '✅' : '❌';
+        const tClass= !r ? '' : r.pass ? '' : 'check-name" style="color:var(--red)';
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        row.id = `check-${c.id}`;
+        row.innerHTML = `
+          <span class="check-icon">${icon}</span>
+          <span class="check-id">${c.id}</span>
+          <span class="check-name ${!r ? '' : r.pass ? '' : '" style="color:var(--red)'}">${c.name}</span>
+          <span class="check-time">${r?.time || '—'}</span>`;
+        if (r && !r.pass && r.err) {
+          const errDiv = document.createElement('div');
+          errDiv.className = 'check-err';
+          errDiv.textContent = r.err;
+          body.append(row, errDiv);
+        } else {
+          body.append(row);
+        }
+      }
+
+      const lastRun = document.createElement('div');
+      lastRun.className = 'last-run';
+      lastRun.id = `last-${proj.id}-${wo.wo}`;
+      lastRun.textContent = hasRun ? `Last checked: ${new Date().toLocaleTimeString('en-US', {timeZone:'America/Chicago',hour:'2-digit',minute:'2-digit',hour12:true})} CST` : 'Not yet checked by Ashley';
+      body.append(lastRun);
+
+      card.append(head, body);
+      board.append(card);
+    }
+  }
+
+  // Epic progress
+  const pct = totalChecks ? Math.round((totalPass / totalChecks) * 100) : 0;
+  document.getElementById('epicPct').textContent = pct + '%';
+  const fill = document.getElementById('epicFill');
+  fill.style.width = pct + '%';
+  fill.className = 'progress-fill ' + (pct >= 80 ? '' : pct >= 40 ? 'warn' : 'danger');
+}
+
+/* ── Run one WO via /api/mzpi ── */
+async function runWo(project, wo, btn) {
+  if (btn) { btn.textContent = 'RUNNING…'; btn.classList.add('running'); btn.disabled = true; }
+  try {
+    const r = await fetch(`/api/ashley/check/${project}/${wo}`, { method: 'POST' });
+    const d = await r.json();
+    for (const item of (d.items || [])) {
+      results[item.id] = { pass: item.pass, time: item.time, err: item.err || '' };
+    }
+  } catch (e) {
+    // Fall back to direct mzpi format if api not wired yet
+    console.warn('Ashley API not wired yet — showing cached state');
+  }
+  render();
+  if (btn) { btn.textContent = 'RUN'; btn.classList.remove('running'); btn.disabled = false; }
+  document.getElementById('lastRunAll').textContent =
+    `Ashley last ran: ${new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'2-digit',minute:'2-digit',hour12:true})} CST`;
+}
+
+/* ── Run all ── */
+async function runAll() {
+  const btn = document.getElementById('btnRunAll');
+  btn.textContent = 'ASHLEY RUNNING…'; btn.classList.add('running'); btn.disabled = true;
+  try {
+    const r = await fetch('/api/ashley/check-all', { method: 'POST' });
+    const d = await r.json();
+    for (const item of (d.items || [])) {
+      results[item.id] = { pass: item.pass, time: item.time, err: item.err || '' };
+    }
+  } catch (e) {
+    console.warn('Ashley API not wired — showing scaffold');
+  }
+  render();
+  btn.textContent = '▶ RUN ALL — ASHLEY CHECK'; btn.classList.remove('running'); btn.disabled = false;
+  // Expand any WO with failures
+  document.querySelectorAll('.wo-card').forEach(c => {
+    const hasX = c.querySelector('.score-fail');
+    if (hasX) c.classList.add('open');
+  });
+}
+
+/* ── Boot: load last results from /api/ashley/status ── */
+fetch('/api/ashley/status')
+  .then(r => r.json())
+  .then(d => {
+    for (const item of (d.items || [])) {
+      results[item.id] = { pass: item.pass, time: item.time, err: item.err || '' };
+    }
+    render();
+    document.getElementById('epicTime').textContent =
+      d.last_run ? `Ashley last ran: ${new Date(d.last_run).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'2-digit',minute:'2-digit',hour12:true})} CST` : 'Never run';
+  })
+  .catch(() => render()); // render scaffolded state even if API not up
+
+window.runAll = runAll;
+window.runWo  = runWo;
+</script>
+</body>
+</html>

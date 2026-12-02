@@ -102,7 +102,7 @@ ${openItems.length ? openItems.join('\n') : '  All items checked.'}
 - No LoRA on GPU; compute stays on NVIDIA
 - Every log entry: date + Central time
 - THE BAR unchanged (bar-gates.mjs, director.mjs, bar-lint, bar-judge)
-- Mz Pi checks (tools/mzpi.mjs) house rules intact
+- Ashley checks (tools/mzpi.mjs) house rules intact
 - Never read or commit keys, chats, voices, or neocortex.json*
 
 ---

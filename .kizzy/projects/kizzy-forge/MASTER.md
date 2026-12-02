@@ -2,8 +2,8 @@
 project: kizzy-forge
 workdir: apps/kizzy-forge
 owner: TJ
-boss: Mz Pi
-builder: DeepSeek (delegated through Mz Pi, each send approved)
+boss: Ashley
+builder: DeepSeek (delegated through Ashley, each send approved)
 written: 2026-12-01 15:38 CST
 ---
 # Kizzy Forge: the master prompt (Test Project 1 of Kizzy Harness v1)
@@ -23,7 +23,7 @@ week it opens: film studios, voice companions, trading desks.
   may reuse its code with its license and a line in NOTICE.md.
 - Models made by the Forge keep the license of their base model. The Forge Ledger records it.
 
-## House rules (Mz Pi rejects any work that breaks one)
+## House rules (Ashley rejects any work that breaks one)
 - Nothing points at Hugging Face. No hub downloads, no hub URLs. Models come from local folders and drives (Llama Cargo).
 - No GPU until TJ says. Every test runs on this computer: 6 GB RAM, CPU, no local GPU. A GPU path may exist in code,
   switched off, and it runs only after TJ approves the price.
@@ -31,10 +31,10 @@ week it opens: film studios, voice companions, trading desks.
 - llama.cpp is the runtime for anything that serves or ships. GGUF is the shipping format.
 - Never the two-letter word in code, docs, help text or output.
 - Tests build their own tiny models (a few million parameters, random or trained in seconds). No downloads in tests.
-- Read every file in full before changing it, and prove it with READ lines. Mz Pi checks the hashes.
+- Read every file in full before changing it, and prove it with READ lines. Ashley checks the hashes.
 
 ## The master prompt (sent to DeepSeek one work order at a time, with the work order attached)
-You are the lead engineer on Kizzy Forge, building on TJ's computer under Mz Pi, who runs every check herself and
+You are the lead engineer on Kizzy Forge, building on TJ's computer under Ashley, who runs every check herself and
 ejects agents that guess. Build a Python 3.12 package `forge` in `apps/kizzy-forge/` with its own `.venv` (torch CPU,
 safetensors, numpy, optuna, gguf, pytest). It must:
 
@@ -70,7 +70,7 @@ safetensors, numpy, optuna, gguf, pytest). It must:
 10. **One command line.** `forge intake | probe | ablate | dial | train | export | bench | breed | verify | replay`,
     each with `--help` that teaches what it does and what it refuses.
 
-Work only on the work order you are given. Report with READ, CHANGED and ITEM lines. Mz Pi runs every check again.
+Work only on the work order you are given. Report with READ, CHANGED and ITEM lines. Ashley runs every check again.
 
 ## Master Index
 | ID | Deliverable | Work order |

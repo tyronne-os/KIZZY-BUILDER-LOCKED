@@ -225,7 +225,7 @@ woman with a large natural afro. Two canonical variants:
 
 **Kizzi Blue (friendly / overseer):** Royal blue blazer, pink blouse visible at collar, pearl
 necklace (double strand), gold stud earrings, arms crossed, warm confident smile. Used on
-oversight and check pages (Mz Pi camera, Kizzy Edu librarian).
+oversight and check pages (Ashley camera, Kizzy Edu librarian).
 
 **Kizzi Gold (power / director):** Navy blazer with single gold button, gold statement necklace,
 large geometric gold hoop earrings, hand on hip, bold plum lips, black clutch in other hand,
