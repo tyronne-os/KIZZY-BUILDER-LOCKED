@@ -2,6 +2,10 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 20:57 CST: v1.0.139
+1 file changed, 4 insertions(+), 4 deletions(-)
+- changed `docs/SHIFT_HANDOFF.md`
+
 ## 2026-12-01 20:43 CST: v1.0.138
 2 files changed, 32 insertions(+), 30 deletions(-)
 - changed `beryl-vanity/HANDOFF.md`

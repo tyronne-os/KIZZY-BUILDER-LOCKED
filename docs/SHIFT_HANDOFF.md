@@ -1,20 +1,20 @@
-# SHIFT HANDOFF — Dec 1, 2026, 08:43 PM CST
+# SHIFT HANDOFF — Dec 1, 2026, 08:57 PM CST
 > Nurse-to-nurse: read this first. Everything else is in git log and the pipeline.
 
 ---
 
 ## 🔀 Branch & Git
 - Branch : feat/beryl-studio-preview
-- Ahead  : 0 commits not yet merged to main
-- Last   : b5ba530 2026-12-01 20:31 CST: v1.0.144: Shift handoff + Classroom theory preserved
+- Ahead  : 1 commits not yet merged to main
+- Last   : dc881e8 2026-12-01 20:43 CST: v1.0.138: HANDOFF.md, SHIFT_HANDOFF.md
 
 ```
+dc881e8 2026-12-01 20:43 CST: v1.0.138: HANDOFF.md, SHIFT_HANDOFF.md
 b5ba530 2026-12-01 20:31 CST: v1.0.144: Shift handoff + Classroom theory preserved
 baee513 2026-12-01 20:30 CST: v1.0.137: HANDOFF.md, KIZZY_LEAD_LOG.md, KIZZY_OWNERS_MANUAL.md and 2 more
 05b863e 2026-12-01 19:48 CST: v1.0.136: HANDOFF.md, SHIFT_HANDOFF.md
 44a6560 2026-12-01 20:46 CST: v1.0.143: Crew group chat + shift handoff system
 c38debc 2026-12-01 20:30 CST: v1.0.142: Classroom page + BERYL nav redesign
-326c6fc 2026-12-01 20:05 CST: v1.0.141: 1-on-1 Tutor, dark site flags, internal deploy branches
 ```
 
 ---
