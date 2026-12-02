@@ -108,3 +108,9 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: apps/kizzy-forge/forge/train.py, apps/kizzy-forge/forge/finetune.py, apps/kizzy-forge/tests/test_checkpoint_safety.py, apps/kizzy-forge/tests/test_quantize.py, apps/kizzy-forge/tests/test_shelf.py, apps/kizzy-forge/forge/ledger.py, apps/kizzy-forge/tests/test_ledger.py, apps/kizzy-forge/tests/test_verify.py, apps/kizzy-forge/tests/test_replay.py, apps/kizzy-forge/tests/test_key_safety.py, apps/kizzy-forge/forge/cli.py
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && sed -n '1,110p' forge/model.py && echo ==== && sed -n '1,62p' forge/tiny.p)
+
+## 2026-12-01 22:53 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: TJ says: nothing can stop you but TJ. The server restarted. Re-read docs/DEEPSEEK_BRIEFING.md: there is a new section THE LINE. Order is fixed in Ashley: spec > build > review > test > security > perf > shipped, code r
+- Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
+- Changed: apps/kizzy-forge/forge/bench.py, apps/kizzy-forge/forge/breed.py, apps/kizzy-forge/forge/cli.py
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && cat tests/test_cli.py)

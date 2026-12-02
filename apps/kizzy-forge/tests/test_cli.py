@@ -36,7 +36,7 @@ def test_dial_tiny_writes_gguf(tmp_path, capsys):
 
 
 def test_not_built_says_so(capsys):
-    assert cli.main(["bench", "--tiny"]) == cli.NOT_BUILT
+    assert cli.main(["train", "--tiny"]) == cli.NOT_BUILT
     assert "not built yet" in capsys.readouterr().err
 
 

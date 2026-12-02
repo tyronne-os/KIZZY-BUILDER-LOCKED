@@ -153,6 +153,18 @@
     {
       "at": "2026-12-01 22:46 CST",
       "what": "check all: 26/30 pass"
+    },
+    {
+      "at": "2026-12-01 22:54 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:54 CST",
+      "what": "check WO-5: 3/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:55 CST",
+      "what": "check WO-5: 4/6 pass"
     }
   ],
   "results": {
@@ -160,48 +172,48 @@
       "id": "WO1.1",
       "wo": 1,
       "ok": true,
-      "ms": 2027,
-      "at": "2026-12-01 22:45 CST",
+      "ms": 1797,
+      "at": "2026-12-01 22:54 CST",
       "tail": ""
     },
     "WO1.2": {
       "id": "WO1.2",
       "wo": 1,
       "ok": true,
-      "ms": 2241,
-      "at": "2026-12-01 22:45 CST",
-      "tail": ".......                                                                  [100%]\n7 passed in 1.40s\n"
+      "ms": 1939,
+      "at": "2026-12-01 22:54 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.23s\n"
     },
     "WO1.3": {
       "id": "WO1.3",
       "wo": 1,
       "ok": true,
-      "ms": 2201,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "........                                                                 [100%]\n8 passed in 1.36s\n"
+      "ms": 1962,
+      "at": "2026-12-01 22:54 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.24s\n"
     },
     "WO1.4": {
       "id": "WO1.4",
       "wo": 1,
       "ok": true,
-      "ms": 2114,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "......                                                                   [100%]\n6 passed in 1.30s\n"
+      "ms": 1967,
+      "at": "2026-12-01 22:54 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.25s\n"
     },
     "WO1.5": {
       "id": "WO1.5",
       "wo": 1,
       "ok": true,
-      "ms": 2133,
-      "at": "2026-12-01 22:45 CST",
-      "tail": "...                                                                      [100%]\n3 passed in 1.32s\n"
+      "ms": 1960,
+      "at": "2026-12-01 22:54 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.25s\n"
     },
     "WO1.6": {
       "id": "WO1.6",
       "wo": 1,
       "ok": true,
-      "ms": 12,
-      "at": "2026-12-01 22:45 CST",
+      "ms": 6,
+      "at": "2026-12-01 22:54 CST",
       "tail": ""
     },
     "WO2.1": {
@@ -351,50 +363,50 @@
     "WO5.1": {
       "id": "WO5.1",
       "wo": 5,
-      "ok": false,
-      "ms": 217,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_bench.py\n\n"
+      "ok": true,
+      "ms": 2433,
+      "at": "2026-12-01 22:55 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.68s\n"
     },
     "WO5.2": {
       "id": "WO5.2",
       "wo": 5,
       "ok": false,
-      "ms": 217,
-      "at": "2026-12-01 22:46 CST",
+      "ms": 241,
+      "at": "2026-12-01 22:55 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_bench_ablation.py\n\n"
     },
     "WO5.3": {
       "id": "WO5.3",
       "wo": 5,
       "ok": false,
-      "ms": 222,
-      "at": "2026-12-01 22:46 CST",
+      "ms": 232,
+      "at": "2026-12-01 22:55 CST",
       "tail": "\nno tests ran in 0.00s\nERROR: file or directory not found: tests/test_breed.py\n\n"
     },
     "WO5.4": {
       "id": "WO5.4",
       "wo": 5,
-      "ok": false,
-      "ms": 49,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "not built yet: forge/breed.py (WO-5). Nothing was run.\nCommand exited with non-zero status 3\n0.04 s 14016 KB\n"
+      "ok": true,
+      "ms": 1818,
+      "at": "2026-12-01 22:55 CST",
+      "tail": "{\n  \"out\": \"/tmp/forge-61vg93oh/parent0/breed\",\n  \"best\": {\n    \"candidate\": 5,\n    \"method\": \"ties\",\n    \"weights\": [\n      [\n        0.39852511580363076,\n        0.6014748841963693\n      ],\n      [\n        0.45293694753353736,\n        0.6835960577205594\n      ]\n    ],\n    \"global\": [\n      0.5142542277970114,\n      0.4857457722029887\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015430579018681143,\n    \"tokens_per_second\": 1048.91,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015430579018681143\n  }\n}\n1.81 s 237064 KB\n"
     },
     "WO5.5": {
       "id": "WO5.5",
       "wo": 5,
       "ok": true,
-      "ms": 2186,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "...............                                                          [100%]\n15 passed in 1.44s\n"
+      "ms": 2266,
+      "at": "2026-12-01 22:55 CST",
+      "tail": "...............                                                          [100%]\n15 passed in 1.51s\n"
     },
     "WO5.6": {
       "id": "WO5.6",
       "wo": 5,
       "ok": true,
-      "ms": 2236,
-      "at": "2026-12-01 22:46 CST",
-      "tail": "...........................................................              [100%]\n59 passed in 1.50s\n"
+      "ms": 2330,
+      "at": "2026-12-01 22:55 CST",
+      "tail": "...........................................................              [100%]\n59 passed in 1.57s\n"
     }
   },
   "strikes": {}

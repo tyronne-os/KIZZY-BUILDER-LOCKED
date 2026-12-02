@@ -128,6 +128,35 @@ def cmd_dial(args) -> int:
     return 0
 
 
+def cmd_bench(args) -> int:
+    from . import bench
+    gpu_gate(args)
+    root = local_model(args.model, args.tiny)
+    safe_out(root, args.out)
+    ref = local_model(args.reference) if args.reference else None
+    result = bench.score(root, ref, args.out, n_tokens=args.tokens)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def cmd_breed(args) -> int:
+    from . import breed
+    gpu_gate(args)
+    if args.tiny:
+        from . import tiny as tiny_mod
+        box = Path(tempfile.mkdtemp(prefix="forge-"))
+        parents = [str(tiny_mod.build("llama", box / f"parent{i}")) for i in range(2)]
+    else:
+        parents = [str(local_model(p)) for p in (args.parents or [])]
+        if len(parents) < 2:
+            raise Refused("breed needs --parents with 2 to 8 local model folders, or --tiny")
+    safe_out(Path(parents[0]), args.out)
+    result = breed.breed(parents, args.out, candidates=args.candidates,
+                         seed=args.seed, target_tps=args.target_tps)
+    print(json.dumps({"out": result["out"], "best": result["best"]["scores"]}, indent=2))
+    return 0
+
+
 # ── not built yet: honest stop ─────────────────────────────────────────
 
 def cmd_verify(args) -> int:
@@ -179,9 +208,9 @@ COMMANDS = [
     ("export", "Convert trained weights to GGUF (f16, Q8_0, Q4_K_M); --shelf registers it.",
      "kizzy export --model ./run1 --quant Q4_K_M --out gguf", None, ("WO-4", "forge/export.py")),
     ("bench", "Score refusal rate, KL, perplexity, tokens/sec, peak memory; writes report.md/json.",
-     "kizzy bench --model ./ablated --out bench", None, ("WO-5", "forge/bench.py")),
+     "kizzy bench --model ./ablated --out bench", cmd_bench, None),
     ("breed", "Evolve merge recipes (linear, SLERP, TIES) across 2-8 parents.",
-     "kizzy breed --tiny --candidates 8 --seed 1 --out breed", None, ("WO-5", "forge/breed.py")),
+     "kizzy breed --tiny --candidates 8 --seed 1 --out breed", cmd_breed, None),
     ("verify", "Check a model folder against its signed forge.ledger.json.",
      "kizzy verify --model ./ablated", cmd_verify, None),
     ("replay", "Re-run every step in a ledger and confirm the same hashes come out.",
@@ -216,8 +245,12 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "export":
             s.add_argument("--quant", default="f16", choices=["f16", "Q8_0", "Q4_K_M"])
             s.add_argument("--shelf", action="store_true", help="register on the Shelf if the server answers")
+        if name == "bench":
+            s.add_argument("--reference", help="local reference model folder for KL (default: the model)")
+            s.add_argument("--tokens", type=int, default=16, help="tokens to time")
         if name == "breed":
             s.add_argument("--candidates", type=int, default=8)
+            s.add_argument("--target-tps", type=float, default=None)
             s.add_argument("--parents", nargs="*", help="2-8 local model folders")
         if name == "train":
             s.add_argument("--preset", default="tiny")
