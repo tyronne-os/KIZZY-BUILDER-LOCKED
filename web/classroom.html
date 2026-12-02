@@ -75,6 +75,54 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--u
 .meter-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:8px;overflow:hidden}
 .meter-bar-fill{height:100%;border-radius:2px;background:var(--green);transition:width .6s}
 
+/* ── Two rooms and the book shelf (2026-12-01 CST) ── */
+.roombar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.roomtabs{display:flex;gap:8px;flex-wrap:wrap}
+.roomtab{--rc:var(--gold);display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:10px;background:var(--s1);border:1px solid var(--hair);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.roomtab b{font-family:'Georgia',serif;font-size:15px;font-style:italic;font-weight:500;color:var(--text);letter-spacing:0;text-transform:none}
+.roomtab .dot{width:7px;height:7px;border-radius:50%;background:var(--rc);flex-shrink:0}
+.roomtab:hover{border-color:rgba(255,255,255,.2)}
+.roomtab.on{border-color:var(--rc);color:var(--text);box-shadow:inset 0 0 0 1px var(--rc)}
+.viewtoggle{display:flex;border:1px solid var(--hair);border-radius:99px;overflow:hidden;flex-shrink:0}
+.viewtoggle button{padding:7px 15px;background:transparent;border:0;color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
+.viewtoggle button.on{background:var(--s2);color:var(--text)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.split.dual{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+.split.dual .court-play{display:flex}
+.court-play{display:none;flex-direction:column;gap:10px;position:sticky;top:60px;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:320px}
+.court-play .cp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.court-play iframe{width:100%;height:calc(100vh - 220px);min-height:420px;border:0;border-radius:10px;background:var(--s0)}
+.court-play .cp-empty{margin:auto;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--muted);padding:20px}
+.rm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rm-title{font-family:'Georgia',serif;font-size:26px;font-style:italic;color:var(--text);line-height:1.1}
+.rm-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:24px 20px;padding:4px 0 8px;min-height:200px}
+.rm-book{container-type:inline-size;cursor:pointer;animation:rise .45s both}
+.rm-book .cover{position:relative;aspect-ratio:.68;border-radius:3px 5px 5px 3px;overflow:hidden;
+  background:var(--bg);color:var(--fg);border-top:4px solid var(--accent);
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 24px -8px rgba(0,0,0,.45),inset 6px 0 8px -4px rgba(0,0,0,.35);
+  transition:transform .3s cubic-bezier(.3,1.4,.6,1),box-shadow .3s;display:flex;flex-direction:column;padding:6.5cqw 8cqw 6cqw 10cqw}
+.rm-book .cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5cqw;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 60%,transparent)}
+.rm-book .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 30%);pointer-events:none}
+.rm-book:hover .cover{transform:translateY(-6px) scale(1.03);box-shadow:0 26px 40px -12px rgba(0,0,0,.5),inset 6px 0 8px -4px rgba(0,0,0,.35)}
+.rm-book.sel .cover{transform:translateY(-6px) scale(1.03);outline:2px solid var(--gold);outline-offset:3px}
+ .press{display:flex;justify-content:space-between;font-family:var(--mono);font-size:4.6cqw;letter-spacing:.14em;font-weight:600}
+ .press span:last-child{color:var(--accent)}
+ .art{margin:4cqw -8cqw 0 -10cqw;height:36%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--art)}
+ .field{margin-top:5cqw;font-family:var(--mono);font-size:4.2cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .title{margin-top:2cqw;font-size:10.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+ .size{margin-top:1cqw;font-size:26cqw;font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--accent)}
+ .foot{margin-top:auto;padding-top:3cqw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:4.4cqw;letter-spacing:.08em}
+ .foot b{font-weight:700}.foot span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stage-bar{position:absolute;bottom:0;left:0;right:0;font-family:var(--mono);font-size:3.4cqw;font-weight:700;letter-spacing:.12em;text-align:center;padding:2.2cqw 0;border-top:1px solid;background:rgba(6,6,8,.72);backdrop-filter:blur(2px)
+.rm-under{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;font-weight:600}
+.rm-under span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-under span:last-child{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap}
+.rm-tag{display:flex;justify-content:space-between;margin-top:4px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.rm-tag .hl{color:var(--red)}
+.rm-empty{grid-column:1/-1;padding:40px 20px;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.8;color:var(--muted);border:1px dashed var(--border);border-radius:12px}
+.rm-empty a{color:var(--gold)}
+
 /* Countdown overlay */
 .countdown-wrap{display:none;position:fixed;inset:0;background:rgba(6,6,8,.88);z-index:500;
   align-items:center;justify-content:center;flex-direction:column;gap:24px;backdrop-filter:blur(8px)}
@@ -156,6 +204,42 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--u
 
 <div class="frame">
 
+  <!-- Two classrooms · book shelf is the main view -->
+  <div class="roombar">
+    <div class="roomtabs" id="roomTabs">
+      <button class="roomtab on" data-room="gen" style="--rc:var(--gold)"><span class="dot"></span><b>GEN EDU</b><span id="genCount">0</span></button>
+      <button class="roomtab" data-room="jekyll" style="--rc:var(--green)"><span class="dot"></span><b>Dr. Jekyll</b><span id="jkCount">0</span></button>
+    </div>
+    <div class="viewtoggle" id="viewToggle">
+      <button data-view="single" class="on">Single</button>
+      <button data-view="dual">Dual</button>
+    </div>
+  </div>
+
+  <div class="split" id="split">
+    <section class="room rm" id="rmRoom" data-room="gen">
+      <div class="rm-head">
+        <div>
+          <div class="rm-title" id="rmTitle">GEN EDU</div>
+          <div class="rm-sub" id="rmSub">Students in one-on-one</div>
+        </div>
+        <div class="rm-sub" id="rmNote">pick a book</div>
+      </div>
+      <div class="rm-grid" id="rmGrid">
+        <div class="rm-empty">Loading the shelf…</div>
+      </div>
+    </section>
+
+    <aside class="court-play" id="courtPlay" aria-label="Session panel">
+      <div class="cp-head">
+        <span id="cpTitle">SESSION</span>
+        <button class="log-clear" id="cpClose" title="Back to single view">⇥ single</button>
+      </div>
+      <div class="cp-empty" id="cpEmpty">Open a book and its session stands here, beside the shelf. The shelf stays the main face.</div>
+      <iframe id="cpFrame" title="Session" hidden></iframe>
+    </aside>
+  </div>
+
   <!-- Room header -->
   <div class="room-head">
     <div>
@@ -220,6 +304,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--u
     </div>
   </div>
 
+  </div>
+
   <!-- CREW GROUP CHAT -->
   <div class="gpu-panel" id="crewPanel" style="gap:16px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -266,8 +352,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--u
       padding:4px 0"></div>
   </div>
 
-</div>
-
+<script src="/classroom-rooms.js"></script>
 <script src="/kizzy-nav.js"></script>
 <script src="/kizzy-follow.js"></script>
 <script>

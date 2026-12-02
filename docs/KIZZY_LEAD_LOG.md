@@ -72,3 +72,9 @@
 - Result: I used all 60 steps. Say "carry on" and I will pick up from my log.
 - Changed: apps/kizzy-forge/forge/ablate.py, apps/kizzy-forge/forge/search.py, apps/kizzy-forge/forge/dials.py
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED/apps/kizzy-forge && git -C ~/KIZZY-BUILDER-LOCKED status --short | head && for t in test_searc)
+
+## 2026-12-01 20:02 CST
+- Asked: Claude was working on this and stopped at its limit. Check git status first, then continue. there are two class rooms GEN EDU DR JYELLL within the classroom have a dual playground that can return to a single panel view - but te view in my with is the power up - i need the main ui to be the book cove
+- Result: Picked it up after Claude stopped: the classroom now opens on the two rooms, GEN EDU and Dr. Jekyll, with a Single or Dual toggle over the students' book covers, and opening a book puts the session beside the shelf in dual view or folds back to one panel. The GPU panel moved off the main face, and I absorbed the theory: each student's book is their own, what is inside is fixed, and a curriculum drop becomes a Podman image so the student becomes someone else. I checked the markup (balanced, no duplicate ids) and the new script passes its syntax check, but I could not see it on screen because th
+- Changed: web/classroom.html, web/classroom-rooms.js
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && for i in rmGrid viewToggle cpFrame roomTabs roomName; do printf '%s %s\n' $i $(grep -c "id=)

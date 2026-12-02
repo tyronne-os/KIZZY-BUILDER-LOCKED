@@ -1125,3 +1125,41 @@ The work in this batch is one afternoon of parallel effort (11:00–20:30 CST, v
 1. **Classroom.** Build the Podman image first. Then wire `/api/classroom/start?slot=N`. Then have Jekyll pick up the returned session URL. The human-in-loop flag on dark-site staff means TJ approves before the container launches. Until the image exists, the Classroom page and the Tutor button are front-end only.
 2. **Tutor.** The button on the Kizzy Edu drawer already opens `?tutor=1&model=X&slot=N` on Jekyll. The Jekyll side reads those parameters and pre-selects the model. What remains is the `slot` side, which is item 1.
 3. **Shelf inventory.** Add a model family to `web/k
+
+## 2026-12-01 19:49 CST: change notes up to 44a6560
+
+## Part 1 — Handoff
+
+### What changed and why
+
+The commit `44a6560` (v1.0.143) adds three things and changes no existing behavior on the shelf side.
+
+The first is a new page section in `web/classroom.html`: a "crew group chat" panel placed inside the existing page body, below the content that was already there. It carries a heading block ("THE CREW — ALWAYS IN THIS ROOM"), three pill labels, a roster container, a textarea, two buttons (ASK CREW, CLEAR), and a scrollable thread container. A second `<script>` block at the bottom of the page defines the three crew members as fixed objects (name, role, accent color, model string, system prompt), draws the roster chips, and wires up the send and clear handlers on `window`.
+
+The second is a new tool, `tools/shift-handoff.mjs`. It shells out to git for branch, ahead-count, last commit and a six-line log, reads `data/model-library.json` for the staff pipeline slots, reads `.kizzy/SITE.md` for unchecked `- [ ]` items, and writes the whole thing to `docs/SHIFT_HANDOFF.md`. Standing orders, overnight priorities and the quick-nav table are hard-coded in the template string, not derived from state. The file header says it is wired to the SessionStop hook so a note is written at the end of every session.
+
+The third is the generated artifact itself, `docs/SHIFT_HANDOFF.md`, committed alongside the tool. It records branch `feat/beryl-studio-preview`, 9 staff across 3 deployed / 2 background_check / 1 orientation / 3 placed, and the three open items from SITE.md (`/flow.html` React Flow canvas in progress, LULU White landing page high priority, LULU companion chat UI in a separate repo).
+
+### How to continue
+
+To regenerate the handoff by hand, run `node tools/shift-handoff.mjs` from the repo root. It prints the output path and the first eight lines, so you can confirm the write without opening the file. If you change the shape of `data/model-library.json` (for example renaming `pipeline.stage` or `pipeline.deployment.department`), update the reader in the same commit, because a parse failure there falls back to a single line reading `(model-library.json not readable)` and silently drops the whole staff table.
+
+For the classroom panel, the next things to look at are the pieces the diff does not show. The panel posts to `/api/relay` with `{ model, messages, max_tokens: 600 }` and accepts either a `content[0].text` shape or a `choices[0].message.content` shape. The relay handler is not in this diff, so confirm it exists and that it accepts those three model strings before treating the panel as working end to end. The three system prompts, the roster copy and the greeting line live in the page, so any wording change is an edit to `web/classroom.html` only.
+
+### Error loops, debugging and lessons
+
+Two problems are visible in what was given; nothing else in this diff shows a failure, loop or debugging trace.
+
+**1. The generated note names the commit before the one that contains it.**
+Symptom: `docs/SHIFT_HANDOFF.md` says `Last : c38debc 2026-12-01 20:30 CST: v1.0.142`, and its log block starts at `c38debc`, but the file is committed inside `44a6560` (v1.0.143). The note therefore describes the repo one commit earlier than the tree it ships in.
+Cause: the tool reads `git log -1` at the moment it runs, and it ran before the commit that carried its output was created. This is inherent to committing a generated snapshot of HEAD: the snapshot can never include its own commit hash.
+Fix, going forward: either accept the one-commit lag and treat `Last` as "the parent of this file's commit", or stop committing the generated file and let the SessionStop hook write it to the working tree only.
+How to avoid: when a generated file records its own container's identity, put a line in the file stating that it describes the tree as of the previous commit, so the next reader does not reconcile the hash by hand.
+
+**2. The question is sent to each crew member twice.**
+Symptom: in `web/classroom.html`, `window._crewSend` pushes `{ role: 'user', content: q }` onto `history` and then calls `askMember(m, q)`, which builds `[...history.slice(-10), { role: 'user', content: question }]`. The same user turn occupies two positions in every request body, with up to ten earlier turns between them. The model sees the question stated twice, and anything that counts or trims messages will over-count user turns.
+Cause: the pending turn is added to the shared history before the request is assembled, while `askMember` also appends the turn it was handed.
+Fix: keep one source for the pending turn — either do not push to `history` before the call and push once after the replies land, or drop the trailing `{ role: 'user', content: question }` from `askMember` and assemble `msgs` from history alone.
+How to avoid: when a function takes a question argument and also reads a conversation buffer, make the buffer the only place a turn is written, and have the function append nothing it was given.
+
+Two behaviors worth knowing rather than fixing: an individual member's failure is contained, because the sends use `Promise.allSettled` and a rejected member renders as `(error: …)` while the other two still print; and the shared `history` means every member sees the other members' answers on the following turn, since each reply is pushed back prefixed with `[Name]:`. That cross-talk is deliberate per the "shared context" comment, but it means answers are not independent between turns.

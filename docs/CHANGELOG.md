@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-01 20:30 CST: v1.0.137
+5 files changed, 332 insertions(+), 2 deletions(-)
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `web/classroom-rooms.js`
+- changed `web/classroom.html`
+
 ## 2026-12-01 19:48 CST: v1.0.136
 2 files changed, 55 insertions(+), 3 deletions(-)
 - changed `beryl-vanity/HANDOFF.md`

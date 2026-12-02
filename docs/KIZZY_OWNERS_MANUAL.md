@@ -1267,3 +1267,51 @@ None of v1.0.69–71 touched the running server. After restarting Kizzy, the fir
 - Never write the two-letter abbreviation.
 - No unrequested policies, checks or lectures.
 - Every entry: date + Central time.
+
+## 2026-12-01 19:49 CST: change notes up to 44a6560
+
+## Part 2 — Owner's Manual
+
+### The Classroom crew group chat
+
+**What it is.** A panel on the Classroom page where one question goes to three standing crew members at the same time — DeepSeek R1 (reasoning, architecture, weights), Fine-Tune Agent (training, evaluation, pipeline) and Neocortex (memory, context, recall). Each member has its own fixed instructions and its own model, listed in the panel as pills. All three answer every question; there is no way to address just one from this panel.
+
+**How to use it.**
+
+1. Open `/classroom.html`.
+2. Scroll to the panel headed THE CREW — ALWAYS IN THIS ROOM, below the existing page content.
+3. Confirm the roster shows three chips, each with a colored dot, a name and a role line.
+4. Type your question into the box marked "Ask the crew about weights, training, architecture, Neocortex…".
+5. Send it either by pressing Ctrl+Enter (Cmd+Enter on a Mac) inside the box, or by clicking the ASK CREW button.
+6. Wait. The box clears and is disabled until all three replies are in. Your question appears first, right-aligned, in gold.
+7. Read the thread. Replies arrive in fixed order — DeepSeek R1, Fine-Tune Agent, Neocortex — each under a colored name label in its own bubble.
+8. To start over, click CLEAR. To ask a follow-up with the conversation kept in view, just type again; the last ten turns are carried into each request.
+
+**Expected result.** One gold bubble containing your question, then three labeled bubbles. If one member fails, that member's bubble reads `(error: …)` with the reason, and the other two still answer in the same pass. If a member returns nothing usable, its bubble reads `(no response)`. The send box becomes editable again and takes focus after the last reply.
+
+**Cost.** No prices are stated anywhere in this change. Each member's request is capped at 600 output tokens.
+
+**On page load.** About half a second after the page opens, a grey CLASSROOM bubble appears in the thread reading that the crew is standing by and that Ctrl+Enter sends.
+
+### The shift handoff generator
+
+**What it is.** A command-line tool, `tools/shift-handoff.mjs`, that writes a single handoff note to `docs/SHIFT_HANDOFF.md`. It fills in four parts from live state — branch, commits ahead of upstream, last commit, and the recent log; the staff pipeline table with per-stage counts; the unchecked items from `.kizzy/SITE.md`; and a timestamp in Central time. The overnight priorities, standing orders and quick-nav table are fixed text in the script, so editing those means editing the script, not the note.
+
+**How to use it.**
+
+1. From the repo root, run `node tools/shift-handoff.mjs`.
+2. Read the two lines it prints: the output path, then the first eight lines of the note for a quick check.
+
+**Expected result.** The console prints `Handoff written → …/docs/SHIFT_HANDOFF.md` followed by the head of the note. The file at `docs/SHIFT_HANDOFF.md` is overwritten in full. If `data/model-library.json` cannot be read or parsed, the staff section collapses to the single line `(model-library.json not readable)`. If `.kizzy/SITE.md` has no unchecked items, the open-items section reads `All items checked.` If a git command fails, its field shows `—`.
+
+**Cost.** Nothing stated. Running it makes no network calls.
+
+**Automatic use.** The file header states the tool is wired to the SessionStop hook so a note is written at the end of every session. The hook wiring itself is not in this diff.
+
+### The handoff note as a document
+
+**What it is.** `docs/SHIFT_HANDOFF.md`, the generated note, committed with this version. It opens with the timestamp line and the nurse-to-nurse line, then Branch & Git, Shelf Pipeline — Staff Status, Open Items, Overnight Priorities, Standing Orders and Quick Nav.
+
+**How to use it.** Read it first at the start of a shift, top to bottom. The Branch & Git block gives the branch and any unmerged commits; the pipeline block gives one line per filled slot with stage and, where set, the department it was deployed to; the Open Items block mirrors the unchecked boxes in `.kizzy/SITE.md`.
+
+**Expected result as committed.** Branch `feat/beryl-studio-preview`, 0 commits ahead of main, last commit shown as `c38debc` v1.0.142. Nine staff: 3 deployed, 2 in background check, 1 in orientation, 3 placed. Three open items: the `/flow.html` React Flow canvas, the LULU White landing page, and the LULU companion chat UI in a separate repo. Note that the `Last` line names the commit before the one that contains this file, so a freshly regenerated copy will differ there.
