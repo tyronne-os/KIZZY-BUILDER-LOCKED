@@ -150,7 +150,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
     catch (e) { step(1, 'Text Encoder', { say: `Retrieval skipped: ${e.message}` }); }
 
     /* The cluster is Highclere only (TJ, 2026-11-29). Realism Spec -> Director -> Jev, then the paid render waits for confirm. */
-    let directed = text, verdict = null, settingsUsed = null;
+    let directed = text, verdict = null, settingsUsed = null, directorFailed = false;
     if (privateRun) {
       step(2, 'Realism Spec', { say: 'Private run: settings not sent out' });
       if (Object.keys(chosenLook).length) directed = `${text}. ${lookWords(chosenLook)}`;
@@ -170,6 +170,7 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
         try { written = String(await director.compose(text, 'highclere', settings.error ? null : settings, fix) || '').trim(); if (!written) failed = 'empty reply'; }
         catch (e) { failed = e.message; }
         if (!written) {
+          directorFailed = true;
           if (!round) directed = Object.keys(chosenLook).length ? `${text}. ${lookWords(chosenLook)}` : text;
           step(2, 'Director', { say: `Director failed (${failed}): ${round ? 'keeping the last version' : 'using your words and look'}`, prompt: directed }); stop();
           break;
@@ -185,24 +186,27 @@ export function kvPipeline({ dataDir, root, outputs, call, embed = nvidiaEmbed, 
       if (verdict && !verdict.error && !verdict.pass && override !== true) throw new Error(`Jev did not confirm (${verdict.fix}). Nothing rendered: tick "Render even if Jev says no" to override.`);
     }
 
-    /* THE BEAUTICIAN: injects skin/hair/nails realism language after governance, before the render. */
-    emit({ stage: 3, node: 'The Beautician', running: true });
-    try {
-      const negMatch = directed.match(/^NEGATIVE:\s*([\s\S]*?)(?=\nquery NEGATIVE|\nquery \w|\Z)/m);
-      const existingNeg = negMatch ? negMatch[1].trim() : '';
-      const { prompt: bPos, negative: bNeg } = beauticianPrompt('', existingNeg, { shot_type: directed });
-      /* Append beautician positive terms to the DIRECTOR section prose (after the last query block line) */
-      directed = directed.replace(/(query DIRECTOR\s*\{[\s\S]*?\})/m, (m) => `${m}\n/* beautician: ${bPos.slice(0, 300)} */`);
-      /* Extend NEGATIVE section with beautician negatives */
-      if (negMatch) {
-        directed = directed.replace(/^(NEGATIVE:\s*)/m, `$1${bNeg}, `);
-      } else {
-        directed = `${directed}\n\nNEGATIVE: ${bNeg}\nquery NEGATIVE {\n}`;
+    /* THE BEAUTICIAN: injects skin/hair/nails realism language after governance, before the render.
+       Skipped when the Director failed: fallback keeps the words and look untouched. */
+    if (!directorFailed) {
+      emit({ stage: 3, node: 'The Beautician', running: true });
+      try {
+        const negMatch = directed.match(/^NEGATIVE:\s*([\s\S]*?)(?=\nquery NEGATIVE|\nquery \w|\Z)/m);
+        const existingNeg = negMatch ? negMatch[1].trim() : '';
+        const { prompt: bPos, negative: bNeg } = beauticianPrompt('', existingNeg, { shot_type: directed });
+        /* Append beautician positive terms to the DIRECTOR section prose (after the last query block line) */
+        directed = directed.replace(/(query DIRECTOR\s*\{[\s\S]*?\})/m, (m) => `${m}\n/* beautician: ${bPos.slice(0, 300)} */`);
+        /* Extend NEGATIVE section with beautician negatives */
+        if (negMatch) {
+          directed = directed.replace(/^(NEGATIVE:\s*)/m, `$1${bNeg}, `);
+        } else {
+          directed = `${directed}\n\nNEGATIVE: ${bNeg}\nquery NEGATIVE {\n}`;
+        }
+        step(3, 'The Beautician', { say: 'Skin · hair · nails locked' }); stop();
+      } catch (e) {
+        step(3, 'The Beautician', { say: `Skipped: ${e.message}` }); stop();
       }
-      step(3, 'The Beautician', { say: 'Skin · hair · nails locked' }); stop();
-    } catch (e) {
-      step(3, 'The Beautician', { say: `Skipped: ${e.message}` }); stop();
-    }
+    } /* Director failed: fallback keeps the words and look untouched */
 
     const chosen = 'top';
     const lens = privateRun ? lensProfile(root, {}, chosenLook) : lensProfile(root, settingsUsed || {}, chosenLook);
