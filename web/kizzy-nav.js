@@ -10,6 +10,7 @@
       { label: 'Backend cluster',  href: '/vanity-backend.html' },
       { label: 'Dr. Jekyll',       href: '/dr-jekyll.html' },
       { label: 'Kizzy Flash',      href: '/flash.html' },
+      { label: 'The Ring',         href: '/ring.html' },
     ]},
     { label: 'Edu',       href: '/kizzy-edu.html' },
     { label: 'The Shelf', href: '/shelf.html' },

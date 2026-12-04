@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ring — Stage vs Practitioner</title>
+<meta name="description" content="King of the Hill A/B harness. The champion keeps the belt until a challenger beats the record.">
+<style>
+/* ── THE RING · Beryl Mastering Suite language ───────────────────
+   One gold accent for the champion, one violet for the challenger:
+   the colour is data, not decoration. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#07080a; --ink2:#0b0d11; --ink3:#111419; --ink4:#171b22;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+  --text:#eceef1; --muted:#8b9099; --dim:#5b616b;
+  --gold:#e8c46a; --gold-soft:rgba(232,196,106,.10); --gold-line:rgba(232,196,106,.34);
+  --viol:#a78bfa; --viol-soft:rgba(167,139,250,.10); --viol-line:rgba(167,139,250,.34);
+  --ok:#7de2b8; --bad:#ef7a7a; --warn:#e8b25c;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --r:12px; --r-sm:8px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{background:var(--ink)}
+body{background:radial-gradient(1000px 460px at 10% -10%,rgba(232,196,106,.06),transparent 60%),var(--ink);
+  color:var(--text);font:400 13.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  min-height:100vh;padding:0 32px 130px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+::selection{background:var(--gold-soft);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding-top:74px}
+@media(min-width:1180px){
+  body{padding-right:400px}
+  .wrap{max-width:1180px;margin:0}
+}
+
+/* header */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.eyebrow b{color:var(--gold);font-weight:600}
+h1{margin-top:12px;font-size:clamp(34px,5.2vw,58px);line-height:.95;letter-spacing:.06em;font-weight:700}
+h1 span{color:var(--gold)}
+.sub{margin-top:10px;color:var(--muted);font-size:12.5px;max-width:52ch}
+.mast-right{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.chip{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:99px;padding:7px 11px;white-space:nowrap}
+.chip.gold{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+.chip b{color:var(--text);letter-spacing:.04em}
+.stamp{font:500 10px/1.6 var(--mono);color:var(--dim)}
+
+/* verdict */
+.verdict{margin-top:26px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--ink2);padding:20px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  border-left-width:3px}
+.verdict[data-v="PROMOTE"],.verdict[data-v="FORCED"]{border-left-color:var(--ok)}
+.verdict[data-v="REJECT"]{border-left-color:var(--bad)}
+.verdict[data-v="HOLD"]{border-left-color:var(--warn)}
+.v-word{font:700 26px/1 var(--mono);letter-spacing:.14em}
+.verdict[data-v="PROMOTE"] .v-word,.verdict[data-v="FORCED"] .v-word{color:var(--ok)}
+.verdict[data-v="REJECT"] .v-word{color:var(--bad)}
+.verdict[data-v="HOLD"] .v-word{color:var(--warn)}
+.v-why{color:var(--muted);font-size:13px;flex:1;min-width:240px}
+.v-count{font:600 10px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.v-count b{color:var(--text)}
+
+/* the two corners */
+.corners{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:760px){.corners{grid-template-columns:1fr}}
+.corner{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.corner::before{content:"";position:absolute;inset:0 auto 0 0;width:2px}
+.corner.stage::before{background:var(--gold)}
+.corner.chal::before{background:var(--viol)}
+.corner h2{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.corner.stage h2{color:var(--gold)}
+.corner.chal h2{color:var(--viol)}
+.corner .name{margin-top:10px;font-size:15px;font-weight:600}
+.corner .meta{margin-top:4px;font:500 10.5px/1.6 var(--mono);color:var(--dim);word-break:break-all}
+.tagline{margin-top:10px;font-size:11.5px;color:var(--muted)}
+
+/* delta board */
+.board{margin-top:26px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink2)}
+.board-top{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);
+  font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.row{display:grid;grid-template-columns:132px 84px minmax(80px,1fr) 84px 96px;gap:14px;align-items:center;
+  padding:11px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.head{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:9px 18px}
+.row .lbl{font-size:12.5px;color:var(--muted)}
+.row .val{font:600 13px/1 var(--mono);text-align:right}
+.row .val.stage{color:var(--text)}
+.row .val.chal{color:var(--text)}
+.row .delta{font:600 11px/1 var(--mono);text-align:right}
+.up{color:var(--ok)} .down{color:var(--bad)} .flat{color:var(--dim)}
+.track{position:relative;height:16px;background:var(--ink4);border-radius:3px}
+.track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line2)}
+.track i{position:absolute;top:3px;height:10px;border-radius:2px;display:block}
+.track i.good{background:rgba(125,226,184,.6)}
+.track i.bad{background:rgba(239,122,122,.55)}
+.track i.flat{background:rgba(255,255,255,.12)}
+.row.head{font-size:9.5px}
+@media(max-width:900px){
+  .row{grid-template-columns:1fr 66px minmax(44px,1fr) 66px 72px;gap:8px;padding:10px 12px}
+  .row .lbl,.row .val{font-size:12px}
+  .row .delta{font-size:10px}
+}
+.legend{display:flex;gap:16px;justify-content:flex-end;padding:10px 18px;font:500 10px/1 var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+
+/* gates + side */
+.lower{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:860px){.lower{grid-template-columns:1fr}}
+.panel{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.panel h3{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.gate{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12.5px}
+.gate:last-child{border-bottom:0}
+.gate b{font:600 9.5px/1 var(--mono);letter-spacing:.1em;width:34px;flex:0 0 auto}
+.gate.ok b{color:var(--ok)} .gate.no b{color:var(--bad)}
+.gate span{color:var(--muted);flex:1}
+.gate em{font:500 10.5px/1.5 var(--mono);color:var(--dim);font-style:normal;text-align:right}
+.spend{display:flex;justify-content:space-between;font:500 11.5px/1.9 var(--mono);color:var(--muted)}
+.spend b{color:var(--text);font-weight:600}
+.cmd{margin-top:12px;background:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;
+  font:400 11px/1.6 var(--mono);color:#cfd3d8;word-break:break-all;position:relative}
+.cmd button{position:absolute;top:7px;right:7px;font:600 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:4px 6px;background:var(--ink2)}
+.cmd button:hover{color:var(--gold);border-color:var(--gold-line)}
+.note{margin-top:10px;font-size:11px;color:var(--dim)}
+.note.warn{color:var(--warn)}
+
+/* ledger */
+.ledger{margin-top:26px}
+.ledger h3{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.lrow{display:grid;grid-template-columns:150px 90px 1fr 90px;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  font:500 11px/1.4 var(--mono);color:var(--dim)}
+.lrow span:nth-child(3){color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .v{text-align:right}
+.lrow .v.PROMOTE,.lrow .v.FORCED{color:var(--ok)} .lrow .v.REJECT{color:var(--bad)} .lrow .v.HOLD{color:var(--warn)}
+
+/* empty */
+.empty{margin-top:40px;border:1px dashed var(--line2);border-radius:var(--r);padding:56px 24px;text-align:center}
+.empty b{display:block;font-size:17px;font-weight:600;margin-bottom:8px}
+.empty p{color:var(--muted);font-size:13px;max-width:46ch;margin:0 auto 18px}
+.empty code{display:inline-block;background:var(--ink2);border:1px solid var(--line);border-radius:6px;
+  padding:8px 12px;font:400 11.5px/1.5 var(--mono);color:var(--gold)}
+.foot{margin-top:34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font:500 10.5px/1.7 var(--mono);color:var(--dim)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="mast">
+    <div>
+      <div class="eyebrow">Beryl Labs · evaluation harness</div>
+      <h1>THE <span>RING</span></h1>
+      <p class="sub">Stage Mode keeps the belt. A Practitioner challenger takes it only when the record says so — same seeds, same prompts, no exceptions.</p>
+    </div>
+    <div class="mast-right">
+      <span class="chip gold" id="cap">$2.80 / hr cap</span>
+      <span class="stamp" id="stamp">reading ledger…</span>
+    </div>
+  </header>
+  <div id="app"></div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f = (v, d = 2) => {
+  if (v == null) return '—';
+  const s = Number(v).toFixed(d).replace(/\.?0+$/, '');
+  return s === '' || s === '-' || s === '-0' ? '0' : s;
+};
+const Q = ['realism_score', 'lip_sync_score', 'prompt_alignment_score'];
+const C = ['peak_vram_gb', 'clip_latency_sec', 'sec_per_step'];
+const META = {
+  realism_score: ['Realism', '', 1], lip_sync_score: ['Lip sync', '', 1], prompt_alignment_score: ['Prompt', '', 1],
+  peak_vram_gb: ['Peak VRAM', ' GB', -1], clip_latency_sec: ['Latency', ' s', -1], sec_per_step: ['s / step', ' s', -1],
+};
+
+function deltaRow(k, a, b) {
+  const [label, unit] = META[k];
+  if (a == null || b == null) return '';
+  const dir = Q.includes(k) ? 1 : -1;
+  const d = b - a, pct = a ? (d / a * 100) : 0;
+  const better = d * dir > 1e-9, worse = d * dir < -1e-9;
+  const cls = better ? 'up' : worse ? 'down' : 'flat';
+  // diverging bar: the delta as a share of +/-25%, so one metric does not dwarf another
+  const w = Math.min(Math.abs(pct) / 25, 1) * 50;
+  const bar = better ? 'good' : worse ? 'bad' : 'flat';
+  const style = d >= 0 ? `left:50%;width:${w}%` : `right:50%;width:${w}%`;
+  return `<div class="row">
+    <span class="lbl">${label}</span>
+    <span class="val stage">${f(a)}${unit}</span>
+    <span class="track" title="${pct > 0 ? '+' : ''}${f(pct, 1)}% vs champion"><i class="${bar}" style="${style}"></i></span>
+    <span class="val chal">${f(b)}${unit}</span>
+    <span class="delta ${cls}">${d > 0 ? '+' : ''}${f(d)}${pct ? ` (${pct > 0 ? '+' : ''}${f(pct, 1)}%)` : ''}</span>
+  </div>`;
+}
+
+function render(d) {
+  const champ = d.champion;
+  const cmp = d.comparison;
+  $('#cap').innerHTML = `$${Number(d.cap_per_hour ?? 2.8).toFixed(2)} / hr cap`;
+  $('#stamp').textContent = d.generated_at ? `ledger read ${d.generated_at}` : '';
+
+  if (!champ) {
+    $('#app').innerHTML = `<div class="empty">
+      <b>No champion on file.</b>
+      <p>The ring is empty. Measure a pipeline, and the first valid record takes the belt.</p>
+      <code>python3 ring/cli.py stage --config ring/configs/stage.json</code>
+    </div>`;
+    return;
+  }
+
+  const v = cmp && cmp.verdict;
+  const c = cmp && cmp.challenger;
+  const championMetrics = (cmp ? cmp.champion.metrics : champ.metrics);
+
+  const synth = (champ.synthetic ? ' <span class="note warn">synthetic record</span>' : '');
+  const head = `
+    <div class="corners">
+      <article class="corner stage">
+        <h2>Stage mode · reigning champion</h2>
+        <div class="name">${esc(champ.pipeline || 'unnamed pipeline')}</div>
+        <div class="meta">${esc(champ.id)}<br>${esc(champ.config_hash)}</div>
+        <div class="tagline">Immutable during challenger runs. Production default.${synth}</div>
+      </article>
+      <article class="corner chal">
+        <h2>Practitioner · challenger</h2>
+        <div class="name">${c ? esc(c.pipeline || 'challenger') : 'none in this run'}</div>
+        <div class="meta">${c ? esc(c.id) + '<br>' + esc(c.config_hash) : 'run a challenger to fill this corner'}</div>
+        <div class="tagline">${c ? 'Same seeds and prompts as Stage. Isolated config overrides.' : 'Nothing contests the belt right now.'}</div>
+      </article>
+    </div>`;
+
+  const verdict = v ? `
+    <div class="verdict" data-v="${esc(v.verdict)}">
+      <div class="v-word">${esc(v.verdict)}</div>
+      <div class="v-why">${esc(v.reason)}</div>
+      <div class="v-count"><b>${(v.gates || []).filter((g) => g.ok).length}</b> / ${(v.gates || []).length} gates</div>
+    </div>` : '';
+
+  const rows = c
+    ? [...Q, ...C].map((k) => deltaRow(k, championMetrics[k], c.metrics[k])).join('')
+    : [...Q, ...C].map((k) => deltaRow(k, championMetrics[k], championMetrics[k])).join('');
+
+  const board = `
+    <div class="board">
+      <div class="board-top"><span>Delta board</span><span>${c ? 'challenger vs champion' : 'champion only'}</span></div>
+      <div class="row head"><span>Metric</span><span style="text-align:right">Stage</span><span></span><span style="text-align:right">Challenger</span><span style="text-align:right">Delta</span></div>
+      ${rows}
+      <div class="legend"><span>◀ worse</span><span>better ▶</span><span style="opacity:.6">bar = delta, full width ±25%</span></div>
+    </div>`;
+
+  const gates = v ? `
+    <div class="panel">
+      <h3>Promotion gates</h3>
+      ${(v.gates || []).map((g) => `<div class="gate ${g.ok ? 'ok' : 'no'}"><b>${g.ok ? 'PASS' : 'FAIL'}</b><span>${esc(g.name)}</span><em>${esc(g.detail)}</em></div>`).join('')}
+    </div>` : `<div class="panel"><h3>Promotion gates</h3><p class="note">No comparison yet. Run <code>ring practitioner</code> to produce a verdict.</p></div>`;
+
+  const cost = (champ.cost && champ.cost.rate_per_hour)
+    ? `<div class="spend"><span>champion spend</span><b>$${f(champ.cost.usd, 4)} · ${f(champ.cost.seconds, 0)}s</b></div>` : '';
+  const promoteCmd = v && (v.verdict === 'PROMOTE' || v.verdict === 'FORCED')
+    ? `<div class="cmd"><button data-copy="python3 ring/cli.py promote --run ${esc(c.id)}">Copy</button>python3 ring/cli.py promote --run ${esc(c.id)}</div>`
+    : `<div class="cmd"><button data-copy="python3 ring/cli.py practitioner ring/configs/exp_01.json">Copy</button>python3 ring/cli.py practitioner ring/configs/exp_01.json</div>`;
+
+  const side = `<div class="panel">
+      <h3>Record</h3>
+      ${cost}
+      <div class="spend"><span>verdict</span><b>${v ? esc(v.verdict) : 'none'}</b></div>
+      <div class="spend"><span>belt holder</span><b>${esc(champ.pipeline || champ.id)}</b></div>
+      ${promoteCmd}
+      <p class="note${champ.synthetic ? ' warn' : ''}">${champ.synthetic
+        ? 'This champion came from the dry-run backend: generated numbers, not a measurement.'
+        : 'Measured record from a real backend.'}</p>
+    </div>`;
+
+  const board2 = d.leaderboard && d.leaderboard.length ? `
+    <div class="ledger">
+      <h3>Ledger · last ${Math.min(d.leaderboard.length, 8)}</h3>
+      ${d.leaderboard.slice(-8).reverse().map((r) => `<div class="lrow">
+        <span>${esc((r.at || '').slice(5, 16))}</span>
+        <span>${esc(r.mode || '')}</span>
+        <span>${esc(r.pipeline || r.id || '')}</span>
+        <span class="v ${esc(r.verdict || '')}">${r.synthetic ? 'SYNTHETIC' : esc(r.verdict || 'run')}</span>
+      </div>`).join('')}
+    </div>` : '';
+
+  $('#app').innerHTML = verdict + head + board + `<div class="lower">${gates}${side}</div>` + board2;
+}
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); }
+  catch { b.textContent = 'Select it'; }
+});
+
+fetch('/ring.json', { cache: 'no-store' })
+  .then((r) => r.json())
+  .then(render)
+  .catch((err) => {
+    $('#app').innerHTML = `<div class="empty"><b>The ledger did not load.</b>
+      <p>${esc(err.message)} — write the bundle first:</p>
+      <code>python3 ring/cli.py snapshot</code></div>`;
+  });
+</script>
+<script src="/kizzy-nav.js"></script>
+<script src="/kizzy-follow.js" defer></script>
+</body>
+</html>

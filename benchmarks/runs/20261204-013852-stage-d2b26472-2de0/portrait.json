@@ -1,0 +1,14 @@
+{
+  "case": "portrait",
+  "seed": 41001,
+  "metrics": {
+    "realism_score": 80.12,
+    "lip_sync_score": 71.1,
+    "prompt_alignment_score": 85.71,
+    "peak_vram_gb": 17.04,
+    "clip_latency_sec": 20.16,
+    "sec_per_step": 0.2169
+  },
+  "artifacts": [],
+  "note": "synthetic dry-run: this number was generated, not measured"
+}

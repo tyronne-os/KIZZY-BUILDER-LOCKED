@@ -1,0 +1,178 @@
+{
+  "id": "20261204-013852-practitioner-6e55bf04-26ca",
+  "created": "2026-12-04T01:38:52-0600",
+  "champion": {
+    "id": "20261204-013852-stage-d2b26472-2de0",
+    "config_hash": "sha256:d2b26472565d43a34d9c778ce9db3804becbbac09bfe57516aeb2242fe293a3e",
+    "pipeline": "kandinsky-wan-hybrid",
+    "metrics": {
+      "realism_score": 76.335,
+      "lip_sync_score": 72.3075,
+      "prompt_alignment_score": 84.9725,
+      "peak_vram_gb": 27.67,
+      "clip_latency_sec": 22.55,
+      "sec_per_step": 0.3174
+    }
+  },
+  "challenger": {
+    "id": "20261204-013852-practitioner-6e55bf04-26ca",
+    "config_hash": "sha256:6e55bf049c16a226dda06c0f55feedd662f33d11f352482e30407f8a0a38e541",
+    "pipeline": "kandinsky-wan-hybrid",
+    "metrics": {
+      "realism_score": 80.93,
+      "lip_sync_score": 84.2475,
+      "prompt_alignment_score": 88.0,
+      "peak_vram_gb": 30.21,
+      "clip_latency_sec": 29.7175,
+      "sec_per_step": 0.3139
+    },
+    "config": {
+      "_doc": "Example challenger: same models, STG on and APG off, 30% longer schedule. Contest it with `ring practitioner ring/configs/exp_01.json`.",
+      "pipeline": "kandinsky-wan-hybrid",
+      "models": {
+        "video": "Wan-AI/Wan2.2-I2V-A14B",
+        "speech": "Wan-AI/Wan2.2-S2V-14B",
+        "image": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+        "upscale": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+        "compiler": "Qwen/Qwen2.5-VL-7B-Instruct"
+      },
+      "guidance": {
+        "cfg": 1.0,
+        "cfg_zero_star": true,
+        "nag": false,
+        "stg": 1.2,
+        "apg": true
+      },
+      "quantization": {
+        "profile": "PROFILE_24GB_CONSUMER",
+        "weights": "gguf_q5_k_m",
+        "attention": "sage",
+        "offload": "block"
+      },
+      "compiler": {
+        "enhance_prompt": true,
+        "negative": "plastic skin, airbrushed, waxy face, static, cgi",
+        "audio_isolation": "no bgm unless requested"
+      }
+    }
+  },
+  "stage_run": "20261204-013852-stage-d2b26472-2315",
+  "synthetic": true,
+  "policy": {
+    "vram_ceiling_pct": 0,
+    "latency_tolerance_pct": 5,
+    "realism_tolerance": 0.5,
+    "lip_sync_tolerance": 1.0,
+    "prompt_tolerance": 1.0,
+    "min_realism_gain": 1.0,
+    "min_latency_gain_pct": 8
+  },
+  "verdict": {
+    "verdict": "REJECT",
+    "gates": [
+      {
+        "name": "VRAM ceiling",
+        "ok": false,
+        "detail": "30.21 GB vs cap 27.67 GB"
+      },
+      {
+        "name": "Latency budget",
+        "ok": false,
+        "detail": "29.72 s vs cap 23.68 s"
+      },
+      {
+        "name": "realism_score floor",
+        "ok": true,
+        "detail": "80.93 vs floor 75.83"
+      },
+      {
+        "name": "lip_sync_score floor",
+        "ok": true,
+        "detail": "84.25 vs floor 71.31"
+      },
+      {
+        "name": "prompt_alignment_score floor",
+        "ok": true,
+        "detail": "88.00 vs floor 83.97"
+      },
+      {
+        "name": "Earns the belt",
+        "ok": true,
+        "detail": "realism +4.60, lip sync +11.94"
+      }
+    ],
+    "wins": [
+      "realism +4.60",
+      "lip sync +11.94"
+    ],
+    "reason": "failed: VRAM ceiling, Latency budget",
+    "deltas": [
+      {
+        "metric": "realism_score",
+        "label": "Realism",
+        "unit": "/100",
+        "champion": 76.335,
+        "challenger": 80.93,
+        "delta": 4.595,
+        "pct": 6.02,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "lip_sync_score",
+        "label": "Lip sync",
+        "unit": "/100",
+        "champion": 72.3075,
+        "challenger": 84.2475,
+        "delta": 11.94,
+        "pct": 16.51,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "prompt_alignment_score",
+        "label": "Prompt",
+        "unit": "/100",
+        "champion": 84.9725,
+        "challenger": 88.0,
+        "delta": 3.0275,
+        "pct": 3.56,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "peak_vram_gb",
+        "label": "Peak VRAM",
+        "unit": " GB",
+        "champion": 27.67,
+        "challenger": 30.21,
+        "delta": 2.54,
+        "pct": 9.18,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "clip_latency_sec",
+        "label": "Latency",
+        "unit": " s",
+        "champion": 22.55,
+        "challenger": 29.7175,
+        "delta": 7.1675,
+        "pct": 31.78,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "sec_per_step",
+        "label": "s/step",
+        "unit": " s",
+        "champion": 0.3174,
+        "challenger": 0.3139,
+        "delta": -0.0035,
+        "pct": -1.1,
+        "better": true,
+        "flat": false
+      }
+    ]
+  }
+}

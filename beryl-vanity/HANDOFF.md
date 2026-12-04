@@ -5,6 +5,46 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## THE RING, 2026-12-04 01:40 CST: dual-mode A/B harness for any pipeline
+
+**Landed.** `ring/` — Stage Mode vs Practitioner Mode, King of the Hill.
+- `ring/registry.py` — champion ledger (`benchmarks/champion_record.json`, `history.jsonl`) and
+  `evaluate_promotion`: VRAM ceiling, latency budget, three quality floors, "earns the belt".
+  Ties HOLD. Failures REJECT. `--force-promote` needs a written reason.
+- `ring/runner.py` — one runner, three backends: `dryrun` (synthetic, labels itself),
+  `command` (any shell command that prints one JSON object), `http` (any endpoint).
+  That is the answer to "a tool to test any pipeline": `ring test <config>` scores it, no belt touched.
+- `ring/budget.py` — **$2.80/hr cap** enforced. A higher rate is refused, spend is recorded per run,
+  `--max-usd` stops a run before it overspends.
+- `ring/cli.py` — `test · stage · practitioner · promote · status · verify · pipelines · snapshot`.
+- `ring/lockfile.json` — inert repo ids, `revision: null`. `ring verify` fails closed until TJ pins
+  the SHAs on the GPU box, and refuses any compose file: Podman is the runtime.
+- `ring/tests/test_ring.py` — **27 checks, all pass** (superior / tie / regress / VRAM breach /
+  latency blowout / invalid metrics / hash identity / atomic ledger / cost cap / end-to-end).
+- `web/ring.html` — the A/B viewer, Beryl Mastering Suite language: verdict strip, two corners,
+  diverging delta board, promotion gates, ledger. Reads `web/ring.json` (`ring snapshot`), so no
+  restart is needed to see it.
+- Nav: Highclere ▾ → The Ring.
+
+**Live evidence at this write.** Stage champion recorded, challenger REJECTED for blowing both the
+VRAM ceiling (30.21 vs 27.67 GB) and the latency budget (29.72 vs 23.68 s) even though its realism
+and lip-sync beat the champion. The policy did exactly its job. Every number is labelled
+**synthetic** — the dry-run backend generated it.
+
+**Pre-built for later work orders.** Promotion math, ledger format, backend contract and cost guard
+are done, so any future pipeline only needs an adapter, not a harness. The three model adapters
+(`kandinsky-wan`, `kizzy-cluster`, `comfyui`) are declared in `ring/pipelines.json` as templates.
+
+**Unverified.** No GPU on this machine (no `torch`, no `diffusers`, no `nvidia-smi`), so no real
+Kandinsky or Wan run exists. The lockfile is unpinned and `ring verify` exits 1 by design. The
+viewer was checked in headless Chrome at 420/820/1440 px on a temp static server, not inside the
+running app (live `:8099` still serves `Documents/Default Project`).
+
+**Next.** On the GPU box: fill the five SHAs, write `ring/adapters/kandinsky_wan.py`, run
+`ring test`, then `ring stage` once and `ring practitioner` per experiment.
+
+---
+
 ## ZKIZZY, 2026-12-03 23:38 CST: conversion opened, KIZZY FLASH landed
 
 **Landed.** `docs/ZKIZZY_V2.md` (the work order: design rules, page inventory, phases).

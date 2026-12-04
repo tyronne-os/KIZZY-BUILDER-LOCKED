@@ -1,0 +1,29 @@
+{
+  "_doc": "Example challenger: same models, STG on and APG off, 30% longer schedule. Contest it with `ring practitioner ring/configs/exp_01.json`.",
+  "pipeline": "kandinsky-wan-hybrid",
+  "models": {
+    "video": "Wan-AI/Wan2.2-I2V-A14B",
+    "speech": "Wan-AI/Wan2.2-S2V-14B",
+    "image": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+    "upscale": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+    "compiler": "Qwen/Qwen2.5-VL-7B-Instruct"
+  },
+  "guidance": {
+    "cfg": 1.0,
+    "cfg_zero_star": true,
+    "nag": false,
+    "stg": 1.2,
+    "apg": true
+  },
+  "quantization": {
+    "profile": "PROFILE_24GB_CONSUMER",
+    "weights": "gguf_q5_k_m",
+    "attention": "sage",
+    "offload": "block"
+  },
+  "compiler": {
+    "enhance_prompt": true,
+    "negative": "plastic skin, airbrushed, waxy face, static, cgi",
+    "audio_isolation": "no bgm unless requested"
+  }
+}

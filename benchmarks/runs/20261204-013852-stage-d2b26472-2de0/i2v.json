@@ -1,0 +1,14 @@
+{
+  "case": "i2v",
+  "seed": 41004,
+  "metrics": {
+    "realism_score": 70.54,
+    "lip_sync_score": 76.15,
+    "prompt_alignment_score": 90.53,
+    "peak_vram_gb": 15.15,
+    "clip_latency_sec": 7.81,
+    "sec_per_step": 0.3953
+  },
+  "artifacts": [],
+  "note": "synthetic dry-run: this number was generated, not measured"
+}

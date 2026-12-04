@@ -1,0 +1,70 @@
+[
+  {
+    "at": "2026-12-04T01:38:52-0600",
+    "kind": "run",
+    "id": "20261204-013852-stage-d2b26472-2de0",
+    "pipeline": "kandinsky-wan-hybrid",
+    "mode": "stage",
+    "verdict": null,
+    "synthetic": true,
+    "metrics": {
+      "clip_latency_sec": 22.55,
+      "lip_sync_score": 72.3075,
+      "peak_vram_gb": 27.67,
+      "prompt_alignment_score": 84.9725,
+      "realism_score": 76.335,
+      "sec_per_step": 0.3174
+    }
+  },
+  {
+    "at": "2026-12-04T01:38:52-0600",
+    "kind": "promotion",
+    "id": "20261204-013852-stage-d2b26472-2de0",
+    "pipeline": null,
+    "mode": null,
+    "verdict": "PROMOTE",
+    "synthetic": false,
+    "metrics": {
+      "clip_latency_sec": 22.55,
+      "lip_sync_score": 72.3075,
+      "peak_vram_gb": 27.67,
+      "prompt_alignment_score": 84.9725,
+      "realism_score": 76.335,
+      "sec_per_step": 0.3174
+    }
+  },
+  {
+    "at": "2026-12-04T01:38:52-0600",
+    "kind": "run",
+    "id": "20261204-013852-stage-d2b26472-2315",
+    "pipeline": "kandinsky-wan-hybrid",
+    "mode": "stage",
+    "verdict": null,
+    "synthetic": true,
+    "metrics": {
+      "clip_latency_sec": 22.55,
+      "lip_sync_score": 72.3075,
+      "peak_vram_gb": 27.67,
+      "prompt_alignment_score": 84.9725,
+      "realism_score": 76.335,
+      "sec_per_step": 0.3174
+    }
+  },
+  {
+    "at": "2026-12-04T01:38:52-0600",
+    "kind": "run",
+    "id": "20261204-013852-practitioner-6e55bf04-26ca",
+    "pipeline": "kandinsky-wan-hybrid",
+    "mode": "practitioner",
+    "verdict": null,
+    "synthetic": true,
+    "metrics": {
+      "clip_latency_sec": 29.7175,
+      "lip_sync_score": 84.2475,
+      "peak_vram_gb": 30.21,
+      "prompt_alignment_score": 88.0,
+      "realism_score": 80.93,
+      "sec_per_step": 0.3139
+    }
+  }
+]
