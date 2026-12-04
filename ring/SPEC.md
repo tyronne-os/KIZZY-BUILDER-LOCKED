@@ -65,8 +65,9 @@ ring/
   budget.py            the $2.80/hr cap and per-run spend
   runner.py            ABHarnessRunner, Backend protocol, DryRun/Command/Http backends
   identity.py          the immutable PRIMA_DONNA spec and its hash
+  composer.py          connectivity probe: measures the route, never the key
   identity/prima_donna.json  what may not change
-  cli.py               test | duel | stage | practitioner | promote | status | verify | identity | pipelines | snapshot
+  cli.py               test | duel | stage | practitioner | promote | status | verify | probe | identity | pipelines | snapshot
   tests/test_ring.py   the gates
 benchmarks/
   champion_record.json the current Stage record
@@ -141,6 +142,20 @@ Contract:
 
 `ring test <config>` scores any pipeline and logs it without touching the belt. That is the
 "does this thing actually work" tool: one command, one record, no promotion.
+
+### The composer route
+
+```bash
+export NVIDIA_API_KEY=...            # stays in this shell only
+python3 ring/cli.py probe --url https://.../v1/chat/completions --model <name>
+python3 ring/cli.py duel --connectivity benchmarks/connectivity.json
+```
+
+`probe` sends one tiny completion three times and records `api_latency_ms` (median) and
+`api_success_pct`. The key is read from an environment variable, held in one local, never
+printed and never written: every string that reaches the record is scrubbed against it first.
+A probed route replaces a generated one on the connectivity axis, and the record states which
+was used. A failed probe exits 1 rather than reporting a comfortable zero.
 
 ## 7. Phases and gates
 

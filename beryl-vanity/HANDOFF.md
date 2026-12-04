@@ -5,6 +5,36 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## THE RING, 2026-12-04 01:55 CST: the composer socket is cut
+
+TJ is bringing an NVIDIA key for the chat composer. The socket it drops into is done and tested.
+
+- `ring/composer.py` — `probe()` sends one tiny completion N times and reports
+  `api_latency_ms` (median) and `api_success_pct`. The key comes from `$NVIDIA_API_KEY`, lives in one
+  local, is never printed and never stored; every string heading for the record is scrubbed against
+  it first, and there is a final scrub of the whole record before it returns.
+- `ring/cli.py probe --url … --model …` → writes `benchmarks/connectivity.json`, exits 1 on a dead
+  route instead of reporting a comfortable zero.
+- `--connectivity <file>` on `test | stage | practitioner | duel` makes a measured route replace a
+  generated one on the connectivity axis. The record says which it used (`connectivity` block).
+  A probe never invents the axis: a config without a `connectivity` section stays render-only.
+
+**Evidence.** 43 tests pass (6 new: live route, dead route, key never reaches the record, missing key
+names the variable, probe overrides generated, probe invents nothing). Verified end to end against a
+local mock endpoint: `MEASURED  latency 1.5 ms  success 100%`, and `grep` for the fake key found 0
+occurrences in the written record and 0 in stdout. The mock echoed the auth header back on purpose —
+the redaction caught it.
+
+**What TJ does when the key lands.**
+```
+export NVIDIA_API_KEY=...                                   # paste at a prompt, stays in the shell
+python3 ring/cli.py probe --url <endpoint> --model <model>  # writes benchmarks/connectivity.json
+python3 ring/cli.py duel --connectivity benchmarks/connectivity.json
+```
+The first real connectivity number the ring ever sees. Everything else is still synthetic.
+
+---
+
 ## THE RING, 2026-12-04 01:50 CST: 2 v 2 and the immutable star
 
 **TJ's correction, built.** The duel is not challenger-vs-champion on one pipeline. It is **2 v 2**:

@@ -137,12 +137,14 @@ class HttpBackend:
 class ABHarnessRunner:
     def __init__(self, backend: Backend, root: str | Path = "benchmarks", cases: list[dict] | None = None,
                  rate_per_hour: float | None = None, max_usd: float | None = None,
-                 allow_over_cap: bool = False):
+                 allow_over_cap: bool = False, connectivity: dict | None = None):
         self.backend = backend
         self.root = Path(root)
         self.registry = ChampionRegistry(self.root)
         self.cases = cases or CASES
         self.meter = CostMeter(rate_per_hour, max_usd, allow_over_cap)
+        # a measured route beats a generated one: probe.py writes {api_latency_ms, api_success_pct}
+        self.connectivity = dict(connectivity or {})
 
     # ---------- one pipeline, one mode ----------
     def run(self, config: dict, mode: str, cases: list[dict] | None = None) -> dict:
@@ -163,6 +165,9 @@ class ABHarnessRunner:
                 break
             out = self.backend.run(config, case)
             cm = out.get("metrics") or {}
+            if self.connectivity and (config or {}).get("connectivity"):
+                cm.update({k: v for k, v in self.connectivity.items()
+                           if k in M.NET and isinstance(v, (int, float))})
             problems = M.validate(cm, M.present_axes(cm))
             if problems:
                 raise ValueError(f"case {case['id']}: " + "; ".join(problems))
@@ -180,6 +185,8 @@ class ABHarnessRunner:
             "config_hash": config_hash(config), "config": config,
             "backend": self.backend.name, "synthetic": bool(getattr(self.backend, "synthetic", False)),
             "team": config.get("team"),
+            "connectivity": (self.connectivity if (self.connectivity and (config or {}).get("connectivity"))
+                             else None),
             "prima_donna": config.get("prima_donna"),
             "created": _now(), "wall_sec": round(time.time() - started, 2),
             "cost": meter.summary(),

@@ -1,9 +1,9 @@
 {
-  "id": "20261204-014646-duel-3739b349-cecd",
-  "created": "2026-12-04T01:46:46-0600",
+  "id": "20261204-015403-duel-3739b349-8c23",
+  "created": "2026-12-04T01:54:03-0600",
   "kind": "duel",
   "house": {
-    "id": "20261204-014646-duel-b6670431-2164",
+    "id": "20261204-015403-duel-b6670431-4249",
     "team": "house",
     "pipeline": "kandinsky-wan-hybrid",
     "metrics": {
@@ -16,13 +16,13 @@
       "cli_latency_sec": 1.944,
       "cli_steps": 2.25,
       "cli_error_rate": 6.31,
-      "api_latency_ms": 1480.0,
-      "api_success_pct": 94.105
+      "api_latency_ms": 1.5,
+      "api_success_pct": 100.0
     },
     "config_hash": "sha256:b6670431868b660ed1b25c20a3a938b0a3bc76e36195f8afba2a5e253e1f6a30"
   },
   "staff": {
-    "id": "20261204-014646-duel-3739b349-cecd",
+    "id": "20261204-015403-duel-3739b349-8c23",
     "team": "staff",
     "pipeline": "staff-generated",
     "metrics": {
@@ -35,8 +35,8 @@
       "cli_latency_sec": 2.371,
       "cli_steps": 4.0,
       "cli_error_rate": 7.48,
-      "api_latency_ms": 1211.0,
-      "api_success_pct": 92.7525
+      "api_latency_ms": 1.5,
+      "api_success_pct": 100.0
     },
     "config_hash": "sha256:3739b349ac314994a7dfab12ce77bd91f3cb8894fc5ae880410741a501a3f268"
   },
@@ -69,13 +69,12 @@
     },
     "connectivity": {
       "label": "Connectivity",
-      "house": [
-        "API latency"
-      ],
-      "staff": [
+      "house": [],
+      "staff": [],
+      "tie": [
+        "API latency",
         "API success"
-      ],
-      "tie": []
+      ]
     }
   },
   "policy": {
@@ -135,23 +134,22 @@
       {
         "name": "api_latency_ms budget",
         "ok": true,
-        "detail": "1211.00 vs cap 1628.00"
+        "detail": "1.50 vs cap 1.65"
       },
       {
         "name": "api_success_pct floor",
         "ok": true,
-        "detail": "92.75 vs floor 84.69"
+        "detail": "100.00 vs floor 90.00"
       },
       {
         "name": "Earns the belt",
         "ok": true,
-        "detail": "realism +13.55, lip sync +4.56, API latency -18.2%"
+        "detail": "realism +13.55, lip sync +4.56"
       }
     ],
     "wins": [
       "realism +13.55",
-      "lip sync +4.56",
-      "API latency -18.2%"
+      "lip sync +4.56"
     ],
     "reason": "failed: Latency budget, cli_latency_sec budget, cli_steps budget, cli_error_rate budget",
     "deltas": [
@@ -268,24 +266,24 @@
         "axis": "connectivity",
         "label": "API latency",
         "unit": " ms",
-        "champion": 1480.0,
-        "challenger": 1211.0,
-        "delta": -269.0,
-        "pct": -18.18,
-        "better": true,
-        "flat": false
+        "champion": 1.5,
+        "challenger": 1.5,
+        "delta": 0.0,
+        "pct": 0.0,
+        "better": false,
+        "flat": true
       },
       {
         "metric": "api_success_pct",
         "axis": "connectivity",
         "label": "API success",
         "unit": "%",
-        "champion": 94.105,
-        "challenger": 92.7525,
-        "delta": -1.3525,
-        "pct": -1.44,
+        "champion": 100.0,
+        "challenger": 100.0,
+        "delta": 0.0,
+        "pct": 0.0,
         "better": false,
-        "flat": false
+        "flat": true
       }
     ]
   }

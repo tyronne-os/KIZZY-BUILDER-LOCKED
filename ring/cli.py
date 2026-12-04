@@ -7,6 +7,7 @@
   ring practitioner <config>     A/B a challenger against the champion
   ring promote [--run ID]        apply the policy verdict to the champion record
   ring status                    champion, recent runs, spend
+  ring probe                     measure the composer route, key stays out of the record
   ring verify                    lockfile pins, runtime doctrine, gate check
   ring pipelines                 adapters declared in ring/pipelines.json
 """
@@ -14,10 +15,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
+import composer as C
 import identity as ID
 import metrics as M
 from budget import CAP_USD_PER_HOUR, CostMeter, RateAboveCap
@@ -55,9 +58,15 @@ def backend_from(args):
 
 
 def runner_from(args) -> ABHarnessRunner:
+    conn = None
+    if getattr(args, "connectivity", None):
+        probe = load_json(args.connectivity)
+        conn = probe.get("metrics") or {}
+        if not probe.get("measured"):
+            print(colour(False, f"warning: {args.connectivity} contains a failed probe"), file=sys.stderr)
     return ABHarnessRunner(backend_from(args), root=args.root,
                            rate_per_hour=args.rate, max_usd=args.max_usd,
-                           allow_over_cap=args.allow_over_cap)
+                           allow_over_cap=args.allow_over_cap, connectivity=conn)
 
 
 def fmt(v) -> str:
@@ -166,6 +175,27 @@ def cmd_duel(args):
     else:
         print(colour(None, "\nthe house holds. the staff corner has not earned Stage."))
     print(colour(None, "report: benchmarks/duel.json"))
+
+
+def cmd_probe(args):
+    rec = C.probe(args.url, args.model, env_name=args.env, prompt=args.prompt,
+                  attempts=args.attempts, timeout=args.timeout)
+    ok = rec["metrics"]["api_success_pct"] > 0
+    print(f"\n{colour(ok, 'MEASURED' if ok else 'NO REPLY')}  {rec['url']}")
+    print(f"  model      {rec['model']}")
+    print(f"  key        from ${rec['key_env']} — never stored, never printed")
+    print(f"  latency    {fmt(rec['metrics']['api_latency_ms'])} ms (median of {len(rec['attempts'])})")
+    print(f"  success    {fmt(rec['metrics']['api_success_pct'])}%")
+    for a in rec["attempts"]:
+        print(f"    {colour(a['ok'], 'ok ' if a['ok'] else 'err')} {a['status']:>4}  {a['ms']:>8.1f} ms"
+              + (f"  {a['detail'][:70]}" if not a["ok"] else ""))
+    if args.write:
+        out = Path(args.write)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(rec, indent=2) + "\n")
+        print(colour(ok, f"\nwrote {out}"))
+        print(colour(None, f"feed it to a duel with: --connectivity {out}"))
+    return 0 if ok else 1
 
 
 def cmd_identity(args):
@@ -322,6 +352,7 @@ def main(argv=None) -> int:
         p.add_argument("--rate", type=float, default=None, help="rented GPU $/hr (cap 2.80)")
         p.add_argument("--max-usd", type=float, default=None, help="stop before spending past this")
         p.add_argument("--allow-over-cap", action="store_true")
+        p.add_argument("--connectivity", help="probe record to use as the connectivity axis")
 
     p = sub.add_parser("test", help="test any pipeline, no promotion")
     p.add_argument("config")
@@ -358,6 +389,18 @@ def main(argv=None) -> int:
     p.add_argument("--staff", default=str(ROOT / "configs" / "staff_01.json"))
     common(p)
     p.set_defaults(fn=cmd_duel)
+
+    p = sub.add_parser("probe", help="measure the composer route (never the key)")
+    p.add_argument("--url", default=os.environ.get("RING_PROBE_URL", ""),
+                   help="chat completions endpoint")
+    p.add_argument("--model", default=os.environ.get("RING_PROBE_MODEL", ""))
+    p.add_argument("--env", default=C.DEFAULT_ENV, help="environment variable holding the key")
+    p.add_argument("--prompt", default=C.DEFAULT_PROMPT)
+    p.add_argument("--attempts", type=int, default=3)
+    p.add_argument("--timeout", type=float, default=30.0)
+    p.add_argument("--write", default=str(DEFAULT_ROOT / "connectivity.json"))
+    p.set_defaults(fn=cmd_probe, backend="dryrun", cmd=None, connectivity=None,
+                   rate=None, max_usd=None, allow_over_cap=False)
 
     p = sub.add_parser("identity", help="the immutable PRIMA_DONNA spec")
     p.set_defaults(fn=cmd_identity, backend="dryrun", cmd=None, url=None,

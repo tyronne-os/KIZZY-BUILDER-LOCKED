@@ -198,5 +198,49 @@
       "realism_score": 79.015,
       "sec_per_step": 0.334
     }
+  },
+  {
+    "at": "2026-12-04T01:54:03-0600",
+    "kind": "run",
+    "id": "20261204-015403-duel-b6670431-4249",
+    "pipeline": "kandinsky-wan-hybrid",
+    "mode": "duel",
+    "verdict": null,
+    "synthetic": true,
+    "metrics": {
+      "api_latency_ms": 1.5,
+      "api_success_pct": 100.0,
+      "cli_error_rate": 6.31,
+      "cli_latency_sec": 1.944,
+      "cli_steps": 2.25,
+      "clip_latency_sec": 20.495,
+      "lip_sync_score": 84.66,
+      "peak_vram_gb": 29.36,
+      "prompt_alignment_score": 81.3825,
+      "realism_score": 65.4625,
+      "sec_per_step": 0.2178
+    }
+  },
+  {
+    "at": "2026-12-04T01:54:03-0600",
+    "kind": "run",
+    "id": "20261204-015403-duel-3739b349-8c23",
+    "pipeline": "staff-generated",
+    "mode": "duel",
+    "verdict": null,
+    "synthetic": true,
+    "metrics": {
+      "api_latency_ms": 1.5,
+      "api_success_pct": 100.0,
+      "cli_error_rate": 7.48,
+      "cli_latency_sec": 2.371,
+      "cli_steps": 4.0,
+      "clip_latency_sec": 23.8325,
+      "lip_sync_score": 89.2175,
+      "peak_vram_gb": 28.24,
+      "prompt_alignment_score": 81.5,
+      "realism_score": 79.015,
+      "sec_per_step": 0.334
+    }
   }
 ]

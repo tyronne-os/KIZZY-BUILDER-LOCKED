@@ -5,15 +5,19 @@ Run: python3 ring/tests/test_ring.py
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RING = HERE.parent
 sys.path.insert(0, str(RING))
 
+import composer as C  # noqa: E402
 import identity as ID  # noqa: E402
 import metrics as M  # noqa: E402
 from budget import CAP_USD_PER_HOUR, CostMeter, RateAboveCap  # noqa: E402
@@ -290,6 +294,107 @@ class Lockfile(unittest.TestCase):
             text = p.read_text()
             self.assertNotIn("from transformers", text, p)
             self.assertNotIn("import huggingface_hub", text, p)
+
+
+class _Mock(BaseHTTPRequestHandler):
+    """Answers like a chat endpoint, and echoes the auth header to prove redaction."""
+
+    def do_POST(self):  # noqa: N802
+        body = self.rfile.read(int(self.headers.get("content-length") or 0))
+        if self.path.startswith("/bad"):
+            self.send_response(500)
+            self.end_headers()
+            self.wfile.write(b'{"error":"upstream said no"}')
+            return
+        payload = {
+            "choices": [{"message": {"content": "ready"}}],
+            "echo_auth": self.headers.get("authorization", ""),
+            "got": json.loads(body or b"{}").get("model"),
+        }
+        raw = json.dumps(payload).encode()
+        self.send_response(200)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def log_message(self, *a):
+        pass
+
+
+class Connectivity(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = ThreadingHTTPServer(("127.0.0.1", 0), _Mock)
+        cls.port = cls.srv.server_address[1]
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+        cls.srv.server_close()
+
+    def setUp(self):
+        self.env = "RING_TEST_KEY"
+        os.environ[self.env] = "sk-test-SECRET-0123456789"
+
+    def tearDown(self):
+        os.environ.pop(self.env, None)
+
+    def url(self, path="/v1/chat/completions"):
+        return f"http://127.0.0.1:{self.port}{path}"
+
+    def test_a_live_route_measures_both_numbers(self):
+        rec = C.probe(self.url(), "test-model", env_name=self.env, attempts=2)
+        self.assertTrue(rec["measured"])
+        self.assertEqual(rec["metrics"]["api_success_pct"], 100.0)
+        self.assertGreater(rec["metrics"]["api_latency_ms"], 0)
+        self.assertEqual(len(rec["attempts"]), 2)
+
+    def test_a_dead_route_is_reported_not_hidden(self):
+        rec = C.probe(self.url("/bad"), "test-model", env_name=self.env, attempts=2)
+        self.assertFalse(rec["measured"])
+        self.assertEqual(rec["metrics"]["api_success_pct"], 0.0)
+
+    def test_the_key_never_reaches_the_record(self):
+        rec = C.probe(self.url(), "test-model", env_name=self.env, attempts=1)
+        blob = json.dumps(rec)
+        self.assertNotIn("sk-test-SECRET-0123456789", blob)
+        self.assertIn(C.KEY_PLACEHOLDER, blob)  # the mock echoed it; we scrubbed it
+        self.assertEqual(rec["key_env"], self.env)
+
+    def test_a_missing_key_names_the_variable(self):
+        os.environ.pop(self.env, None)
+        with self.assertRaises(RuntimeError) as e:
+            C.probe(self.url(), "m", env_name=self.env)
+        self.assertIn(self.env, str(e.exception))
+
+    def test_a_probed_route_overrides_a_generated_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            cases = [{"id": "one", "seed": 1, "prompt": "a"}]
+            cfg = {"pipeline": "t", "prima_donna": ID.identity_hash(),
+                   "connectivity": {"provider": "nvidia"}}
+            plain = ABHarnessRunner(DryRunBackend(), root=d, cases=cases)
+            generated = plain.run(cfg, "test")["metrics"]["api_latency_ms"]
+
+            measured = ABHarnessRunner(DryRunBackend(), root=d, cases=cases,
+                                       connectivity={"api_latency_ms": 123.4,
+                                                     "api_success_pct": 99.0})
+            rec = measured.run(cfg, "test")
+            self.assertEqual(rec["metrics"]["api_latency_ms"], 123.4)
+            self.assertEqual(rec["metrics"]["api_success_pct"], 99.0)
+            self.assertNotEqual(generated, 123.4)
+            self.assertEqual(rec["connectivity"]["api_success_pct"], 99.0)
+
+    def test_a_probe_does_not_invent_an_axis(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = {"pipeline": "t", "prima_donna": ID.identity_hash()}
+            r = ABHarnessRunner(DryRunBackend(), root=d,
+                                cases=[{"id": "one", "seed": 1, "prompt": "a"}],
+                                connectivity={"api_latency_ms": 10.0, "api_success_pct": 50.0})
+            rec = r.run(cfg, "test")
+            self.assertNotIn("api_latency_ms", rec["metrics"])
+            self.assertIsNone(rec["connectivity"])
 
 
 if __name__ == "__main__":
