@@ -19,6 +19,7 @@ import os
 import time
 from pathlib import Path
 
+import metrics as M
 from metrics import DEFAULT_POLICY, deltas, validate
 
 
@@ -76,7 +77,7 @@ class ChampionRegistry:
         """Write a new champion. Only PROMOTE / FORCED get here."""
         if verdict.get("verdict") not in ("PROMOTE", "FORCED"):
             raise ValueError(f"refusing to commit a {verdict.get('verdict')} challenger")
-        problems = validate(record.get("metrics") or {})
+        problems = validate(record.get("metrics") or {}, M.present_axes(record.get("metrics") or {}))
         if problems:
             raise ValueError("refusing to commit an invalid record: " + "; ".join(problems))
 
@@ -123,7 +124,7 @@ def evaluate_promotion(champion: dict | None, challenger: dict, policy: dict | N
     p.update(policy or {})
     cm = (challenger or {}).get("metrics") or {}
 
-    problems = validate(cm)
+    problems = validate(cm, M.present_axes(cm))
     if problems:
         return {"verdict": "REJECT", "gates": [], "wins": [],
                 "reason": "invalid challenger metrics: " + "; ".join(problems)}
@@ -134,7 +135,7 @@ def evaluate_promotion(champion: dict | None, challenger: dict, policy: dict | N
                 "reason": "no champion on file: first valid run takes the belt"}
 
     am = champion.get("metrics") or {}
-    problems = validate(am)
+    problems = validate(am, M.present_axes(am))
     if problems:
         return {"verdict": "REJECT", "gates": [], "wins": [],
                 "reason": "champion record is invalid: " + "; ".join(problems)}
@@ -165,6 +166,21 @@ def evaluate_promotion(champion: dict | None, challenger: dict, policy: dict | N
             "detail": f"{cm[key]:.2f} vs floor {floor:.2f}",
         })
 
+    # optional axes (cli, connectivity): compared only when both corners report them
+    extra_keys = [k for k in M.OPTIONAL if k in cm and k in am]
+    for k in extra_keys:
+        axis = M.axis_of(k)
+        tol = p["cli_tolerance_pct"] if axis == "cli" else p["net_tolerance_pct"]
+        a = am[k]
+        if M.DIRECTION[k] < 0:
+            cap = a * (1 + tol / 100.0)
+            gates.append({"name": f"{k} budget", "ok": cm[k] <= cap + 1e-9,
+                          "detail": f"{cm[k]:.2f} vs cap {cap:.2f}"})
+        else:
+            floor = a * (1 - tol / 100.0)
+            gates.append({"name": f"{k} floor", "ok": cm[k] >= floor - 1e-9,
+                          "detail": f"{cm[k]:.2f} vs floor {floor:.2f}"})
+
     realism_gain = cm["realism_score"] - am["realism_score"]
     latency_gain_pct = ((am["clip_latency_sec"] - cm["clip_latency_sec"]) / am["clip_latency_sec"] * 100.0) if am["clip_latency_sec"] else 0.0
     lip_gain = cm["lip_sync_score"] - am["lip_sync_score"]
@@ -176,6 +192,10 @@ def evaluate_promotion(champion: dict | None, challenger: dict, policy: dict | N
         wins.append(f"latency -{latency_gain_pct:.1f}%")
     if lip_gain > 0:
         wins.append(f"lip sync +{lip_gain:.2f}")
+    for k in extra_keys:
+        if M.better(k, am[k], cm[k]):
+            pct = ((cm[k] - am[k]) / am[k] * 100.0) if am[k] else 0.0
+            wins.append(f"{M.LABELS[k]} {pct:+.1f}%")
     gates.append({
         "name": "Earns the belt",
         "ok": bool(wins),
@@ -191,7 +211,7 @@ def evaluate_promotion(champion: dict | None, challenger: dict, policy: dict | N
         verdict, reason = "HOLD", "within tolerance but no threshold was beaten"
 
     return {"verdict": verdict, "gates": gates, "wins": wins, "reason": reason,
-            "deltas": deltas(am, cm)}
+            "deltas": deltas(am, cm, [k for k in (tuple(M.REQUIRED) + tuple(extra_keys)) if k in am and k in cm])}
 
 
 def force_verdict(reason: str) -> dict:

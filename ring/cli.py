@@ -2,6 +2,7 @@
 """THE RING — command line.
 
   ring test  <config.json>        test any pipeline, no promotion, no belt
+  ring duel                       house pipeline+CLI vs staff pipeline+CLI
   ring stage [--config ...]      measure the reigning champion
   ring practitioner <config>     A/B a challenger against the champion
   ring promote [--run ID]        apply the policy verdict to the champion record
@@ -17,6 +18,7 @@ import sys
 import time
 from pathlib import Path
 
+import identity as ID
 import metrics as M
 from budget import CAP_USD_PER_HOUR, CostMeter, RateAboveCap
 from registry import ChampionRegistry, evaluate_promotion, force_verdict
@@ -138,6 +140,38 @@ def cmd_practitioner(args):
     print(colour(None, f"\nreport: benchmarks/comparisons/{comp['id']}.json"))
     if comp["verdict"]["verdict"] in ("PROMOTE", "FORCED"):
         print(colour(True, f"promote with: ring promote --run {comp['id']}"))
+
+
+def cmd_duel(args):
+    runner = runner_from(args)
+    house = load_json(args.house)
+    staff = load_json(args.staff)
+    duel = runner.duel(house, staff)
+
+    print(colour(None, f"\nPRIMA_DONNA {duel['prima_donna'][:19]}…  immutable for both corners"))
+    for side, label in (("house", "HOUSE"), ("staff", "STAFF")):
+        c = duel[side]
+        print(f"\n{colour(None, label)}  {c['team']} · {c['pipeline']}  {c['id']}")
+        print_metrics(c["metrics"])
+
+    print(colour(None, "\naxes"))
+    for axis, row in duel["axes"].items():
+        h = ", ".join(row["house"]) or "—"
+        st = ", ".join(row["staff"]) or "—"
+        print(f"  {row['label']:<13} house: {h:<34} staff: {st}")
+
+    print_verdict(duel["verdict"])
+    if duel["verdict"]["verdict"] in ("PROMOTE", "FORCED"):
+        print(colour(True, "\nthe staff corner beat the house. promote it to Stage with TJ's word."))
+    else:
+        print(colour(None, "\nthe house holds. the staff corner has not earned Stage."))
+    print(colour(None, "report: benchmarks/duel.json"))
+
+
+def cmd_identity(args):
+    print(ID.summary())
+    ok, why = ID.check({"prima_donna": ID.identity_hash()})
+    print(colour(ok, f"\n{why}"))
 
 
 def cmd_promote(args):
@@ -262,6 +296,8 @@ def cmd_snapshot(args):
         "cap_per_hour": CAP_USD_PER_HOUR,
         "champion": reg.load(),
         "comparison": json.loads(comp_path.read_text()) if comp_path.exists() else None,
+        "duel": json.loads((Path(args.root) / "duel.json").read_text())
+        if (Path(args.root) / "duel.json").exists() else None,
         "leaderboard": json.loads((Path(args.root) / "leaderboard.json").read_text())
         if (Path(args.root) / "leaderboard.json").exists() else [],
     }
@@ -315,6 +351,16 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("verify", help="lockfile and gates")
     p.set_defaults(fn=cmd_verify, backend="dryrun", cmd=None, url=None,
+                   rate=None, max_usd=None, allow_over_cap=False)
+
+    p = sub.add_parser("duel", help="2 v 2: house pipeline+CLI vs staff pipeline+CLI")
+    p.add_argument("--house", default=str(ROOT / "configs" / "stage.json"))
+    p.add_argument("--staff", default=str(ROOT / "configs" / "staff_01.json"))
+    common(p)
+    p.set_defaults(fn=cmd_duel)
+
+    p = sub.add_parser("identity", help="the immutable PRIMA_DONNA spec")
+    p.set_defaults(fn=cmd_identity, backend="dryrun", cmd=None, url=None,
                    rate=None, max_usd=None, allow_over_cap=False)
 
     p = sub.add_parser("pipelines", help="declared adapters")

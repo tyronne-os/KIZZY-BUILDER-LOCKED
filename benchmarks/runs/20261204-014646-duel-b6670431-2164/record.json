@@ -1,0 +1,163 @@
+{
+  "id": "20261204-014646-duel-b6670431-2164",
+  "mode": "duel",
+  "pipeline": "kandinsky-wan-hybrid",
+  "config_hash": "sha256:b6670431868b660ed1b25c20a3a938b0a3bc76e36195f8afba2a5e253e1f6a30",
+  "config": {
+    "_doc": "The reigning champion. Changing this file does not change the belt; run `ring practitioner` and `ring promote`.",
+    "pipeline": "kandinsky-wan-hybrid",
+    "models": {
+      "video": "Wan-AI/Wan2.2-I2V-A14B",
+      "speech": "Wan-AI/Wan2.2-S2V-14B",
+      "image": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "upscale": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+      "compiler": "Qwen/Qwen2.5-VL-7B-Instruct"
+    },
+    "guidance": {
+      "cfg": 1.0,
+      "cfg_zero_star": true,
+      "nag": true,
+      "stg": 0.0,
+      "apg": false
+    },
+    "quantization": {
+      "profile": "PROFILE_24GB_CONSUMER",
+      "weights": "gguf_q5_k_m",
+      "attention": "sage",
+      "offload": "block"
+    },
+    "compiler": {
+      "enhance_prompt": false,
+      "negative": "plastic skin, airbrushed, waxy face, static",
+      "audio_isolation": "no bgm unless requested"
+    },
+    "policy": {
+      "vram_ceiling_pct": 0,
+      "latency_tolerance_pct": 5,
+      "realism_tolerance": 0.5,
+      "lip_sync_tolerance": 1.0,
+      "prompt_tolerance": 1.0,
+      "min_realism_gain": 1.0,
+      "min_latency_gain_pct": 8
+    },
+    "team": "house",
+    "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa",
+    "cli": {
+      "name": "house-cli",
+      "entry": "python3 ring/cli.py",
+      "budget_sec": 1.5,
+      "_doc": "TJ's command line. Compared on latency, steps to completion and error rate."
+    },
+    "connectivity": {
+      "provider": "nvidia",
+      "route": "enterprise key",
+      "_doc": "The API route that makes a run fast. Measured on latency and success rate."
+    }
+  },
+  "backend": "dryrun",
+  "synthetic": true,
+  "team": "house",
+  "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa",
+  "created": "2026-12-04T01:46:46-0600",
+  "wall_sec": 0.0,
+  "cost": {
+    "rate_per_hour": 2.8,
+    "cap_per_hour": 2.8,
+    "seconds": 0.0,
+    "usd": 0.0,
+    "max_usd": null,
+    "over_cap": false
+  },
+  "metrics": {
+    "realism_score": 65.4625,
+    "lip_sync_score": 84.66,
+    "prompt_alignment_score": 81.3825,
+    "peak_vram_gb": 29.36,
+    "clip_latency_sec": 20.495,
+    "sec_per_step": 0.2178,
+    "cli_latency_sec": 1.944,
+    "cli_steps": 2.25,
+    "cli_error_rate": 6.31,
+    "api_latency_ms": 1480.0,
+    "api_success_pct": 94.105
+  },
+  "cases": [
+    {
+      "case": "portrait",
+      "seed": 41001,
+      "metrics": {
+        "realism_score": 62.39,
+        "lip_sync_score": 86.36,
+        "prompt_alignment_score": 83.12,
+        "peak_vram_gb": 18.26,
+        "clip_latency_sec": 32.85,
+        "sec_per_step": 0.3169,
+        "cli_latency_sec": 1.493,
+        "cli_steps": 4,
+        "cli_error_rate": 3.91,
+        "api_latency_ms": 409.4,
+        "api_success_pct": 91.2
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "dialogue",
+      "seed": 41002,
+      "metrics": {
+        "realism_score": 62.52,
+        "lip_sync_score": 74.61,
+        "prompt_alignment_score": 73.12,
+        "peak_vram_gb": 29.36,
+        "clip_latency_sec": 6.66,
+        "sec_per_step": 0.2443,
+        "cli_latency_sec": 1.944,
+        "cli_steps": 2,
+        "cli_error_rate": 2.82,
+        "api_latency_ms": 1480.0,
+        "api_success_pct": 91.67
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "foley",
+      "seed": 41003,
+      "metrics": {
+        "realism_score": 65.36,
+        "lip_sync_score": 94.49,
+        "prompt_alignment_score": 84.29,
+        "peak_vram_gb": 26.26,
+        "clip_latency_sec": 21.15,
+        "sec_per_step": 0.2012,
+        "cli_latency_sec": 1.279,
+        "cli_steps": 2,
+        "cli_error_rate": 6.31,
+        "api_latency_ms": 1167.1,
+        "api_success_pct": 98.35
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "i2v",
+      "seed": 41004,
+      "metrics": {
+        "realism_score": 71.58,
+        "lip_sync_score": 83.18,
+        "prompt_alignment_score": 85.0,
+        "peak_vram_gb": 12.24,
+        "clip_latency_sec": 21.32,
+        "sec_per_step": 0.109,
+        "cli_latency_sec": 1.078,
+        "cli_steps": 1,
+        "cli_error_rate": 0.33,
+        "api_latency_ms": 832.2,
+        "api_success_pct": 95.2
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    }
+  ],
+  "artifacts": []
+}

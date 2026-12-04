@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 RING = HERE.parent
 sys.path.insert(0, str(RING))
 
+import identity as ID  # noqa: E402
 import metrics as M  # noqa: E402
 from budget import CAP_USD_PER_HOUR, CostMeter, RateAboveCap  # noqa: E402
 from registry import ChampionRegistry, config_hash, evaluate_promotion, force_verdict  # noqa: E402
@@ -94,6 +95,78 @@ class Identity(unittest.TestCase):
             force_verdict("  ")
 
 
+class Identity(unittest.TestCase):
+    def test_the_star_is_pinned(self):
+        self.assertTrue(ID.identity_hash().startswith("sha256:"))
+        self.assertEqual(ID.identity_hash(), ID.hash_of(ID.load()))
+
+    def test_a_config_must_name_the_star(self):
+        ok, why = ID.check({}, require=True)
+        self.assertFalse(ok)
+        self.assertIn("prima_donna", why)
+
+    def test_a_different_star_is_refused(self):
+        ok, why = ID.check({"prima_donna": "sha256:" + "0" * 64}, require=True)
+        self.assertFalse(ok)
+        self.assertIn("immutable", why)
+
+    def test_the_right_star_passes(self):
+        ok, _ = ID.check({"prima_donna": ID.identity_hash()}, require=True)
+        self.assertTrue(ok)
+
+    def test_a_plain_test_may_skip_the_star(self):
+        ok, _ = ID.check({}, require=False)
+        self.assertTrue(ok)
+
+    def test_runner_refuses_a_duel_without_the_star(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = ABHarnessRunner(DryRunBackend(), root=d, cases=[{"id": "a", "seed": 1, "prompt": "p"}])
+            with self.assertRaises(ValueError):
+                r.run({"pipeline": "no-star"}, "duel")
+
+
+class Axes(unittest.TestCase):
+    def base(self, **over):
+        d = {"realism_score": 80.0, "lip_sync_score": 85.0, "prompt_alignment_score": 82.0,
+             "peak_vram_gb": 20.0, "clip_latency_sec": 30.0, "sec_per_step": 0.4}
+        d.update(over)
+        return d
+
+    def test_cli_axis_is_validated_when_present(self):
+        m = self.base(cli_latency_sec=1.2, cli_steps=3, cli_error_rate=2.0)
+        self.assertEqual(M.validate(m, M.present_axes(m)), [])
+
+    def test_half_a_cli_axis_fails(self):
+        m = self.base(cli_latency_sec=1.2, cli_steps=3)
+        problems = M.validate(m, M.present_axes(m))
+        self.assertTrue(any("cli axis is partial" in p for p in problems))
+
+    def test_old_core_records_still_validate(self):
+        self.assertEqual(M.validate(self.base(), ["render"]), [])
+
+    def test_a_cli_win_can_earn_the_belt(self):
+        champ = rec()
+        chal = rec(cli_latency_sec=0.4, cli_steps=1, cli_error_rate=0.0)
+        champ["metrics"].update(cli_latency_sec=1.2, cli_steps=4, cli_error_rate=3.0)
+        v = evaluate_promotion(champ, chal)
+        self.assertEqual(v["verdict"], "PROMOTE")
+        self.assertTrue(any("CLI" in w for w in v["wins"]))
+
+    def test_a_cli_regression_rejects(self):
+        champ = rec()
+        chal = rec()
+        champ["metrics"].update(cli_latency_sec=0.5, cli_steps=2, cli_error_rate=1.0)
+        chal["metrics"].update(cli_latency_sec=3.0, cli_steps=9, cli_error_rate=14.0)
+        v = evaluate_promotion(champ, chal)
+        self.assertEqual(v["verdict"], "REJECT")
+        self.assertTrue(any("cli" in g["name"] for g in v["gates"] if not g["ok"]))
+
+    def test_connectivity_is_its_own_axis(self):
+        self.assertEqual(M.axis_of("api_latency_ms"), "connectivity")
+        self.assertEqual(M.axis_of("cli_steps"), "cli")
+        self.assertEqual(M.axis_of("realism_score"), "render")
+
+
 class Ledger(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -171,9 +244,10 @@ class EndToEnd(unittest.TestCase):
 
     def test_stage_then_challenger_writes_a_comparison(self):
         r = self.runner()
-        stage = r.run({"pipeline": "t"}, "stage")
+        star = {"prima_donna": ID.identity_hash()}
+        stage = r.run({"pipeline": "t", **star}, "stage")
         r.registry.commit(stage, {"verdict": "PROMOTE"})
-        comp = r.practitioner({"pipeline": "t", "cfg": 2})
+        comp = r.practitioner({"pipeline": "t", "cfg": 2, **star})
         self.assertIn(comp["verdict"]["verdict"], ("PROMOTE", "HOLD", "REJECT"))
         self.assertTrue((self.root / "comparison.json").exists())
         self.assertTrue((self.root / "comparisons" / f"{comp['id']}.json").exists())
@@ -182,6 +256,19 @@ class EndToEnd(unittest.TestCase):
         r = self.runner(rate_per_hour=2.80, max_usd=0.0)
         with self.assertRaises(RuntimeError):
             r.run({"pipeline": "t"}, "test")
+
+    def test_duel_measures_both_corners(self):
+        r = self.runner()
+        star = {"prima_donna": ID.identity_hash()}
+        house = {"pipeline": "house", "team": "house", "cli": {"name": "h"},
+                 "connectivity": {"provider": "nvidia"}, **star}
+        staff = {"pipeline": "staff", "team": "staff", "cli": {"name": "s"}, **star}
+        d = r.duel(house, staff)
+        self.assertEqual(d["kind"], "duel")
+        self.assertIn("render", d["axes"])
+        self.assertIn("cli", d["axes"])
+        self.assertEqual(d["prima_donna"], ID.identity_hash())
+        self.assertTrue((Path(next(iter([str(self.root)]))) / "duel.json").exists())
 
     def test_missing_champion_is_a_clear_error(self):
         with self.assertRaises(SystemExit):

@@ -1,0 +1,153 @@
+{
+  "id": "20261204-014630-duel-3739b349-b7e0",
+  "mode": "duel",
+  "pipeline": "staff-generated",
+  "config_hash": "sha256:3739b349ac314994a7dfab12ce77bd91f3cb8894fc5ae880410741a501a3f268",
+  "config": {
+    "_doc": "Staff-generated corner: the pipeline and CLI the harness produced on its own. Same subject, different machinery.",
+    "team": "staff",
+    "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa",
+    "pipeline": "staff-generated",
+    "models": {
+      "video": "Wan-AI/Wan2.2-I2V-A14B",
+      "speech": "Wan-AI/Wan2.2-S2V-14B",
+      "image": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "upscale": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+      "compiler": "Qwen/Qwen2.5-VL-7B-Instruct"
+    },
+    "guidance": {
+      "cfg": 1.0,
+      "cfg_zero_star": false,
+      "nag": true,
+      "stg": 0.0,
+      "apg": false
+    },
+    "quantization": {
+      "profile": "PROFILE_24GB_CONSUMER",
+      "weights": "gguf_q5_k_m",
+      "attention": "sdpa",
+      "offload": "model"
+    },
+    "compiler": {
+      "enhance_prompt": true,
+      "negative": "plastic skin, airbrushed, waxy face, static",
+      "audio_isolation": "no bgm unless requested"
+    },
+    "cli": {
+      "name": "staff-cli",
+      "entry": "python3 ring/staff_cli.py",
+      "budget_sec": 2.5,
+      "_doc": "The CLI the staff corner generated. It has to prove itself on the same clock."
+    },
+    "connectivity": {
+      "provider": "nvidia",
+      "route": "shared key"
+    }
+  },
+  "backend": "dryrun",
+  "synthetic": true,
+  "team": "staff",
+  "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa",
+  "created": "2026-12-04T01:46:30-0600",
+  "wall_sec": 0.0,
+  "cost": {
+    "rate_per_hour": 2.8,
+    "cap_per_hour": 2.8,
+    "seconds": 0.0,
+    "usd": 0.0,
+    "max_usd": null,
+    "over_cap": false
+  },
+  "metrics": {
+    "realism_score": 79.015,
+    "lip_sync_score": 89.2175,
+    "prompt_alignment_score": 81.5,
+    "peak_vram_gb": 28.24,
+    "clip_latency_sec": 23.8325,
+    "sec_per_step": 0.334,
+    "cli_latency_sec": 2.371,
+    "cli_steps": 4.0,
+    "cli_error_rate": 7.48,
+    "api_latency_ms": 1211.0,
+    "api_success_pct": 92.7525
+  },
+  "cases": [
+    {
+      "case": "portrait",
+      "seed": 41001,
+      "metrics": {
+        "realism_score": 63.16,
+        "lip_sync_score": 81.09,
+        "prompt_alignment_score": 88.88,
+        "peak_vram_gb": 28.24,
+        "clip_latency_sec": 43.72,
+        "sec_per_step": 0.3502,
+        "cli_latency_sec": 0.263,
+        "cli_steps": 4,
+        "cli_error_rate": 5.04,
+        "api_latency_ms": 458.8,
+        "api_success_pct": 98.45
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "dialogue",
+      "seed": 41002,
+      "metrics": {
+        "realism_score": 76.62,
+        "lip_sync_score": 93.61,
+        "prompt_alignment_score": 84.18,
+        "peak_vram_gb": 23.06,
+        "clip_latency_sec": 24.45,
+        "sec_per_step": 0.2855,
+        "cli_latency_sec": 1.505,
+        "cli_steps": 3,
+        "cli_error_rate": 7.48,
+        "api_latency_ms": 1189.0,
+        "api_success_pct": 91.48
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "foley",
+      "seed": 41003,
+      "metrics": {
+        "realism_score": 88.14,
+        "lip_sync_score": 87.02,
+        "prompt_alignment_score": 76.29,
+        "peak_vram_gb": 18.16,
+        "clip_latency_sec": 11.11,
+        "sec_per_step": 0.3031,
+        "cli_latency_sec": 1.593,
+        "cli_steps": 3,
+        "cli_error_rate": 6.59,
+        "api_latency_ms": 1211.0,
+        "api_success_pct": 89.69
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "i2v",
+      "seed": 41004,
+      "metrics": {
+        "realism_score": 88.14,
+        "lip_sync_score": 95.15,
+        "prompt_alignment_score": 76.65,
+        "peak_vram_gb": 18.54,
+        "clip_latency_sec": 16.05,
+        "sec_per_step": 0.3973,
+        "cli_latency_sec": 2.371,
+        "cli_steps": 6,
+        "cli_error_rate": 7.44,
+        "api_latency_ms": 96.5,
+        "api_success_pct": 91.39
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    }
+  ],
+  "artifacts": []
+}

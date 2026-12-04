@@ -104,6 +104,15 @@ h1 span{color:var(--gold)}
   .row .lbl,.row .val{font-size:12px}
   .row .delta{font-size:10px}
 }
+.axisrow{display:flex;justify-content:space-between;padding:8px 18px;background:rgba(255,255,255,.02);
+  font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  border-bottom:1px solid var(--line)}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.ax{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.ax-name{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.ax-win{font-size:12.5px;color:var(--muted)}
+.ax-win b{color:var(--gold);font-weight:600}
+.ax-win b.s{color:var(--viol)}
 .legend{display:flex;gap:16px;justify-content:flex-end;padding:10px 18px;font:500 10px/1 var(--mono);color:var(--dim)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 
@@ -157,6 +166,7 @@ h1 span{color:var(--gold)}
     </div>
     <div class="mast-right">
       <span class="chip gold" id="cap">$2.80 / hr cap</span>
+      <span class="chip" id="star">PRIMA_DONNA</span>
       <span class="stamp" id="stamp">reading ledger…</span>
     </div>
   </header>
@@ -171,17 +181,22 @@ const f = (v, d = 2) => {
   const s = Number(v).toFixed(d).replace(/\.?0+$/, '');
   return s === '' || s === '-' || s === '-0' ? '0' : s;
 };
-const Q = ['realism_score', 'lip_sync_score', 'prompt_alignment_score'];
-const C = ['peak_vram_gb', 'clip_latency_sec', 'sec_per_step'];
+const AXES = [
+  ['render', 'Render', ['realism_score', 'lip_sync_score', 'prompt_alignment_score', 'peak_vram_gb', 'clip_latency_sec', 'sec_per_step']],
+  ['cli', 'Command line', ['cli_latency_sec', 'cli_steps', 'cli_error_rate']],
+  ['connectivity', 'Connectivity', ['api_latency_ms', 'api_success_pct']],
+];
 const META = {
   realism_score: ['Realism', '', 1], lip_sync_score: ['Lip sync', '', 1], prompt_alignment_score: ['Prompt', '', 1],
   peak_vram_gb: ['Peak VRAM', ' GB', -1], clip_latency_sec: ['Latency', ' s', -1], sec_per_step: ['s / step', ' s', -1],
+  cli_latency_sec: ['CLI latency', ' s', -1], cli_steps: ['CLI steps', '', -1], cli_error_rate: ['CLI errors', '%', -1],
+  api_latency_ms: ['API latency', ' ms', -1], api_success_pct: ['API success', '%', 1],
 };
 
 function deltaRow(k, a, b) {
   const [label, unit] = META[k];
   if (a == null || b == null) return '';
-  const dir = Q.includes(k) ? 1 : -1;
+  const dir = META[k][2];
   const d = b - a, pct = a ? (d / a * 100) : 0;
   const better = d * dir > 1e-9, worse = d * dir < -1e-9;
   const cls = better ? 'up' : worse ? 'down' : 'flat';
@@ -203,6 +218,8 @@ function render(d) {
   const cmp = d.comparison;
   $('#cap').innerHTML = `$${Number(d.cap_per_hour ?? 2.8).toFixed(2)} / hr cap`;
   $('#stamp').textContent = d.generated_at ? `ledger read ${d.generated_at}` : '';
+  const starNow = (d.duel && d.duel.prima_donna) || (champ && champ.prima_donna) || '';
+  if (starNow) $('#star').textContent = 'PRIMA_DONNA ' + starNow.slice(7, 17) + '… immutable';
 
   if (!champ) {
     $('#app').innerHTML = `<div class="empty">
@@ -213,21 +230,35 @@ function render(d) {
     return;
   }
 
-  const v = cmp && cmp.verdict;
-  const c = cmp && cmp.challenger;
-  const championMetrics = (cmp ? cmp.champion.metrics : champ.metrics);
+  const duel = d.duel;
+  const v = duel ? duel.verdict : (cmp && cmp.verdict);
+  const c = duel ? duel.staff : (cmp && cmp.challenger);
+  const house = duel ? duel.house : (cmp ? cmp.champion : null);
+  const championMetrics = house ? house.metrics : champ.metrics;
+  const leftLabel = duel ? 'House' : 'Stage';
+  const rightLabel = duel ? 'Staff' : 'Challenger';
+  const star = (duel && duel.prima_donna) || champ.prima_donna || '';
 
   const synth = (champ.synthetic ? ' <span class="note warn">synthetic record</span>' : '');
+  const axisStrip = duel ? `
+    <div class="axes">
+      ${Object.entries(duel.axes).map(([id, a]) => `<div class="ax">
+        <span class="ax-name">${esc(a.label)}</span>
+        <span class="ax-win">${a.house.length ? '<b>house</b> ' + esc(a.house.join(', ')) : '<b class="s">staff</b> ' + esc(a.staff.join(', '))}</span>
+      </div>`).join('')}
+    </div>` : '';
+
   const head = `
+    ${axisStrip}
     <div class="corners">
       <article class="corner stage">
-        <h2>Stage mode · reigning champion</h2>
+        <h2>${duel ? 'House · pipeline + CLI' : 'Stage mode · reigning champion'}</h2>
         <div class="name">${esc(champ.pipeline || 'unnamed pipeline')}</div>
         <div class="meta">${esc(champ.id)}<br>${esc(champ.config_hash)}</div>
         <div class="tagline">Immutable during challenger runs. Production default.${synth}</div>
       </article>
       <article class="corner chal">
-        <h2>Practitioner · challenger</h2>
+        <h2>${duel ? 'Staff · pipeline + CLI' : 'Practitioner · challenger'}</h2>
         <div class="name">${c ? esc(c.pipeline || 'challenger') : 'none in this run'}</div>
         <div class="meta">${c ? esc(c.id) + '<br>' + esc(c.config_hash) : 'run a challenger to fill this corner'}</div>
         <div class="tagline">${c ? 'Same seeds and prompts as Stage. Isolated config overrides.' : 'Nothing contests the belt right now.'}</div>
@@ -241,14 +272,18 @@ function render(d) {
       <div class="v-count"><b>${(v.gates || []).filter((g) => g.ok).length}</b> / ${(v.gates || []).length} gates</div>
     </div>` : '';
 
-  const rows = c
-    ? [...Q, ...C].map((k) => deltaRow(k, championMetrics[k], c.metrics[k])).join('')
-    : [...Q, ...C].map((k) => deltaRow(k, championMetrics[k], championMetrics[k])).join('');
+  const keysOf = (axisKeys) => axisKeys.filter((k) => k in championMetrics && (!c || k in c.metrics));
+  const rows = AXES.map(([id, label, keys]) => {
+    const ks = keysOf(keys);
+    if (!ks.length) return '';
+    return `<div class="axisrow"><span>${esc(label)}</span><span>${ks.length} metric${ks.length > 1 ? 's' : ''}</span></div>` +
+      ks.map((k) => deltaRow(k, championMetrics[k], c ? c.metrics[k] : championMetrics[k])).join('');
+  }).join('');
 
   const board = `
     <div class="board">
-      <div class="board-top"><span>Delta board</span><span>${c ? 'challenger vs champion' : 'champion only'}</span></div>
-      <div class="row head"><span>Metric</span><span style="text-align:right">Stage</span><span></span><span style="text-align:right">Challenger</span><span style="text-align:right">Delta</span></div>
+      <div class="board-top"><span>Delta board</span><span>${duel ? 'staff vs house' : (c ? 'challenger vs champion' : 'champion only')}</span></div>
+      <div class="row head"><span>Metric</span><span style="text-align:right">${leftLabel}</span><span></span><span style="text-align:right">${rightLabel}</span><span style="text-align:right">Delta</span></div>
       ${rows}
       <div class="legend"><span>◀ worse</span><span>better ▶</span><span style="opacity:.6">bar = delta, full width ±25%</span></div>
     </div>`;
@@ -260,19 +295,21 @@ function render(d) {
     </div>` : `<div class="panel"><h3>Promotion gates</h3><p class="note">No comparison yet. Run <code>ring practitioner</code> to produce a verdict.</p></div>`;
 
   const cost = (champ.cost && champ.cost.rate_per_hour)
-    ? `<div class="spend"><span>champion spend</span><b>$${f(champ.cost.usd, 4)} · ${f(champ.cost.seconds, 0)}s</b></div>` : '';
+    ? `<div class="spend"><span>${duel ? 'house' : 'champion'} spend</span><b>$${f(champ.cost.usd, 4)} · ${f(champ.cost.seconds, 0)}s</b></div>` : '';
   const promoteCmd = v && (v.verdict === 'PROMOTE' || v.verdict === 'FORCED')
     ? `<div class="cmd"><button data-copy="python3 ring/cli.py promote --run ${esc(c.id)}">Copy</button>python3 ring/cli.py promote --run ${esc(c.id)}</div>`
-    : `<div class="cmd"><button data-copy="python3 ring/cli.py practitioner ring/configs/exp_01.json">Copy</button>python3 ring/cli.py practitioner ring/configs/exp_01.json</div>`;
+    : duel
+      ? `<div class="cmd"><button data-copy="python3 ring/cli.py duel">Copy</button>python3 ring/cli.py duel</div>`
+      : `<div class="cmd"><button data-copy="python3 ring/cli.py practitioner ring/configs/exp_01.json">Copy</button>python3 ring/cli.py practitioner ring/configs/exp_01.json</div>`;
 
   const side = `<div class="panel">
       <h3>Record</h3>
       ${cost}
       <div class="spend"><span>verdict</span><b>${v ? esc(v.verdict) : 'none'}</b></div>
-      <div class="spend"><span>belt holder</span><b>${esc(champ.pipeline || champ.id)}</b></div>
+      <div class="spend"><span>${duel ? 'stage' : 'belt holder'}</span><b>${duel ? (v && (v.verdict === 'PROMOTE' || v.verdict === 'FORCED') ? 'staff takes it' : 'house holds') : esc(champ.pipeline || champ.id)}</b></div>
       ${promoteCmd}
       <p class="note${champ.synthetic ? ' warn' : ''}">${champ.synthetic
-        ? 'This champion came from the dry-run backend: generated numbers, not a measurement.'
+        ? 'This record came from the dry-run backend: generated numbers, not a measurement.'
         : 'Measured record from a real backend.'}</p>
     </div>`;
 

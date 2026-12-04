@@ -21,6 +21,7 @@ import urllib.request
 from pathlib import Path
 from typing import Protocol
 
+import identity as ID
 import metrics as M
 from budget import CostMeter
 from registry import ChampionRegistry, config_hash, evaluate_promotion
@@ -60,16 +61,28 @@ class DryRunBackend:
 
     def run(self, config: dict, case: dict, timeout: int = 1800) -> dict:
         h = hashlib.sha256(f"{config_hash(config)}|{case['id']}|{case['seed']}".encode()).digest()
-        u = [b / 255.0 for b in h[:12]]
+        u = [b / 255.0 for b in h[:16]]
+        metrics = {
+            "realism_score": round(62 + u[0] * 33, 2),
+            "lip_sync_score": round(70 + u[1] * 28, 2),
+            "prompt_alignment_score": round(65 + u[2] * 30, 2),
+            "peak_vram_gb": round(8 + u[3] * 24, 2),
+            "clip_latency_sec": round(6 + u[4] * 42, 2),
+            "sec_per_step": round(0.06 + u[5] * 0.5, 4),
+        }
+        if (config or {}).get("cli"):
+            metrics.update({
+                "cli_latency_sec": round(0.2 + u[6] * 3.2, 3),
+                "cli_steps": int(1 + u[7] * 8),
+                "cli_error_rate": round(u[8] * 12, 2),
+            })
+        if (config or {}).get("connectivity"):
+            metrics.update({
+                "api_latency_ms": round(80 + u[9] * 1400, 1),
+                "api_success_pct": round(88 + u[10] * 12, 2),
+            })
         return {
-            "metrics": {
-                "realism_score": round(62 + u[0] * 33, 2),
-                "lip_sync_score": round(70 + u[1] * 28, 2),
-                "prompt_alignment_score": round(65 + u[2] * 30, 2),
-                "peak_vram_gb": round(8 + u[3] * 24, 2),
-                "clip_latency_sec": round(6 + u[4] * 42, 2),
-                "sec_per_step": round(0.06 + u[5] * 0.5, 4),
-            },
+            "metrics": metrics,
             "artifacts": [],
             "note": "synthetic dry-run: this number was generated, not measured",
         }
@@ -133,6 +146,10 @@ class ABHarnessRunner:
 
     # ---------- one pipeline, one mode ----------
     def run(self, config: dict, mode: str, cases: list[dict] | None = None) -> dict:
+        must_name_the_star = mode in ("stage", "practitioner", "duel")
+        ok, why = ID.check(config, require=must_name_the_star)
+        if not ok:
+            raise ValueError(why)
         cases = cases or self.cases
         run_id = _run_id(config, mode)
         run_dir = self.root / "runs" / run_id
@@ -146,7 +163,7 @@ class ABHarnessRunner:
                 break
             out = self.backend.run(config, case)
             cm = out.get("metrics") or {}
-            problems = M.validate(cm)
+            problems = M.validate(cm, M.present_axes(cm))
             if problems:
                 raise ValueError(f"case {case['id']}: " + "; ".join(problems))
             row = {"case": case["id"], "seed": case["seed"], "metrics": cm,
@@ -162,6 +179,8 @@ class ABHarnessRunner:
             "id": run_id, "mode": mode, "pipeline": config.get("pipeline", "unnamed"),
             "config_hash": config_hash(config), "config": config,
             "backend": self.backend.name, "synthetic": bool(getattr(self.backend, "synthetic", False)),
+            "team": config.get("team"),
+            "prima_donna": config.get("prima_donna"),
             "created": _now(), "wall_sec": round(time.time() - started, 2),
             "cost": meter.summary(),
             "metrics": M.mean_of([r["metrics"] for r in per_case]),
@@ -212,3 +231,43 @@ class ABHarnessRunner:
         (self.root / "comparisons" / f"{chal_rec['id']}.json").write_text(json.dumps(comp, indent=2) + "\n")
         (self.root / "comparison.json").write_text(json.dumps(comp, indent=2) + "\n")
         return comp
+
+    # ---------- 2 v 2 ----------
+    def duel(self, house_config: dict, staff_config: dict) -> dict:
+        """House pipeline + house CLI vs staff-generated pipeline + staff CLI.
+
+        Both corners are measured fresh on the same cases. The PRIMA_DONNA identity is
+        enforced for both, so the only thing that differs is machinery.
+        """
+        house = self.run(house_config, "duel")
+        staff = self.run(staff_config, "duel")
+
+        policy = M.policy_of(staff_config or {}, M.policy_of(house_config or {}))
+        verdict = evaluate_promotion(house, staff, policy)
+
+        axes = {}
+        for axis in M.present_axes(house["metrics"], staff["metrics"]):
+            keys = [k for k in M.AXES[axis] if k in house["metrics"] and k in staff["metrics"]]
+            won = [M.LABELS[k] for k in keys if M.better(k, house["metrics"][k], staff["metrics"][k])]
+            lost = [M.LABELS[k] for k in keys if M.better(k, staff["metrics"][k], house["metrics"][k])]
+            axes[axis] = {"label": M.AXIS_LABEL[axis], "house": won, "staff": lost,
+                          "tie": [M.LABELS[k] for k in keys
+                                  if not M.better(k, house["metrics"][k], staff["metrics"][k])
+                                  and not M.better(k, staff["metrics"][k], house["metrics"][k])]}
+
+        out = {
+            "id": staff["id"], "created": _now(),
+            "kind": "duel",
+            "house": {"id": house["id"], "team": house.get("team") or "house",
+                      "pipeline": house.get("pipeline"), "metrics": house["metrics"],
+                      "config_hash": house["config_hash"]},
+            "staff": {"id": staff["id"], "team": staff.get("team") or "staff",
+                      "pipeline": staff.get("pipeline"), "metrics": staff["metrics"],
+                      "config_hash": staff["config_hash"]},
+            "prima_donna": ID.identity_hash(),
+            "synthetic": house["synthetic"] or staff["synthetic"],
+            "axes": axes, "policy": policy, "verdict": verdict,
+        }
+        (self.root).mkdir(parents=True, exist_ok=True)
+        (self.root / "duel.json").write_text(json.dumps(out, indent=2) + "\n")
+        return out

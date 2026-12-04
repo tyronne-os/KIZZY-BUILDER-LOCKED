@@ -4,12 +4,28 @@
 
 ## 1. Concept
 
-One harness, two modes, one scoreboard.
+One harness, two modes, one scoreboard. The duel is **2 v 2**: a pipeline *and* the command line
+that drives it, in each corner.
 
 | Mode | Role | Rule |
 |---|---|---|
 | **Stage** (`--mode stage`) | The reigning champion. Permanent resident config, the current official record. | Immutable during normal runs. Production default. |
 | **Practitioner** (`--mode practitioner`) | Continuous R&D. Swaps guidance params, compiler rules, quantisation, merges. | Runs side by side against Stage on identical seeds and prompts, then asks the registry whether it earned promotion. |
+
+### The two corners
+
+| Corner | Composition |
+|---|---|
+| **House** | TJ's pipeline + TJ's command line |
+| **Staff** | the pipeline and CLI the staff/harness generated |
+
+`ring duel` measures both corners fresh, on the same cases, through the same backends.
+
+### What may not change
+
+**PRIMA_DONNA is immutable.** The star is pinned in `ring/identity/prima_donna.json` and hashed.
+Both configs must declare `prima_donna: <hash>`; a mismatch is refused before any case runs, and
+only TJ's word re-blesses the identity. A challenger may change the machinery. It may not change her.
 
 Promotion is the only way a challenger becomes Stage. It is a policy evaluation, not a vote.
 
@@ -42,12 +58,15 @@ ring/
   lockfile.json        model revisions (null until TJ pins them)
   configs/stage.json   the resident champion config
   configs/exp_01.json  example challenger
+  configs/staff_01.json the staff-generated corner
   pipelines.json       the adapters the ring can drive (one entry per pipeline)
   registry.py          ChampionRegistry, evaluate_promotion, config_hash
   metrics.py           metric directions, tolerances, validation, deltas
   budget.py            the $2.80/hr cap and per-run spend
   runner.py            ABHarnessRunner, Backend protocol, DryRun/Command/Http backends
-  cli.py               test | stage | practitioner | promote | status | verify | pipelines | snapshot
+  identity.py          the immutable PRIMA_DONNA spec and its hash
+  identity/prima_donna.json  what may not change
+  cli.py               test | duel | stage | practitioner | promote | status | verify | identity | pipelines | snapshot
   tests/test_ring.py   the gates
 benchmarks/
   champion_record.json the current Stage record
@@ -59,10 +78,18 @@ web/ring.json          the bundle the viewer reads (`ring snapshot`)
 
 ## 4. Metrics
 
-Three quality scores, higher is better: `realism_score`, `lip_sync_score`, `prompt_alignment_score`
-(all 0-100). Three costs, lower is better: `peak_vram_gb`, `clip_latency_sec`, `sec_per_step`.
+Four axes:
 
-A missing metric is a failed run, not a zero. `metrics.py` refuses to score an incomplete record.
+| Axis | Metrics | Direction |
+|---|---|---|
+| `render` | realism, lip sync, prompt / peak VRAM, clip latency, s per step | quality up, cost down |
+| `cli` | `cli_latency_sec`, `cli_steps`, `cli_error_rate` | all lower |
+| `connectivity` | `api_latency_ms`, `api_success_pct` | latency down, success up |
+| cost | dollars, in `budget.py` | capped at $2.80/hr |
+
+The render axis is mandatory. `cli` and `connectivity` are compared only when both corners report
+them; half an axis is a failed run, not a free pass. An old record with only render metrics still
+validates, so nothing on disk has to be rewritten.
 
 ## 5. Promotion policy
 
@@ -76,6 +103,9 @@ Default policy (`configs/stage.json` → `policy`):
   "min_latency_gain_pct": 8
 }
 ```
+
+Optional axes use the same shape with `cli_tolerance_pct` and `net_tolerance_pct` (10% each), and
+a win on any axis counts toward earning the belt.
 
 A challenger is promoted only when **all** hold:
 

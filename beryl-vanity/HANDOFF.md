@@ -5,6 +5,45 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## THE RING, 2026-12-04 01:50 CST: 2 v 2 and the immutable star
+
+**TJ's correction, built.** The duel is not challenger-vs-champion on one pipeline. It is **2 v 2**:
+house pipeline + house CLI vs staff-generated pipeline + staff CLI, measured fresh in both corners on
+the same seeds and prompts.
+
+**PRIMA_DONNA is now a hard gate, not a paragraph.** `ring/identity/prima_donna.json` holds the star
+(subject, face, hair, signature, skin, voice) and `ring/identity.py` hashes it. Both configs must
+declare `prima_donna: sha256:…`; a mismatch or a missing declaration is refused *before a case runs*.
+Current hash `sha256:5b9bfb8f742d35fc…`. A challenger may change the machinery; it may not change her.
+Changing the identity means re-blessing every config — deliberately so.
+
+**Four axes instead of one.** `ring/metrics.py` now compares render, **CLI** (`cli_latency_sec`,
+`cli_steps`, `cli_error_rate`) and **connectivity** (`api_latency_ms`, `api_success_pct`), with the
+$2.80/hr cost cap as the fourth guard. Optional axes are compared only when both corners report them;
+half an axis is a failed run, never a free pass. Old render-only records still validate.
+
+**New commands.** `ring duel --house ring/configs/stage.json --staff ring/configs/staff_01.json`
+measures both corners and writes `benchmarks/duel.json`. `ring identity` prints the pinned star.
+
+**Live evidence (synthetic, dry-run).** House `kandinsky-wan-hybrid` vs staff `staff-generated`:
+the staff corner won realism +13.55 and lip sync +4.56 and was still **REJECTED** — it blew the clip
+latency budget (23.83 vs 21.52 s), all three CLI budgets (2.37 s vs 2.14, 4 steps vs 2.48, 7.48% vs
+6.94% errors). 7 of 11 gates passed; the belt stays with the house. That is the tool doing its job:
+prettier frames do not win if the CLI is slow and the errors are high.
+
+**Tests: 37 pass** (`python3 ring/tests/test_ring.py`) — added identity refusal, partial-axis refusal,
+CLI win earning the belt, CLI regression rejecting, connectivity axis routing, and a full duel.
+
+**Viewer** `web/ring.html` now renders the 2 v 2: axis winners strip, HOUSE/STAFF corners, delta board
+grouped by render / command line / connectivity, promotion gates, stage outcome. Checked headless at
+420/820/1180/1440 px. Still static (`ring snapshot` → `web/ring.json`), so no server restart.
+
+**Unverified.** Same two limits as below: no GPU, so every number is synthetic; lockfile unpinned, so
+`ring verify` exits 1 on purpose. The staff CLI does not exist yet — `ring/configs/staff_01.json`
+declares it, and a real duel needs `ring/staff_cli.py` on the GPU box.
+
+---
+
 ## THE RING, 2026-12-04 01:40 CST: dual-mode A/B harness for any pipeline
 
 **Landed.** `ring/` — Stage Mode vs Practitioner Mode, King of the Hill.

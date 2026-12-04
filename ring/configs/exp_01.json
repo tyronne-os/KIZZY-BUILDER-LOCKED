@@ -25,5 +25,7 @@
     "enhance_prompt": true,
     "negative": "plastic skin, airbrushed, waxy face, static, cgi",
     "audio_isolation": "no bgm unless requested"
-  }
+  },
+  "team": "house-exp",
+  "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa"
 }
