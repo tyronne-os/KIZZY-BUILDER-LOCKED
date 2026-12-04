@@ -5,6 +5,36 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## ZKIZZY, 2026-12-03 23:38 CST: conversion opened, KIZZY FLASH landed
+
+**Landed.** `docs/ZKIZZY_V2.md` (the work order: design rules, page inventory, phases).
+KIZZY FLASH, the preloaded marketplace TJ asked for — Podman instead of Docker, Rust instead of
+Python — in four files:
+- `web/kizzy-flash.json` — 25 entries, 15 Podman containers and 10 Rust tools, each with a runnable plan.
+- `web/flash.html` — the marketplace page: rail, search, plan inspector, copy-to-clipboard.
+- `tools/flash.mjs` — dependency-free CLI: `list`, `show`, `plan`, `status`, `doctor`, `--json`.
+- `tools/tests/flash.test.mjs` — 12 checks, all pass.
+Host truth at this write: Podman 4.9.3 rootless, no cargo installed, 1 of 25 entries on the host
+(`kizzy-claw`, the Highclere cluster image). Page and nav do not need a restart; both are static.
+New nav entry under Highclere ▾ → Kizzy Flash.
+
+**Pre-built for later work orders.** The catalog schema and the status probe are now reusable, so
+any later work order that needs "is this on the machine?" reads `node tools/flash.mjs status --json`
+instead of writing its own check. The `zx` design rules are written; Phase 2 can apply them page by
+page with no new decisions. Nothing in Phase 1 touches the 3D lens pipeline.
+
+**Unverified.** The page was checked in headless Chrome at 420/820/1440 px, not inside the running
+app: the live `:8099` process runs from `/home/nola2027/Documents/Default Project`, not this folder,
+so `/flash.html` returns 404 there until TJ restarts from this tree. No entry was installed or run;
+the only Podman action taken was reading `podman image list`. Two tests were already failing before
+this cut (`follow.test.mjs`: the 2026-12-02 report page has no Kizzy panel; `kvpipeline.test.mjs`:
+four render-prompt checks). Neither is from this work.
+
+**Next.** Phase 2 of `docs/ZKIZZY_V2.md`: apply `zx` to Home and the Highclere studio without
+changing behaviour. TJ comes in for the 3D workflow portion — paused as asked.
+
+---
+
 ## Handoff, 2026-12-01 23:20 CST: read this first (supersedes the Ashley and Pick up here notes below where they differ)
 
 **What exists now.** Ashley (`node tools/mzpi.mjs`, doc: `node tools/mzpi.mjs protocol`) enforces TJ's project protocol: spec with tests, reviewed by the Code Review Agent, activated before any code (`activate`); fixed line spec > build > review > test > security > perf > shipped; ETAs and on-time clock (`eta`, `clock`, OVERDUE.md); `close` writes `done/WO-n/` with a copy of the code review; `state`; `new <project>` scaffolds a project. No seals, locks, ejections or approval waits: TJ ordered them all removed. The command line for models is `kizzy` (`apps/kizzy-forge/.venv/bin/kizzy`; code in `forge/cli.py`).

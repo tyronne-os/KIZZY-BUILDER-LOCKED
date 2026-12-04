@@ -1,0 +1,252 @@
+[
+  {
+    "id": "comfyui",
+    "name": "ComfyUI",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "trellis",
+    "name": "TRELLIS.2",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "kv-pipeline",
+    "name": "Highclere cluster",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": true,
+    "running": false,
+    "state": null,
+    "detail": "image"
+  },
+  {
+    "id": "whisper",
+    "name": "Whisper ASR",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "piper",
+    "name": "Piper TTS",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "kokoro",
+    "name": "Kokoro voice",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "searxng",
+    "name": "SearXNG",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "pgvector",
+    "name": "Postgres + pgvector",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "minio",
+    "name": "MinIO",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "caddy",
+    "name": "Caddy",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "cloudflared",
+    "name": "Cloudflare tunnel",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "suricata",
+    "name": "Suricata",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "crowdsec",
+    "name": "CrowdSec",
+    "kind": "container",
+    "runtime": "podman",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "rg",
+    "name": "ripgrep",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "fd",
+    "name": "fd",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "bat",
+    "name": "bat",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "zellij",
+    "name": "Zellij",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "just",
+    "name": "just",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "hyperfine",
+    "name": "hyperfine",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "delta",
+    "name": "git-delta",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "starship",
+    "name": "Starship",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "dust",
+    "name": "dust",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  },
+  {
+    "id": "tokei",
+    "name": "tokei",
+    "kind": "tool",
+    "runtime": "rust",
+    "installed": false,
+    "running": false,
+    "state": null,
+    "detail": "-"
+  }
+]
