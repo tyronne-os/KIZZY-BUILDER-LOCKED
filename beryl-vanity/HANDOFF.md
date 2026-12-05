@@ -5,6 +5,43 @@ Private repo. Keep this document private. It contains no keys or tokens; never a
 
 ---
 
+## Vultr unblocked + composer format rail, 2026-12-04 19:00 CST
+
+**Vultr (root cause found and fixed).** The studio's "Vultr refused the key, or this computer's IP
+is not allowed" was not the key: **API access was disabled on the account** (`console.vultr.com` →
+Account → API Access, org BERYL LABS, keys 0, status Disabled). Fixed in the panel, no sudo:
+
+- Enabled API access; created one personal key named **Kizzy Highclere**, no expiry.
+- Access Control List now holds **108.212.164.85/32** (this computer's public IP) and nothing else;
+  the "Any IPv4 / Any IPv6" rows are not enabled.
+- An extra key ("Default") left over from the first attempt was **deleted**; one key remains.
+- The key was written through the app's own route (`POST /api/byo/connect`, id `vultr`) and is
+  stored in `~/.config/kizzy/providers.json` (owner-only, never printed here).
+- The stale failure was cached in the live server state; `POST /api/loft-gpu {action:"stop"}` with
+  nothing running cleared it (`s = {}`, no server touched, no spend).
+
+Verified: `GET /api/vultr/preflight?plan=a16&hours=2` → Key **good** ("Vultr accepted the key"),
+Credit **good** ($240.61 covers $0.94 for 2 h at $0.471/h), No stray server **good**, GPU capacity
+**good**. `GET /api/loft-gpu` → `up:false, phase:"off", error:""`. The SSH key and firewall lamps
+stay `todo` by design: `server/vultr-live.mjs` creates both at start (`~/.config/kizzy/ssh/`,
+firewall group `storyville`).
+
+**Composer format rail (commit `2caf7e4`).** `web/studio.html` / `web/studio.css` /
+`web/estate-bar.js`: shape chips 16:9·9:16·1:1 writing `#ratio`, length 5/10/15/30 s (one 5 s shot
+each), seed field + 🎲 synced with `#seed`, live character count, ✕ clear, auto-grow textarea
+(capped 150 px). Enter still renders; Shift+Enter still newlines; drag/paste picture unchanged;
+nothing covers Kizzy.
+
+**The running app is not the repo.** The server on :8099 runs from
+`/home/nola2027/Documents/Default Project` (cwd of pid), not from this folder. The composer files
+were copied there to show the change without a restart, keeping that copy's
+`vanity-backend.html → highclere-backend.html` rename. Originals backed up in
+`/tmp/opencode/live-backup/`. A restart from this repo would serve the repo copy instead.
+
+Not done: no server rented, no render, no push, no sudo, nothing in the repo history touched.
+
+---
+
 ## THE RING, 2026-12-04 01:55 CST: the composer socket is cut
 
 TJ is bringing an NVIDIA key for the chat composer. The socket it drops into is done and tested.
