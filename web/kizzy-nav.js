@@ -161,13 +161,15 @@ body{padding-top:calc(var(--kzbar-height,48px) + 0px)!important}
   }
 
   /* ── Bad-key warning ── */
+  /* Bad-key warning is global; a dismissal is remembered across pages (the key itself is NOT hidden-fixed). */
   fetch('/api/director/health').then((r) => r.json()).then((h) => {
     if (!h?.bad?.length || document.getElementById('kz-keywarn')) return;
+    try { if (localStorage.getItem('kz-keywarn-off') === '1') return; } catch {}
     const bar2 = document.createElement('button');
     bar2.id = 'kz-keywarn';
-    bar2.textContent = `Key problem: ${h.bad.map((b) => `${b.name} ${b.why}`).join(' · ')} — crew on backups (click to hide)`;
+    bar2.textContent = `Key problem: ${h.bad.map((b) => `${b.name} ${b.why}`).join(' · ')} — not SSH; fix key, or click to hide everywhere`;
     bar2.style.cssText = 'position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:100000;max-width:94vw;padding:8px 14px;border-radius:99px;border:1px solid #e57373;background:#3a1114;color:#ffd7d7;font:600 12px system-ui,sans-serif;cursor:pointer';
-    bar2.onclick = () => bar2.remove();
+    bar2.onclick = () => { bar2.remove(); try { localStorage.setItem('kz-keywarn-off', '1'); } catch {} };
     document.body.append(bar2);
   }).catch(() => {});
 })();
