@@ -42,6 +42,39 @@ Not done: no server rented, no render, no push, no sudo, nothing in the repo his
 
 ---
 
+## SSH fixed, composer connected, quick security hunt, 2026-12-04 19:38 CST
+
+**SSH fixed (no sudo).** `openssh-client` was removed on this machine (`deinstall ok config-files`;
+last removal not in rotated dpkg logs); `ssh` simply wasn't in PATH, so `server/vultr-live.mjs`
+(`exec('ssh',…)`) could never reach the rented GPU and looped on "waiting for the server to accept
+SSH". Restored OpenSSH 9.6p1 from the Ubuntu package (`apt-get download`, `dpkg-deb -x`, no root):
+`~/.local/opt/openssh/` + symlinks `~/.local/bin/{ssh,scp,sftp,ssh-keygen,ssh-keyscan,ssh-add,ssh-agent}`.
+`~/.local/bin` is first in the running server's PATH (read from `/proc/<pid>/environ`), no restart.
+A proper restart-worthy permanent fix is `sudo apt-get install -y openssh-client` (TJ); the local
+symlinks are reversible. Kizzy's own key is `~/.config/kizzy/ssh/vultr_ed25519` (auto-created,
+mode-600; not read/printed); Vultr has `kizzy-vultr`; probe `SSH-OK`.
+
+**Chat composer connected.** `#eSend` enabled, siren `siren-on`, `Kizzy Loft ready`, `send:false→
+enabled`. Pipeline verified end-to-end: composer → `POST /api/diffusion/long {own:true,…}` → SSH →
+rented server → `beryl_film_mx9pqqn66ps_shot01.mp4` (200, ISO-MP4, 656 KB) at
+`/api/diffusion/view/…`. Local SSH forward on `127.0.0.1:18786`. Rented server still up; billing.
+
+**Quick security hunt (read-only, no sudo, no secrets read/printed):**
+- No listener on any non-loopback address locally; all TCP listeners `127.0.0.1`. No inbound; only
+  outbound (opencode/Anthropic, SSH tunnel to rented GPU, etc.). Nothing new camped out.
+- `ufw` is running per repo docs; **can't verify rules without root** (`sudo ufw status verbose` is
+  TJ). Prior read-only report `docs/SECURITY_INVESTIGATION_2026-12-02.md` + `docs/NETWORK_DEFENSE_
+  2026-12.md` + `tools/netdefense/`.
+- No intruder evidence added: users only `nola2027` + `nobody`; one login; no unexpected dotfile
+  writes; `kizzy-standard` "no key or private file tracked"; `~/.ssh` only `id_ed25519(.pub)`.
+- **Rented box:** `kizzy-loft` SSH `0.0.0.0:22` + `[::]:22`, but Vultr firewall `loft-gpu` allows
+  tcp/22 only from `108.212.164.85/32`. Only `nobody/linuxuser/docker` users. Recommend same
+  allowlist; don't persist anything on it; `stop` always destroys.
+- **This change** added one symlink set in `~/.local/bin` + a package tree in `~/.local/opt/openssh`
+  + a note here. Revert: remove those symlinks/dir. Nothing in `data/`, nothing pushed, no sudo.
+
+---
+
 ## THE RING, 2026-12-04 01:55 CST: the composer socket is cut
 
 TJ is bringing an NVIDIA key for the chat composer. The socket it drops into is done and tested.
