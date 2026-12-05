@@ -1523,3 +1523,32 @@ Cause, as far as the tail shows: `dials.make_dial(model, a, b
 - 016a5e4 Fix reds: restore Kizzy panel on shelf/others; keep words+look when Director fails
 - d45e32d Scrub embedded token from Zenodo link in photorealism skill
 - 5a005fb 2026-12-02 01:30 CST: v1.0.157: OVERDUE.md, SECTIONS.md, ledger.json and 66 more
+
+## 2026-12-05 06:06 CST: change notes up to 184a2b3
+
+### What changed and why
+
+Two commits landed back to back.
+
+`ab8fb6b` (v1.0.160) touched `docs/HANDOFF.md` and `docs/KIZZY_OWNERS_MANUAL.md`. The contents of that change were not included in the diff you gave me, so I cannot tell you what wording moved in those two files. Read the commit itself if you need the detail.
+
+`184a2b3` (v1.0.161) did one real thing and one bookkeeping thing:
+
+1. It deleted the git submodule at `skills/research/ai-agents-skills`, which was pinned to commit `a52f5f4a54fb3536e922ecc0ec39b9a700bf87c5`. The diff shows the entry dropping from mode `160000` to deleted, so the directory is gone from the working tree and from the index.
+2. It updated `docs/EXTERNAL_RESEARCH.md` so the list of externally cloned research repositories still tells the truth. The line for that repository now reads `skills/research/ai-agents-skills` (REMOVED 2026-12-05, was 266 MB), keeps the upstream URL and the pinned commit, and adds a two-part recovery command underneath:
+   `git -C skills/research clone https://github.com/hoodini/ai-agents-skills && git -C skills/research/ai-agents-skills checkout a52f5f4`
+
+The stated reason visible in the diff is size: the entry records that the checkout was 266 MB. The document's header already says these third-party repositories are public, unmodified, about 1.3 GB in total, and are not stored in this repository. Removing this one brings the local footprint down and leaves the rest of the list unchanged. The pin to `a52f5f4` is preserved in the documentation so anyone who needs the exact contents back can get the same tree.
+
+### How to continue
+
+- If you need that research checkout, run the recovery command exactly as written in `docs/EXTERNAL_RESEARCH.md`. It clones into `skills/research/` and then checks out `a52f5f4`, which gives you the same commit the submodule pointed at.
+- If you re-add it as a submodule instead of a plain clone, update the line in `docs/EXTERNAL_RESEARCH.md` in the same commit so the list keeps matching reality. The existing entries all follow the pattern `path <- url @ commit`, so keep that shape.
+- Check whether anything in the build, test setup, or scripts referenced `skills/research/ai-agents-skills` by path. Nothing in the given diff does, but the diff is partial. If a path is referenced, either point it at the re-clone or drop the reference.
+- The other entries in `docs/EXTERNAL_RESEARCH.md` were left untouched. Do not treat this commit as a reason to audit or remove them.
+
+### Error loops, debugging and lessons
+
+No problems, failures, or debugging episodes are visible in the material given. The commit is a deletion plus a documentation correction that went through without a shown fix-up. There is no symptom, cause, or fix to report, and no error loop to describe.
+
+The only preventive note supported by the diff: when you remove a checked-out external dependency, write down its URL, its commit, its size, and the exact command to restore it in the same commit, which is what was done here. That keeps the removal reversible without keeping 266 MB on disk.

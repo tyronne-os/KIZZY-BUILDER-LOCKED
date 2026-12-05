@@ -1412,3 +1412,23 @@ None of v1.0.69–71 touched the running server. After restarting Kizzy, the fir
 - 016a5e4 Fix reds: restore Kizzy panel on shelf/others; keep words+look when Director fails
 - d45e32d Scrub embedded token from Zenodo link in photorealism skill
 - 5a005fb 2026-12-02 01:30 CST: v1.0.157: OVERDUE.md, SECTIONS.md, ledger.json and 66 more
+
+## 2026-12-05 06:06 CST: change notes up to 184a2b3
+
+### User-facing features
+
+Nothing a user can use changed in these two commits. The visible work is removal of a 266 MB external research checkout and a correction to an internal document listing external repositories. No command, screen, output, or setting that a user interacts with was added, altered, or removed.
+
+### Documented re-clone procedure
+
+This is an operator procedure recorded in `docs/EXTERNAL_RESEARCH.md`, not a product feature.
+
+What it is: a recorded way to restore the `ai-agents-skills` research checkout at the exact commit it was pinned to before removal.
+
+Steps:
+1. Open `docs/EXTERNAL_RESEARCH.md` and find the `skills/research/ai-agents-skills` entry.
+2. Run the command on the line beneath it: `git -C skills/research clone https://github.com/hoodini/ai-agents-skills && git -C skills/research/ai-agents-skills checkout a52f5f4`
+
+Expected result: the repository is cloned into `skills/research/ai-agents-skills` and checked out at commit `a52f5f4`. The document records that this checkout is 266 MB; no other cost is stated.
+
+Note on what the entry now says: the line is labelled `(REMOVED 2026-12-05, was 266 MB)` and keeps the upstream URL and pinned commit, so the list still identifies the repository and its version even though the directory is absent.
