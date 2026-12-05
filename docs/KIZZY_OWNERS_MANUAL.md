@@ -1514,3 +1514,72 @@ Note on what the entry now says: the line is labelled `(REMOVED 2026-12-05, was 
 **Steps to use it.** Open a page in standard mode that shows a `.go` button. Look at the button, then move the pointer over it. Do the same on a page not in standard mode to compare.
 
 **Expected result.** In standard mode: at rest the button has no fill, green text and a 1.5px green outline. On hover the middle fills with a faint green tint, the text stays green, and the button does not brighten. Outside standard mode the button is unchanged — gold gradient fill with dark text, brightening slightly on hover. Because the outline is new, the standard-mode button is about 3px wider and taller than the gold one at the same text; inside the generate area, where the button has a minimum width of 150px and larger text, the same size difference applies. No cost is stated.
+
+## 2026-12-05 06:44 CST: change notes up to 97893ed
+
+## Part 2 — Owner's Manual
+
+### Dr. Jekyll chat: decluttered layout
+
+**What it is:** a styling change to the Dr. Jekyll chat page. Nothing about how messages are sent has changed; only what is shown and how it looks.
+
+- The per-chat model picker is hidden. There is one model picker, and it lives in the estate bar.
+- The small metadata line under each message is hidden.
+- Messages now sit in rounded bubbles: your messages in a dark grey-blue, replies in a dark green, each capped at 74% of the width.
+- The message area has more room around it, the text is slightly larger, and the input box now shows a green border and a soft green ring when you click into it.
+- The send and enhance buttons are rounder.
+
+**Steps to use it:**
+
+1. Open the Dr. Jekyll chat page.
+2. Look at the top bar for the model picker — that is now the only one.
+3. Type in the input box and click into it.
+4. Send a message and read the reply.
+
+**Expected result:** your message and the reply appear as two differently coloured bubbles with no metadata line beneath either, there is no model picker inside the chat area, and the input box outlines in green while focused. Cost: not stated.
+
+### The ✨ Enhance button
+
+**What it is:** a button that fills the chat input with design guidance before your own text, so the reply is grounded in the Kizzy design system. It fetches that guidance from `/api/design-md` when you click.
+
+**Steps to use it:**
+
+1. Type what you want into the chat input. You can also click Enhance with the box empty.
+2. Click the Enhance button.
+3. Wait for the button to settle.
+4. Read the input box, edit it if you want, then send.
+
+**Expected result:** on success the button briefly shows `✓`, the input box is filled with the line `Using this design system as authoritative context: ` followed by up to 900 characters of the design system text, then a blank line, then whatever you had typed. The cursor is placed in the box. After about 1.2 seconds the button returns to its normal label and can be clicked again.
+
+**If it fails:** the button briefly shows `✕`, the input is left unchanged, and a message beginning `[Enhance]` is written to the browser console. This happens when the design guidance cannot be fetched or the response has no guidance in it. Cost: not stated.
+
+### Local memory backup — `tools/memory_backup.py`
+
+**What it is:** a script that copies the files that make Kizzy herself into a dated folder on this machine. It no longer uploads anywhere and does not use the network. The files it copies are the neocortex, the neocortex sources, the voices gallery, chats, session state, the persona and mode skills, `kizzy-examples.md`, `kizzy_voice/`, and `Kizzy.Modelfile`. Settings and keys are not included.
+
+**Steps to back up:**
+
+1. Run `python3 tools/memory_backup.py`.
+2. Read the last line of output.
+
+**Expected result:** a new folder `data/backups/memory/<YYYYMMDD-HHMMSS>/` holding the copied files in their original relative layout, and the line `memory backed up locally: <n> files in data/backups/memory/<stamp>`. Files already present in the run folder with the same size and an equal-or-newer modification time are skipped, so re-running is cheap. Cost: not stated.
+
+**Steps to restore a copy:**
+
+1. Run `python3 tools/memory_backup.py --restore DIR`, replacing `DIR` with the folder you want the copy placed in.
+2. Read the output.
+
+**Expected result:** the script takes the newest folder under `data/backups/memory/`, creates `DIR` if it does not exist, and copies the contents of that newest backup into it. It prints `restored to <DIR>`. If there is no local backup yet, it stops with `no local backup to restore` and copies nothing. Note that this copies the newest local backup into `DIR`; it does not download anything. Cost: not stated.
+
+### Local vault mirror — `tools/vault_backup.py`
+
+**What it is:** a script that mirrors everything the IDE has rendered or edited into a local folder instead of a remote vault. It does not use the network, and it no longer needs `hf auth login`.
+
+**Steps to run it:**
+
+1. Run `python3 tools/vault_backup.py`.
+2. Read the single line of JSON it prints.
+
+**Expected result:** media files from `diffusion/outputs` are copied into `data/backups/vault/ide/diffusion/outputs/`, and the extra tracked files such as the studio file are copied to their listed paths under `data/backups/vault/`. The printed line looks like `{"ok": true, "uploaded": n, "total": n, "deleted": n}`, where `uploaded` counts files copied this run, `total` counts all files considered, and `deleted` counts files removed from the mirror.
+
+**Deletions:** a file is removed from the mirror only if you deleted it in the studio and it is recorded in `data/vault-deletions.jsonl`. A file that is simply missing from this machine is left alone, so a lost disk cannot empty the mirror. Cost: not stated.

@@ -1644,3 +1644,78 @@ The commit messages carry version numbers and file names only — `v1.0.165: kiz
 ### Error loops, debugging and lessons
 
 No problems are visible in what was given. Both commits are small, deliberate edits with no error output, no failing state and no reverted follow-up commit. The only points worth naming are consequences rather than defects, already covered above: the 1.5px border changes the standard-mode button's outer size, and `/shelf.html` is now unlinked but still present. Neither is a bug in the diff as shown.
+
+## 2026-12-05 06:44 CST: change notes up to 97893ed
+
+## Part 1 — Handoff
+
+### What changed in v1.0.167
+
+Five files were touched. Two changes are behavioural, three are commentary or styling.
+
+**1. Hugging Face is gone from the backup path — everything is local now.**
+
+`server/server.mjs` had two comments that described uploads to a private Hugging Face store (one above `vaultBackup` near the media-recording code, one at the `server.listen` callback near the 15-minute memory-backup interval). Both comments were rewritten to say the upload is removed and that the local tools `tools/vault_backup.py` and `tools/memory_backup.py` do the work instead. The note added in both places is: the Hugging Face vault upload was removed, and HF is off until TJ pays the account. Only comments changed in this file — the surrounding code (`recordMedia`, `vaultBackup`, `newestRender`, the `setTimeout` resume and the 15-minute `setInterval`) is untouched in the diff.
+
+**2. `tools/memory_backup.py` was rewritten from an uploader into a local copier.**
+
+The old script used `huggingface_hub` (`HfApi`, `snapshot_download`), targeted the private dataset `AIBRUH/kizzy-memory`, checked that the repo was private before uploading, and uploaded with `allow_patterns=INCLUDE`. All of that is removed. The new script imports only `pathlib, sys, shutil, datetime, glob` and never touches the network.
+
+- `DEST` is now `data/backups/memory`. Each run creates a timestamped folder `data/backups/memory/<YYYYMMDD-HHMMSS>/` and copies each file matching the `INCLUDE` patterns into it, recreating the relative directory structure under `ROOT`.
+- The include list is unchanged in substance (neocortex, neocortex-sources, voices-gallery, chats, session-state, persona, kizzy-modes, kizzy-examples, kizzy_voice, `Kizzy.Modelfile`); only the line wrapping changed.
+- A per-file skip avoids recopying: if the destination already has the same size and is at least as new by mtime, the file is skipped. The comment says this keeps it cheap on a 7 GB machine.
+- A new helper `newest_backup()` lists the directories under `DEST`, sorts them, and returns the last one, or `None` if `DEST` does not exist or is empty.
+- `--restore DIR` has changed meaning. It used to download the private dataset into `DIR`. It now takes the newest local backup run, creates `DIR` if needed, and copies every file and directory from that run into `DIR` with `copytree(..., dirs_exist_ok=True)` / `copy2`. If there is no local backup it exits with `no local backup to restore`. It prints `restored to <target>`.
+- Normal run output is now `memory backed up locally: <count> files in <relative path of run>`.
+
+**3. `tools/vault_backup.py` was rewritten from a remote mirror into a local mirror.**
+
+The old script set `HF_HUB_DISABLE_PROGRESS_BARS`, imported `CommitOperationAdd`, `CommitOperationDelete` and `HfApi`, read the vault repo id from `BERYL_VAULT` (default `AIBRUH/beryl-vanity-vault`), listed the remote tree, uploaded missing-or-size-changed files in batches of 20, and deleted remote paths for owner-deleted files. All of that is removed; the file now imports `json, os, shutil`.
+
+- `VAULT` is now the local path `data/backups/vault` and is no longer configurable through an environment variable.
+- `local_files()` now returns a list of `(relative-vault-path, absolute-source-path)` pairs instead of being a generator, and it walks `diffusion/outputs` collecting media extensions (`.mp4, .webm, .png, .jpg, .jpeg, .webp`) into `ide/diffusion/outputs/...`. The `EXTRA` map (studio.json and the others listed there) is still added when the source file exists. The previous symlink skip, the leading-underscore skip and the "younger than 20 seconds, still being written" skip are not present in the new function.
+- `main()` creates `VAULT`, copies each file whose destination is missing, of a different size, or older than the source, and counts them as `uploaded`.
+- Deletion is now inline instead of a separate `deleted_by_owner()` helper. It reads `data/vault-deletions.jsonl` line by line, tolerates bad JSON, takes `name` or `file` from each record, and tries to remove the file at `ide/diffusion/outputs/<name>` and then at `ide/<name>`, stopping at the first match. Each removal increments `deleted`.
+- The single JSON line printed is unchanged in shape: `{"ok": true, "uploaded": n, "total": n, "deleted": n}`.
+- The docstring now states that nothing here touches the network and the vault is `data/backups/vault/`, and that only files TJ deleted in the studio are removed from the mirror, while a file merely missing locally is left alone.
+
+**4. `web/dr-jekyll.html` gained a styling block only.** A new comment-marked section, `Dr. Jekyll chat, decluttered (TJ, 2026-12-05)`, was appended after the model-picker rules. It hides `.jk-chat-model` and `.jk-msg-meta` with `display:none !important`, sets message padding to `22px 24px` with a `14px` gap, caps `.jk-msg` at `74%` width with `14px` radius and `13.5px/1.65` Inter, gives `.jk-msg.you` and `.jk-msg.kiz` distinct background, border and text colours, and restyles the chat bar, the input (including a green focus border and a soft acid-green focus ring), the send button and the enhance button to `12px` radii. No markup changed.
+
+**5. `web/dr-jekyll.js` gained a working Enhance handler.** A new block reads `document.getElementById('jkEnhanceBtn')`, and if it exists attaches a click listener. On click it disables the button, remembers its text, fetches `/api/design-md`, parses the JSON, and throws if the response is not ok or `d.inject` is missing. It collapses whitespace in `d.inject` to single spaces, slices to 900 characters, and sets the chat input to `Using this design system as authoritative context: <guide>` followed by a blank line and whatever the user had typed. It then dispatches a bubbling `input` event on the box, focuses the box, and sets the button text to `✓`. On any error it sets the button text to `✕` and logs `[Enhance]` with the message. In all cases a `setTimeout` of 1200 ms restores the original button text and re-enables the button. The existing model-label update code below it is unchanged.
+
+### Version note
+
+Commit `457b2f1` (v1.0.166) changed `HANDOFF.md` and `KIZZY_OWNERS_MANUAL.md`. The diff for that commit is not in what was given, so the content of those doc edits is unknown here. `97893ed` is v1.0.167.
+
+### How to continue
+
+- Check that nothing else in the tree still imports `huggingface_hub` or references `AIBRUH/kizzy-memory`, `AIBRUH/beryl-vanity-vault`, or `BERYL_VAULT`. The two Python tools no longer do, and the two server comments no longer claim an upload, but the diff covers only these five files.
+- Decide whether the dropped filters in `vault_backup.local_files()` — symlinks, names starting with `_`, and files written in the last 20 seconds — should come back. Without the 20-second guard, a render still being written can be copied half-finished, and the size-or-mtime skip will not re-copy it once the destination is at least as new.
+- Note the vault path layout change: renders used to land at `ide/renders/...` and now land at `ide/diffusion/outputs/...`. Existing `data/backups/vault` trees built from the old layout will hold both. The deletion loop already tries both prefixes.
+- The `--restore` flag on `memory_backup.py` no longer reaches any remote. If you need an off-machine copy, that is now a separate step that does not exist in this code.
+- The Enhance handler depends on `/api/design-md` returning JSON with an `inject` string. The endpoint's implementation is not in this diff.
+
+### Error loops, debugging and lessons
+
+**Problem 1 — repeated `OfflineModeIsEnabled` from the backup job**
+
+- **Symptom:** `huggingface_hub.errors.OfflineModeIsEnabled` was raised every 15 minutes. Both rewritten docstrings record this.
+- **Cause:** the memory backup ran on a 15-minute interval and the vault backup ran alongside it, and both still called the Hugging Face client while Hugging Face was switched off (the account is unpaid). An offline client raises rather than returning an error, so each scheduled tick failed the same way and the loop repeated.
+- **Fix:** the Hugging Face calls were removed from `memory_backup.py` and `vault_backup.py` and replaced with local filesystem copies; the two `server.mjs` comments were corrected so they no longer describe an upload that does not happen. Both new docstrings state plainly that nothing touches the network.
+- **How to avoid:** when a paid service is turned off, remove or explicitly gate every caller — especially anything on a timer — in the same change that turns it off. A comment that still says "uploaded to X" after the upload is gone will send the next reader looking in the wrong place.
+
+**Problem 2 — comments describing behaviour that no longer existed**
+
+- **Symptom:** `server.mjs` still said renders and memory were "copied to the private HF vault" and went "to the private Hugging Face store", while the tools had stopped uploading.
+- **Cause:** the comments were written against the old upload design and were not updated when the tools changed.
+- **Fix:** both comments were rewritten to name the local destination and to carry a dated note explaining why HF is off.
+- **How to avoid:** when you rewrite a tool's transport, grep the server and docs for the old destination name and update the prose in the same commit.
+
+**Problem 3 — `--restore` semantics changed under the same flag**
+
+- **Symptom:** not a runtime error, but a behaviour trap. `--restore DIR` previously fetched a remote copy into `DIR`; it now copies the newest local run into `DIR`.
+- **Cause:** the flag was kept while the source of truth moved from a remote dataset to `data/backups/memory/<stamp>/`.
+- **Fix:** the docstring was updated to `keep a copy of the newest local backup in DIR`, and the script exits with `no local backup to restore` when `DEST` is empty rather than failing obscurely.
+- **How to avoid:** when a flag's meaning changes, change the help text and the docstring in the same edit, and make the empty case exit with a readable message — which is what this change does.
+
+No other problems are visible in the material given. The JavaScript Enhance handler guards on the button existing and catches its own fetch errors, so no error loop is shown for it.
