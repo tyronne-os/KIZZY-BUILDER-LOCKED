@@ -4150,7 +4150,7 @@ document.querySelectorAll('.ks-nav').forEach((b) => b.addEventListener('click', 
 
 /* Drop-down for the Brain pane (Expert / Model / Power / Mode / Dispatch), 2026-12-05 */
 (() => {
-  const drop = $('#brainDrop'); const pane = document.querySelector('.brainPane'); if (!drop || !pane) return;
+  const drop = $('#brainDrop'); const pane = document.getElementById('chatTab-brain') || document.querySelector('.brainPane'); if (!drop || !pane) return; // collapse the WHOLE panel
   const KEY = 'kz.brainDropped';
   const apply = (on) => { pane.classList.toggle('dropped', on); drop.setAttribute('aria-expanded', String(!on)); drop.textContent = on ? '▾' : '▴'; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {} };
   let on = false; try { on = localStorage.getItem(KEY) === '1'; } catch {}

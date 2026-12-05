@@ -1400,3 +1400,4 @@ body.kz-claude #storyville,body.kz-claude #storyvilleBtns{display:none!important
 .chat-tabs.dropped{display:none!important}
 /* brain pane drop-down */
 .brainPane.dropped{display:none!important}
+#chatTab-brain.dropped{display:none!important}
