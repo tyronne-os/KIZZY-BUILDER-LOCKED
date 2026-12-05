@@ -276,7 +276,7 @@ async function watch(id) {
   saveJobs(); drawJobs();
 }
 function stageShow(sel, name) {
-  const node = isVideo(name) ? el('video', { src: viewUrl(name), controls: true, autoplay: true, loop: true, muted: sel === '#stage' })
+  const node = isVideo(name) ? el('video', { src: viewUrl(name), controls: true, autoplay: true, loop: false, muted: sel === '#stage' })
     : el('img', { src: viewUrl(name), alt: name });
   $(sel).replaceChildren(node);
 }

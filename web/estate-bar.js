@@ -121,6 +121,15 @@
   textBox.addEventListener('input', fitText);
   q('#eClear').addEventListener('click', () => { textBox.value = ''; fitText(); textBox.focus(); });
   fitText(); markRatio();
+  // Fold the composer down or open it (2026-12-05): remember choice, restores on load.
+  const foldBtn = q('#eFold'), FOLD_KEY = 'kv.estateFolded';
+  if (foldBtn) {
+    const apply = () => { const folded = bar.classList.contains('collapsed'); foldBtn.setAttribute('aria-expanded', String(!folded)); foldBtn.textContent = folded ? '▾' : '▴'; };
+    bar.classList.toggle('collapsed', localStorage.getItem(FOLD_KEY) === '1');
+    apply();
+    foldBtn.addEventListener('click', () => { const on = !bar.classList.contains('collapsed'); bar.classList.toggle('collapsed', on); localStorage.setItem(FOLD_KEY, on ? '1' : '0'); apply(); });
+  }
+
 
   /* Maximum realism, always, regardless of the model: a craft suffix and a hard negative on every send. */
   const REALISM = 'Shot on a real camera, photoreal, true-to-life skin and fabric texture, correct anatomy, natural shadows, physically accurate light, film-quality detail, no plastic look.';
