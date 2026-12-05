@@ -117,6 +117,22 @@
     {
       "at": "2026-12-02 00:18 CST",
       "what": "OVERDUE WO5.3 by 13 min (role test, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO2.2 by 346 min (role perf, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO2.3 by 331 min (role perf, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO4.7 by 286 min (role security, agent kizzy-netdefense-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO5.4 by 361 min (role test, agent kizzy-code-review-agent)"
     }
   ],
   "results": {

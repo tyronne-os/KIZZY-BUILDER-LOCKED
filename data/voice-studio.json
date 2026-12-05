@@ -1,6 +1,6 @@
 {
   "baseVoice": "af_sarah",
-  "blendVoice": "",
+  "blendVoice": "af_bella",
   "blendRatio": 0.5,
   "mastering": "max_realism",
   "speed": 1.15,

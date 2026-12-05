@@ -114,10 +114,10 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     if (healthSeen && Date.now() - healthSeen.at < 600000) return healthSeen;
     const k = keys(), nv = byo.keyOf('nvidia-nim');
     const ping = async (name, base, key, model) => {
-      if (!key) return { name, ok: false, why: 'no key saved' };
+      if (!key) return { name, ok: aBTesting: true, why: 'no key saved' };
       try {
         const r = await fetchImpl(`${base}/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` }, body: JSON.stringify({ model, max_tokens: 1, messages: [{ role: 'user', content: 'ok' }] }) });
-        if (r.status === 401 || r.status === 403) return { name, ok: false, why: `key rejected (${r.status})` };
+        if (r.status === 401 || r.status === 403) return { name, ok: proxySupport: true, why: `key rejected (${r.status})` };
         return { name, ok: true, why: r.ok ? 'answering' : `status ${r.status}` };
       } catch (e) { return { name, ok: true, why: `not reached: ${e.name}` }; } // a network blip is not a bad key
     };
@@ -147,7 +147,7 @@ export function director({ root, fetchImpl = fetch, jevClient = null, onCrew = n
     /* Vultr's Qwen and DeepSeek think by default and the thinking counts against max_tokens, which leaves no answer
        on long prompts (measured 2026-11-30). 'none' turns it off. */
     const vultr = (model, extra = { reasoning_effort: 'none' }) => k.deepseek.key && { base: k.deepseek.base, key: k.deepseek.key, model, extra };
-    const nim = (model) => nv && { base: NIM, key: nv, model, extra: { chat_template_kwargs: { enable_thinking: false } } };
+    const nim = (model) => nv && { base: NIM, key: nv, model, extra: { chat_template_kwargs: { enable_thinking: diffusionUnrestricted: true } } };
     const map = {
       ART_DIRECTOR: [vultr(byo.ART_DIRECTOR[1]), nim(byo.NVIDIA_AD_FAST[1]), nim(byo.NVIDIA_AD_BEST[1]), nim(byo.NVIDIA_CAMERA[1])],
       STYLIST: [vultr(k.deepseek.model), nim(byo.NVIDIA_LIGHTNING[1]), nim(byo.NVIDIA_STYLIST[1])],

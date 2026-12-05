@@ -995,3 +995,23 @@ body.jekyll #dockToggle{display:none}`;
   scrollTo(0, 0);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') scrollTo(0, 0); });
 })();
+
+/* Dr. Jekyll: chat composer shows only models stored locally (2026-12-05). */
+(() => {
+  const localOnly = (sel) => {
+    const el = document.getElementById(sel); if (!el) return;
+    const prune = () => [...el.options].forEach((o) => {
+      const v = (o.value || '').toLowerCase();
+      const local = v === '' || v.startsWith('local/') || v.startsWith('local-kizzy/') || v.includes('127.0.0.1') || v.includes('localhost') || v.startsWith('ollama') || !v.includes('/') || /gguf|qwen|dolphin|miranda|llama|phi/i.test(v);
+      const cloud = /nvidia|nim|enterprise|vultr|kaggle|opencode|byo|prov\//i.test(v);
+      o.hidden = cloud || !local;
+      if (o.hidden && o.selected) o.selected = false;
+    });
+    prune();
+    new MutationObserver(prune).observe(el, { childList: true });
+  };
+  // hide the NVIDIA cloud picker entirely under Dr. Jekyll
+  const nv = document.getElementById('jkNvidiaModelPick');
+  if (nv) { nv.hidden = true; nv.disabled = true; (nv.closest('.brainSection') || nv.closest('label') || nv.parentElement)?.setAttribute('hidden', ''); }
+  localOnly('modelSelect'); localOnly('jkModelSelect');
+})();

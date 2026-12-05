@@ -2,6 +2,37 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-05 05:49 CST: v1.0.158
+28 files changed, 701 insertions(+), 68 deletions(-)
+- changed `.kizzy/projects/harness-catchup/OVERDUE.md`
+- changed `.kizzy/projects/harness-catchup/ledger.json`
+- changed `data/studio.json`
+- changed `data/voice-studio.json`
+- removed `diffusion/outputs/live-reply.wav`
+- removed `diffusion/outputs/voice-sample-af_heart.wav`
+- removed `diffusion/outputs/voice-sample-af_nicole.wav`
+- changed `docs/DEEPSEEK_BRIEFING.md`
+- changed `docs/KIZZY_LEAD_LOG.md`
+- added `docs/tests/bar-i01-deepseek.ndjson`
+- changed `server/director.mjs`
+- removed `site/media/descent.mp4`
+- removed `site/media/kiss.mp4`
+- removed `site/media/listening.mp4`
+- removed `site/media/piano.mp3`
+- removed `site/media/pose.mp4`
+- removed `site/media/smile.mp4`
+- removed `site/media/wink.mp4`
+- added `tools/_kcheck.mjs`
+- added `tools/_kcheck2.mjs`
+- added `tools/sentinel.mjs`
+- changed `web/dr-jekyll.html`
+- changed `web/dr-jekyll.js`
+- changed `web/estate-bar.js`
+- changed `web/kizzy-edu.html`
+- changed `web/on-site.html`
+- changed `web/studio.css`
+- changed `web/style.css`
+
 ## 2026-12-02 01:30 CST: v1.0.157
 69 files changed, 1314 insertions(+), 85 deletions(-)
 - added `.kizzy/projects/harness-catchup/OVERDUE.md`

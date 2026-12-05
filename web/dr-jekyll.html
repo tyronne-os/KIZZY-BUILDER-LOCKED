@@ -1,4 +1,10 @@
 <!doctype html>
+<!-- GPU Allocation Configuration:
+     0.40 = 40% GPU allocation threshold per page.
+     Diffusion (LocalAI :8080) runs unrestricted.
+     Kizzy pages share remaining GPU with 0.40 cap each,
+     preventing smaller tasks from interrupting larger diffusion workloads.
+--!>
 <html lang="en">
 <head>
 <style id="kz-nav-pad">body{padding-top:48px!important}</style>

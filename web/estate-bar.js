@@ -106,20 +106,20 @@
   const markRatio = () => ratioChips.forEach((c) => c.classList.toggle('on', c.dataset.ratio === ratioSel?.value));
   ratioChips.forEach((c) => c.addEventListener('click', () => { if (ratioSel) ratioSel.value = c.dataset.ratio; markRatio(); }));
   ratioSel?.addEventListener('change', markRatio);
-  seedBox.value = seedField ? seedField.value : '-1';
-  seedBox.addEventListener('input', () => { if (seedField) seedField.value = seedBox.value === '' ? '-1' : seedBox.value; });
-  q('#eSeedRand').addEventListener('click', () => {
+  if (seedBox) seedBox.value = seedField ? seedField.value : '-1';
+  seedBox?.addEventListener('input', () => { if (seedField) seedField.value = seedBox.value === '' ? '-1' : seedBox.value; });
+  q('#eSeedRand')?.addEventListener('click', () => {
+    if (!seedBox) return;
     const n = String(Math.floor(Math.random() * 2147483646) + 1);
     seedBox.value = n; if (seedField) seedField.value = n;
   });
   function fitText() {
-    textBox.style.height = 'auto';
-    textBox.style.height = `${Math.min(textBox.scrollHeight, 150)}px`;
-    q('#eCount').textContent = String(textBox.value.length);
-    q('#eClear').hidden = !textBox.value;
+    if (textBox) { textBox.style.height = 'auto'; textBox.style.height = `${Math.min(textBox.scrollHeight, 150)}px`; }
+    const cnt = q('#eCount'); if (cnt && textBox) cnt.textContent = String(textBox.value.length);
+    const clr = q('#eClear'); if (clr && textBox) clr.hidden = !textBox.value;
   }
-  textBox.addEventListener('input', fitText);
-  q('#eClear').addEventListener('click', () => { textBox.value = ''; fitText(); textBox.focus(); });
+  textBox?.addEventListener('input', fitText);
+  q('#eClear')?.addEventListener('click', () => { if (!textBox) return; textBox.value = ''; fitText(); textBox.focus(); });
   fitText(); markRatio();
   // Fold the composer down or open it (2026-12-05): remember choice, restores on load.
   const foldBtn = q('#eFold'), FOLD_KEY = 'kv.estateFolded';

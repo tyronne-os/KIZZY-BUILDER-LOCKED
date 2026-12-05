@@ -1402,7 +1402,3 @@ body.kz-claude #storyville,body.kz-claude #storyvilleBtns{display:none!important
 .brainPane.dropped{display:none!important}
 #chatTab-brain.dropped{display:none!important}
 
-/* no large green fill anywhere; slim green trim only */
-.go, .labbtn, body.standard .go, #eSend, #render, #direct,
-button.go, .go#eSend { border:1px solid var(--ok,#57d39b) !important; background:transparent !important; background-image:none !important; color:var(--ok,#57d39b) !important; box-shadow:none !important; filter:none !important; padding:6px 13px !important; border-radius:9px !important; font-weight:600 !important; }
-.go:hover, .labbtn:hover, body.standard .go:hover, #eSend:hover, #render:hover, #direct:hover { background:rgba(87,211,155,.10) !important; }

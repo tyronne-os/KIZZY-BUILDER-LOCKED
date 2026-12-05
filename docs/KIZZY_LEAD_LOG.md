@@ -170,3 +170,9 @@ from pathlib im)
 - Result:  <｜DSML｜ calls> <｜DSML｜ invoke name="run"> <｜DSML｜ parameter name="args" string="false">{"command": "cd ~/KIZZY-BUILDER-LOCKED && node tools/_wpbody.mjs 2>&1 | head -45"}</｜DSML｜ parameter> <｜DSML｜ parameter name="tool" string="true">run</｜DSML｜ parameter> </｜DSML｜ invoke> </｜DSML｜ calls>
 - Changed: tools/_wperfdiag.mjs, tools/_wpshift.mjs, web/dr-jekyll.html
 - Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && node tools/webperf.mjs --budget 2>&1 | tail -45)
+
+## 2026-12-02 06:21 CST
+- Asked: TJ sent this from the Kizzy composer, to work on the Kizzy Harness project. TASK: Take the first item i01 from the bar brief and run it through the DeepSeek judge, then report back the result First run `node tools/deepseek-brief.mjs`, then read docs/DEEPSEEK_BRIEFING.md with read_file. It lists ever
+- Result: The judge cannot answer because the saved Vultr Inference key is refused; report that plainly.
+- Changed: nothing
+- Last check: passed (cd ~/KIZZY-BUILDER-LOCKED && node --input-type=module -e 'import * as m from "./server/providers.mjs"; try { const c = a)
