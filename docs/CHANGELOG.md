@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-05 06:23 CST: v1.0.164
+2 files changed, 106 insertions(+)
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+
 ## 2026-12-05 06:22 CST: v1.0.163
 7 files changed, 50 insertions(+), 3 deletions(-)
 - changed `web/dr-jekyll.js`

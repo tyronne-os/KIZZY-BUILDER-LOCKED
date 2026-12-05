@@ -1432,3 +1432,67 @@ Steps:
 Expected result: the repository is cloned into `skills/research/ai-agents-skills` and checked out at commit `a52f5f4`. The document records that this checkout is 266 MB; no other cost is stated.
 
 Note on what the entry now says: the line is labelled `(REMOVED 2026-12-05, was 266 MB)` and keeps the upstream URL and pinned commit, so the list still identifies the repository and its version even though the directory is absent.
+
+## 2026-12-05 06:23 CST: change notes up to 75ea929
+
+## Part 2 — Owner's Manual
+
+### Local models in the Dr. Jekyll model menu
+
+**What it is:** The model dropdown on the Dr. Jekyll panel now lists the models that are actually installed on the machine (served by `/api/models`, described in the code comment as Ollama), replacing the menu's built-in list at load time.
+
+**Steps:**
+1. Open the Dr. Jekyll page.
+2. Wait for the panel to finish setting up.
+3. Open the model dropdown.
+
+**Expected result:** The dropdown contains the model ids returned by the server, plus the blank "none" entry if the menu had one. If a model was selected before the page reloaded and it is still installed, it stays selected. The status line next to the menu reads e.g. `3 local`, matching the number of models returned. If the server cannot be reached, the menu stays exactly as it was and no error is shown.
+
+**Cost:** No cost is stated.
+
+### "The Shelf" in the site navigation
+
+**What it is:** A new nav entry labelled `The Shelf` pointing to `/shelf.html`, placed between `Edu` and `Classroom`.
+
+**Steps:**
+1. Open any page that loads the shared nav.
+2. Look at the nav bar between `Edu` and `Classroom`.
+
+**Expected result:** A `The Shelf` link appears in that position and opens `/shelf.html` when clicked.
+
+**Cost:** No cost is stated.
+
+### Navigation bar on the 2026-12-02 report page
+
+**What it is:** The report page at `/report-2026-12-02.html` now loads the shared nav script and reserves 48px at the top of the body for it.
+
+**Steps:**
+1. Open `/report-2026-12-02.html`.
+
+**Expected result:** The shared nav bar appears at the top of the page, the report content starts 48px down, and the nav links work from this page.
+
+**Cost:** No cost is stated.
+
+### Navigation bar on The Shelf page; follow script removed
+
+**What it is:** `/shelf.html` now loads the shared nav script and reserves 48px at the top of the body. The page no longer loads `/kizzy-follow.js`.
+
+**Steps:**
+1. Open `/shelf.html`.
+
+**Expected result:** The nav bar appears at the top with `The Shelf` among its entries, and the shelf content starts 48px down. Anything the follow script previously did on this page no longer runs.
+
+**Cost:** No cost is stated.
+
+### Fold and unfold the Studio preview panel
+
+**What it is:** A button in the Studio title bar that collapses and restores the preview panel, and remembers the choice on that browser.
+
+**Steps:**
+1. Open `/studio.html`.
+2. Find the small `⌄` button to the right of the heading "What are we shooting today?".
+3. Click it.
+
+**Expected result:** The preview panel disappears, the heading bar becomes static instead of pinned, and the button changes to `⌃`, rotated, with the tooltip "Unfold the preview panel" and `aria-expanded` set to `false`. Reload the page and the panel stays folded, because `beryl.stageFolded` is set to `'1'` in the browser's localStorage. Click the `⌃` button again and the preview returns, the glyph goes back to `⌄`, `aria-expanded` returns to `true`, and the stored value becomes `'0'`. Clearing that localStorage key restores the unfolded default.
+
+**Cost:** No cost is stated.

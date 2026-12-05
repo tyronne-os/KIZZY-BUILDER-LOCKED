@@ -1552,3 +1552,45 @@ The stated reason visible in the diff is size: the entry records that the checko
 No problems, failures, or debugging episodes are visible in the material given. The commit is a deletion plus a documentation correction that went through without a shown fix-up. There is no symptom, cause, or fix to report, and no error loop to describe.
 
 The only preventive note supported by the diff: when you remove a checked-out external dependency, write down its URL, its commit, its size, and the exact command to restore it in the same commit, which is what was done here. That keeps the removal reversible without keeping 266 MB on disk.
+
+## 2026-12-05 06:23 CST: change notes up to 75ea929
+
+## Part 1 — Handoff
+
+### What changed and why
+
+Version v1.0.163 (commit 75ea929) touches seven files: `web/dr-jekyll.js`, `web/kizzy-nav.js`, `web/report-2026-12-02.html`, `web/shelf.html`, `web/studio-ui.js`, `web/studio.css`, `web/studio.html`. A preceding commit 7f9a83e (v1.0.162) updated `HANDOFF.md` and `KIZZY_OWNERS_MANUAL.md`; the diffs for those two files are not in the material given here, so their contents are unknown.
+
+**1. Local model list in the Dr. Jekyll model menu** (`web/dr-jekyll.js`). A new async self-invoking function `hydrateLocalModels` runs when the panel is set up. It fetches `/api/models`, reads `d.models`, keeps only truthy entries, and if the list is non-empty it rebuilds the `<select>` (`jkModelSelect`): it saves the current value, empties the select with `innerHTML = ''`, re-appends the existing empty option (`option[value=""]`) if one was there, then appends one option per local model id with `value` and `textContent` set to the id and `dataset.local = '1'`. It restores the previous selection if that id is still present, and sets `jkModelStatus.textContent` to `${local.length} local`. The whole body sits in a `try` with an empty `catch`, so a failed fetch or bad JSON leaves the menu exactly as the static markup left it. The comment reads: "Local only: the menu shows the models actually on this machine (Ollama). TJ, 2026-12-05."
+
+**2. "The Shelf" added to the shared nav** (`web/kizzy-nav.js`). One line added to the nav item array, between `Edu` and `Classroom`: `{ label: 'The Shelf', href: '/shelf.html' }`.
+
+**3. Nav bar added to the 2026-12-02 report page** (`web/report-2026-12-02.html`). Before the closing `</body>`, the page now carries `<style id="kz-nav-pad">body{padding-top:48px!important}</style>` and `<script src="/kizzy-nav.js"></script>`. The file still has no trailing newline.
+
+**4. Nav bar added to The Shelf page, follow script removed** (`web/shelf.html`). The line `<script src="/kizzy-follow.js" defer></script>` was replaced with the same nav-pad style block and `<script src="/kizzy-nav.js"></script>`. So the shelf page gains the shared nav and loses the `kizzy-follow.js` script it used to load.
+
+**5. Fold/unfold control for the Studio preview panel** (`web/studio-ui.js`, `web/studio.css`, `web/studio.html`). A button `#stageFold` was added inside `.ctitle` next to `#title` in `studio.html`, with `title="Fold the preview panel"`, `aria-label="Fold the preview panel"`, `aria-expanded="true"`, and glyph `⌄`. The script block in `studio-ui.js` guards on the button existing, stores state under the localStorage key `beryl.stageFolded`, and on each toggle calls `apply(folded)`, which: toggles the class `stageFolded` on `document.body`, sets `aria-expanded` to the inverse of folded, sets the glyph to `⌃` when folded and `⌄` when not, sets the title/`title` text accordingly, and writes `'1'`/`'0'` to localStorage inside a `try` that ignores storage errors. The click handler calls `e.stopPropagation()`. On load, if the stored value is `'1'`, it applies folded immediately. The CSS adds `#stageFold` sizing and a `.15s` transform, rotates the glyph −90° when `body.stageFolded`, hides `body.stageFolded .center .stage`, and sets `body.stageFolded .center .ctitle{position:static}`.
+
+### How to continue
+
+- The nav bar is now injected into two more pages by pasting the same two lines (`<style id="kz-nav-pad">…</style>` plus `<script src="/kizzy-nav.js"></script>`) just before `</body>`. Any further page that should carry the nav needs the same pair, and the `48px` padding value must match whatever height the nav bar actually renders at, since it is duplicated per page rather than coming from one stylesheet.
+- `#stageFold` is looked up by id in `studio-ui.js`; the guard `if (!btn) return;` means any page that reuses `studio-ui.js` without the button simply skips the block. Adding other collapsible panels means extending the CSS selectors currently written against `.center .stage` and `.center .ctitle`.
+- The folded state is per-browser, not per-account, because it lives in localStorage under `beryl.stageFolded`.
+- `hydrateLocalModels` depends on a server endpoint `/api/models` returning `{ models: [...] }`. If that endpoint changes shape, the `Array.isArray` filter silently yields nothing and the menu is left untouched.
+- `web/shelf.html` no longer loads `/kizzy-follow.js`. Confirm whether anything on the shelf page relied on it; the replacement in the diff is only the nav script and the padding style.
+
+### Error loops, debugging and lessons
+
+No error output, stack trace, failing test or crash report appears anywhere in the material given. What is visible in the diff is listed below as code-level observations, not as confirmed faults.
+
+**Hardcoded nav offset duplicated per page.** Symptom to watch: page content sitting under the nav bar or a visible gap above it. Cause: `padding-top:48px!important` is written inline into each page (`report-2026-12-02.html`, `shelf.html`) rather than derived from the nav's rendered height. Fix, if it shows up: change the number in each page that carries the style block. How to avoid: keep one source for the offset instead of copying the block page by page, or measure the nav and set the value from it.
+
+**Silent failure in the model list.** Symptom to watch: the model menu shows the static markup options and the status line never reads "N local". Cause: the `catch {}` in `hydrateLocalModels` swallows both network and JSON errors, and the early `return` on an empty list does the same. Fix, when debugging: log inside the catch or call `/api/models` directly to see what it returns. How to avoid: when a fetch is deliberately non-fatal, leave a visible marker (status text such as "local list unavailable") so the silent path is distinguishable from the not-yet-run path.
+
+**Wholesale replacement of the select.** `jkModelSelect.innerHTML = ''` drops every option except the one with `value=""`, which is re-appended explicitly. Any other option that came from the static HTML will not survive the hydration. The saved selection is restored only if `local.includes(keep)`. Keep this in mind when comparing what the menu showed before and after the fetch.
+
+**Script swap on the shelf page.** `kizzy-follow.js` was deleted from `shelf.html` in the same edit that added the nav. If a follow-related behaviour on that page stops working, the diff points at this line as the cause.
+
+**No trailing newline.** `report-2026-12-02.html` had no newline at end of file before the change and still has none after.
+
+---
