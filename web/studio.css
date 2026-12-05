@@ -105,7 +105,8 @@ body[data-view=create] #title{display:none}
 .genwrap{display:flex}
 .go{border:0;font-weight:700;color:#141006;background:linear-gradient(160deg,var(--gold2),var(--gold));border-radius:8px;padding:9px 20px;font-size:16px;white-space:nowrap}
 .go:hover{filter:brightness(1.08);background:linear-gradient(160deg,var(--gold2),var(--gold))}
-body.standard .go,body.standard .go:hover{background:var(--ok)}
+body.standard .go{background:transparent;color:var(--ok);border:1.5px solid var(--ok)}
+body.standard .go:hover{background:rgba(87,211,155,.12);color:var(--ok);filter:none}
 .genwrap .go{min-width:150px;font-size:18px}
 body.standard .flagOnly,body:not(.standard) .stdOnly{display:none!important}
 body.lite .stdOnly{display:none!important}
