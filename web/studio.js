@@ -482,3 +482,6 @@ $('#codeLink').onclick = guard('#codeNote', async () => { await savePdata({ fold
   setInterval(async () => { if (!document.hidden) applyState(await api('/api/vanity').catch(() => null)); }, 2500);
   if (location.hash.length > 1 && TITLES[location.hash.slice(1)]) show(location.hash.slice(1));
 })();
+
+/* Clean diffusion: hide bottom clutter until needed, reversible. */
+(() => { const r = document.createElement('button'); r.id = 'kz-restore-bottom'; r.type = 'button'; r.textContent = '▴ Show controls'; document.body.appendChild(r); const t = document.createElement('button'); t.id = 'kz-clean-toggle'; t.type = 'button'; t.textContent = '▾ Hide'; t.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:100000;font-size:12px;padding:6px 12px;border-radius:99px;background:#0f0c16;border:1px solid var(--gold-line);color:var(--gold2);cursor:pointer'; document.body.appendChild(t); t.onclick = () => document.body.classList.toggle('kz-clean'); r.onclick = () => document.body.classList.remove('kz-clean'); })();
