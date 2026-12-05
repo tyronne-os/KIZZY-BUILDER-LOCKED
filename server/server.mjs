@@ -2075,7 +2075,8 @@ function recordMedia(name, meta) {
   } catch (e) { console.warn(`[gallery] ${e.message}`); }
 }
 
-/* Everything rendered or edited here is copied to the private HF vault (tools/vault_backup.py). */
+/* Everything rendered or edited here is mirrored to a LOCAL vault (tools/vault_backup.py).
+   NOTE 2026-12-05: the Hugging Face vault upload was removed — HF is off until TJ pays the account. */
 const vaultBackup = { running: false, seen: 0, at: null, last: null };
 function newestRender() {
   let newest = 0;
@@ -5858,7 +5859,8 @@ server.listen(PORT, HOST, () => {
     setInterval(() => backupToVault(), 90000);
   }
   setTimeout(() => sourceStore(DATA, ROOT).resume(), 5000); // finish reading anything interrupted
-  /* Her memory goes to the private Hugging Face store when it has changed, at most every 15 minutes. */
+  /* Her memory is backed up LOCALLY (tools/memory_backup.py) when it has changed, at most every 15 minutes.
+     NOTE 2026-12-05: the Hugging Face upload was removed — HF is off until TJ pays the account. */
   let backedUp = Date.now();
   setInterval(() => {
     const watched = ['neocortex.json', 'neocortex-sources/index.json', 'chats/index.json'].map((f) => { try { return fs.statSync(path.join(DATA, f)).mtimeMs; } catch { return 0; } });

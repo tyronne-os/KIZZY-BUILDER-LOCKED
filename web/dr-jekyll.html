@@ -115,6 +115,19 @@ html.jk-nohist .history { display: none !important; }
 .jk-model-pick label { font:600 10px/1 monospace; color:#555; white-space:nowrap; }
 .jk-model-pick select { padding:4px 8px; background:#111; border:1px solid #2a2a2a; border-radius:6px; color:#e0e0e0; font:11px/1 monospace; cursor:pointer; }
 .jk-model-pick select:focus { outline:none; border-color:var(--jk-acid); }
+
+/* ── Dr. Jekyll chat, decluttered (TJ, 2026-12-05) ── */
+.jk-chat-model { display:none !important; }            /* one model picker lives in the estate bar */
+.jk-msgs { padding:22px 24px; gap:14px; }
+.jk-msg { max-width:74%; border-radius:14px; padding:11px 15px; font:13.5px/1.65 Inter,system-ui,sans-serif; }
+.jk-msg.you { background:#171a1f; border:1px solid #242a33; color:#e6e8ec; }
+.jk-msg.kiz { background:#0e1512; border:1px solid #1d3327; color:#d2e6d8; }
+.jk-msg-meta { display:none; }
+.jk-chat-bar { padding:12px 16px 14px; gap:8px; background:#0a0a0b; border-top:1px solid #151515; }
+.jk-chat-input { border-radius:12px; background:#0e0e10; border:1px solid #1f1f22; }
+.jk-chat-input:focus { border-color:#2f5a3a; box-shadow:0 0 0 2px rgba(57,255,20,.08); }
+.jk-chat-send { border-radius:12px; }
+.jk-enhance-btn { border-radius:12px; letter-spacing:.04em; }
 </style>
 </head>
 <body class="sw jekyll">

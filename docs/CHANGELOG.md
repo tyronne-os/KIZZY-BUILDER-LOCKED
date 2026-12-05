@@ -2,6 +2,14 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-05 06:41 CST: v1.0.167
+5 files changed, 150 insertions(+), 62 deletions(-)
+- changed `server/server.mjs`
+- changed `tools/memory_backup.py`
+- changed `tools/vault_backup.py`
+- changed `web/dr-jekyll.html`
+- changed `web/dr-jekyll.js`
+
 ## 2026-12-05 06:31 CST: v1.0.166
 2 files changed, 68 insertions(+)
 - changed `beryl-vanity/HANDOFF.md`

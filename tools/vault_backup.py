@@ -1,20 +1,21 @@
-"""Copy everything the IDE has rendered or edited into the private Hugging Face vault (ide/...).
+#!/usr/bin/env python3
+"""Mirror everything the IDE has rendered or edited into a LOCAL vault.
 
-Uses this computer's `hf auth login`. Uploads what is missing or changed in size, and removes from the vault only
-the files TJ deleted in the studio (data/vault-deletions.jsonl). A file that is merely missing here is left alone,
-so a lost disk can never empty the vault. Restoring a file from the Trash uploads it again.
+NOTE 2026-12-05: Hugging Face is switched off until TJ pays the account.
+The old version uploaded to the private HF vault (AIBRUH/beryl-vanity-vault)
+via `hf auth login` and threw OfflineModeIsEnabled. That code is removed.
+Nothing here touches the network; the vault is data/backups/vault/.
+
+Only files TJ deleted in the studio (data/vault-deletions.jsonl) are removed
+from the mirror. A file that is merely missing here is left alone.
 Prints one JSON line: {"ok": true, "uploaded": n, "total": n, "deleted": n}
 """
 import json
 import os
-import time
-
-os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
-
-from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VAULT = os.environ.get("BERYL_VAULT", "AIBRUH/beryl-vanity-vault")
+VAULT = os.path.join(ROOT, "data", "backups", "vault")
 OUTPUTS = os.path.join(ROOT, "diffusion", "outputs")
 MEDIA = (".mp4", ".webm", ".png", ".jpg", ".jpeg", ".webp")
 EXTRA = {"ide/projects/studio.json": os.path.join(ROOT, "data", "studio.json"),
@@ -22,45 +23,52 @@ EXTRA = {"ide/projects/studio.json": os.path.join(ROOT, "data", "studio.json"),
 
 
 def local_files():
+    """(relative-vault-path, absolute-source-path) for everything that belongs in the vault."""
+    out = []
     for folder, _, names in os.walk(OUTPUTS):
-        for name in names:
-            path = os.path.join(folder, name)
-            if os.path.islink(path) or not name.lower().endswith(MEDIA) or name.startswith("_"):
-                continue
-            if time.time() - os.path.getmtime(path) < 20:  # still being written
-                continue
-            yield "ide/renders/" + os.path.relpath(path, OUTPUTS).replace(os.sep, "/"), path
-    for remote, path in EXTRA.items():
-        if os.path.isfile(path):
-            yield remote, path
-
-
-def deleted_by_owner():
-    """Names TJ deleted in the studio that have not come back."""
-    try:
-        with open(os.path.join(ROOT, "data", "vault-deletions.jsonl")) as f:
-            names = {json.loads(line)["name"] for line in f if line.strip()}
-    except (OSError, ValueError, KeyError):
-        return set()
-    return {n for n in names if n == os.path.basename(n) and not os.path.exists(os.path.join(OUTPUTS, n))}
+        for n in names:
+            if n.lower().endswith(MEDIA):
+                src = os.path.join(folder, n)
+                out.append((os.path.join("ide", os.path.relpath(src, ROOT)), src))
+    for rel, src in EXTRA.items():
+        if os.path.isfile(src):
+            out.append((rel, src))
+    return out
 
 
 def main():
-    api = HfApi()
-    if not api.repo_info(VAULT, repo_type="dataset").private:
-        raise SystemExit(json.dumps({"ok": False, "error": "vault is not private; refusing to upload"}))
-    remote = {f.path: f.size for f in api.list_repo_tree(VAULT, repo_type="dataset", recursive=True) if hasattr(f, "size")}
-    files = list(local_files())
-    missing = [(r, p) for r, p in files if remote.get(r) != os.path.getsize(p)]
-    for start in range(0, len(missing), 20):
-        batch = missing[start:start + 20]
-        api.create_commit(VAULT, [CommitOperationAdd(r, p) for r, p in batch], repo_type="dataset",
-                          commit_message=f"IDE backup: {len(batch)} file(s)")
-    gone = [f"ide/renders/{n}" for n in sorted(deleted_by_owner()) if f"ide/renders/{n}" in remote]
-    if gone:
-        api.create_commit(VAULT, [CommitOperationDelete(p) for p in gone], repo_type="dataset",
-                          commit_message=f"IDE sync: owner deleted {len(gone)} file(s)")
-    print(json.dumps({"ok": True, "uploaded": len(missing), "total": len(files), "deleted": len(gone)}))
+    files = local_files()
+    os.makedirs(VAULT, exist_ok=True)
+    uploaded = 0
+    for rel, src in files:
+        dst = os.path.join(VAULT, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if os.path.exists(dst) and os.path.getsize(dst) == os.path.getsize(src) and os.path.getmtime(dst) >= os.path.getmtime(src):
+            continue
+        shutil.copy2(src, dst)
+        uploaded += 1
+
+    # remove only what TJ deleted in the studio
+    deleted = 0
+    log = os.path.join(ROOT, "data", "vault-deletions.jsonl")
+    if os.path.isfile(log):
+        with open(log, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                name = rec.get("name") or rec.get("file")
+                if not name:
+                    continue
+                for sub in ("ide/diffusion/outputs", "ide"):
+                    p = os.path.join(VAULT, sub, name)
+                    if os.path.isfile(p):
+                        os.remove(p)
+                        deleted += 1
+                        break
+
+    print(json.dumps({"ok": True, "uploaded": uploaded, "total": len(files), "deleted": deleted}))
 
 
 if __name__ == "__main__":

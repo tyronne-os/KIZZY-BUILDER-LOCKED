@@ -565,6 +565,34 @@
         });
       }
 
+      /* ── ✨ Enhance: REAL, no placeholder. Pulls the Kizzy design system from /api/design-md
+            and injects a short, grounded directive in front of what you typed. TJ, 2026-12-05. ── */
+      const enhanceBtn = document.getElementById('jkEnhanceBtn');
+      if (enhanceBtn) {
+        enhanceBtn.addEventListener('click', async () => {
+          const box = document.getElementById('jkChatInput');
+          if (!box) return;
+          enhanceBtn.disabled = true;
+          const was = enhanceBtn.textContent;
+          try {
+            const r = await fetch('/api/design-md');
+            const d = await r.json();
+            if (!r.ok || !d.inject) throw new Error(d.error || 'no design context');
+            const guide = d.inject.replace(/\s+/g, ' ').slice(0, 900);
+            const typed = box.value.trim();
+            box.value = `Using this design system as authoritative context: ${guide}\n\n${typed}`;
+            box.dispatchEvent(new Event('input', { bubbles: true }));
+            box.focus();
+            enhanceBtn.textContent = '✓';
+          } catch (e) {
+            enhanceBtn.textContent = '✕';
+            console.warn('[Enhance]', e.message);
+          } finally {
+            setTimeout(() => { enhanceBtn.textContent = was; enhanceBtn.disabled = false; }, 1200);
+          }
+        });
+      }
+
       // update model label when local model selection changes
       const modelSel = document.getElementById('jkModelSelect');
       if (modelSel) modelSel.addEventListener('change', updateModelLabel);
