@@ -1719,3 +1719,33 @@ Commit `457b2f1` (v1.0.166) changed `HANDOFF.md` and `KIZZY_OWNERS_MANUAL.md`. T
 - **How to avoid:** when a flag's meaning changes, change the help text and the docstring in the same edit, and make the empty case exit with a readable message — which is what this change does.
 
 No other problems are visible in the material given. The JavaScript Enhance handler guards on the button existing and catches its own fetch errors, so no error loop is shown for it.
+
+## 2026-12-05 06:52 CST: change notes up to 4a91350
+
+### What changed and why
+
+The only file in the supplied diff is `web/kizzy-nav.js`, in commit `4a91350` (`v1.0.169: kizzy-nav.js`). The navigation data changed in one place.
+
+Before, the navigation had two separate top-level entries:
+
+- `Edu` pointing to `/kizzy-edu.html`
+- `Classroom` pointing to `/classroom.html`
+
+After, there is one top-level `Edu` entry pointing to `/kizzy-edu.html`, and it now has a `children` array with two entries:
+
+- `Kizzy EDU` pointing to `/kizzy-edu.html`
+- `Classroom` pointing to `/classroom.html`
+
+So `Classroom` is no longer a separate top-level item. It has moved under `Edu`. The top-level `Edu` link still points to `/kizzy-edu.html`, and the two destination URLs are unchanged. The visible effect is grouping: the education destinations are collected under one top-level label. The diff does not record a separate reason beyond that restructuring. The prior commit, `93e53c2` (`v1.0.168`), changed `HANDOFF.md` and `KIZZY_OWNERS_MANUAL.md`; those files are not in the supplied diff.
+
+### How to continue
+
+The navigation data now uses a `children` array on a top-level item. Continue by confirming that the code that consumes `kizzy-nav.js` renders child entries for a top-level item in the same way it renders children elsewhere in the same file. The file already shows a `children` array under another top-level entry, so the pattern is present.
+
+Keep the top-level `Edu` `href` as `/kizzy-edu.html`. Keep the child `Kizzy EDU` `href` as `/kizzy-edu.html` and the child `Classroom` `href` as `/classroom.html`. No new pages are introduced by this diff.
+
+If the handoff or owner’s manual text describes `Edu` and `Classroom` as two separate top-level navigation items, update that text to describe `Classroom` as a child under `Edu`.
+
+### Error loops, debugging and lessons
+
+No problems are visible in the supplied commits and diff. There are no error symptoms, causes, fixes, or lessons that can be stated from this material.

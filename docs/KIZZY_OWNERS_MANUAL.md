@@ -1583,3 +1583,17 @@ Note on what the entry now says: the line is labelled `(REMOVED 2026-12-05, was 
 **Expected result:** media files from `diffusion/outputs` are copied into `data/backups/vault/ide/diffusion/outputs/`, and the extra tracked files such as the studio file are copied to their listed paths under `data/backups/vault/`. The printed line looks like `{"ok": true, "uploaded": n, "total": n, "deleted": n}`, where `uploaded` counts files copied this run, `total` counts all files considered, and `deleted` counts files removed from the mirror.
 
 **Deletions:** a file is removed from the mirror only if you deleted it in the studio and it is recorded in `data/vault-deletions.jsonl`. A file that is simply missing from this machine is left alone, so a lost disk cannot empty the mirror. Cost: not stated.
+
+## 2026-12-05 06:52 CST: change notes up to 4a91350
+
+### Edu menu with Kizzy EDU and Classroom
+
+The main navigation’s `Edu` item now holds two child links. `Kizzy EDU` goes to `/kizzy-edu.html`. `Classroom` goes to `/classroom.html`. The top-level `Edu` link itself still goes to `/kizzy-edu.html`.
+
+To use it, open a page that loads `web/kizzy-nav.js`. Find `Edu` in the navigation. Open the `Edu` item to show its child entries. Choose `Kizzy EDU` or `Classroom`. The expected result is that the browser goes to the page for the chosen entry: `/kizzy-edu.html` for `Kizzy EDU`, or `/classroom.html` for `Classroom`. If you select the top-level `Edu` item directly, the expected result is `/kizzy-edu.html`. Cost is not stated in the diff.
+
+### Classroom link location
+
+`Classroom` is no longer a separate top-level navigation item. It is now a child under `Edu`. To reach it, open `Edu` in the navigation and choose `Classroom`. The expected result is that the browser goes to `/classroom.html`. Cost is not stated in the diff.
+
+No other user-facing features are visible in the supplied diff.
