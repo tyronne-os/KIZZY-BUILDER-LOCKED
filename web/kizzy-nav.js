@@ -136,19 +136,6 @@ body{padding-top:calc(var(--kzbar-height,48px) + 0px)!important}
   function insertBar() {
     if (document.getElementById('kz-bar')) return;
     document.body.prepend(bar);
-    insertBerylDrop();
-  }
-  /* BERYL drop-down at bottom-left (2026-12-05); nothing covers Kizzy. */
-  const BERYL_LINKS = [{ label: 'BERYL', href: '/' },
-    ...ITEMS.flatMap((i) => i.children ? [{ label: i.label, href: i.href }, ...i.children] : [{ label: i.label, href: i.href }])];
-  function insertBerylDrop() {
-    if (document.getElementById('kz-beryl-drop')) return;
-    const d = document.createElement('div'); d.id = 'kz-beryl-drop';
-    d.innerHTML = '<button type="button" class="kzb-beryl-btn" aria-haspopup="true" aria-expanded="false">BERYL ▾</button><span class="kzb-beryl-menu" hidden></span>';
-    d.querySelector('.kzb-beryl-menu').innerHTML = BERYL_LINKS.map((x) => `<a href="${x.href}" target="_top">${x.label}</a>`).join('');
-    const btn = d.querySelector('.kzb-beryl-btn'), menu = d.querySelector('.kzb-beryl-menu');
-    btn.addEventListener('click', () => { const on = menu.hidden; menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); });
-    document.body.appendChild(d);
   }
   if (document.body) insertBar();
   else document.addEventListener('DOMContentLoaded', insertBar);
