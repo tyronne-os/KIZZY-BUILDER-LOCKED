@@ -2131,7 +2131,32 @@ async function openAdmin() {
   await loadAdminVoices();
   await runSecurityDaily();
   setAdminTab('chat');
+  wireAdminModel(); updateAdminModel();
   $('#admin').classList.add('show');
+}
+
+/* Model & provider in Settings: the same model the composer uses, now reachable from the Settings button. */
+function wireAdminModel() {
+  const sel = $('#adminModel'); if (!sel || sel.dataset.wired) return; sel.dataset.wired = '1';
+  sel.addEventListener('change', async () => {
+    const id = sel.value;
+    await setSelectedModel(id);
+    const composer = $('#modelSelect'); if (composer) composer.value = id;
+    renderModelMenu();
+    updateAdminModel();
+  });
+  $('#adminModelKey')?.addEventListener('click', () => {
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    if (m) promptProviderKey(m.provider);
+  });
+}
+function updateAdminModel() {
+  const sel = $('#adminModel'); if (!sel) return;
+  sel.innerHTML = (S.modelCatalog || []).map((m) => `<option value="${esc(m.id)}">${esc(m.label)}${m.heavy ? ' ⚡' : ''}</option>`).join('');
+  sel.value = S.selectedModel || (S.modelCatalog[0]?.id || '');
+  const cur = $('#adminModelCurrent'); if (cur) cur.textContent = currentModelLabel();
+  const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+  const prov = $('#adminModelProvider'); if (prov) prov.textContent = m ? `provider: ${m.provider}` : '';
 }
 
 async function setAdminTab(name) {

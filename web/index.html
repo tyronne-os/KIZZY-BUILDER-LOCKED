@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- GPU Allocation Configuration:
+     0.40 = 40% GPU allocation threshold per page.
+     Diffusion (LocalAI :8080) runs unrestricted.
+     Kizzy pages share remaining GPU with 0.40 cap each,
+     preventing smaller tasks from interrupting larger diffusion workloads.
+--!>
 <html lang="en">
 <head>
 <style id="kz-nav-pad">body{padding-top:48px!important}</style>
@@ -633,7 +639,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <div class="panehead">
         <div class="panehead-left">
           <span class="pane-title">Kizzy Live</span>
-          <span class="pane-badge gold">VOICE AGENT</span>
+          <span class="pane-badge white">VOICE AGENT</span>
         </div>
         <div class="vcStatus" id="vcStatus">
           <span class="vcDot" id="vcDot"></span>
@@ -942,6 +948,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         <div class="admin-form">
           <div class="admin-section"><div class="admin-sect-title">Workplace</div><label class="admin-fl">Workspace folder</label><input id="adminWorkspace" class="admin-big" spellcheck="false" /><div class="admin-hint" id="adminWorkspaceHint"></div></div>
           <div class="admin-section"><div class="admin-sect-title">Device access</div><label class="admin-switchline"><input type="checkbox" id="adminPermShell" /><span class="admin-track"></span><span>Run shell commands</span></label><label class="admin-switchline"><input type="checkbox" id="adminPermWrite" /><span class="admin-track"></span><span>Write / edit files</span></label><label class="admin-switchline"><input type="checkbox" id="adminPermBrowser" /><span class="admin-track"></span><span>Drive Chrome</span></label></div>
+          <div class="admin-section"><div class="admin-sect-title">Model &amp; provider</div><div class="admin-hint">Current model: <b id="adminModelCurrent">—</b></div><label class="admin-fl">Model</label><select id="adminModel" class="admin-big"></select><div class="admin-btnrow"><button class="admin-btn ghost" id="adminModelKey" type="button">Set provider key…</button><span class="admin-hint" id="adminModelProvider"></span></div></div>
           <div class="admin-section"><div class="admin-sect-title">Security daily audit</div><div class="admin-btnrow"><button class="admin-btn ghost" id="adminSecurityDaily">Run security audit now</button><button class="admin-btn ghost" id="adminSecurityCdpLog">View CDP usage log</button></div><div class="admin-hint" id="adminSecurityResult"></div><div class="admin-hint" id="adminSecurityCdpLogResult" style="margin-top:8px"></div></div>
           <div class="admin-btnrow"><button class="admin-btn ghost" id="adminReloadPerms">Reload from settings</button><button class="admin-btn" id="adminSaveWorkplace">Save workplace</button></div>
         </div>
@@ -1292,7 +1299,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
   <div class="nc-full-canvas" id="ncFullCanvas"></div>
   <div class="nc-full-footer">
     <div class="nc-upgrades" id="ncUpgradesFull" style="flex:1"></div>
-    <div class="nc-full-hint">Click a node to open its memory section · gold/green dots carry recollection · red dots = still filing</div>
+    <div class="nc-full-hint">Click a node to open its memory section · white/green dots carry recollection · red dots = still filing</div>
   </div>
   <div class="nc-full-form" id="ncFullForm" style="display:none">
     <button class="admin-btn ghost" id="ncFullBack">◀ Back to brain</button>
@@ -1312,7 +1319,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 <style>
 header:has(#vanityMenu){position:relative;z-index:60}
 .vanityMenu{position:relative;display:inline-block}
-.vanityBtn{width:auto!important;min-width:84px;white-space:nowrap;font:700 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#f6d77a!important;border:1px solid rgba(246,215,122,.45)!important;border-radius:99px;padding:6px 10px!important}
+.vanityBtn{width:auto!important;min-width:84px;white-space:nowrap;font:700 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#ffffff!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:99px;padding:6px 10px!important}
 .vanityDrop{position:absolute;left:0;top:calc(100% + 8px);min-width:260px;padding:6px;border-radius:14px;background:#120a1f;border:1px solid rgba(246,215,122,.35);box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:999;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .18s,transform .18s}
 .vanityMenu:hover .vanityDrop,.vanityMenu.open .vanityDrop{opacity:1;transform:none;pointer-events:auto}
 .vanityDrop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;color:#f4ecff;text-decoration:none}
