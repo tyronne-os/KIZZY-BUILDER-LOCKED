@@ -99,6 +99,29 @@
   bar.addEventListener('dragover', (ev) => ev.preventDefault());
   bar.addEventListener('drop', (ev) => { ev.preventDefault(); take(ev.dataTransfer.files[0]); });
 
+  /* Format rail (2026-12-04 CST): the shape, length and seed under the words write the studio's own
+     ratio/seed fields, so a render started from this bar carries exactly what the bar shows. */
+  const ratioSel = q('#ratio'), seedField = q('#seed'), seedBox = q('#eSeed'), textBox = q('#eText');
+  const ratioChips = [...bar.querySelectorAll('.efmt [data-ratio]')];
+  const markRatio = () => ratioChips.forEach((c) => c.classList.toggle('on', c.dataset.ratio === ratioSel?.value));
+  ratioChips.forEach((c) => c.addEventListener('click', () => { if (ratioSel) ratioSel.value = c.dataset.ratio; markRatio(); }));
+  ratioSel?.addEventListener('change', markRatio);
+  seedBox.value = seedField ? seedField.value : '-1';
+  seedBox.addEventListener('input', () => { if (seedField) seedField.value = seedBox.value === '' ? '-1' : seedBox.value; });
+  q('#eSeedRand').addEventListener('click', () => {
+    const n = String(Math.floor(Math.random() * 2147483646) + 1);
+    seedBox.value = n; if (seedField) seedField.value = n;
+  });
+  function fitText() {
+    textBox.style.height = 'auto';
+    textBox.style.height = `${Math.min(textBox.scrollHeight, 150)}px`;
+    q('#eCount').textContent = String(textBox.value.length);
+    q('#eClear').hidden = !textBox.value;
+  }
+  textBox.addEventListener('input', fitText);
+  q('#eClear').addEventListener('click', () => { textBox.value = ''; fitText(); textBox.focus(); });
+  fitText(); markRatio();
+
   async function send() {
     const text = q('#eText').value.trim();
     if (!text) return say('Write what happens first.', true);
@@ -108,7 +131,9 @@
     try {
       S.engine = ESTATES[pick].engine;
       say('Sending to your server…');
-      await startRender([text], '#eMsg', { own: true, consent: !S.ref || q('#eOk').checked });
+      const secs = Math.max(5, Number(q('#eLen')?.value) || 5); // one shot per 5 s, as the left panel does
+      const shots = Array(Math.round(secs / 5)).fill(text);
+      await startRender(shots, '#eMsg', { own: true, consent: !S.ref || q('#eOk').checked });
     } catch (x) { say(x.message, true); }
   }
   q('#eSend').onclick = send;

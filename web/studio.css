@@ -283,6 +283,25 @@ body[data-view=backend] .center{padding:0;grid-column:2}
 .estate .erow{display:flex;gap:8px;align-items:center;min-width:0}
 .estate select{width:auto;font-weight:700;color:var(--gold2)}
 .estate textarea{flex:1;min-width:0;resize:none}
+/* composer format rail (2026-12-04 CST): shape, length and seed sit under the words; nothing covers Kizzy */
+.estate .ecompose{align-items:stretch}
+.estate .ebox{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.estate .ebox textarea{flex:0 0 auto;max-height:9.5em;overflow:auto;line-height:1.42}
+.efmt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);min-width:0}
+.efmt .egrow{flex:1}
+.efmt .seg{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;background:var(--panel2)}
+.efmt .seg button{border:0;border-radius:0;background:transparent;padding:3px 9px;font-size:11px;color:var(--muted);font-weight:600}
+.efmt .seg button+button{border-left:1px solid var(--line2)}
+.efmt .seg button:hover{background:var(--panel3);color:var(--text)}
+.efmt .seg button.on{color:#141006;background:linear-gradient(160deg,var(--gold2),var(--gold))}
+.efmt .epick{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.efmt .epick select,.efmt .epick input{padding:2px 6px;font-size:11px;background:var(--panel2);border-color:var(--line2)}
+.efmt .epick select{width:auto;font-weight:600;color:var(--text)}
+.efmt .epick input{width:5.4em}
+.efmt .iconbtn{padding:0 4px;font-size:11px;border-radius:5px}
+.efmt .ecount{font-variant-numeric:tabular-nums}
+.efmt .eclear{padding:1px 7px;font-size:11px;background:transparent;border-color:transparent;color:var(--muted);border-radius:5px}
+.efmt .eclear:hover{color:var(--text);border-color:var(--line2)}
 .estate .go{white-space:nowrap;min-width:0}.estate .go.bye{background:#e0453a;color:#fff}.estate .go:disabled{opacity:.45;cursor:not-allowed}
 .emode{font:600 11px/1.25 system-ui;letter-spacing:.03em;white-space:nowrap;min-width:0}
 .estat{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}

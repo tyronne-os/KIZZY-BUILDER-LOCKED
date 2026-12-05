@@ -208,9 +208,28 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         <button type="button" class="go bye" id="eByeAll" hidden>Bye Bebe</button>
         <span class="muted small" id="eHint"></span>
       </div>
-      <div class="erow">
+      <div class="erow ecompose">
         <label class="btn" id="ePicBtn"><span id="ePic">＋ Picture</span><input type="file" id="eFile" accept="image/png,image/jpeg,image/webp" hidden></label>
-        <textarea id="eText" rows="2" aria-label="What happens" placeholder="What happens… (Enter renders · Shift+Enter new line · paste or drop a picture)"></textarea>
+        <div class="ebox">
+          <textarea id="eText" rows="2" aria-label="What happens" placeholder="What happens… (Enter renders · Shift+Enter new line · paste or drop a picture)"></textarea>
+          <div class="efmt" role="toolbar" aria-label="Render format">
+            <span class="seg" role="group" aria-label="Aspect ratio">
+              <button type="button" data-ratio="16:9" class="on" title="Wide 16:9">16:9</button>
+              <button type="button" data-ratio="9:16" title="Tall 9:16">9:16</button>
+              <button type="button" data-ratio="1:1" title="Square 1:1">1:1</button>
+            </span>
+            <label class="epick" title="Each 5 s is one shot; a longer clip costs more">Length
+              <select id="eLen"><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option></select>
+            </label>
+            <label class="epick" title="-1 picks a new seed every render">Seed
+              <input id="eSeed" type="number" min="-1" inputmode="numeric" value="-1">
+              <button type="button" class="iconbtn" id="eSeedRand" title="Random seed" aria-label="Random seed">🎲</button>
+            </label>
+            <span class="egrow"></span>
+            <span class="ecount" id="eCount">0</span>
+            <button type="button" class="eclear" id="eClear" hidden title="Clear the words">✕</button>
+          </div>
+        </div>
         <button type="button" class="go" id="eSend">Render</button>
       </div>
       <label class="eok" id="eOkRow" hidden><input type="checkbox" id="eOk"> This picture is a synthetic character I made, or an adult who agreed to explicit use.</label>
