@@ -1491,3 +1491,35 @@ Cause, as far as the tail shows: `dials.make_dial(model, a, b
 - c7ec718 DeepSeek tethered to On-Site; memory work order rewritten around mem0; briefing generator
 - 9bf3736 2026-12-01 21:42 CST: v1.0.143: kizzy-forge-agent.md, kizzy-memory-agent.md, kizzy-security-agent.md and 15 more
 - d7cae97 2026-12-01 21:23 CST: v1.0.142: NOTICE.md, HANDOFF.md, KIZZY_LEAD_LOG.md and 6 more
+
+## 2026-12-05 05:51 CST: change notes up to 6991fef
+
+### Commits
+- 6991fef 2026-12-05 05:50 CST: v1.0.159: HANDOFF.md, KIZZY_OWNERS_MANUAL.md, kernel-metadata.json and 13 more
+- 3aecc98 2026-12-05 05:49 CST: v1.0.158: OVERDUE.md, ledger.json, studio.json and 25 more
+- c8a44db Remove large green fills; slim green trim
+- 7b5470e Clean diffusion: hide bottom clutter until needed
+- 49935cd Slim green trim buttons (Direct/Render), no thick solid fill
+- 2170ca3 Remove added bottom-left BERYL; keep existing Kizzy Harness one
+- 3d08838 Undo last correction: revert #brainDrop restructure
+- aa28c3a Collapse entire panel; restore button kept outside
+- 57df2c1 Brain pane drop-down toggle
+- c93ebab Chat menu drop-down toggle
+- f1d4448 Key warning: persistent global dismissal; clarify not SSH
+- 4705457 Beryl drop-down bottom-left
+- 5e4510c Composer fully flat out of view for full screen; slim restore tab
+- 8289d2f Nav: remove The Shelf
+- 5a4455d Delete button on the render itself; not just fullscreen/history
+- fd40bc9 Composer: fold down/up; videos no longer loop; fullscreen + trash delete
+- cf6eb54 Settings: Model & provider section wired to same model + key routes
+- b941357 Composer: length 15/30; 30s needs high-value prompt; always max realism
+- 79e24f4 SSH restored without sudo; composer connected; read-only security hunt
+- bd0d283 Note: Vultr API access re-enabled with IP-allowlisted key; composer format rail
+- 2caf7e4 Composer: format rail under the words - shape chips, length, seed, live count, auto-grow
+- d813f3b Ring: composer connectivity probe, key never recorded, measured route overrides generated
+- ff251c4 Ring 2v2: house vs staff pipeline+CLI, immutable PRIMA_DONNA gate, cli and connectivity axes
+- 043f304 THE RING: dual-mode A/B harness, promotion policy, budget cap, any-pipeline backends, viewer
+- c1ab18e ZKIZZY Phase 1: design rules + KIZZY FLASH (Podman catalog, page, CLI, tests)
+- 016a5e4 Fix reds: restore Kizzy panel on shelf/others; keep words+look when Director fails
+- d45e32d Scrub embedded token from Zenodo link in photorealism skill
+- 5a005fb 2026-12-02 01:30 CST: v1.0.157: OVERDUE.md, SECTIONS.md, ledger.json and 66 more
