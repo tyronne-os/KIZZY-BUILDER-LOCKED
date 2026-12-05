@@ -1597,3 +1597,27 @@ To use it, open a page that loads `web/kizzy-nav.js`. Find `Edu` in the navigati
 `Classroom` is no longer a separate top-level navigation item. It is now a child under `Edu`. To reach it, open `Edu` in the navigation and choose `Classroom`. The expected result is that the browser goes to `/classroom.html`. Cost is not stated in the diff.
 
 No other user-facing features are visible in the supplied diff.
+
+## 2026-12-05 06:58 CST: change notes up to 4b88391
+
+### The green rented-GPU siren
+
+This is the indicator on the Studio home that reports whether a GPU server is currently rented and billing. It now lights green whenever the rented-server list is non-empty, whether or not Storyville is answering.
+
+To use it, open the Studio page and leave it open. Nothing needs to be clicked. The first check runs about two seconds after the page loads, and the page then rechecks every eight seconds on its own.
+
+When at least one rented server is listed, the siren switches to its on state. Hovering over it shows a tooltip reading `Charging now:` followed by the names of the servers, separated by commas. At the same time the small Kaggle light beside it turns green, and if the Kaggle wording was showing OFF, FAULT, WARMING or PARTLY it is replaced with `RENTED · CHARGING`. Wording other than those four is left alone. No cost is stated for this feature; it reads the same `/api/bye` list that Bye Bebe uses.
+
+If no server is rented, this change produces no visible effect of its own.
+
+### Active tab underline is now pink
+
+The underline beneath the selected button in the top navigation bar uses a new pink colour instead of the theme accent.
+
+To see it, open the Studio and click any button in the top navigation. The button you selected shows a pink line along its bottom edge. The same pink is used in standard mode, where the underline previously took the green accent colour.
+
+### Job entries have a pink left edge
+
+Each entry in the jobs list now has a pink strip down its left side in place of the accent-coloured strip.
+
+To see it, open the Studio with at least one job listed and look at the jobs area. Each entry is a bordered box with a pink left edge. The rest of the box is unchanged.

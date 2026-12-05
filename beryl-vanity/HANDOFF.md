@@ -1749,3 +1749,31 @@ If the handoff or owner’s manual text describes `Edu` and `Classroom` as two s
 ### Error loops, debugging and lessons
 
 No problems are visible in the supplied commits and diff. There are no error symptoms, causes, fixes, or lessons that can be stated from this material.
+
+## 2026-12-05 06:58 CST: change notes up to 4b88391
+
+### What changed
+
+Two files. In `web/app.js`, a new function `updateRentedSiren()` was added at the end of the file. It fetches `/api/bye`, reads the `up` array from the JSON response, and if anything is in that array it turns the home siren green: it removes the `siren-off`, `siren-warm` and `siren-fault` classes from `#storyvilleSiren`, adds `siren-on`, sets the element's tooltip to `Charging now: <names>`, sets `#kaggleLight` to `kaggle-light kaggle-light-green`, and, only when `#kaggleText` currently matches OFF, FAULT, WARMING or PARTLY, replaces that text with `RENTED · CHARGING`. It is scheduled with `setTimeout(updateRentedSiren, 2000)` and `setInterval(updateRentedSiren, 8000)`, and any fetch or parse failure is swallowed by an empty `.catch`.
+
+In `web/studio.css`, a new variable `--pink:#ff6eb4` was added to `:root` and used in two selectors: `#nav button.on` (the active tab's bottom border) and `.jobs div` (the left border of each job entry). Both previously used `var(--accent)`.
+
+The commit is version v1.0.171. The commit before it, v1.0.170, touched only `HANDOFF.md` and `KIZZY_OWNERS_MANUAL.md`; no code or styling changed there.
+
+### Why
+
+The comment above the new function states the reason: the home siren should be green whenever a GPU is actually rented and billing, not only when Storyville answers. It reads the same rented-server list that Bye Bebe uses, via `GET /api/bye`. The pink changes have no stated reason in the diff; they simply move two borders off the theme accent and onto a fixed colour.
+
+### How to continue
+
+The siren logic is one-directional as written: the function only adds `siren-on` and removes the other three states when `up.length` is non-zero. There is no branch for an empty `up` array, so nothing in this code puts the siren back to off, warm or fault once it has gone green; the next 8-second poll re-fetches but, with no rented servers, does nothing. Whether that is intended (for example, another function elsewhere clears it) can only be settled by reading the rest of `app.js`.
+
+Two smaller points to keep in mind while working on it. The `#kaggleText` rewrite is conditional on that element's current text matching OFF, FAULT, WARMING or PARTLY; if the text says anything else, the light still goes green but the wording stays as it was. And the empty `.catch` means a failing `/api/bye` leaves no trace in the interface, so a siren that never lights could be either a rented-server list that is genuinely empty or a request that never succeeded.
+
+The element lookups are done inside the function on every call: `storyvilleSiren`, `kaggleText`, `kaggleLight`. If the siren element is absent the function returns before touching the light or the text, so those two only change when the siren is present in the page.
+
+On the styling side, `--pink` is declared once in `:root` and is not overridden by `body.standard`, which only reassigns `--accent`. The active-tab underline and the job-entry edge therefore keep the same pink in standard and focus modes, where they used to follow the accent colour.
+
+### Error loops, debugging and lessons
+
+No error message, failed run, retry loop or bug fix is visible in these two commits. Both are additive: one new function with its two timers, and one new colour token applied in two rules. There is no debugging history here to draw a lesson from.
