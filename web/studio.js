@@ -278,7 +278,16 @@ async function watch(id) {
 function stageShow(sel, name) {
   const node = isVideo(name) ? el('video', { src: viewUrl(name), controls: true, autoplay: true, loop: false, muted: sel === '#stage' })
     : el('img', { src: viewUrl(name), alt: name });
-  $(sel).replaceChildren(node);
+  const wrap = el('div', { className: 'stagewrap' });
+  wrap.appendChild(node);
+  const del = el('button', { className: 'stageDel', title: 'Move this render to Trash', ariaLabel: 'Delete', textContent: '🗑 Delete' });
+  del.addEventListener('click', async (ev) => { // never let this bubble to the full-screen opener
+    ev.preventDefault(); ev.stopPropagation();
+    if (typeof trashItem === 'function') await trashItem({ name });
+    else await fetch('/api/beryl/gallery/delete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).catch(() => {});
+  });
+  wrap.appendChild(del);
+  $(sel).replaceChildren(wrap);
 }
 $('#render').onclick = guard('#note', async () => {
   const p = $('#prompt').value.trim();
