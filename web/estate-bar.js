@@ -123,12 +123,20 @@
   fitText(); markRatio();
   // Fold the composer down or open it (2026-12-05): remember choice, restores on load.
   const foldBtn = q('#eFold'), FOLD_KEY = 'kv.estateFolded';
-  if (foldBtn) {
-    const apply = () => { const folded = bar.classList.contains('collapsed'); foldBtn.setAttribute('aria-expanded', String(!folded)); foldBtn.textContent = folded ? '▾' : '▴'; };
-    bar.classList.toggle('collapsed', localStorage.getItem(FOLD_KEY) === '1');
-    apply();
-    foldBtn.addEventListener('click', () => { const on = !bar.classList.contains('collapsed'); bar.classList.toggle('collapsed', on); localStorage.setItem(FOLD_KEY, on ? '1' : '0'); apply(); });
-  }
+  // fully flat out of view for full screen, with a slim restore tab outside the bar
+  const restore = document.createElement('button'); restore.id = 'eRestore'; restore.type = 'button';
+  restore.title = 'Show the composer'; restore.setAttribute('aria-label', 'Show composer'); restore.textContent = '▴ Composer';
+  (bar.parentElement || document.body).appendChild(restore);
+  const setFold = (on) => {
+    bar.classList.toggle('collapsed', on);
+    localStorage.setItem(FOLD_KEY, on ? '1' : '0');
+    if (foldBtn) { foldBtn.setAttribute('aria-expanded', String(!on)); foldBtn.textContent = on ? '▾' : '▴'; }
+    restore.classList.toggle('show', on);
+    fitText();
+  };
+  if (foldBtn) foldBtn.addEventListener('click', () => setFold(!bar.classList.contains('collapsed')));
+  restore.addEventListener('click', () => setFold(false));
+  setFold(localStorage.getItem(FOLD_KEY) === '1');
 
 
   /* Maximum realism, always, regardless of the model: a craft suffix and a hard negative on every send. */
