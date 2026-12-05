@@ -12,8 +12,10 @@
       { label: 'Kizzy Flash',      href: '/flash.html' },
       { label: 'The Ring',         href: '/ring.html' },
     ]},
-    { label: 'Edu',       href: '/kizzy-edu.html' },
-    { label: 'Classroom', href: '/classroom.html' },
+    { label: 'Edu',       href: '/kizzy-edu.html', children: [
+      { label: 'Kizzy EDU', href: '/kizzy-edu.html' },
+      { label: 'Classroom', href: '/classroom.html' },
+    ]},
     { label: 'On Site',   href: '/on-site.html' },
     { label: 'Krewe',     href: '/krewe.html' },
     { label: 'Holla',     href: '/holla.html' },
