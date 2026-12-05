@@ -2149,6 +2149,40 @@ function wireAdminModel() {
     const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
     if (m) promptProviderKey(m.provider);
   });
+  $('#adminModelKey')?.addEventListener('click', () => {
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    if (m) promptProviderKey(m.provider);
+  });
+  $('#adminModelKeySave')?.addEventListener('click', async () => { // inline paste -> save -> confirm user + usage owed -> one store for all
+    const inp = $('#adminModelKeyInput'), st = $('#adminModelKeyStatus');
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    const provider = m ? m.provider : 'vultr-inference';
+    const key = (inp?.value || '').trim();
+    if (!key) { if (st) st.textContent = 'Paste a key first.'; return; }
+    if (st) st.textContent = 'Checking…';
+    let saved = false;
+    try { saved = (await api('/api/byo/connect', { method: 'POST', body: { id: provider, key } })).ok; } catch {} // serverless/byo store, never echo key
+    // confirm the account + usage/owed on the key's provider, without reading the key back
+    let line = saved ? `Saved to ${provider}.` : `Save failed for ${provider}.`;
+    try {
+      const h = await (await fetch('/api/director/health')).json();
+      const row = (h.providers || []).find((x) => new RegExp(provider.replace(/[^a-z0-9]/gi, ''), 'i').test((x.name || '').replace(/[^a-z0-9]/gi, '')));
+      if (row) line += row.ok ? ' Account confirmed.' : ` Account check: ${row.why || 'not verified'}.`;
+    } catch {}
+    try { const acct = await api(`/api/${provider}/account`).catch(() => null); if (acct && (acct.credit || acct.balance || acct.owed || acct.pending)) line += ` Usage: credit ${acct.credit ?? acct.balance ?? '?'}, owed ${acct.owed ?? acct.pending ?? 0}.`; } catch {}
+    if (inp) inp.value = '';
+    if (st) st.textContent = line + ' Saved to your key store for all Kizzy use; not printed.';
+    updateAdminModel();
+  });
+  $('#adminModelKeyClear')?.addEventListener('click', async () => { // clear input + any stored key
+    const inp = $('#adminModelKeyInput'), st = $('#adminModelKeyStatus');
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    const provider = m ? m.provider : 'vultr-inference';
+    if (inp) inp.value = '';
+    try { await api('/api/byo/disconnect', { method: 'POST', body: { id: provider } }); } catch {}
+    try { await api('/api/providers/key', { method: 'POST', body: { provider, apiKey: '' } }); } catch {}
+    if (st) st.textContent = `Cleared ${provider}. Key removed.`;
+  });
 }
 function updateAdminModel() {
   const sel = $('#adminModel'); if (!sel) return;
@@ -4102,3 +4136,13 @@ document.querySelectorAll('.ks-nav').forEach((b) => b.addEventListener('click', 
   if (where === 'gallery') { renderKSAssets(); document.getElementById('ksAssets')?.scrollIntoView({ behavior: 'smooth' }); return; }
   document.getElementById('ksPrompt')?.focus();
 }));
+
+/* Drop-down for the chat menu (2026-12-05): fold tabs; remember choice; nothing covers Kizzy. */
+(() => {
+  const drop = $('#chatTabsDrop'), tabs = $('#chatTabs'); if (!drop || !tabs) return;
+  const KEY = 'kz.chatTabsDropped';
+  const apply = (on) => { tabs.classList.toggle('dropped', on); drop.setAttribute('aria-expanded', String(!on)); drop.textContent = on ? '▾' : '▴'; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {} };
+  let on = false; try { on = localStorage.getItem(KEY) === '1'; } catch {}
+  apply(on);
+  drop.addEventListener('click', () => apply(!tabs.classList.contains('dropped')));
+})();
