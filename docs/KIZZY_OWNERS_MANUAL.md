@@ -1496,3 +1496,21 @@ Note on what the entry now says: the line is labelled `(REMOVED 2026-12-05, was 
 **Expected result:** The preview panel disappears, the heading bar becomes static instead of pinned, and the button changes to `⌃`, rotated, with the tooltip "Unfold the preview panel" and `aria-expanded` set to `false`. Reload the page and the panel stays folded, because `beryl.stageFolded` is set to `'1'` in the browser's localStorage. Click the `⌃` button again and the preview returns, the glyph goes back to `⌄`, `aria-expanded` returns to `true`, and the stored value becomes `'0'`. Clearing that localStorage key restores the unfolded default.
 
 **Cost:** No cost is stated.
+
+## 2026-12-05 06:31 CST: change notes up to 3e9681a
+
+### Navigation: The Shelf entry removed
+
+**What it is.** The site navigation, built from the array in `kizzy-nav.js`, no longer lists "The Shelf". The other entries in the array are unchanged.
+
+**Steps to use it.** Open any page that loads `kizzy-nav.js`. Look at the navigation bar.
+
+**Expected result.** The navigation shows Edu, Classroom, On Site as before, with no "The Shelf" item between Edu and Classroom. The link to `/shelf.html` cannot be reached from the navigation. Typing the address for `/shelf.html` directly is not affected by this change — the page file itself was not modified. No cost is stated.
+
+### Primary button in standard mode: outlined instead of filled
+
+**What it is.** The `.go` button — the main action button styled by `studio.css` — looks different when the page is in standard mode. It was a solid green-filled button with dark text; it is now an outlined button with a transparent middle.
+
+**Steps to use it.** Open a page in standard mode that shows a `.go` button. Look at the button, then move the pointer over it. Do the same on a page not in standard mode to compare.
+
+**Expected result.** In standard mode: at rest the button has no fill, green text and a 1.5px green outline. On hover the middle fills with a faint green tint, the text stays green, and the button does not brighten. Outside standard mode the button is unchanged — gold gradient fill with dark text, brightening slightly on hover. Because the outline is new, the standard-mode button is about 3px wider and taller than the gold one at the same text; inside the generate area, where the button has a minimum width of 150px and larger text, the same size difference applies. No cost is stated.

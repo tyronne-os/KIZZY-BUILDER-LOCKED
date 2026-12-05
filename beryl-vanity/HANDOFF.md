@@ -1594,3 +1594,53 @@ No error output, stack trace, failing test or crash report appears anywhere in t
 **No trailing newline.** `report-2026-12-02.html` had no newline at end of file before the change and still has none after.
 
 ---
+
+## 2026-12-05 06:31 CST: change notes up to 3e9681a
+
+### What changed
+
+Two source files moved in v1.0.165, immediately after a documentation-only commit in v1.0.164.
+
+**`web/kizzy-nav.js`** — the navigation array lost one entry:
+
+```js
+{ label: 'The Shelf', href: '/shelf.html' },
+```
+
+The array now goes: Edu, Classroom, On Site (with whatever surrounded it above and below the cut). Nothing else in the file changed. The entry is deleted outright, not commented out and not hidden with a class, so the link is gone from every page that loads this script.
+
+**`web/studio.css`** — the `.go` button in standard mode changed from a filled button to an outlined one. Before, one rule covered both resting and hover states:
+
+```css
+body.standard .go, body.standard .go:hover{background:var(--ok)}
+```
+
+Now there are two rules:
+
+```css
+body.standard .go{background:transparent;color:var(--ok);border:1.5px solid var(--ok)}
+body.standard .go:hover{background:rgba(87,211,155,.12);color:var(--ok);filter:none}
+```
+
+What that means in practice: in standard mode the button keeps the normal padding, radius and font weight from the base `.go` rule, but loses the gold gradient fill. The background is transparent, the text takes the `--ok` colour, and a 1.5px `--ok` border is added. On hover the fill becomes a 12% `--ok` tint and `filter:none` cancels the `brightness(1.08)` that the base `.go:hover` applies. The standard rule wins on specificity (`body.standard .go:hover` carries three class-level selectors against the base rule's two), so the base hover gradient and brightness do not leak through.
+
+The `--ok` border is new, and the base `.go` rule sets `border:0` with `padding:9px 20px`. Adding a 1.5px border without adjusting padding will make the standard-mode button roughly 3px wider and taller than the non-standard button, and will shift its text by 1.5px. If the two modes are meant to align, either add `box-sizing:border-box` behaviour with a compensating padding of `calc(9px - 1.5px) 20px` on the standard rule, or accept the difference deliberately.
+
+Two rules below are unchanged and still in force: `.genwrap .go{min-width:150px;font-size:18px}` and the visibility switch `body.standard .flagOnly,body:not(.standard) .stdOnly{display:none!important}`. The standard/non-standard split in the stylesheet is intact; only the appearance of the primary button in standard mode moved.
+
+### Why
+
+The commit messages carry version numbers and file names only — `v1.0.165: kizzy-nav.js, studio.css` — so no stated reason is recorded in what was given. Read the changes as their own description: a navigation entry was retired, and the primary action button in standard mode was restyled from solid to outlined. If a reason exists it lives outside these commits.
+
+### How to continue
+
+1. Load a page that includes `kizzy-nav.js` and confirm the nav renders with the remaining entries and no gap or stray separator where The Shelf used to be. The array is plain object literals, so a missing comma or a doubled comma would be a parse error — the diff shows a clean deletion of one whole line, so nothing should be broken, but check anyway.
+2. Decide what happens to `/shelf.html` itself. The file was not touched here; only the link to it was removed. If the page is meant to be retired, it still resolves by direct URL. If it is meant to stay reachable, it now has no navigation entry and needs another route in.
+3. Search the rest of the site for links to `/shelf.html` — footers, in-page links, redirects — so the retirement does not leave dangling references pointing at a page nobody can find.
+4. In standard mode, view the primary button at rest and on hover: transparent fill, `--ok` text, 1.5px `--ok` border at rest; a light `--ok` tint and no brightness change on hover. Compare against the non-standard (gold) button and decide whether the 1.5px border size difference is wanted.
+5. Check the button inside `.genwrap`, where `min-width:150px` and `font-size:18px` apply, since the border now counts toward the box.
+6. `HANDOFF.md` and `KIZZY_OWNERS_MANUAL.md` were both edited in v1.0.164, one commit earlier. If the nav removal and button restyle are user-visible, those two documents may now be out of date and should be checked against this change.
+
+### Error loops, debugging and lessons
+
+No problems are visible in what was given. Both commits are small, deliberate edits with no error output, no failing state and no reverted follow-up commit. The only points worth naming are consequences rather than defects, already covered above: the 1.5px border changes the standard-mode button's outer size, and `/shelf.html` is now unlinked but still present. Neither is a bug in the diff as shown.
