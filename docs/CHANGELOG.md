@@ -2,6 +2,11 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-05 06:05 CST: v1.0.161
+2 files changed, 2 insertions(+), 2 deletions(-)
+- changed `docs/EXTERNAL_RESEARCH.md`
+- removed `skills/research/ai-agents-skills`
+
 ## 2026-12-05 05:51 CST: v1.0.160
 2 files changed, 64 insertions(+)
 - changed `beryl-vanity/HANDOFF.md`
