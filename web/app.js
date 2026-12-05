@@ -410,6 +410,27 @@ function updateKagglePowerIndicator() {
   updateBerylLights();
 }
 
+/* Home siren must go GREEN whenever a GPU is actually rented and billing — not only when Storyville
+   answers. TJ, 2026-12-05. Reads the same rented-server list that Bye Bebe uses (GET /api/bye). */
+function updateRentedSiren() {
+  fetch('/api/bye').then((r) => r.json()).then((d) => {
+    const up = Array.isArray(d.up) ? d.up : [];
+    const siren = document.getElementById('storyvilleSiren');
+    const text = document.getElementById('kaggleText');
+    const light = document.getElementById('kaggleLight');
+    if (!siren) return;
+    if (up.length) {
+      siren.classList.remove('siren-off', 'siren-warm', 'siren-fault');
+      siren.classList.add('siren-on');
+      siren.title = `Charging now: ${up.join(', ')}`;
+      if (light) light.className = 'kaggle-light kaggle-light-green';
+      if (text && /OFF|FAULT|WARMING|PARTLY/.test(text.textContent)) text.textContent = 'RENTED · CHARGING';
+    }
+  }).catch(() => {});
+}
+setTimeout(updateRentedSiren, 2000);
+setInterval(updateRentedSiren, 8000);
+
 function updateBerylLights() {
   fetch('/api/beryl/engines')
     .then((res) => res.json())
