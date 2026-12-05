@@ -160,3 +160,19 @@ document.getElementById('homeBtn')?.addEventListener('click', () => {
   } catch {}
   location.href = '/';
 });
+
+/* ── fold/unfold the preview panel (TJ, 2026-12-05) ── */
+(() => {
+  const btn = document.getElementById('stageFold');
+  if (!btn) return;
+  const KEY = 'beryl.stageFolded';
+  const apply = (folded) => {
+    document.body.classList.toggle('stageFolded', folded);
+    btn.setAttribute('aria-expanded', String(!folded));
+    btn.textContent = folded ? '⌃' : '⌄';
+    btn.title = folded ? 'Unfold the preview panel' : 'Fold the preview panel';
+    try { localStorage.setItem(KEY, folded ? '1' : '0'); } catch {}
+  };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); apply(!document.body.classList.contains('stageFolded')); });
+  try { if (localStorage.getItem(KEY) === '1') apply(true); } catch {}
+})();

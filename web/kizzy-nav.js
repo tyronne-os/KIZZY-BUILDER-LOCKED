@@ -13,6 +13,7 @@
       { label: 'The Ring',         href: '/ring.html' },
     ]},
     { label: 'Edu',       href: '/kizzy-edu.html' },
+    { label: 'The Shelf', href: '/shelf.html' },
     { label: 'Classroom', href: '/classroom.html' },
     { label: 'On Site',   href: '/on-site.html' },
     { label: 'Krewe',     href: '/krewe.html' },

@@ -242,6 +242,27 @@
       if (!opt?.dataset.vram) { jkModelStatus.textContent = ''; return; }
       jkModelStatus.textContent = `~${opt.dataset.vram} GB VRAM`;
     });
+
+    /* Local only: the menu shows the models actually on this machine (Ollama). TJ, 2026-12-05. */
+    (async function hydrateLocalModels() {
+      try {
+        const r = await fetch('/api/models');
+        const d = await r.json();
+        const local = Array.isArray(d.models) ? d.models.filter(Boolean) : [];
+        if (!local.length) return;
+        const keep = jkModelSelect.value;
+        const none = jkModelSelect.querySelector('option[value=""]');
+        jkModelSelect.innerHTML = '';
+        if (none) jkModelSelect.appendChild(none);
+        for (const id of local) {
+          const o = document.createElement('option');
+          o.value = id; o.textContent = id; o.dataset.local = '1';
+          jkModelSelect.appendChild(o);
+        }
+        if (keep && local.includes(keep)) jkModelSelect.value = keep;
+        jkModelStatus.textContent = `${local.length} local`;
+      } catch { /* offline: leave the menu as-is */ }
+    })();
   }
 
   /* ── 9. GPU Speed Meter — tokens/sec after first warmup token ── */

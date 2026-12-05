@@ -366,3 +366,9 @@ body.kz-clean .estate, body.kz-clean .dock, body.kz-clean #kz-keywarn, body.kz-c
 body.kz-clean #kz-restore-bottom { display:block!important }
 #kz-restore-bottom{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:100000;font-size:12px;padding:6px 12px;border-radius:99px;background:#0f0c16;border:1px solid var(--gold-line);color:var(--gold2);cursor:pointer}
 
+
+/* Preview panel fold (TJ, 2026-12-05): every panel that wraps the preview can collapse. */
+#stageFold{font-size:14px;line-height:1;padding:1px 8px;transition:transform .15s}
+body.stageFolded #stageFold{transform:rotate(-90deg)}
+body.stageFolded .center .stage{display:none}
+body.stageFolded .center .ctitle{position:static}
