@@ -122,6 +122,23 @@
   q('#eClear').addEventListener('click', () => { textBox.value = ''; fitText(); textBox.focus(); });
   fitText(); markRatio();
 
+  /* Maximum realism, always, regardless of the model: a craft suffix and a hard negative on every send. */
+  const REALISM = 'Shot on a real camera, photoreal, true-to-life skin and fabric texture, correct anatomy, natural shadows, physically accurate light, film-quality detail, no plastic look.';
+  function withMaxRealism(text) {
+    return /photoreal|maximum realism/i.test(text) ? text : `${text} ${REALISM}`;
+  }
+  /* A 30 s clip needs a high-value prompt, not a one-word beat: who, action, setting, lens, light, time, mood. */
+  function highValue(text) {
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    if (words.length < 8) return false;
+    const have = (re) => re.test(text);
+    const fields = [
+      have(/\b\d+mm|lens|shot|framing|close-up|wide|portrait/i),       // camera / framing
+      have(/light|shadow|golden|window|night|day|dusk|dawn|sun|moon|lamp/i), // lighting / time
+      have(/stand|sit|walk|turn|smile|look|move|hold|reach|danc|spin|rest|lean/i), // action
+    ];
+    return fields.filter(Boolean).length >= 2; // at least two concrete details on top of length
+  }
   async function send() {
     const text = q('#eText').value.trim();
     if (!text) return say('Write what happens first.', true);
@@ -131,8 +148,12 @@
     try {
       S.engine = ESTATES[pick].engine;
       say('Sending to your server…');
-      const secs = Math.max(5, Number(q('#eLen')?.value) || 5); // one shot per 5 s, as the left panel does
-      const shots = Array(Math.round(secs / 5)).fill(text);
+      const secs = Math.max(15, Number(q('#eLen')?.value) || 15); // 15 or 30 s; one shot per 5 s, as the left panel does
+      if (secs >= 30 && !highValue(text)) {
+        return say('30 s needs a high-value prompt: say who + what happens + setting + camera/lens + light + time of day + mood (a full sentence or two). 15 s is fine for a quick beat.', true);
+      }
+      const body = withMaxRealism(text); // always ask for maximum realism, whatever the model is
+      const shots = Array(Math.round(secs / 5)).fill(body);
       await startRender(shots, '#eMsg', { own: true, consent: !S.ref || q('#eOk').checked });
     } catch (x) { say(x.message, true); }
   }
