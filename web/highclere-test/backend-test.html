@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy Highclere — Backend Node Cluster Test</title>
+<link rel="stylesheet" href="https://cdn.tailwindcss.com">
+<style>
+  :root { --kz-brand:#e91e63; --kz-bg:#0a0a0f; --kz-card:#16161f; --kz-text:#e0e0e0; --kz-muted:#666666; }
+  body { font-family: system-ui, sans-serif; background: var(--kz-bg); color: var(--kz-text); min-height: 100vh; }
+  .brand { color: var(--kz-brand); }
+  .navbtn { padding: 6px 12px; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 6px; cursor: pointer; }
+  .navbtn.on { background: var(--kz-brand); color: white; border-color: var(--kz-brand); }
+  .panel { background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 12px; padding: 20px; margin: 12px 0; }
+  .input { width: 100%; padding: 8px; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 8px; color: var(--kz-text); }
+  .btn { padding: 8px 16px; background: var(--kz-brand); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .status { padding: 8px; background: #1a1a2e; border-radius: 8; margin: 8px 0; display: none; }
+  .status.running { display: block; background: #154360; color: #d0f0c0; }
+  .log { height: 300px; overflow: auto; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 8; padding: 10px; font-family: monospace; font-size: 12px; color: #888; }
+  .center { text-align: center; padding: 80px 20px; }
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); gap-4; }
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-[var(--kz-card)] border-b border-[var(--kz-muted)] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl font-bold brand">Backend Node Cluster</span>
+        <span class="text-sm text-[var(--kz-muted)]">v0.1 test</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="navbtn on" data-view="nodes">Nodes</button>
+        <button class="navbtn" data-view="gpu">GPU Status</button>
+        <button class="navbtn" data-view="jobs">Queued Jobs</button>
+        <button class="navbtn" data-view="cluster">Cluster Ctrl</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4">
+
+    <!-- Nodes View -->
+    <section id="view-nodes" class="view active">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🖥️ Node Cluster Status</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Monitoring highclere diffusion backend node cluster.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Active Nodes</label>
+            <input type="number" id="activeNodes" class="input" value="2" min="0" max="8">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">GPU Memory Used</label>
+            <input type="number" id="gpuMemory" class="input" value="14" min="0" max="32" disabled>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Node 01</label>
+            <select id="node01" class="input">
+              <option status="online">online</option>
+              <option status="offline">offline</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Node 02</label>
+            <select id="node02" class="input">
+              <option status="online">online</option>
+              <option status="offline">offline</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Node 03</label>
+            <select id="node03" class="input">
+              <option status="online">online</option>
+              <option status="offline">offline</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn w-full" id="refreshNodes">Refresh Cluster Status</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Cluster status updates in real-time.</p>
+      </div>
+
+      <div class="panel mt-6">
+        <h3 class="text-semibold mb-3">📊 Node Health Metrics</h3>
+        <div id="nodeHealth" class="status idle">Node health: Monitoring...</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">VRAM Utilization</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-[var(--kz-brand)] transition-all duration-500" style="width: 70%"></div>
+            </div>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">CPU Utilization</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-[var(--kz-brand)] transition-all duration-500" style="width: 45%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">Queue Length</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-[var(--kz-brand)] transition-all duration-500" style="width: 20%"></div>
+            </div>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">Error Rate</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-green-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GPU Status View -->
+    <section id="view-gpu" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🎮 GPU Cluster Status</h2>
+        <p class="text-[var(--kz-muted)] mb-4">GPU resource monitoring for long-form avatar generation.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">GPU 01</label>
+            <input type="text" id="gpu01" class="input" value="RTX 3090: 24/24 GB" disabled>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">GPU 02</label>
+            <input type="text" id="gpu02" class="input" value="RTX 3090: 24/24 GB" disabled>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">GPU 03</label>
+            <input type="text" id="gpu03" class="input" value="Available" disabled>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Total VRAM Available</label>
+            <input type="number" id="totalVram" class="input" value="72" min="0" max="128">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Free VRAM</label>
+            <input type="number" id="freeVram" class="input" value="48" min="0" max="128">
+          </div>
+        </div>
+
+        <button class="btn w-full" id="refreshGPU">Refresh GPU Status</button>
+      </div>
+    </section>
+
+    <!-- Queued Jobs View -->
+    <section id="view-jobs" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">⏳ Queued Jobs</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Jobs waiting in the backend cluster queue.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Pending Jobs</label>
+            <input type="number" id="pendingJobs" class="input" value="3" min="0" max="50">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Avg Wait Time</label>
+            <input type="number" id="waitTime" class="input" value="45" min="0" max="360">
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="panel">
+            <h4 class="text-semibold mb-2">Job Details</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+              <div class="pill bg-[var(--kz-card)] border border-[var(--kz-muted)] px-3 py-1 rounded">
+                <span>Job #1: Avatar sync test</span>
+                <span class="badge bg-[var(--kz-brand)] ml-2">running</span>
+              </div>
+              <div class="pill bg-[var(--kz-card)] border border-[var(--kz-muted)] px-3 py-1 rounded">
+                <span>Job #2: AV sync benchmark</span>
+                <span class="badge bg-gray-500 ml-2">queued</span>
+              </div>
+              <div class="pill bg-[var(--kz-card)] border border-[var(--kz-muted)] px-3 py-1 rounded">
+                <span>Job #3: Drift analysis</span>
+                <span class="badge bg-green-500 ml-2">complete</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn w-full" id="clearJobs">Clear Completed Jobs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cluster Control View -->
+    <section id="view-cluster" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">⚡ Cluster Control</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Control the highclere backend node cluster.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Scale Nodes</label>
+            <input type="number" id="scaleNodes" class="input" value="2" min="1" max="8">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Priority Mode</label>
+            <select id="priorityMode" class="input">
+              <option value="normal">Normal</option>
+              <option value="high">High (long-form tests)</option>
+              <option value="low">Low (maintenance)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn w-full" id="scaleCluster">Scale Cluster</button>
+        <button class="btn btn-secondary w-full mt-2" id="restartCluster">Restart Cluster</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Changes take effect after cluster restart.</p>
+
+        <div class="mt-6 p-4 bg-[var(--kz-card]] border border-[var(--kz-accent]] rounded">
+          <h4 class="text-semibold mb-2">Cluster Status</h4>
+          <div id="clusterStatus" class="status idle">Cluster: Idle — Ready</div>
+          <p class="text-xs text-[var(--kz-muted)] mt-1">All nodes operational and ready for avatar generation workloads.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[var(--kz-card)] border-t border-[var(--kz-muted)] py-3 text-[var(--kz-muted)] text-center text-xs">
+    Kizzy Highclere Backend Node Cluster • Real-time long-form avatar audio-video generation
+  </footer>
+
+  <script>
+    // ============================================================================
+    // NAVIGATION MANAGEMENT
+    // ============================================================================
+    document.querySelectorAll('.navbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.navbtn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      });
+    });
+
+    // Initialize to 'nodes' view
+    document.querySelector('[data-view="nodes"]').classList.add('on');
+    document.getElementById('view-nodes').classList.add('active');
+
+    // ============================================================================
+    // REFRESH CLUSTER STATUS
+    // ============================================================================
+    document.getElementById('refreshNodes')?.addEventListener('click', () => {
+      // Simulate node status refresh
+      const nodeSelects = document.querySelectorAll('select');
+      nodeSelects.forEach((select, i) => {
+        const statuses = ['online', 'online', 'offline', 'online', 'online'];
+        select.value = statuses[i] || 'online';
+      });
+      
+      // Update health status
+      const statusDiv = document.getElementById('nodeHealth');
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      setTimeout(() => {
+        statusDiv.textContent = 'Node health: All nodes operational';
+        statusDiv.className = 'status idle';
+      }, 500);
+    });
+
+    // Refresh GPU status
+    document.getElementById('refreshGPU')?.addEventListener('click', () => {
+      document.getElementById('totalVram').value = String(72 + Math.floor(Math.random() * 10));
+      document.getElementById('freeVram').value = String(48 + Math.floor(Math.random() * 15));
+    });
+
+    // Clear jobs
+    document.getElementById('clearJobs')?.addEventListener('click', () => {
+      if (confirm('Clear all completed jobs?')) {
+        alert('Jobs cleared');
+      }
+    });
+
+    // Scale cluster
+    document.getElementById('scaleCluster')?.addEventListener('click', () => {
+      const nodeCount = parseInt(document.getElementById('scaleNodes').value);
+      const mode = document.getElementById('priorityMode').value;
+      const statusDiv = document.getElementById('clusterStatus');
+      
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      statusDiv.textContent = `Cluster scaling: ${nodeCount} nodes, ${mode} mode`;
+      
+      setTimeout(() => {
+        statusDiv.textContent = `Cluster: ${nodeCount} nodes active — ${mode} priority`;
+        statusDiv.className = 'status idle';
+      }, 1000);
+    });
+
+    // Initialize node views
+    document.querySelector('[data-view="gpu"])?.click();
+  </script>
+</body>
+</html>

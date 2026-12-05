@@ -56,7 +56,7 @@
       "version": "2026.11.10",
       "size": "~1.4 GB",
       "category": "render",
-      "blurb": "The KVPipeline worker set behind /vanity-backend.html. Built here, already on the host.",
+      "blurb": "The KVPipeline worker set behind /highclere-backend.html. Built here, already on the host.",
       "tags": ["pipeline", "cluster"],
       "port": 8095,
       "verify": "podman inspect kizzy-claw --format '{{.State.Status}}'",

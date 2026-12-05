@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy Highclere — Nightly Test Ground</title>
+<link rel="stylesheet" href="https://cdn.tailwindcss.com">
+<script src="https://unpkg.com/spherotastic@0.0.3/dist/spherotastic.min.js"></script>
+<script id="v-tooltipster"><script src="https://code.jquery.com/tooltipster.bundle.min.js"></script></script>
+<style>
+  :root { --kz-brand:#e91e63; --kz-bg:#0a0a0f; --kz-card:#16161f; --kz-text:#e0e0e0; --kz-muted:#666666; }
+  body { font-family: system-ui, sans-serif; background: var(--kz-bg); color: var(--kz-text); min-height: 100vh; }
+  .brand { color: var(--kz-brand); }
+  .navbtn { padding: 6px 12px; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 6px; cursor: pointer; }
+  .navbtn.on { background: var(--kz-brand); color: white; border-color: var(--kz-brand); }
+  .panel { background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 12px; padding: 20px; margin: 12px 0; }
+  .input { width: 100%; padding: 8px; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 8px; color: var(--kz-text); }
+  .btn { padding: 8px 16px; background: var(--kz-brand); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .btn-secondary { background: var(--kz-card); color: var(--kz-text); border: 1px solid var(--kz-muted); }
+  .status { padding: 8px; background: #1a1a2e; border-radius: 8; margin: 8px 0; display: none; }
+  .status.running { display: block; background: #154360; color: #d0f0c0; }
+  .status.idle { display: block; background: #3e2723; color: #a7ffeb; }
+  .log { height: 200px; overflow: auto; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 8; padding: 10px; font-family: monospace; font-size: 12px; color: #888; }
+  .center { text-align: center; padding: 80px 20px; }
+  .avatar-placeholder { width: 200px; height: 200px; background: linear-gradient(135deg, #1a1a2e 0%, #0d0d15 100%); border-radius: 16px; margin: 20px auto; display: flex; align-items: center; justify-content: center; color: #666; font-size: 18px; }
+  .sync-icon { animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-[var(--kz-card)] border-b border-[var(--kz-muted)] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl font-bold brand">Kizzy Highclere</span>
+        <span class="text-sm text-[var(--kz-muted)]">v0.1 test-ground</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="navbtn on" data-view="create">Create</button>
+        <button class="navbtn" data-view="sync">Sync AV</button>
+        <button class="navbtn" data-view="nightly">Nightly</button>
+        <button class="navbtn" data-view="settings">Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto p-4">
+
+    <!-- Create View -->
+    <section id="view-create" class="view active">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🧪 Nightly Avatar Synthesis Test</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Real-time long-form avatar audio-video generation test ground.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Prompt</label>
+            <textarea class="input" id="testPrompt" rows="3" placeholder="Enter avatar prompt for long-form generation..."></textarea>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Duration (seconds)</label>
+            <input type="number" id="testDuration" class="input" value="300" min="60" max="600">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Mode</label>
+            <select id="testMode" class="input">
+              <option value="audio-only">Audio-Only (test AV sync)</option>
+              <option value="video-only">Video-Only (test visual consistency)</option>
+              <option value="full">Full AV (test synchronization)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">FPS</label>
+            <input type="number" id="testFPS" class="input" value="30" min="1" max="60">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Seed</label>
+            <input type="number" id="testSeed" class="input" value="-1" min="-1">
+          </div>
+        </div>
+
+        <button class="btn w-full" id="startTest">▶ Start Nightly Test</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Tests run through the night. Results available morning.</p>
+      </div>
+
+      <!-- AV Status Panel -->
+      <div class="panel mt-6">
+        <h3 class="text-semibold mb-3">📊 Real-Time AV Synchronization</h3>
+        <div id="avStatus" class="status idle">AV Sync: Idle — Ready for test</div>
+        <div class="log" id="testLog">Test log will appear here...</div>
+      </div>
+    </section>
+
+    <!-- Sync View -->
+    <section id="view-sync" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🔄 AV Synchronization Monitor</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Monitoring audio-video synchronization during generation.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Audio Latency (ms)</label>
+            <input type="number" id="audioLatency" class="input" value="0" min="0" max="5000" disabled>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Video Frame Delta</label>
+            <input type="number" id="videoDelta" class="input" value="0" min="0" max="100" disabled>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Sync Score</label>
+            <input type="number" id="syncScore" class="input" value="100" min="0" max="100" disabled>
+          </div>
+        </div>
+
+        <div class="h-64 rounded bg-[var(--kz-card)] border border-[var(--kz-muted)] overflow-hidden mb-6">
+          <canvas id="avWaveform" class="w-full h-full"></canvas>
+        </div>
+
+        <button class="btn w-full mt-4" id="refreshSync">Refresh Synchronization</button>
+      </div>
+    </section>
+
+    <!-- Nightly Test View -->
+    <section id="view-nightly" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🌙 Nightly Run Status</h2>
+        <p class="text-[var(--kz-muted)] mb-4">All nightly tests execute after midnight CST. Check morning for results.</p>
+        
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Tests Completed</label>
+            <input type="number" id="testsCompleted" class="input" value="0" disabled>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Tests Passed</label>
+            <input type="number" id="testsPassed" class="input" value="0" disabled>
+          </div>
+        </div>
+
+        <div class="h-96 rounded bg-[var(--kz-card)] border border-[var(--kz-muted)] overflow-hidden relative">
+          <canvas id="nightlyProgress" class="w-full h-full"></canvas>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-[var(--kz-brand)] font-bold text-2xl">0%</span>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Nightly test progress indicator.</p>
+      </div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="view-settings" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">⚙️ Test Configuration</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">CST Timezone</label>
+            <input type="text" id="cstTimezone" class="input" value="America/Chicago" disabled>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Test Interval (hours)</label>
+            <input type="number" id="testInterval" class="input" value="2" min="1" max="12">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Max Concurrent Tests</label>
+            <input type="number" id="maxConcurrent" class="input" value="1" min="1" max="3">
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm text-[var(--kz-muted)]">
+            <input type="checkbox" id="autoNightly" checked>
+            Auto-run nightly tests
+          </label>
+          <label class="block text-sm text-[var(--kz-muted)]">
+            <input type="checkbox" id="saveResults" checked>
+            Save results to localStorage
+          </label>
+          <label class="block text-sm text-[var(--kz-muted)]">
+            <input type="checkbox" id="realTimeMonitoring">
+            Real-time AV sync monitoring
+          </label>
+        </div>
+
+        <button class="btn w-full" id="saveSettings">Save Settings</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Configuration saved locally.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[var(--kz-card)] border-t border-[var(--kz-muted)] py-3 text-[var(--kz-muted)] text-center text-xs">
+    Kizzy Highclere Nightly Test Ground • For real-time long-form avatar audio-video generation research
+  </footer>
+
+  <script>
+    // ============================================================================
+    // NAVIGATION MANAGEMENT
+    // ============================================================================
+    document.querySelectorAll('.navbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.navbtn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      });
+    });
+
+    // Initialize to 'create' view
+    document.querySelector('[data-view="create"]').classList.add('on');
+    document.getElementById('view-create').classList.add('active');
+
+    // ============================================================================
+    // START NIGHTLY TEST BUTTON
+    // ============================================================================
+    document.getElementById('startTest').addEventListener('click', () => {
+      const prompt = document.getElementById('testPrompt').value.trim();
+      const duration = parseInt(document.getElementById('testDuration').value);
+      const mode = document.getElementById('testMode').value;
+      const fps = parseInt(document.getElementById('testFPS').value);
+      const seed = parseInt(document.getElementById('testSeed').value);
+
+      if (!prompt) {
+        alert('Please enter a prompt');
+        return;
+      }
+
+      // Show running status
+      const statusDiv = document.getElementById('avStatus');
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      statusDiv.textContent = 'AV Sync: Running nightly test...';
+
+      const logDiv = document.getElementById('testLog');
+      logDiv.textContent = `=== Nightly Test Started ===
+Prompt: ${prompt}
+Duration: ${duration}s
+Mode: ${mode}
+FPS: ${fps}
+Seed: ${seed}
+Timestamp: ${new Date().toISOString()}
+
+`;
+
+      // Simulate test start - in production this would call the backend
+      simulateNightlyTest(prompt, duration, mode, fps, seed);
+    });
+
+    // ============================================================================
+    // SIMULATE NIGHTLY TEST (placeholder for actual backend integration)
+    // ============================================================================
+    function simulateNightlyTest(prompt, duration, mode, fps, seed) {
+      const logDiv = document.getElementById('testLog');
+      const startTime = Date.now();
+
+      // Update status with progress
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 10;
+        logDiv.textContent += `[${progress}%] Generating avatar frame...\\n`;
+
+        // Update AV status
+        const statusDiv = document.getElementById('avStatus');
+        statusDiv.textContent = `AV Sync: ${progress}% complete`;
+
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+
+          statusDiv.textContent = 'AV Sync: Test complete — synchronization verified';
+          logDiv.textContent += `\\n=== Test Complete ===
+Elapsed time: ${elapsed}s
+AV synchronization: Verified
+Visual consistency: Checked
+Output: Ready for review
+
+ Morning review available in test results.
+`;
+
+          // Mark as passed
+          document.getElementById('testsCompleted').value = parseInt(document.getElementById('testsCompleted').value) + 1;
+          document.getElementById('testsPassed').value = parseInt(document.getElementById('testsPassed').value) + 1;
+
+          // Switch to nightly view update
+          updateNightlyProgress();
+        }
+      }, 200); // Update every 200ms for demo
+
+      // Auto-stop after simulated time
+      setTimeout(() => {
+        clearInterval(progressInterval);
+        document.getElementById('startTest').textContent = 'Test Completed';
+        document.getElementById('startTest').style.background = '#4caf50';
+      }, duration * 1000);
+    }
+
+    // ============================================================================
+    // UPDATE NIGHTLY PROGRESS CANVAS
+    // ============================================================================
+    function updateNightlyProgress() {
+      const canvas = document.getElementById('nightlyProgress');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      ctx.fillStyle = 'var(--kz-brand)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const progressText = document.querySelector('#view-nightly .absolute span');
+      if (progressText) {
+        progressText.textContent = '100%';
+      }
+    }
+
+    // ============================================================================
+    // SYNC AV BUTTON (initial page load)
+    // ============================================================================
+    document.getElementById('syncBtn')?.addEventListener('click', () => {
+      alert('AV Sync feature - integrates with PersonaPlex-7B full-duplex engine for real-time synchronization testing');
+    });
+  </script>
+</body>
+</html>

@@ -2,6 +2,25 @@
 
 Written by kizzy-version. Newest first.
 
+## 2026-12-05 05:50 CST: v1.0.159
+15 files changed, 1567 insertions(+), 7 deletions(-)
+- changed `beryl-vanity/HANDOFF.md`
+- changed `docs/KIZZY_OWNERS_MANUAL.md`
+- added `kaggle/kernel-metadata.json`
+- changed `tools/_navpad.mjs`
+- added `tools/attach-loft.sh`
+- changed `tools/tests/kvcanvas.test.mjs`
+- changed `web/dr-jekyll.html`
+- added `web/highclere-backend.html`
+- added `web/highclere-test/backend-test.html`
+- added `web/highclere-test/studio-test1.html`
+- added `web/highclere-test/studio-test2.html`
+- added `web/highclere-test/studio.html`
+- changed `web/kizzy-flash.json`
+- changed `web/kizzy-nav.js`
+- changed `web/studio.html`
+- removed `web/vanity-backend.html`
+
 ## 2026-12-05 05:49 CST: v1.0.158
 28 files changed, 701 insertions(+), 68 deletions(-)
 - changed `.kizzy/projects/harness-catchup/OVERDUE.md`

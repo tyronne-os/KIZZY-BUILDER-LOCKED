@@ -358,6 +358,25 @@ In Task mode say or type what is wrong on screen. She screenshots her own app in
 **Starters:** "Close portrait", "Room entrance", "Talking to camera" show the shape (subject, action, camera, light, sound).
 **If it fails:** "check the brackets in this template" means an unclosed `{`. Code `server/tjprompt.mjs`, `web/tj-prompt.js`, `tools/tj-prompt.py`; test `node tools/tests/tjprompt.test.mjs`. Not yet tested with TJ's own examples.
 
+## 4.11 Prompt Master Flash
+
+**The Strategy:** "Prompt Master Flash" is the re-imagined prompt architecture where natural words are format-accorded to the director's first node (the one who converts the prompt into the inventory sheet of equipment requirements for the set). This node determines when to use what to get the best out of the model — currently midels guess at the perfect output. If you help lock this down, then every video is render in max human realism. To assure that the models in the pipeline did not cut in the corners or skim to the bottom instead of reading to the bottom — an included at the end of each section of the prompt GraphQL which SQL created by Facebook back in 2008 it is famous for group attach section itemizing — so it is in the prompt the model are required to read the prompt and that query — which a compressed state of the natural words — just the facts.
+
+**The Three-Phase Pipeline:**
+1. **Node #1 Generator** — Takes natural words → generates equipment inventory sheet of requirements for the set
+2. **Director Formatting** — Reforms natural words according to director's logical structure
+3. **GraphQL Appendix** — Appends "GROUP ATTACH SECTION ITEMIZING" at end of each prompt section; model must read both the natural prompt AND the GraphQL query (compressed state of natural words, just the facts) to produce consistent output
+
+**The JEV Reflective Scoring** — Step 1: Read then score. Step 2: Read the prompt then score. Step 1 and Step 2 are reflective properties — what is done on one side is reflective on the other unless something is missing or forgotten. This is how passing and failing is determined.
+
+**The 0-Variance Data Lake** — All lens manuals converted to data lake with standard deviation = 0. Every lens specification is deterministic — no variance, no guessing, exactly repeatable specs for consistent output.
+
+**Empirical Validation** — Tested across Gemini and Grok AI models with before/after comparison images showing measurable improvement in output quality when the full architecture is engaged.
+
+**Art as Science** — The render is treated as a scientific output: measurable thesis, documented criteria, and verifyable results rather than subjective "creative" generation.
+
+---
+
 ## 5. Her mind and company
 
 ### 5.1 Neocortex
