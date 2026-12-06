@@ -23,14 +23,10 @@ async function gh(args, opts = {}) {
   }
 }
 
-async function hf(url) {
-  let token = '';
-  try { token = fs.readFileSync(path.join(os.homedir(), '.cache/huggingface/token'), 'utf8').trim(); } catch {}
-  if (!token) throw new Error('Hugging Face is not signed in. In a terminal run:  hf auth login');
-  const r = await fetch(`https://huggingface.co${url}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) });
-  if (r.status === 401) throw new Error('Hugging Face login expired. In a terminal run:  hf auth login');
-  if (!r.ok) throw new Error(`Hugging Face answered ${r.status}`);
-  return r.json();
+/* TJ, 2026-11-29: nothing points at Hugging Face. The hub address was removed by the first wall audit
+   (2026-12-01 23:50 CST); the panel shows Hugging Face as off. */
+async function hf() {
+  throw new Error('Hugging Face is switched off in Kizzy (TJ, 2026-11-29).');
 }
 
 export async function status() {

@@ -1,4 +1,4 @@
-# Beryl Vanity v1.1.0
+# Kizzy Highclere v1.1.0
 
 Builds on v1.0.0 (see RELEASE.md). Saved 2026-11-26 (US).
 

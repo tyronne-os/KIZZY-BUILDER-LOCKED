@@ -1,0 +1,106 @@
+PRIMA_DONNA
+A single koi conjured entirely from sumi ink suspended in still water — no scales, no photographic fish, only pigment holding a fish's shape. Its purpose is a ten-second arc: chaos, then recognition, then release.
+
+query PRIMA_DONNA {
+  star: "one koi formed of suspended sumi ink in still water"
+  count: "1"
+  purpose: "chaos resolves into a creature, then the creature leaves"
+  material: "carbon-black sumi ink, one vermilion accent, water"
+}
+
+WHO
+Extreme close-up of the ink koi, filling roughly two-thirds of the frame at its largest, seen near-overhead so the water's meniscus reads as a bright silver line. Nothing else is in the water.
+
+query WHO {
+  shot_size: "extreme close-up to close-up"
+  subject: "ink koi"
+  frame_share: "0.66 at peak"
+  angle: "near-overhead, tilted 15 degrees off vertical"
+  extras: "none"
+}
+
+SETTING
+A black glass tray of still water, 30 cm across, lit by one soft top light through a diffusion panel so the ink glows against a dark field and the surface carries a faint silver sheen. Subject distance 0.15 m.
+
+query SETTING {
+  subject_distance_m: 0.15
+  light_available: "single soft top light through diffusion, dark field"
+  background: "black glass, no horizon"
+  surface: "still water, visible meniscus, faint silver sheen"
+  atmosphere: "dust-free, quiet, no bubbles"
+}
+
+REASON
+The emphasis is the half-second where drifting filaments suddenly read as a fish — the eye arrives before the body does — and the matching half-second at the end where the tail lets go.
+
+query REASON {
+  emphasis: "the instant of recognition, and the instant of release"
+  emotion: "quiet astonishment, not spectacle"
+  pace: "slow, one breath per shot"
+}
+
+FACTS
+Ten seconds at 24 fps, delivered as two 5-second shots with a hard cut between them, 16:9. The ink never becomes a photographic fish and never gains scales, rayed fins, or a highlighted eye.
+
+query FACTS {
+  duration_s: 10
+  fps: 24
+  shots: 2
+  shot_length_s: 5
+  aspect: "16:9"
+  continuity: "hard cut at 5.0 s, same tray, same light"
+  rule: "ink stays ink; no photographic fish anatomy"
+}
+
+PHYSICS
+Shot one: a single drop of sumi ink touches the surface at frame centre-top and blooms downward in branching filaments that curl, slow, and knit into a koi silhouette by 4.5 s. Shot two: the koi flexes once, turns, and swims left and slightly down out of the light, its tail thinning into threads that dissolve before the frame ends.
+
+query PHYSICS {
+  shot_1_from: "ink drop at 0.50, 0.12"
+  shot_1_to: "koi silhouette centred at 0.50, 0.55"
+  shot_1_path: "vertical entry, radial bloom, filaments curl inward and knit"
+  shot_1_timing: "0.0-5.0 s; drop 0.0, bloom 0.3-2.5, knit 2.5-4.5, hold 4.5-5.0"
+  shot_1_covers: "0.0, 0.0, 1.0, 1.0"
+  shot_2_from: "koi at 0.50, 0.55, head to frame-left"
+  shot_2_to: "koi at 0.16, 0.64, tail unravelling"
+  shot_2_path: "one body flex, then a slow S-curve swim left and down"
+  shot_2_timing: "5.0-10.0 s; flex 5.0-5.6, turn 5.6-6.4, swim 6.4-9.0, dissolve 9.0-10.0"
+  shot_2_covers: "0.0, 0.0, 1.0, 1.0"
+  micro_movement: "meniscus shiver, filament drift, two slow dust motes, ink density pulsing with the water's own convection"
+  camera_1: "slow push-in 0.15 m to 0.11 m across the shot, no shake"
+  camera_2: "slow lateral track left with a 3 cm pull-back, matched to the fish's speed"
+}
+
+DIRECTOR
+Macro motion: a 100 mm macro probe lens at f/5.6, 1/250 s shutter to keep filaments crisp at 24 fps, focus plane riding the water surface with shadow falling off within 4 cm. Motion was chosen because the entire idea is a change of state, and the push-in then track gives the two beats different grammar.
+
+query DIRECTOR {
+  lens: "100mm macro probe"
+  aperture: "f/5.6"
+  shutter: "1/250 s"
+  focus: "plane on the water surface, falls off within 4 cm"
+  method: "motion"
+  why: "subject_distance_m 0.15 and REASON.emphasis on a change of state demand macro motion, not a still or turntable"
+  lighting_ratio: "8:1, dark field"
+  grade: "neutral black, blacks not lifted, vermilion kept saturated"
+}
+
+OUTPUT
+Video, 10 seconds, 24 fps, 16:9, two shots, with quiet sound: room tone, one soft plink at 0.0 s, faint water movement under shot two, no music.
+
+query OUTPUT {
+  medium: "video"
+  duration_s: 10
+  fps: 24
+  aspect: "16:9"
+  shots: 2
+  sound: "room tone, single soft plink at 0.0 s, faint water movement 5-10 s, no music"
+  delivery: "clean, no letterbox, no titles"
+}
+
+NEGATIVE
+No photographic fish, scales, rayed fins, cartoon eyes, bubbles, splashes, ripples that shatter the ink, hands, droppers, text, watermarks, lens flare, fast cuts, or speed ramps.
+
+query NEGATIVE {
+  exclude: "photographic fish, scales, rayed fins, cartoon eyes, bubbles, splashes, disruptive ripples, hands, droppers, text, watermark, lens flare, fast cuts, speed ramps, lifted blacks"
+}

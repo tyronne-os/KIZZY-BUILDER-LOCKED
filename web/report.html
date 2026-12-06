@@ -1,7 +1,9 @@
 <!doctype html>
 <html>
-<head><title>Kizzy Reports</title><link rel="stylesheet" href="/style.css"/></head>
+<head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style><title>Kizzy Reports</title><link rel="stylesheet" href="/style.css"/></head>
 <body>
+<kz-nav style="margin:10px 14px"></kz-nav>
 <h1>Job Application Reports</h1>
 <p>Urgency: OPEN TO ALL ROLES - IMMEDIATE HIRE NEEDED</p>
 <div id="report">Loading...</div>
@@ -11,5 +13,6 @@ fetch('/api/job/report')
   .then(d=>document.getElementById('report').innerText=JSON.stringify(d,null,2));
 </script>
 <script src="/kizzy-follow.js"></script>
+<script src="/kizzy-nav.js"></script>
 </body>
 </html>

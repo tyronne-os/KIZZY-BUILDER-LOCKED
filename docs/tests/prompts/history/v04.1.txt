@@ -1,0 +1,113 @@
+PRIMA_DONNA
+A grandfather, 68, and his granddaughter, 7, stand at the end of a weathered wooden dock at sunrise, his hand over hers on the rod grip, teaching a side-arm cast. The purpose is the transfer of a skill between two pairs of hands, not a scenic sunrise.
+
+query PRIMA_DONNA {
+  star: grandfather, 68, retired carpenter
+  second_lead: granddaughter, 7
+  purpose: skill passing from one pair of hands to another
+  register: quiet, unhurried, unperformed
+}
+
+WHO
+He is 1.78 m, lean, sun-weathered forearms, chapped knuckles, three-day grey stubble, deep smile lines, faded olive flannel over a grey t-shirt, brown felt cap. She is 1.22 m, fine flyaway hair escaping a red knit hat, oversized navy fleece, scuffed rubber boots, missing front tooth, and she is concentrating hard enough to frown.
+
+query WHO {
+  shot_size: medium two-shot opening to medium close
+  grandfather: 68, 1.78 m, weathered forearms, grey stubble, olive flannel, felt cap
+  child: 7, 1.22 m, red knit hat, navy fleece, rubber boots, frowning with effort
+  skin: unretouched, pores, sun damage, true undertones, small natural asymmetry
+  hair: individual strands, flyaway wisps at her temples, grey stubble catching backlight
+  eyes: wet, alive, catch-light from the sun behind camera-left
+}
+
+SETTING
+A small freshwater lake at first light, a dock 1.2 m wide with silvered cupped planks, an iron cleat, coiled rope and a tin bait bucket. The sun sits 8 degrees above the far treeline, direct and backlit through thin mist, water flat with a light ripple, air 9 C.
+
+query SETTING {
+  location: small freshwater lake, wooden dock, far treeline
+  dock: 1.2 m wide, silvered cupped planks, iron cleat, coiled rope, tin bait bucket
+  time: sunrise, sun 8 degrees above treeline
+  subject_distance_m: 6.0 opening, 1.4 at the end
+  light_available: single hard sun, backlit through thin mist
+  light_ratio: 4:1 with water bounce fill
+  air_temp_c: 9
+  water_state: flat with light ripple, mist layer 0.4 m deep
+}
+
+REASON
+The emphasis is on the hands and the arc of the line, then her face at the moment it lands. Nothing is performed for the camera; they are not aware of it.
+
+query REASON {
+  emphasis: hands on the grip, the line arc, her face on landing
+  register: patient, absorbed, ordinary morning
+  avoid: sentimentality, posed smiles, eye contact with lens
+}
+
+FACTS
+A 1.8 m spinning rod with a closed-face reel, 6 lb mono, a red-and-white bobber. The cast is a simple side-arm lob, not a whip. His hand stays over hers until 7.2 s, the line travels 9 m and the bobber lands at 8.4 s with a visible splash ring.
+
+query FACTS {
+  rod: 1.8 m spinning rod, cork grip
+  reel: closed-face, 6 lb mono
+  terminal_tackle: red-and-white bobber
+  cast_type: side-arm lob, no whip, no wrist snap
+  handover_time_s: 7.2
+  line_travel_m: 9
+  splash_time_s: 8.4
+}
+
+PHYSICS
+Shot 1 runs 0.0 to 5.0 s: camera at 1.1 m height, 6 m out, dollying 0.6 m right to left along the planks and closing to 4.5 m, holding both bodies and the rod. Shot 2 runs 5.0 to 10.0 s: camera at 1.3 m, 1.4 m out on the hands and rod tip, drifting handheld 3 cm and tilting up 2 degrees to catch her face as the line releases.
+
+query PHYSICS {
+  shot_1_from: 0.0 s, 1.1 m height, 6.0 m out, both bodies and rod in frame
+  shot_1_to: 5.0 s, 1.1 m height, 4.5 m out, 0.6 m lateral
+  shot_1_path: slow dolly right to left parallel to the dock edge
+  shot_1_timing: constant speed, no ease, 0.0 to 5.0 s
+  shot_1_covers: his hand over hers, the rod grip, her boots on the planks
+  shot_2_from: 5.0 s, 1.3 m height, 1.4 m out on hands and rod tip
+  shot_2_to: 10.0 s, tilt up 2 degrees to her face, 3 cm handheld drift
+  shot_2_path: handheld micro-drift, tilt up on the release
+  shot_2_timing: release at 7.2 s, line leaves frame at 7.6 s, splash at 8.4 s, she reacts at 8.9 s
+  shot_2_covers: his fingers lifting away, the line peeling off the spool, the bobber ring, her mouth opening
+  micro_movements: she blinks at 2.1 s and 4.6 s, his jaw tightens, breath visible in the cold air, flannel cuff shifts, line quivers, water laps the pilings, hat brim lifts in the breeze
+  gravity: line sags in a catenary before it straightens, bobber settles upright
+}
+
+DIRECTOR
+40 mm prime at T2.8 on an ARRI Alexa 35, motion method, because a medium two-shot at 6 m closing to 1.4 m with a single hard backlight needs a normal-wide prime to hold both bodies and the hands without distortion, and the emphasis on the handover needs a move that arrives rather than observes.
+
+query DIRECTOR {
+  body: ARRI Alexa 35
+  lens: 40 mm prime
+  t_stop: T2.8
+  method: motion
+  why: medium two-shot at 6 m to 1.4 m plus backlight plus handover emphasis decides a normal-wide prime and a closing move
+  height_m: 1.1 shot 1, 1.3 shot 2
+  movement: dolly then handheld drift with tilt up
+  focus: on the hands in shot 1, on her eyes in shot 2, shallow but both faces readable
+  frame_rate: 24 fps, 180 degree shutter
+}
+
+OUTPUT
+10 seconds, two 5 s shots, 2.39:1, 24 fps, Kodak 2383 print emulation with warm highlights and cool shadow, natural grain. Sound is diegetic only: water lapping pilings, reel click, line hiss off the spool, bobber splash, one distant gull, no music.
+
+query OUTPUT {
+  aspect_ratio: 2.39:1
+  fps: 24
+  duration_s: 10
+  shots: 2 x 5 s
+  grade: Kodak 2383 print emulation, warm highlights, cool shadows, natural grain
+  sound: water lap, reel click, line hiss, bobber splash, one distant gull, no music
+  delivery: clean, no titles, no letterbox burn-in
+}
+
+NEGATIVE
+No plastic skin, no smoothed faces, no extra or fused fingers, no warped rod, no floating or duplicated line, no HDR halos, no lens flare wash, no slow motion, no drone move, no text or watermark, no eye contact with the lens, no smiling at camera.
+
+query NEGATIVE {
+  banned_words: photorealistic, 8K, masterpiece, perfect, flawless, CGI
+  banned_looks: plastic skin, smoothed faces, HDR halos, teal-orange wash, heavy vignette
+  banned_motion: slow motion, drone move, whip pan, speed ramp
+  banned_artifacts: extra fingers, fused hands, warped rod, floating line, duplicated bobber, text, watermark
+}

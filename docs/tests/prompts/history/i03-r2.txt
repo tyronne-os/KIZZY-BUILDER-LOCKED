@@ -1,0 +1,104 @@
+PRIMA_DONNA: A welder in her mid-thirties is the star; the purpose is the half-second between bead and breath, mask up, sparks falling.
+query PRIMA_DONNA {
+  star: "welder, mid-thirties"
+  kind: "person"
+  purpose: "hold the half-second between bead and breath"
+  must_read_as: "a working welder at the end of a shift, not a model in costume"
+  featured_by: "lifted face shield, falling sparks, soot and heat flush"
+}
+
+WHO: She stands at the bench, shield pushed up by her left glove, chin lifted, mouth open on a slow exhale; soot on one cheekbone, damp hair at the temple, leather apron over canvas sleeves. Medium close, one person.
+query WHO {
+  subject: "welder at her bench"
+  age: "mid-thirties"
+  look: "soot on one cheekbone, heat flush, damp hair at the temple"
+  wardrobe: "leather apron over canvas sleeves, heavy gloves"
+  expression: "chin lifted, mouth open on a slow exhale, tired eyes"
+  action: "pushing the face shield up with her left glove"
+  shot_size: "medium close"
+  subject_count: "1"
+}
+
+SETTING: A fabrication bay at day's end: overhead sodium, one cool window slit through haze, spent rod stubs on the bench, stock rack and smoke behind, subject at 1.2 m.
+query SETTING {
+  place: "fabrication bay"
+  time_of_day: "end of day"
+  weather: "none, indoors"
+  foreground: "bench edge with spent rod stubs"
+  background: "stock rack and drifting haze"
+  light_available: "overhead sodium plus one cool window slit"
+  subject_distance_m: "1.2"
+}
+
+REASON: Earned fatigue with a thread of pride; the pause after the weld, first look on the lifted shield and falling sparks, emphasis on face and hands.
+query REASON {
+  feeling: "earned fatigue with a thread of pride"
+  story_beat: "the pause after the bead is laid"
+  first_look: "the lifted shield and the falling sparks"
+  emphasis: "face and hands"
+}
+
+FACTS: Glove cuffs blackened at the knuckles, dark eyes with arc catch-light, pores and fine hair on heated skin, apron weave readable, no text; sodium amber, steel grey, denim blue.
+query FACTS {
+  hands: "glove cuffs blackened at the knuckles, grip on the shield pivot"
+  eyes: "dark, one arc catch-light in each"
+  hair: "damp strands stuck at the temple"
+  skin: "pores, fine hair, heat flush across the cheeks"
+  fabric: "apron leather grain and canvas weave readable"
+  props: "lifted face shield, stinger, spent rod"
+  text_on_screen: "none"
+  colours: "sodium amber, steel grey, denim blue"
+}
+
+PHYSICS: She fills the frame left-of-centre to right edge, face in the upper third, hands low; sparks fall as short bright streaks past her shoulder, the shield edge cutting a hard line across her brow.
+query PHYSICS {
+  frame_box: "0.18,0.10,0.86,0.92"
+  size_of_frame: "medium close, head and hands"
+  depth_plane: "subject at 1.2 m, haze and rack behind at 3 m"
+  from: "n/a, single frame"
+  to: "n/a, single frame"
+  path: "static"
+  timing: "single frame"
+  covers: "face, hands, falling sparks"
+  fine_detail: "sparks as short bright streaks, hard shield-edge shadow across the brow"
+}
+
+DIRECTOR: 50mm prime on a 35mm body at f/2, eyes sharp, 1/250; sodium key from camera left at 45 degrees, 3:1 ratio, cool window rim behind right, 3600K, Portra 400 print emulation, lifted shadows, fine grain.
+query DIRECTOR {
+  camera: "35mm rangefinder-style body"
+  lens: "50mm prime, gentle falloff, slight field curvature at the edges"
+  focal_mm: "50"
+  t_stop: "2.0"
+  focus: "eyes"
+  shutter: "1/250"
+  key: "overhead sodium from camera left at 45 degrees"
+  fill_ratio: "3:1"
+  rim: "cool window slit from behind right"
+  white_balance_k: "3600"
+  grade: "Portra 400 print emulation, lifted shadows, warm highlights"
+  grain: "fine 400-speed grain"
+  movement: "none"
+  method: "still"
+  why: "medium close at 1.2 m with mixed sodium and window light and emphasis on face and hands, delivered as a still, decides a 50mm at f/2 for shallow but readable depth of field, a 3:1 key from camera left, and a Portra 400 print grade"
+}
+
+OUTPUT: One 4:5 still, 3000x3750.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "3000x3750"
+  seed: "0"
+  audio: "none"
+}
+
+NEGATIVE: No plastic sheen, extra fingers, warped lettering, flat flash, or synthetic 3D look.
+query NEGATIVE {
+  skin: "plastic sheen, waxy, airbrushed"
+  hands: "extra fingers, fused knuckles"
+  face: "symmetrical mask, dead eyes"
+  light: "flat on-camera flash, blown arc"
+  text: "warped lettering, watermark"
+  other: "synthetic 3D look, illustration, cartoon"
+}

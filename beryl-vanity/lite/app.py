@@ -12,7 +12,7 @@ from diffusers.utils import encode_video
 from PIL import Image, ImageOps
 
 MODEL, SHA = "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers", "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81"
-SIZES = {"16:9": (480, 864), "9:16": (864, 480), "1:1": (640, 640)}  # (height, width)
+SIZES = {"16:9": (480, 864), "9:16": (864, 480), "1:1": (512, 512)}  # (height, width): the model's documented sizes
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 Image.MAX_IMAGE_PIXELS = 40_000_000
 
@@ -22,8 +22,11 @@ pipe.to("cuda")
 
 @spaces.GPU(duration=150, size="xlarge")
 def generate(prompt, image, ratio, seed):
-    """Prompts go to the model word for word (no rewriting)."""
+    """Prompts go word for word. Start one with "enhance:" to let the model's own text encoder write it out first."""
     prompt = CONTROL.sub("", str(prompt or "")).strip()[:4000]
+    enhance = prompt.lower().startswith("enhance:")
+    if enhance:
+        prompt = prompt[8:].strip()
     if not prompt:
         raise gr.Error("Describe your shot first.")
     ratio = ratio if ratio in SIZES else "16:9"
@@ -31,6 +34,8 @@ def generate(prompt, image, ratio, seed):
     seed = int(seed) if seed is not None and int(seed) >= 0 else random.randrange(2**31 - 1)
     kwargs = dict(prompt=prompt, height=height, width=width, num_frames=121, num_inference_steps=10,
                   guidance_scale=1.0, generator=torch.Generator("cuda").manual_seed(seed))
+    if enhance:
+        kwargs["expand_prompts"] = True
     if image:
         kwargs["image"] = ImageOps.exif_transpose(Image.open(image)).convert("RGB")
     start = time.time()

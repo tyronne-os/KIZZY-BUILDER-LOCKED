@@ -1,4 +1,4 @@
-/* Kizzy Vanity layout behaviour: preview actions and info chips, parameter filter, panels, dock, drag-and-drop.
+/* Kizzy Highclere layout behaviour: preview actions and info chips, parameter filter, panels, dock, drag-and-drop.
    Loads after studio.js and gallery.js and builds on their functions (stageShow, setRef, trashItem…). */
 'use strict';
 (() => {
@@ -13,9 +13,14 @@
     const act = (text, fn, cls = '') => { const b = el('button', { textContent: text, className: cls }); b.onclick = guard('#note', fn); return b; };
     const video = isVideo(name);
     let info = {};
-    try { info = (await api(`/api/beryl/gallery?q=${encodeURIComponent(name)}`)).items.find((i) => i.name === name) || {}; } catch {}
+    try { info = (await api(`/api/beryl/gallery?all=1&q=${encodeURIComponent(name)}`)).items.find((i) => i.name === name) || {}; } catch {}
     if (shown !== name) return;
     $('#stageActions').replaceChildren(
+      act(info.kept ? '✓ Saved' : '★ Save', async () => {
+        await api('/api/beryl/gallery/keep', 'POST', { name });
+        drawStrip(); await drawGallery().catch(() => {}); describe(name);
+        say('#note', 'Saved: in this session’s panel and in your portfolio.');
+      }, info.kept ? '' : 'go'),
       act(video ? '⤳ Continue from last frame' : 'Use As Reference', async () => {
         if (video) setRef(await lastFrame(name));
         else { const i = await loadImage(viewUrl(name)); setRef(toDataUrl(i, i.naturalWidth, i.naturalHeight)); }
@@ -155,3 +160,19 @@ document.getElementById('homeBtn')?.addEventListener('click', () => {
   } catch {}
   location.href = '/';
 });
+
+/* ── fold/unfold the preview panel (TJ, 2026-12-05) ── */
+(() => {
+  const btn = document.getElementById('stageFold');
+  if (!btn) return;
+  const KEY = 'beryl.stageFolded';
+  const apply = (folded) => {
+    document.body.classList.toggle('stageFolded', folded);
+    btn.setAttribute('aria-expanded', String(!folded));
+    btn.textContent = folded ? '⌃' : '⌄';
+    btn.title = folded ? 'Unfold the preview panel' : 'Fold the preview panel';
+    try { localStorage.setItem(KEY, folded ? '1' : '0'); } catch {}
+  };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); apply(!document.body.classList.contains('stageFolded')); });
+  try { if (localStorage.getItem(KEY) === '1') apply(true); } catch {}
+})();

@@ -1,4 +1,4 @@
-/* Kizzy Vanity Studio: runs inside Kizzy's preview pane and talks to the same local server. */
+/* Kizzy Highclere Studio: runs inside Kizzy's preview pane and talks to the same local server. */
 'use strict';
 const $ = (s) => document.querySelector(s);
 const S = { engine: 'lite', view: 'create', projectId: 'default', projects: [], studio: {}, ref: null, files: [], dir: '.', jobs: {} };
@@ -276,9 +276,18 @@ async function watch(id) {
   saveJobs(); drawJobs();
 }
 function stageShow(sel, name) {
-  const node = isVideo(name) ? el('video', { src: viewUrl(name), controls: true, autoplay: true, loop: true, muted: sel === '#stage' })
+  const node = isVideo(name) ? el('video', { src: viewUrl(name), controls: true, autoplay: true, loop: false, muted: sel === '#stage' })
     : el('img', { src: viewUrl(name), alt: name });
-  $(sel).replaceChildren(node);
+  const wrap = el('div', { className: 'stagewrap' });
+  wrap.appendChild(node);
+  const del = el('button', { className: 'stageDel', title: 'Move this render to Trash', ariaLabel: 'Delete', textContent: '🗑 Delete' });
+  del.addEventListener('click', async (ev) => { // never let this bubble to the full-screen opener
+    ev.preventDefault(); ev.stopPropagation();
+    if (typeof trashItem === 'function') await trashItem({ name });
+    else await fetch('/api/beryl/gallery/delete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).catch(() => {});
+  });
+  wrap.appendChild(del);
+  $(sel).replaceChildren(wrap);
 }
 $('#render').onclick = guard('#note', async () => {
   const p = $('#prompt').value.trim();
@@ -473,3 +482,6 @@ $('#codeLink').onclick = guard('#codeNote', async () => { await savePdata({ fold
   setInterval(async () => { if (!document.hidden) applyState(await api('/api/vanity').catch(() => null)); }, 2500);
   if (location.hash.length > 1 && TITLES[location.hash.slice(1)]) show(location.hash.slice(1));
 })();
+
+/* Clean diffusion: hide bottom clutter until needed, reversible. */
+(() => { const r = document.createElement('button'); r.id = 'kz-restore-bottom'; r.type = 'button'; r.textContent = '▴ Show controls'; document.body.appendChild(r); const t = document.createElement('button'); t.id = 'kz-clean-toggle'; t.type = 'button'; t.textContent = '▾ Hide'; t.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:100000;font-size:12px;padding:6px 12px;border-radius:99px;background:#0f0c16;border:1px solid var(--gold-line);color:var(--gold2);cursor:pointer'; document.body.appendChild(t); t.onclick = () => document.body.classList.toggle('kz-clean'); r.onclick = () => document.body.classList.remove('kz-clean'); })();

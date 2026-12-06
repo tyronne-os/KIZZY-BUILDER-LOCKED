@@ -1,0 +1,104 @@
+PRIMA_DONNA: A 100 ml faceted crystal perfume bottle with a brushed-brass collar is the star; the purpose is a hero film proving glass clarity and the travelling highlight.
+query PRIMA_DONNA {
+  star: "100 ml faceted crystal perfume bottle, thick-walled, chamfered facets"
+  kind: "thing"
+  purpose: "hero product film proving glass clarity and the light sweep"
+  must_read_as: "heavy luxury crystal and solid brass, never plastic"
+  featured_by: "slow dolly-in at table height, bottle centred"
+}
+
+WHO: The bottle stands alone, amber liquid at two-thirds, and settles once as the light crosses. Medium close-up, one subject.
+query WHO {
+  subject: "perfume bottle with brass collar"
+  age: "not applicable"
+  look: "polished crystal, sharp facet edges, amber liquid two-thirds full"
+  wardrobe: "not applicable"
+  expression: "not applicable"
+  action: "micro-settle: meniscus trembles once as the highlight passes"
+  shot_size: "medium close-up"
+  subject_count: "1"
+}
+
+SETTING: Dark studio: honed black limestone slab, charcoal sweep to black, blurred plinth edge in front; low controlled light at 1.2 m.
+query SETTING {
+  place: "seamless dark studio, honed black limestone slab"
+  time_of_day: "not applicable, controlled studio"
+  weather: "none"
+  foreground: "out-of-focus plinth edge, lower frame"
+  background: "charcoal sweep falling to black"
+  light_available: "low, single moving source plus rim"
+  subject_distance_m: "1.2"
+}
+
+REASON: Quiet luxury, held breath; the beat is the bright facet line revealing the glass edge. Emphasis on material and light, not the label.
+query REASON {
+  feeling: "quiet luxury, held breath"
+  story_beat: "the bright facet line reveals the glass edge as light crosses"
+  first_look: "the vertical highlight on the front chamfer"
+  emphasis: "material and light, not branding"
+}
+
+FACTS: Brass cap seated, thin contact shadow, no label text. Amber, charcoal, brass, one cool white highlight.
+query FACTS {
+  hands: "none"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "none"
+  props: "brushed-brass cap seated, thin contact shadow on stone"
+  text_on_screen: "none"
+  colours: "amber, charcoal, brass, cool white highlight"
+}
+
+PHYSICS: Bottle sits at 0.28,0.18,0.72,0.86, 44% of frame height at 1.2 m. Straight dolly in on axis, 1.6 m to 1.2 m over 10 s, slowest at 6–8 s; full bottle covered; caustic on stone.
+query PHYSICS {
+  frame_box: "0.28,0.18,0.72,0.86"
+  size_of_frame: "bottle fills 44% of frame height"
+  depth_plane: "mid, 1.2 m from lens"
+  from: "camera 1.6 m, bottle with air above and below"
+  to: "camera 1.2 m, tighter, cap near top frame edge"
+  path: "straight dolly in on the lens axis, no arc, no tilt"
+  timing: "0–10 s continuous, ease in and out, slowest 6–8 s"
+  covers: "full bottle head to base stays in frame throughout"
+  fine_detail: "caustic pool on limestone, facet edges catching the strip, faint dust-free polish"
+}
+
+DIRECTOR: 75 mm prime at T2.8, ~6 cm DOF softening the back facet; diffused 2 ft strip sweeping left to right as key, 4:1 with negative fill camera-left, cool rim behind right; print-emulation grade, filmic rolloff, fine 35 mm grain.
+query DIRECTOR {
+  camera: "large-format cinema camera on dolly"
+  lens: "modern 75 mm prime, clean contrast, gentle highlight rolloff"
+  focal_mm: "75"
+  t_stop: "2.8"
+  focus: "front facet, depth of field about 6 cm so the rear edge softens"
+  shutter: "180 degrees, 1/48 s at 24 fps"
+  key: "diffused 2 ft strip light sweeping left to right, close and feathered"
+  fill_ratio: "4:1, negative fill camera-left"
+  rim: "thin cool rim from behind right, grazing the brass collar"
+  white_balance_k: "5600"
+  grade: "print-emulation, filmic highlight rolloff, no clipping, fine organic grain"
+  grain: "fine 35 mm"
+  movement: "slow push-in, 1.6 m to 1.2 m"
+  method: "motion"
+  why: "medium close-up plus 1.2 m distance plus low light plus material emphasis plus motion medium decided a 75 mm dolly push at T2.8 with a moving strip key"
+}
+
+OUTPUT: 10 s, 24 fps, 16:9, 4K, room tone plus a faint glass ring on the sweep.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "41720"
+  audio: "soft room tone, faint glass ring timed to the highlight sweep"
+}
+
+NEGATIVE: No plastic sheen, fingerprints, added text, clipped speculars or flare artefacts.
+query NEGATIVE {
+  skin: "none present"
+  hands: "none present"
+  face: "none present"
+  light: "no blown clipped speculars, no visible light stand, no flicker"
+  text: "no label copy, no watermark, no subtitles"
+  other: "no plastic sheen, no fingerprints, no lens flare artefacts, no hyper-HDR, no synthetic sharpening"
+}

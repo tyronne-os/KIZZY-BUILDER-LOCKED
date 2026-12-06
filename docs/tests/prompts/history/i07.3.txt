@@ -1,0 +1,104 @@
+PRIMA_DONNA: The star is one risograph jazz-night poster in two inks, deliberately misregistered. It must read as a hand-pulled gig poster led by split type and an offset saxophone silhouette.
+query PRIMA_DONNA {
+  star: "one risograph jazz-night poster"
+  kind: "thing"
+  purpose: "announce a jazz night with two inks and deliberate misregistration"
+  must_read_as: "a hand-pulled two-colour risograph gig poster"
+  featured_by: "split type and an offset saxophone silhouette"
+}
+
+WHO: A freshly pulled poster sheet lies flat, rotated two degrees, filling the frame on matte cream stock with flat ink and visible halftone.
+query WHO {
+  subject: "one freshly pulled risograph poster sheet"
+  age: "newly printed"
+  look: "matte cream stock, flat ink, visible halftone"
+  wardrobe: "none"
+  expression: "none"
+  action: "lying flat, rotated two degrees"
+  shot_size: "full sheet"
+  subject_count: 1
+}
+
+SETTING: It sits on a print studio table late evening under one raking tungsten lamp. A torn edge and pink smudge sit foreground; the wall falls out of focus.
+query SETTING {
+  place: "print studio table"
+  time_of_day: "late evening"
+  weather: "indoors, none"
+  foreground: "torn paper edge and pink ink smudge"
+  background: "soft studio wall, out of focus"
+  light_available: "single raking tungsten lamp"
+  subject_distance_m: 0.6
+}
+
+REASON: The shot feels smoky, after-hours and handmade, catching the second colour landing off-register. First look: bold saxophone silhouette and split headline; emphasis: misregistration and paper tooth.
+query REASON {
+  feeling: "smoky, after-hours, handmade"
+  story_beat: "the second colour lands off-register"
+  first_look: "bold saxophone silhouette and split headline"
+  emphasis: "misregistration and paper tooth"
+}
+
+FACTS: No hands, eyes, hair, skin or fabric. Keep brayer, registration marks and crop marks; text reads JAZZ NIGHT / Friday 9pm / The Blue Room in fluorescent pink and teal on cream.
+query FACTS {
+  hands: "none visible"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "none"
+  props: "ink brayer, registration marks, crop marks"
+  text_on_screen: "JAZZ NIGHT / Friday 9pm / The Blue Room"
+  colours: "fluorescent pink and teal on cream"
+}
+
+PHYSICS: Frame the sheet 4:5 portrait from 0.12,0.08 to 0.88,0.92 on the paper surface. Fine detail: halftone dots, ink squash at edges, 1.5 mm layer offset.
+query PHYSICS {
+  frame_box: "0.12,0.08,0.88,0.92"
+  size_of_frame: "4:5 portrait"
+  depth_plane: "paper surface"
+  from: "n/a"
+  to: "n/a"
+  path: "n/a"
+  timing: "n/a"
+  covers: "full sheet"
+  fine_detail: "halftone dots, ink squash at edges, 1.5 mm layer offset"
+}
+
+DIRECTOR: Top-down copy stand, 50 mm macro, f/8, 1/125, critical focus on paper fibre and ink edge. Raking tungsten top left at 30 degrees, 4:1 fill, 3200 K, neutral warm grade, fine paper tooth.
+query DIRECTOR {
+  camera: "copy stand, top-down"
+  lens: "macro flat-field"
+  focal_mm: 50
+  t_stop: "f/8"
+  focus: "critical on paper fibre and ink edge"
+  shutter: "1/125"
+  key: "raking tungsten from top left at 30 degrees"
+  fill_ratio: "4:1"
+  rim: "none"
+  white_balance_k: 3200
+  grade: "neutral warm paper, no contrast crush"
+  grain: "fine paper tooth, no digital noise"
+  movement: "none"
+  method: "still"
+  why: "flat copy stand and macro lens because the poster is flat and the emphasis is misregistration and paper texture; raking key reveals ink squash"
+}
+
+OUTPUT: Still, 4:5, 2400x3000, fixed seed, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "n/a"
+  fps: "n/a"
+  resolution: "2400x3000"
+  seed: "fixed"
+  audio: "none"
+}
+
+NEGATIVE: No skin, hands, face, flat frontal flash, blown highlights, warped or garbled type, extra letters, digital gradients, glossy paper or third ink colour.
+query NEGATIVE {
+  skin: "no skin, no plastic sheen"
+  hands: "no hands"
+  face: "no face"
+  light: "no flat frontal flash, no blown highlights"
+  text: "no warped or garbled type, no extra letters"
+  other: "no digital gradients, no glossy paper, no third ink colour"
+}

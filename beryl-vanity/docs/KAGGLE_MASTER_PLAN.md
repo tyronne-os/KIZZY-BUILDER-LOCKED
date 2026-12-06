@@ -1,7 +1,7 @@
-# Beryl Vanity × Kaggle: Master Plan (third engine: **LITE**)
+# Kizzy Highclere × Kaggle: Master Plan (third engine: **LITE**)
 
-Goal: wire Kaggle's free 2× T4 GPUs (32 GB VRAM total) into Beryl Vanity through a fixed **ngrok** address,
-so Kizzy Builder has a third, free engine. No change to Flagship or Standard.
+Goal: wire Kaggle's free 2× T4 GPUs (32 GB VRAM total) into Kizzy Highclere through a fixed **ngrok** address,
+so Kizzy Harness has a third, free engine. No change to Flagship or Standard.
 
 ---
 
@@ -44,7 +44,7 @@ so Kizzy Builder has a third, free engine. No change to Flagship or Standard.
 ## 1. Architecture
 
 ```
-Kizzy Builder (local, your one `hf` login)
+Kizzy Harness (local, your one `hf` login)
   └─ Beryl router  ── FLAGSHIP on ───────────────▶ HF Job (H200): Kandinsky 6 Pro + VSR 2.0      (paid)
                    ── off + reference image ─────▶ Space ZeroGPU: Wan 2.2 14B                  (free quota)
                    ── off + text only / draft ───▶ Kaggle LITE via ngrok: Kandinsky 6 Lite T2AV (free, 30 h/wk)

@@ -1,0 +1,45 @@
+{
+  "built_at": "2026-11-30T07:51:36.736Z",
+  "entries": [
+    {
+      "lake_key": "Cooke S4 FF/i Context Ref",
+      "lens_id": "cooke_s4_ffi",
+      "item_no": "KZ-L001",
+      "file": "cooke_s4_ffi-context-ref.json",
+      "video_count": 5,
+      "image_count": 1
+    },
+    {
+      "lake_key": "Cooke Anamorphic/i Context Ref",
+      "lens_id": "anamorphic",
+      "item_no": "KZ-L004",
+      "file": "anamorphic-context-ref.json",
+      "video_count": 5,
+      "image_count": 0
+    },
+    {
+      "lake_key": "ARRI/ZEISS Master Prime Context Ref",
+      "lens_id": "master_prime",
+      "item_no": "KZ-L003",
+      "file": "master_prime-context-ref.json",
+      "video_count": 5,
+      "image_count": 2
+    },
+    {
+      "lake_key": "Hasselblad XCD 80 f/1.9 Context Ref",
+      "lens_id": "hasselblad_80",
+      "item_no": "KZ-L005",
+      "file": "hasselblad_80-context-ref.json",
+      "video_count": 5,
+      "image_count": 1
+    },
+    {
+      "lake_key": "Medium-format 110 portrait Context Ref",
+      "lens_id": "mf_110",
+      "item_no": "KZ-L006",
+      "file": "mf_110-context-ref.json",
+      "video_count": 5,
+      "image_count": 0
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+PRIMA_DONNA: The star is the rain-wet French Quarter street at dusk; the whole canvas is wide-shot framing of a single narrow block, three distinct planes, with the near gas lamp and its doubled reflection in the puddle as the micro-detail that anchors the scene. It must read as a real block, not a postcard.
+query PRIMA_DONNA {
+  star: "the rain-wet French Quarter street and its gas lamps"
+  kind: "place"
+  purpose: "an oil painting that makes the viewer feel cold wet stone and warm gaslight"
+  must_read_as: "a real New Orleans block at blue hour, not a postcard or a film set"
+  featured_by: "low warm gaslight against cool dusk sky, and knife-thick reflections in the standing water"
+}
+
+WHO: One empty block, wide-shot framing with the near wet flagstone as the foreground anchor, receding facades as the mid-ground, and the last lit lamp as the deep focal point. Shot size: wide establishing; the street's posture is narrow and deep, drawing the eye straight down its axis. The micro-detail is the lamp glass bright against the dark shutters behind it.
+query WHO {
+  subject: "one empty French Quarter street"
+  age: "none"
+  look: "narrow, cast-iron galleries, tall shutters, worn flagstones, standing water"
+  wardrobe: "none"
+  expression: "none"
+  action: "steam rising from the near gutter, one flame visible through the near lamp glass, puddles holding the doubled reflection; the micro-expression of the scene is that one small puff of steam catching the lamp light"
+  shot_size: "wide establishing at eye level 1.5 m above the flagstones; street fills the full frame, near to far"
+  subject_count: "one street, zero people"
+  framing: "wide shot; near wet cobbles anchor the foreground; mid-ground lamp and galleries; far shuttered facade closes the top; micro-detail: one puff of steam catching the lamp light in the near gutter"
+}
+
+SETTING: A narrow French Quarter street at blue hour, minutes after rain; wet flagstones and a gutter in front, galleries and shuttered facades behind, three gas lamps lit. No raw sun, only skylight and flame.
+query SETTING {
+  place: "a narrow French Quarter street, New Orleans"
+  time_of_day: "blue hour, minutes after a downpour"
+  weather: "rain just stopped, wet surfaces, thin steam"
+  foreground: "wet flagstones and a gutter run, puddles holding lamp reflections"
+  background: "receding galleries, shuttered facades, three lit gas lamps"
+  light_available: "open shade from surrounding buildings — cool diffused ambient sky; warm gas lamp practicals as accent; never raw overhead sun"
+  subject_distance_m: "6"
+}
+
+REASON: Warm shelter inside a cold wet evening, the pause when the street turns mirror and the lamps take over from the sky. The near lamp and its doubled reflection carry the first look.
+query REASON {
+  feeling: "warm shelter inside a cold, wet evening"
+  story_beat: "the pause after weather, when the street turns to mirror"
+  first_look: "the near gas lamp and its doubled reflection in the puddle"
+  emphasis: "wet stone texture and lamplight, not architectural detail"
+}
+
+FACTS: No people. Keep the lamp glass, the ironwork, a bead of water on a shutter slat. Pigments: bone black, Prussian blue, yellow ochre, burnt sienna, lead white.
+query FACTS {
+  hands: "none in frame"
+  eyes: "none in frame"
+  hair: "none in frame"
+  skin: "none in frame"
+  fabric: "none; painted surfaces only"
+  props: "three gas lamps, cast-iron galleries, shutters, a gutter"
+  text_on_screen: "none"
+  colours: "bone black, Prussian blue, yellow ochre, burnt sienna, lead white"
+}
+
+PHYSICS: Street fills the frame edge to edge: near flagstones low, lamps left and mid-right, facades closing the top; impasto thickens in the reflections and thins in the sky. Canvas weave shows through the dry scumble.
+query PHYSICS {
+  frame_box: "0.00,0.00,1.00,1.00"
+  size_of_frame: "full frame, 4:5"
+  depth_plane: "foreground flagstones to far gallery, four readable planes"
+  from: "n/a, still"
+  to: "n/a, still"
+  path: "n/a, still"
+  timing: "n/a, still"
+  covers: "the whole street, near stone to far facade"
+  fine_detail: "impasto ridges thickest in the puddle reflections, scumbled thin in the sky, canvas weave visible under the dry passages, lamp glass picked out with one small bright touch"
+}
+
+DIRECTOR: Cinema body with 50 mm prime at T2.0, 180-degree shutter; the narrow street is in deep architectural open shade — cool diffused ambient from the sky overhead, gas lamps as warm practical fill at 3:1 cool-to-warm ratio; Kodak Portra 400 print-emulation grade, fine organic grain; method still.
+query DIRECTOR {
+  lens: "50 mm prime"
+  focal_mm: "50"
+  t_stop: "T2.0"
+  depth_of_field: "moderate; near lamp and puddle sharp, far facades softening past 4 m"
+  key: "open shade — diffused cool ambient sky through the building canyon, never direct overhead sun"
+  fill_ratio: "3:1 cool ambient to warm gas lamp"
+  grade: "Kodak Portra 400 print-emulation; lifted shadows, no clipping, fine organic grain, no synthetic sharpening"
+  method: "still"
+  why: "wide shot at 6 m subject distance and open shade: 50 mm at T2.0 with a 3:1 ambient-to-lamp ratio gives the cool-warm contrast; Portra grade preserves wet-stone blues and flame amber together"
+}
+
+OUTPUT: One still, 4:5, high resolution, no motion, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "high, 300 dpi at print size"
+  seed: "0"
+  audio: "none"
+}
+
+NEGATIVE: No plastic sheen, extra fingers, warped text, bicycle, shop lettering, HDR glow, clipped highlights or digital sharpening.
+query NEGATIVE {
+  skin: "no plastic or waxy sheen, no extra fingers"
+  hands: "no hands, no figures"
+  face: "no faces"
+  light: "no HDR glow, no clipped highlights, no raw overhead sun"
+  text: "no warped text, no shop lettering, no ROYAL sign"
+  other: "no bicycle, no added narrative props, no digital sharpening"
+}

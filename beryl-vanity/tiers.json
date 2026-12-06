@@ -1,7 +1,7 @@
 {
   "updated": "2026-11-28",
   "capHourlyUsd": 3.5,
-  "note": "Owner's tiers for Kizzy Vanity. gpuUsdPerHour is the target range; 'runs' says what renders this tier today.",
+  "note": "Owner's tiers for Kizzy Highclere. gpuUsdPerHour is the target range; 'runs' says what renders this tier today.",
   "tiers": {
     "floor": {
       "label": "Kizzy Loft",

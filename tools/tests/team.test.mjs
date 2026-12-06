@@ -5,8 +5,8 @@ const good = '<think>x</think>{"say":"ok","steps":[{"worker":"builder","task":"m
 check('keeps only known workers with a task', parsePlan(good).steps.length === 1);
 check('junk gives no plan', parsePlan('sure thing!') === null);
 let asked = [];
-const r = await planTeam('make a script', { complete: async (id) => { asked.push(id); if (id === 'huggingface') throw new Error('Hugging Face is not connected'); return good; } });
-check('falls back when the small model is not connected', asked[0] === 'huggingface' && r.manager.includes('minimax'));
+const r = await planTeam('make a script', { complete: async (id) => { asked.push(id); if (id === 'vultr-inference') throw new Error('Vultr Inference is not connected'); return good; } });
+check('falls back when DeepSeek is not connected', asked[0] === 'vultr-inference' && r.manager.includes('minimax'));
 
 // Krewe publishing: only a plain folder name leaves the box.
 {

@@ -1,0 +1,104 @@
+PRIMA_DONNA: The star is the espresso stream and the crema bloom it opens, selling the first three seconds of a pour. It must read as real espresso — thick, tiger-striped, alive — with no synthetic liquid.
+query PRIMA_DONNA {
+  star: "espresso stream and the crema bloom it opens in the cup"
+  kind: "thing"
+  purpose: "sell the first three seconds of a pour as appetite and craft"
+  must_read_as: "real espresso, thick tiger-striped crema, no synthetic liquid"
+  featured_by: "macro on the spout-to-surface contact point"
+}
+
+WHO: One stream falls from a chrome portafilter spout into a warm white demitasse, extreme close-up, no hands.
+query WHO {
+  subject: "single espresso stream from a chrome portafilter spout into a warm white demitasse"
+  age: "not applicable"
+  look: "glossy dark stream, dense caramel crema, thin steam"
+  wardrobe: "not applicable"
+  expression: "not applicable"
+  action: "the pour lands and the crema blooms outward"
+  shot_size: "extreme close-up"
+  subject_count: "1"
+}
+
+SETTING: A dark walnut café counter at 8am, cup rim foreground, chrome group head soft behind, window light plus a controlled key at 0.35 m.
+query SETTING {
+  place: "café bar counter, dark walnut, brushed chrome group head behind"
+  time_of_day: "8am, early morning"
+  weather: "indoors, clear"
+  foreground: "warm white cup rim and saucer edge, sharp"
+  background: "chrome group head and walnut falling off into soft blur"
+  light_available: "large window from camera left plus a controlled diffused key"
+  subject_distance_m: "0.35"
+}
+
+REASON: The shot exists to make the mouth water: first look is the tiger-stripe crema, emphasis on texture — microbubbles, steam, the stream's weight.
+query REASON {
+  feeling: "quiet appetite, craft, morning ritual"
+  story_beat: "the first three seconds of the pour, then the crema settling"
+  first_look: "tiger-striped crema opening across the surface"
+  emphasis: "texture — crema microbubbles, steam wisps, stream weight"
+}
+
+FACTS: Chrome spout, warm white ceramic, linen napkin edge, caramel-to-hazelnut crema, no text, no hands.
+query FACTS {
+  hands: "none in frame"
+  eyes: "not applicable"
+  hair: "not applicable"
+  skin: "not applicable"
+  fabric: "folded linen napkin edge at frame left, visible weave"
+  props: "chrome portafilter spout, warm white demitasse, saucer, walnut counter"
+  text_on_screen: "none"
+  colours: "caramel and hazelnut crema, warm white ceramic, chrome, walnut brown"
+}
+
+PHYSICS: Cup rim at 0.18,0.12,0.86,0.92 on a macro plane; the stream enters top right, lands centre, then crema settles and steam lifts over the last five seconds.
+query PHYSICS {
+  frame_box: "0.18,0.12,0.86,0.92"
+  size_of_frame: "cup rim fills the lower two thirds, spout enters upper right"
+  depth_plane: "macro, contact point at 0.35 m, background at 0.6 m"
+  from: "spout tip upper right, 0.72,0.10"
+  to: "cup centre, 0.50,0.62"
+  path: "near-vertical stream with a slight leftward arc, landing dead centre"
+  timing: "0-5 s pour and bloom; 5-10 s stream thins, crema settles, steam rises"
+  covers: "spout tip, stream, crema surface, cup rim, saucer edge"
+  fine_detail: "crema microbubbles, tiger striping, thin steam wisps catching the rim light, single slow drip at the end"
+}
+
+DIRECTOR: Cinema camera, 100 mm macro prime at T2.8, 180-degree shutter, focus on the contact point falling off behind; 1×1.5 m diffused key from camera left at 3:1 with negative fill right, cool rim edging the steam, 5200 K, print-emulation grade, fine organic grain, slow 15 cm slider push with 2% drift.
+query DIRECTOR {
+  camera: "cinema camera on a macro slider"
+  lens: "100 mm macro prime, clean centre sharpness, gentle falloff"
+  focal_mm: "100"
+  t_stop: "2.8"
+  focus: "razor on the spout-to-surface contact point, background soft"
+  shutter: "1/48 s, 180-degree at 24 fps"
+  key: "1×1.5 m diffused key from camera left at 45 degrees, 3:1 with negative fill right"
+  fill_ratio: "3:1"
+  rim: "cool 5600 K kicker from behind right to edge the steam and chrome"
+  white_balance_k: "5200"
+  grade: "print-emulation, Portra-like warmth, no clipping, true ceramic white"
+  grain: "fine organic grain, no synthetic sharpening"
+  movement: "slow 15 cm slider push-in with 2% micro drift"
+  method: "motion"
+  why: "macro subject distance and texture emphasis plus a motion medium decide the 100 mm macro prime and the slider push"
+}
+
+OUTPUT: Two 5-second shots, 16:9, 24 fps, sound on: pour, steam hiss, room tone.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "441207"
+  audio: "yes — espresso pour, steam hiss, low room tone, no music"
+}
+
+NEGATIVE: No hands, no faces, no text or logos, no blown chrome highlights, no synthetic liquid, no milk art, no splashing.
+query NEGATIVE {
+  skin: "no skin anywhere in frame"
+  hands: "no hands, no fingers, no barista"
+  face: "no face, no people"
+  light: "no raw overhead sun, no blown highlights on chrome, no flat on-camera flash"
+  text: "no text, no logos, no branding, no watermarks"
+  other: "no synthetic liquid, no milk or latte art, no splashing droplets, no steam-machine haze, no floating cup, no warped reflections"
+}

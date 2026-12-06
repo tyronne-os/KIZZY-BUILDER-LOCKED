@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kizzy Krewe · Observatory</title>
@@ -33,7 +34,7 @@ html.kz-shot #mlog{visibility:hidden}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Kizzy"><a href="/">Home</a><a href="/studio.html">Vanity</a><a href="/holla.html">Holla</a><a href="/krewe.html" aria-current="page">Krewe</a><a href="/#utilities">Utilities</a></nav>
+<kz-nav style="margin:10px 14px"></kz-nav>
 <section id="mission" aria-label="Mission">
 <h2>Give Kizzy a mission</h2>
 <p class="line">Kizzy orders the Krewe: screen, checker, builder and thinker. Risky steps wait for your OK. Your desktop asks once to share the screen, and the top-bar indicator ends it at any time.</p>
@@ -42,10 +43,11 @@ html.kz-shot #mlog{visibility:hidden}
 <div id="mlog" aria-live="polite"></div>
 </section>
 <div id="root"></div>
-<script src="/vendor/react.production.min.js"></script>
-<script src="/vendor/react-dom.production.min.js"></script>
-<script src="/krewe.js"></script>
-<script src="/krewe-mission.js"></script>
-<script src="/kizzy-follow.js"></script>
+<script defer src="/vendor/react.production.min.js"></script>
+<script defer src="/vendor/react-dom.production.min.js"></script>
+<script defer src="/krewe.js"></script>
+<script defer src="/krewe-mission.js"></script>
+<script defer src="/kizzy-follow.js"></script>
+<script defer src="/kizzy-nav.js"></script>
 </body>
 </html>

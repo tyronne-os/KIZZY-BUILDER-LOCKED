@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke-test the Beryl Vanity Space API with your `hf auth login` token.
+# Smoke-test the Kizzy Highclere Space API with your `hf auth login` token.
 # Usage: beryl-vanity/test_api.sh <image.png> "<prompt>" [flagship true|false] [out.mp4]
 set -euo pipefail
 T=$(cat ~/.cache/huggingface/token)

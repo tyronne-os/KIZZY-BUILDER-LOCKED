@@ -1,7 +1,7 @@
 # Kizzy Voice — Persona Knowledge Base
 
 `PERSONA_KNOWLEDGE_BASE.json` captures every persona instruction TJ pasted
-directly into the Kizzy Builder chat during Phase One (chat `chat_mwv7373y_j84twk`).
+directly into the Kizzy Harness chat during Phase One (chat `chat_mwv7373y_j84twk`).
 
 ## Sections
 

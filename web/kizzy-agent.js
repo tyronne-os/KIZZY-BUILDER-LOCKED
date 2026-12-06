@@ -2,7 +2,7 @@
    Ears: local faster-whisper (/api/stt). Voice: speak(), the Kokoro voice from Voice Studio. No browser speech, ever.
    Mode: Kizzy Rhythm on the server decides Task or TJ by the clock and by the home time TJ tells her. */
 (() => {
-  const FACE = { task: '/assets/kizzy-task-face-tight.jpg', tj: '/assets/kizzy-tj.jpg' };
+  const FACE = { task: '/assets/kizzy-face-184.jpg', tj: '/assets/kizzy-tj-184.jpg' };
   const K = { on: false, ctx: null, stream: null, node: null, floor: 0.01, speech: [], pre: [], talking: false,
     silentMs: 0, speechMs: 0, busy: false, dictating: false, lastAdded: '', rh: null, mode: null, prepping: false, rate: 48000 };
   const $q = (s, r = document) => r.querySelector(s);
@@ -109,7 +109,7 @@
   function setRest(on) {
     K.rest = on; el.classList.toggle('rest', on);
     $q('#kzBrb').textContent = on ? 'BACK' : 'BRB';
-    if (on) { hush(); K.dictating = false; el.classList.remove('dictating'); caption("Resting. Say \"Kizzy, I'm back\" or click me.", 6000); }
+    if (on) { hush(); K.dictating = false; el.classList.remove('dictating'); caption("Resting. Say \"Welcome back sweetie\" or click me.", 6000); }
     else { ui(K.on ? 'listening' : 'idle'); caption("I'm here.", 3000); }
   }
   for (const id of ['#kzMute', '#kzBrb']) for (const ev of ['pointerdown', 'pointerup']) $q(id).addEventListener(ev, (e) => e.stopPropagation());
@@ -210,7 +210,8 @@
       const text = (d.text || '').trim();
       if (!text || /^\W*$/.test(text) || /^(thank you|thanks for watching|you)\.?$/i.test(text)) { ui('listening'); return; }
       if (K.rest) {
-        if (/\bkizzy\b.*\b(back|wake|here)\b|\b(i'?m back|wake up)\b|\b(hi|hey),? (bebe|baby|babe|bibi)\b/i.test(text)) { setRest(false); await say('Hey you. Welcome back.'); }
+        if (/\bwelcome back,? sweet/i.test(text)) { setRest(false); await say("Back to get shit done mode. What's first?"); }
+        else if (/\bkizzy\b.*\b(back|wake|here)\b|\b(i'?m back|wake up)\b|\b(hi|hey),? (bebe|baby|babe|bibi)\b/i.test(text)) { setRest(false); await say('Hey you. Welcome back.'); }
         else ui('listening');
         return;
       }
@@ -241,9 +242,12 @@
     }
     /* "bye bebe" destroys her GPU server if one is up, otherwise rests her; "hi bebe" makes one, or greets. */
     if (window.kizzyBebe?.(t)) return true;
+    /* "create an image of…", "make a video…", "write a prompt for…": she goes to her generator. */
+    if (/^(create|make|generate|draw|design|build|write)( me)?( an?| the)? (image|picture|photo|portrait|video|clip|scene|app|website|site|prompt|agent)\b/.test(t) && window.kizzyGenerate) { window.kizzyGenerate(text); await say('On it. Writing the prompt.'); return true; }
     if (/^(bye,? )?bye,? (bebe|baby|babe|bibi)$/.test(t)) { await say('Bye bebe.'); setTimeout(() => setRest(true), 2200); return true; }
     if (/^(hi|hey|hello),? (bebe|baby|babe|bibi)$/.test(t)) { await say("Hey bebe. I'm here."); return true; }
-    if (/^(brb|be right back|i'?ll be right back|take a break|rest|go rest)$/.test(t)) return setRest(true);
+    if (/^(take|tap) a break$/.test(t)) { await say('Okay. Taking a break.'); setTimeout(() => setRest(true), 1800); return true; }
+    if (/^(brb|be right back|i'?ll be right back|rest|go rest)$/.test(t)) return setRest(true);
     if (/^(mute|mute yourself|volume off)$/.test(t)) return setMuted(true);
     if (/^(unmute|volume on)$/.test(t)) return setMuted(false);
     if (/^(stop listening|go to sleep|ears off)$/.test(t)) return stop();
@@ -252,6 +256,13 @@
     }
     if (/^(stop dictating|stop dictation|end dictation|dictation off)$/.test(t)) {
       K.dictating = false; el.classList.remove('dictating'); return say("Dictation off. It's in the box.");
+    }
+    if (/\b(send|put|give) (that|it|this|the prompt) (to|in|into|on) (the )?(cluster|backend|gold node|vanity|highclere)\b/.test(t)) {
+      const last = [...S.messages].reverse().find((m) => m.role === 'assistant' && m.content);
+      const text = box()?.value.trim() || last?.content || '';
+      if (!text) return say('There is no prompt to send yet.');
+      await fetch('/api/kv/draft', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: text, from: 'Kizzy' }) });
+      return say('Sent to the cluster. It is waiting in the gold node.');
     }
     if (/^(send it|send that|send|go ahead and send( it)?|ship it)$/.test(t)) {
       K.dictating = false; el.classList.remove('dictating');
@@ -429,24 +440,24 @@
     if (T.stop) caption('Team stopped.', 4000);
   }
 
-  /* ── Kizzy Vanity: "open vanity" starts a directing session; "vanity, …" works any time ── */
+  /* ── Kizzy Highclere: "open vanity" starts a directing session; "vanity, …" works any time ── */
   const D = { on: false };
   async function vanityVoice(t, text, opts) {
     const done = (line) => { if (opts.silent) caption(line, 9000); else say(line); return true; };
     const openStudio = () => { if (!document.getElementById('dvFrame1')?.src.includes('studio.html')) press('#openBeryl'); else if (document.body.classList.contains('stage-idle')) press('#stageToggle'); };
-    if (/^(open|start|go to|show me|pull up)( the)?( beryl)? (vanity|vanity studio|beryl studio)$/.test(t) || /^open beryl( vanity)?$/.test(t)) {
-      D.on = true; openStudio(); return done('Vanity is open. Tell me the shot.');
+    if (/^(open|start|go to|show me|pull up)( the)?( beryl)? (vanity|vanity studio|highclere|highclere studio|beryl studio)$/.test(t) || /^open beryl( vanity)?$/.test(t)) {
+      D.on = true; openStudio(); return done('Highclere is open. Tell me the shot.');
     }
-    if (D.on && /^(done|i'?m done|we'?re done|leave|close|exit|stop)( with)?( the)? (vanity|studio|directing)$/.test(t)) { D.on = false; return done('Out of Vanity.'); }
-    const m = text.match(/^(?:in |tell )?(?:beryl )?(?:vanity|studio)[,:]\s*(.+)$/is) || text.match(/^(?:in )?(?:beryl )?vanity\s+(.+)$/is);
+    if (D.on && /^(done|i'?m done|we'?re done|leave|close|exit|stop)( with)?( the)? (vanity|highclere|studio|directing)$/.test(t)) { D.on = false; return done('Out of Highclere.'); }
+    const m = text.match(/^(?:in |tell )?(?:beryl )?(?:vanity|highclere|studio)[,:]\s*(.+)$/is) || text.match(/^(?:in )?(?:beryl )?vanity\s+(.+)$/is);
     if (!m) {
-      /* In a session, studio talk goes to Vanity; app controls, the screen and pending confirms stay where they were. */
+      /* In a session, studio talk goes to Highclere; app controls, the screen and pending confirms stay where they were. */
       if (!D.on || V.ask || C.ask || Date.now() < L.askUntil) return false;
       if (/\b(server|vultr|gpu|kizzy live|private (computer|screen))\b/.test(t)) return false;
       if (/^(computer|on (my|the) screen|click|scroll|build me|hide|show (the )?(chat|everything|memory|neo)|new chat|start (kizzy|live)|stop (kizzy|live|the)|private computer)/.test(t)) return false;
     } else openStudio();
     ui('thinking');
-    const r = await post('/api/vanity/say', { text: m ? m[1] : text }).catch((e) => ({ handled: true, say: 'Vanity problem: ' + e.message }));
+    const r = await post('/api/vanity/say', { text: m ? m[1] : text }).catch((e) => ({ handled: true, say: 'Highclere problem: ' + e.message }));
     if (!r.handled) { if (!isSpeaking()) ui(K.on ? 'listening' : 'idle'); return false; }
     D.on = true;
     return done(r.say);
@@ -601,17 +612,17 @@
   /* Every section has a name Kizzy (and her team) can open. Add new pages here. */
   const SECTIONS = {
     holla: 'page:/holla.html', 'voice studio': 'page:/holla.html', 'mixing room': 'page:/holla-mix.html', 'studio team': 'page:/tj-team.html', 'studio krewe': 'page:/tj-team.html',
-    home: 'home', 'kizzy builder': 'home',
+    home: 'home', 'kizzy harness': 'home', 'kizzy builder': 'home',
     chat: '[data-chat-tab="chat"]', projects: '[data-chat-tab="projects"]', brain: '[data-chat-tab="brain"]', staff: '[data-chat-tab="staff"]', chats: '#chatsBtn',
     live: '[data-tab="dv"]', 'directors view': '[data-tab="dv"]', browser: '[data-tab="browser"]', files: '[data-tab="files"]', builder: '[data-tab="builder"]',
     'voice studio': '[data-tab="studio"]', diffusion: '[data-tab="outputs"]', outputs: '[data-tab="outputs"]', voice: '[data-tab="voicechat"]',
-    utilities: '#openUtilities', 'utilities dashboard': '#openUtilities', vultr: '#openVultr', vulture: '#openVultr', beryl: '#openBeryl', vanity: '#openBeryl',
+    utilities: '#openUtilities', 'utilities dashboard': '#openUtilities', vultr: '#openVultr', vulture: '#openVultr', beryl: '#openBeryl', vanity: '#openBeryl', highclere: '#openBeryl',
     'beryl vanity': '#openBeryl', studio: '#openKizzyStudio', 'kizzy studio': '#openKizzyStudio', preview: '#stageToggle',
     settings: '#settingsBtn', admin: '#settingsBtn', 'chat admin': 'admin:chat', 'workplace admin': 'admin:workplace', 'voice suite': 'admin:voice', 'tj mode': 'admin:companion',
     github: '#composerGit', git: '#composerGit', neocortex: 'neocortex', memory: 'neocortex',
     'script studio': 'vanity:[data-view="script"]', 'image edit': 'vanity:[data-view="image"]', generate: 'vanity:[data-view="create"]', code: 'vanity:[data-view="code"]',
     gallery: 'vanity:[data-dock="gallery"]', engines: 'vanity:[data-dock="engines"]', invoices: 'vanity:#invBtn',
-    'vanity backend': 'vanity:[data-view="backend"]', backend: 'vanity:[data-view="backend"]', 'kizzy vanity': '#openBeryl',
+    'vanity backend': 'vanity:[data-view="backend"]', backend: 'vanity:[data-view="backend"]', 'kizzy vanity': '#openBeryl', 'kizzy highclere': '#openBeryl',
     krewe: 'page:/krewe.html', 'krewe dashboard': 'page:/krewe.html', 'kizzy krewe': 'page:/krewe.html',
     'job hunt': 'page:/job-hunt-live.html', report: 'page:/report.html',
   };
@@ -664,7 +675,7 @@
     if (/^(what('?s| is)|how much is) (the |my )?(server|vultr)( costing| cost| doing| status)?( me| now| today)?$|^(server|vultr) status$/.test(t)) return done(await liveReport());
     /* The server agent picks the cheapest fit for what he asks for, and quotes before anything is rented. */
     if (!/\b(vanity|beryl|loft|highclere)\b/.test(t) && /^(start|turn on|wake up|launch|rent|spin up|i need|get me)\b.*\b(kizzy live|live voice|live server|server|vultr|storyville|gpu)\b/.test(t)) return done(await liveAsk('voice', t));
-    /* Vanity GPU: "start the vanity server" quotes, "confirm" rents; "vanity server status"; "stop the vanity server". */
+    /* Highclere GPU: "start the vanity server" quotes, "confirm" rents; "vanity server status"; "stop the vanity server". */
     const vgpu = (b) => post('/api/render-gpu', b);
     if (/^(start|rent|spin up) (the )?(vanity|beryl)( vanity)? (server|gpu)$/.test(t)) {
       try {
@@ -674,24 +685,24 @@
         return done(q.say + ' Say confirm, or no.');
       } catch (e) { return done('Strategist: ' + e.message); }
     }
-    if (VG.until > Date.now() && /^(confirm|confirmed)$/.test(t)) { VG.until = 0; try { await vgpu({ action: 'start', confirm: true, hours: 2 }); return done('The Vanity server is starting. First setup takes a while.'); } catch (e) { return done('It would not start: ' + e.message); } }
+    if (VG.until > Date.now() && /^(confirm|confirmed)$/.test(t)) { VG.until = 0; try { await vgpu({ action: 'start', confirm: true, hours: 2 }); return done('The render server is starting. First setup takes a while.'); } catch (e) { return done('It would not start: ' + e.message); } }
     if (VG.until > Date.now() && /^(no|nope|cancel)$/.test(t)) { VG.until = 0; return done('Nothing rented.'); }
     if (/^(vanity|beryl)( vanity)? (server|gpu) status$/.test(t)) {
-      try { const st = await (await fetch('/api/render-gpu')).json(); return done(st.up ? `Vanity server ${st.ready ? 'ready' : st.phase}, about $${st.spentUsd.toFixed(2)} so far.` : 'The Vanity server is off.'); } catch (e) { return done(e.message); }
+      try { const st = await (await fetch('/api/render-gpu')).json(); return done(st.up ? `Render server ${st.ready ? 'ready' : st.phase}, about $${st.spentUsd.toFixed(2)} so far.` : 'The render server is off.'); } catch (e) { return done(e.message); }
     }
     if (/^(stop|destroy|shut down) (the )?(vanity|beryl)( vanity)? (server|gpu)$/.test(t)) {
-      try { await vgpu({ action: 'stop', force: true }); return done('The Vanity server is destroyed.'); } catch (e) { return done(e.message); }
+      try { await vgpu({ action: 'stop', force: true }); return done('The render server is destroyed.'); } catch (e) { return done(e.message); }
     }
     let fr = t.match(/^rate (?:the )?(?:last )?flagship(?: clip)?(?: at)? (\d+)(?: out of 10)?$/);
     if (fr) { try { await post('/api/flagship-trials', { score: Number(fr[1]) }); return done('Rated.'); } catch (e) { return done(e.message); } }
     if (/^flagship (report|trials|results|price)$/.test(t)) {
       try { const d = await (await fetch('/api/flagship-trials')).json(); return done(d.say || d.error); } catch (e) { return done(e.message); }
     }
-    if (/^(start|rent|spin up) (the )?(kizzy )?highclere (server|gpu)$/.test(t)) { HG.until = Date.now() + 60000; return done('The Highclere server is the A100 at $2.40 an hour, 2 hours at most, so up to $4.80. Say confirm, or no.'); }
-    if (HG.until > Date.now() && /^(confirm|confirmed)$/.test(t)) { HG.until = 0; try { await post('/api/highclere-gpu', { action: 'start', confirm: true, hours: 2 }); return done('The Highclere server is starting. First setup is long.'); } catch (e) { return done('It would not start: ' + e.message); } }
+    if (/^(start|rent|spin up) (the )?(kizzy )?highclere (server|gpu)$/.test(t)) { HG.until = Date.now() + 60000; return done('The render server is the A100 at $2.40 an hour, 2 hours at most, so up to $4.80. Say confirm, or no.'); }
+    if (HG.until > Date.now() && /^(confirm|confirmed)$/.test(t)) { HG.until = 0; try { await post('/api/highclere-gpu', { action: 'start', confirm: true, hours: 2 }); return done('The render server is starting. First setup is long.'); } catch (e) { return done('It would not start: ' + e.message); } }
     if (HG.until > Date.now() && /^(no|nope|cancel)$/.test(t)) { HG.until = 0; return done('Nothing rented.'); }
-    if (/^(kizzy )?highclere (server|gpu) status$/.test(t)) { try { const st = await (await fetch('/api/highclere-gpu')).json(); return done(st.up ? `Highclere server ${st.ready ? 'ready' : st.phase}, about $${st.spentUsd.toFixed(2)} so far.` : 'The Highclere server is off.'); } catch (e) { return done(e.message); } }
-    if (/^(stop|destroy|shut down) (the )?(kizzy )?highclere (server|gpu)$/.test(t)) { try { await post('/api/highclere-gpu', { action: 'stop', force: true }); return done('The Highclere server is destroyed.'); } catch (e) { return done(e.message); } }
+    if (/^(kizzy )?highclere (server|gpu) status$/.test(t)) { try { const st = await (await fetch('/api/highclere-gpu')).json(); return done(st.up ? `Render server ${st.ready ? 'ready' : st.phase}, about $${st.spentUsd.toFixed(2)} so far.` : 'The render server is off.'); } catch (e) { return done(e.message); } }
+    if (/^(stop|destroy|shut down) (the )?(kizzy )?highclere (server|gpu)$/.test(t)) { try { await post('/api/highclere-gpu', { action: 'stop', force: true }); return done('The render server is destroyed.'); } catch (e) { return done(e.message); } }
     /* Kizzy Loft on Vultr: "start the loft server" quotes, "confirm" rents. */
     if (/^(start|rent|spin up) (the )?(kizzy )?loft (server|gpu)$/.test(t)) { LG.until = Date.now() + 60000; return done('The Loft server is the A16 at 47 cents an hour, 2 hours at most. Say confirm, or no.'); }
     if (LG.until > Date.now() && /^(confirm|confirmed)$/.test(t)) { LG.until = 0; try { await post('/api/loft-gpu', { action: 'start', confirm: true, hours: 2 }); return done('The Loft server is starting. First setup takes a while.'); } catch (e) { return done('It would not start: ' + e.message); } }
@@ -848,8 +859,6 @@
   const CPU = { st: null };
   const clockText = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(sec).padStart(2, '0')}`; };
   const light = (el2, state) => { el2.classList.remove('siren-on', 'siren-off', 'siren-warm', 'siren-fault'); el2.classList.add(state); };
-  /* Task mode time today, counted while this page shows Task mode. */
-  const taskKey = () => `kzTaskSeconds-${new Date().toDateString()}`;
   function meters() {
     const st = CPU.st, siren = cpuBar.querySelector('#kzCpuSiren'), text = cpuBar.querySelector('#kzCpuText'), name = cpuBar.querySelector('#kzModeName');
     const tj = S.expert === 'tj';
@@ -864,17 +873,17 @@
         : st?.up ? `${st.phase} · ${clockText(up)}` : st?.error ? st.error.slice(0, 40) : 'off (laptop)';
       siren.title = text.title = st?.up ? `${st.plan} at $${st.hourly} an hour. Setup took ${st.setupSeconds ? clockText(st.setupSeconds * 1000) : 'still running'}. Destroyed after ${st.idleLimitMin} quiet minutes or at the 2 hour limit.` : 'TJ mode answers from this laptop';
     } else {
-      light(siren, 'siren-on');
-      const spent = Number(localStorage.getItem(taskKey()) || 0);
-      text.textContent = `on · ${clockText(spent * 1000)} today${st?.up ? ` · her server still billing ${cost}` : ''}`;
-      siren.title = text.title = 'Task mode runs on NVIDIA: nothing rented for it';
+      /* Green means a rented server only (TJ, 2026-11-29). */
+      light(siren, st?.up ? 'siren-on' : 'siren-off');
+      text.textContent = st?.up ? `her server still billing ${cost}` : 'no server running';
+      siren.title = text.title = st?.up ? 'A rented server is running and billing.' : 'No server is rented. Nothing is billed for Task mode.';
     }
     siren.setAttribute('aria-label', `${name.textContent} ${text.textContent}`);
     const btn = cpuBar.querySelector('#kzCpuBtn');
     btn.textContent = st?.up ? 'Bye Bebe' : 'Hi Bebe';
     btn.title = st?.up ? 'Destroy her GPU server and go back to Task mode' : 'TJ mode on her GPU server: $0.47 an hour, 2 hours at most';
   }
-  setInterval(() => { if (S.expert === 'task' && !document.hidden) localStorage.setItem(taskKey(), String(Number(localStorage.getItem(taskKey()) || 0) + 1)); meters(); }, 1000);
+  setInterval(meters, 1000);
   /* A red Bye Bebe shows whenever ANY rented server is up, not only her brain. */
   async function cpuRefresh() {
     try { CPU.st = await (await fetch('/api/tj-cpu')).json(); } catch { return; }

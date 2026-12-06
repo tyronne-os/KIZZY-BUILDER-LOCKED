@@ -1,0 +1,15 @@
+FROM docker.io/ollama/ollama:latest
+
+# Two small uncensored coding models — dolphin3-qwen2.5-3b + phi-4-mini-heretic
+# Models are baked in at build time from your local Ollama store.
+# Built 2026-11-30 CST
+
+ENV OLLAMA_HOST=0.0.0.0
+ENV OLLAMA_MODELS=/root/.ollama/models
+
+COPY models/ /root/.ollama/models/
+
+EXPOSE 11434
+
+ENTRYPOINT ["/bin/ollama"]
+CMD ["serve"]

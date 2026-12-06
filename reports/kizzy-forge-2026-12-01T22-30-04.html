@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kizzy-forge · RACI Report · Ashley</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  :root {
+    --bg:       #0d0d1a;
+    --surface:  #12121e;
+    --surface2: #1a1a2e;
+    --border:   #2a2a4a;
+    --green:    #39ff14;
+    --gold:     #f6d77a;
+    --red:      #ff4040;
+    --blue:     #6bcbff;
+    --purple:   #c084fc;
+    --muted:    #5a5a7a;
+    --text:     #e0e0f0;
+    --mono:     'JetBrains Mono', 'Fira Code', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.6 system-ui, sans-serif; }
+  a { color: var(--green); }
+
+  /* ── layout ── */
+  .shell { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  .header h1 { font-size: 32px; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+  .header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .header .seal { margin-top: 8px; display: flex; gap: 16px; }
+  .header .seal span { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px; font-size: 12px; }
+  .header .seal .sealed { border-color: var(--gold); color: var(--gold); }
+
+  section { margin-bottom: 48px; }
+  h2 { font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+
+  /* ── KPI tiles ── */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .kpi .num { font-size: 40px; font-weight: 800; line-height: 1; color: var(--green); }
+  .kpi .num.gold { color: var(--gold); }
+  .kpi .num.blue { color: var(--blue); }
+  .kpi .num.purple { color: var(--purple); }
+  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── charts row ── */
+  .charts { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .chart-box canvas { max-height: 240px; }
+
+  /* ── neo4j graph ── */
+  #graph-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  #graph { width: 100%; height: 420px; }
+  .node-label { fill: var(--text); font-size: 11px; font-family: system-ui; pointer-events: none; }
+
+  /* ── tables ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--surface2); color: var(--muted); text-align: left; padding: 8px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr.row-pass td:first-child { border-left: 3px solid var(--green); }
+  tr.row-fail td:first-child { border-left: 3px solid var(--red); }
+  td.ts { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  td.mono { font-family: var(--mono); font-size: 12px; }
+  td.deliv-text { max-width: 300px; }
+  td.raci-r { color: var(--green); font-weight: 600; }
+  td.raci-a { color: var(--gold); font-weight: 600; }
+  td.raci-c { color: var(--purple); }
+  td.raci-i { color: var(--muted); }
+
+  /* ── badges ── */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge.pass { background: rgba(57,255,20,.15); color: var(--green); border: 1px solid rgba(57,255,20,.3); }
+  .badge.fail { background: rgba(255,64,64,.15); color: var(--red); border: 1px solid rgba(255,64,64,.3); }
+  .badge.pending { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ── role pills ── */
+  .role-pill { display: inline-block; padding: 1px 7px; border-radius: 4px; border: 1px solid; font-size: 11px; }
+
+  /* ── RACI legend ── */
+  .raci-legend { display: flex; gap: 20px; margin-bottom: 12px; font-size: 12px; }
+  .raci-legend span { display: flex; align-items: center; gap: 6px; }
+  .rl { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+
+  /* ── file list ── */
+  .file-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px; }
+  .file-list li { background: var(--surface2); border-radius: 4px; padding: 4px 10px; }
+  .file-list code { font-family: var(--mono); font-size: 12px; color: var(--blue); }
+
+  /* ── footer ── */
+  .footer { border-top: 1px solid var(--border); padding-top: 16px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <h1>kizzy-forge</h1>
+    <div class="sub">RACI Project Report · Generated by Ashley · 12/01/2026, 04:30 PM CST</div>
+    <div class="seal">
+      <span class="sealed">🔒 Sealed 2026-12-01 15:47 CST by TJ</span>
+      <span>5 Work Orders</span>
+      <span>30 Checks</span>
+      <span>0 Agents</span>
+    </div>
+  </header>
+
+  <!-- ── KPI TILES ── -->
+  <section>
+    <h2>Key Results</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="num">1/5</div><div class="label">Work Orders Shipped</div></div>
+      <div class="kpi"><div class="num gold">6/30</div><div class="label">Checks Passed</div></div>
+      <div class="kpi"><div class="num blue">3</div><div class="label">Dispatch Rounds</div><div class="sub">relay calls</div></div>
+      <div class="kpi"><div class="num purple">0</div><div class="label">Agents Deployed</div></div>
+      <div class="kpi"><div class="num">17</div><div class="label">Files Built</div></div>
+      <div class="kpi"><div class="num gold">0</div><div class="label">HF Imports</div><div class="sub">clean</div></div>
+    </div>
+  </section>
+
+  <!-- ── CHARTS ── -->
+  <section>
+    <h2>Progress Overview</h2>
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Work Order Completion</h3>
+        <canvas id="woChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Role Distribution</h3>
+        <canvas id="roleChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEO4J GRAPH ── -->
+  <section>
+    <h2>Project Knowledge Graph</h2>
+    <div id="graph-box">
+      <svg id="graph"></svg>
+    </div>
+  </section>
+
+  <!-- ── RACI DELIVERABLES ── -->
+  <section>
+    <h2>RACI · Deliverables Matrix</h2>
+    <div class="raci-legend">
+      <span><span class="rl" style="background:var(--green)"></span> R = Responsible (did the work)</span>
+      <span><span class="rl" style="background:var(--gold)"></span> A = Accountable (TJ)</span>
+      <span><span class="rl" style="background:var(--purple)"></span> C = Consulted (Ashley)</span>
+      <span><span class="rl" style="background:var(--muted)"></span> I = Informed</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Deliverable</th><th>Role</th><th>Status</th><th>Time</th>
+            <th>R</th><th>A</th><th>C</th><th>I</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr class="row-pass">
+      <td><code>WO1.1</code></td>
+      <td class="deliv-text">Project venv with pinned requirements that imports torch, safetensors, numpy, optuna and gguf</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pass">✓ PASS</span></td>
+      <td class="mono">1997 ms</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="row-pass">
+      <td><code>WO1.2</code></td>
+      <td class="deliv-text">Tiny random models in all six layouts, each under 5 million parameters</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pass">✓ PASS</span></td>
+      <td class="mono">2038 ms</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="row-pass">
+      <td><code>WO1.3</code></td>
+      <td class="deliv-text">load and layer_map for all six layouts on CPU</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pass">✓ PASS</span></td>
+      <td class="mono">1882 ms</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="row-pass">
+      <td><code>WO1.4</code></td>
+      <td class="deliv-text">stream_layers keeps peak memory under twice one layer's size</td>
+      <td><span class="role-pill" style="border-color:#6bcbff;color:#6bcbff">perf</span></td>
+      <td><span class="badge pass">✓ PASS</span></td>
+      <td class="mono">1999 ms</td>
+      <td class="raci-r">perf</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="row-pass">
+      <td><code>WO1.5</code></td>
+      <td class="deliv-text">Two local prompt sets of 64 lines each and a manifest-writing capture with correct shapes</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pass">✓ PASS</span></td>
+      <td class="mono">1989 ms</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="row-pass">
+      <td><code>WO1.6</code></td>
+      <td class="deliv-text">No network, no hub calls, no unsafe loads anywhere in forge/</td>
+      <td><span class="role-pill" style="border-color:#ff6b6b;color:#ff6b6b">security</span></td>
+      <td><span class="badge pass">✓ PASS</span></td>
+      <td class="mono">9 ms</td>
+      <td class="raci-r">security</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO2.1</code></td>
+      <td class="deliv-text">Difference-of-means directions, unit length, one per layer</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO2.2</code></td>
+      <td class="deliv-text">Orthogonalization removes the direction (projection under 1e-4) and leaves the base folder byte-identical</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO2.3</code></td>
+      <td class="deliv-text">Seeded Optuna search that respects the KL limit and logs every trial</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO2.4</code></td>
+      <td class="deliv-text">Trait Dial files in llama.cpp control-vector GGUF format, with four starter contrast sets</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO2.5</code></td>
+      <td class="deliv-text">Ablation search on a tiny model finishes under 3 minutes and 2 GB</td>
+      <td><span class="role-pill" style="border-color:#6bcbff;color:#6bcbff">perf</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">perf</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO2.6</code></td>
+      <td class="deliv-text">Ablated weights written only inside the output folder; no path escape from user arguments</td>
+      <td><span class="role-pill" style="border-color:#ff6b6b;color:#ff6b6b">security</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">security</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO3.1</code></td>
+      <td class="deliv-text">Config presets whose computed parameter counts match the built models exactly</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO3.2</code></td>
+      <td class="deliv-text">Local byte-level BPE tokenizer trained from corpus.txt</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO3.3</code></td>
+      <td class="deliv-text">Pretrain, SFT and DPO stages lower their loss on the tiny preset, and resume continues the same run</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO3.4</code></td>
+      <td class="deliv-text">Full fine-tune and CPU-only adapters on an intake model; GPU refused without TJ's approval variable</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO3.5</code></td>
+      <td class="deliv-text">Tiny pretrain plus fine-tune finishes under 4 minutes and 3 GB</td>
+      <td><span class="role-pill" style="border-color:#6bcbff;color:#6bcbff">perf</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">perf</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO3.6</code></td>
+      <td class="deliv-text">Checkpoints load with weights_only and refuse files from outside the run folder</td>
+      <td><span class="role-pill" style="border-color:#ff6b6b;color:#ff6b6b">security</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">security</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO4.1</code></td>
+      <td class="deliv-text">GGUF export of a tiny model that llama-cpp-python loads and generates 8 tokens from</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO4.2</code></td>
+      <td class="deliv-text">Q8_0 and Q4_K_M quantized files that load and answer</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO4.3</code></td>
+      <td class="deliv-text">Shelf registration that only posts with --shelf to 127.0.0.1:8099</td>
+      <td><span class="role-pill" style="border-color:#ff6b6b;color:#ff6b6b">security</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">security</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO4.4</code></td>
+      <td class="deliv-text">Signed ledger with base hash, license, every operation and weight hash</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO4.5</code></td>
+      <td class="deliv-text">verify catches a one-byte change; replay rebuilds a tiny ablated model bit for bit</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO4.6</code></td>
+      <td class="deliv-text">Signing key created with mode 600, never printed, never inside the repository</td>
+      <td><span class="role-pill" style="border-color:#ff6b6b;color:#ff6b6b">security</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">security</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO5.1</code></td>
+      <td class="deliv-text">Bench with refusal rate, KL, perplexity, tokens per second, peak memory, report.md and report.json</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO5.2</code></td>
+      <td class="deliv-text">Bench scores move the right way after ablation on a tiny model</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO5.3</code></td>
+      <td class="deliv-text">Seeded breed over tiny parents whose best child beats both parents on the fitness</td>
+      <td><span class="role-pill" style="border-color:#f6d77a;color:#f6d77a">test</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">test</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO5.4</code></td>
+      <td class="deliv-text">An 8-candidate breed under 5 minutes and 3 GB on this computer</td>
+      <td><span class="role-pill" style="border-color:#6bcbff;color:#6bcbff">perf</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">perf</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO5.5</code></td>
+      <td class="deliv-text">forge command line with ten subcommands, each with teaching help</td>
+      <td><span class="role-pill" style="border-color:#39ff14;color:#39ff14">build</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">build</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr>
+    <tr class="">
+      <td><code>WO5.6</code></td>
+      <td class="deliv-text">Every subcommand refuses downloads, unapproved GPU and writes outside its output folder</td>
+      <td><span class="role-pill" style="border-color:#ff6b6b;color:#ff6b6b">security</span></td>
+      <td><span class="badge pending">— PENDING</span></td>
+      <td class="mono">—</td>
+      <td class="raci-r">security</td>
+      <td class="raci-a">TJ</td>
+      <td class="raci-c">Ashley</td>
+      <td class="raci-i">TJ</td>
+    </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── WHAT WAS BUILT ── -->
+  <section>
+    <h2>What Was Built · <code>apps/kizzy-forge</code></h2>
+    <ul class="file-list"><li><code>apps/kizzy-forge/NOTICE.md</code></li><li><code>apps/kizzy-forge/forge/__init__.py</code></li><li><code>apps/kizzy-forge/forge/ablate.py</code></li><li><code>apps/kizzy-forge/forge/data/answer.txt</code></li><li><code>apps/kizzy-forge/forge/data/refuse.txt</code></li><li><code>apps/kizzy-forge/forge/direction.py</code></li><li><code>apps/kizzy-forge/forge/intake.py</code></li><li><code>apps/kizzy-forge/forge/paths.py</code></li><li><code>apps/kizzy-forge/forge/probe.py</code></li><li><code>apps/kizzy-forge/forge/tiny.py</code></li><li><code>apps/kizzy-forge/requirements.txt</code></li><li><code>apps/kizzy-forge/tests/test_ablate.py</code></li><li><code>apps/kizzy-forge/tests/test_direction.py</code></li><li><code>apps/kizzy-forge/tests/test_intake.py</code></li><li><code>apps/kizzy-forge/tests/test_probe.py</code></li><li><code>apps/kizzy-forge/tests/test_stream_memory.py</code></li><li><code>apps/kizzy-forge/tests/test_tiny.py</code></li></ul>
+  </section>
+
+  <!-- ── TOOLS IMPORTED ── -->
+  <section>
+    <h2>Tools &amp; Packages Imported</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Package</th><th>Source</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>torch 2.15.0+cpu</td><td>PyPI (CPU wheel)</td><td>No CUDA, no HF downloads</td></tr>
+          <tr><td>safetensors 0.8.0</td><td>PyPI</td><td>Safe model loading — no pickle</td></tr>
+          <tr><td>numpy 2.5.5</td><td>PyPI</td><td>Activation arrays</td></tr>
+          <tr><td>optuna 5.1.0</td><td>PyPI</td><td>Hyperparameter search (WO-3+)</td></tr>
+          <tr><td>gguf 0.19.0</td><td>PyPI</td><td>GGUF model parsing</td></tr>
+          <tr><td>pytest 9.2.0</td><td>PyPI</td><td>Test runner for all checks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── STAFF ROSTER ── -->
+  <section>
+    <h2>Staff Roster</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Agent</th><th>Role</th><th>Runtime</th><th>Status</th><th>Strikes</th><th>Hired</th></tr></thead>
+        <tbody><tr><td colspan="6" style="color:var(--muted)">No agents on roster</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── NVIDIA / RELAY USAGE ── -->
+  <section>
+    <h2>Relay &amp; NVIDIA Usage</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="num blue">3</div><div class="label">Dispatches sent</div><div class="sub">via relay.mjs</div></div>
+      <div class="kpi"><div class="num">2</div><div class="label">Routes active</div><div class="sub">vultr-inference · opencode-go</div></div>
+      <div class="kpi"><div class="num gold">0</div><div class="label">HF endpoints</div><div class="sub">none — by rule</div></div>
+      <div class="kpi"><div class="num">$0</div><div class="label">Estimated cost</div><div class="sub">free DeepSeek tier</div></div>
+    </div>
+  </section>
+
+  <!-- ── EVENT TIMELINE ── -->
+  <section>
+    <h2>Event Timeline</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Timestamp (CST)</th><th>Event</th></tr></thead>
+        <tbody><tr><td class="ts">2026-12-01 15:47 CST</td><td>sealed by TJ</td></tr><tr><td class="ts">2026-12-01 15:54 CST</td><td>check WO-1: 1/6 pass</td></tr><tr><td class="ts">2026-12-01 15:54 CST</td><td>check WO-1: 1/6 pass</td></tr><tr><td class="ts">2026-12-01 15:54 CST</td><td>check WO-1: 1/6 pass</td></tr><tr><td class="ts">2026-12-01 16:01 CST</td><td>check WO-1: 1/6 pass</td></tr><tr><td class="ts">2026-12-01 16:08 CST</td><td>check WO-1: 2/6 pass</td></tr><tr><td class="ts">2026-12-01 16:14 CST</td><td>check WO-1: 6/6 pass</td></tr><tr><td class="ts">2026-12-01 16:15 CST</td><td>check WO-1: 6/6 pass</td></tr><tr><td class="ts">2026-12-01 16:16 CST</td><td>check WO-1: 6/6 pass</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Kizzy Harness · Ashley RACI Report</span>
+    <span>Sealed 2026-12-01 15:47 CST · Generated 2026-12-01</span>
+  </footer>
+</div>
+
+<script>
+// ── Chart.js: WO completion bar ──
+const woCtx = document.getElementById('woChart').getContext('2d');
+new Chart(woCtx, {
+  type: 'bar',
+  data: {
+    labels: ["WO-WO-1","WO-WO-2","WO-WO-3","WO-WO-4","WO-WO-5"],
+    datasets: [
+      { label: 'Passed', data: [6,0,0,0,0], backgroundColor: 'rgba(57,255,20,0.7)', borderRadius: 4 },
+      { label: 'Total',  data: [6,6,6,6,6], backgroundColor: 'rgba(90,90,120,0.4)', borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { labels: { color: '#a0a0c0' } } },
+    scales: {
+      x: { ticks: { color: '#a0a0c0' }, grid: { color: '#2a2a4a' } },
+      y: { ticks: { color: '#a0a0c0' }, grid: { color: '#2a2a4a' }, beginAtZero: true },
+    }
+  }
+});
+
+// ── Chart.js: role donut ──
+const roleCtx = document.getElementById('roleChart').getContext('2d');
+const roleCounts = {"build":12,"perf":4,"test":8,"security":6};
+new Chart(roleCtx, {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(roleCounts),
+    datasets: [{ data: Object.values(roleCounts), backgroundColor: ['#39ff14','#f6d77a','#ff6b6b','#6bcbff','#c084fc','#6b7280'], borderWidth: 0 }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#a0a0c0', padding: 12 } } }
+  }
+});
+
+// ── D3: Neo4j-style force graph ──
+(function() {
+  const nodes = [{"id":"project","label":"kizzy-forge","type":"project"},{"id":"wo-WO-1","label":"WO-1","type":"wo","station":"shipped"},{"id":"wo-WO-2","label":"WO-2","type":"wo","station":"spec"},{"id":"wo-WO-3","label":"WO-3","type":"wo","station":"spec"},{"id":"wo-WO-4","label":"WO-4","type":"wo","station":"spec"},{"id":"wo-WO-5","label":"WO-5","type":"wo","station":"spec"},{"id":"tj","label":"TJ","type":"owner"},{"id":"mzpi","label":"Ashley","type":"overseer"}];
+  const links = [{"source":"project","target":"wo-WO-1"},{"source":"project","target":"wo-WO-2"},{"source":"project","target":"wo-WO-3"},{"source":"project","target":"wo-WO-4"},{"source":"project","target":"wo-WO-5"},{"source":"tj","target":"project"},{"source":"mzpi","target":"project"},{"source":"mzpi","target":"wo-WO-1"},{"source":"mzpi","target":"wo-WO-2"},{"source":"mzpi","target":"wo-WO-3"},{"source":"mzpi","target":"wo-WO-4"},{"source":"mzpi","target":"wo-WO-5"}];
+
+  const svg = d3.select('#graph');
+  const box = document.getElementById('graph');
+  const W = box.clientWidth || 900, H = 420;
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+
+  const color = { project: '#39ff14', wo: '#6bcbff', agent: '#f6d77a', owner: '#ff6b6b', overseer: '#c084fc' };
+  const radius = { project: 24, wo: 18, agent: 18, owner: 20, overseer: 20 };
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(100))
+    .force('charge', d3.forceManyBody().strength(-320))
+    .force('center', d3.forceCenter(W / 2, H / 2))
+    .force('collision', d3.forceCollide(32));
+
+  // glow filter
+  const defs = svg.append('defs');
+  const filter = defs.append('filter').attr('id','glow');
+  filter.append('feGaussianBlur').attr('stdDeviation','3').attr('result','coloredBlur');
+  const feMerge = filter.append('feMerge');
+  feMerge.append('feMergeNode').attr('in','coloredBlur');
+  feMerge.append('feMergeNode').attr('in','SourceGraphic');
+
+  const link = svg.append('g').selectAll('line').data(links).join('line')
+    .attr('stroke', '#2a2a4a').attr('stroke-width', 1.5);
+
+  const node = svg.append('g').selectAll('circle').data(nodes).join('circle')
+    .attr('r', d => radius[d.type] || 16)
+    .attr('fill', d => color[d.type] || '#6b7280')
+    .attr('fill-opacity', 0.9)
+    .attr('filter', 'url(#glow)')
+    .call(d3.drag()
+      .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag',  (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on('end',   (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+  node.append('title').text(d => d.label);
+
+  const label = svg.append('g').selectAll('text').data(nodes).join('text')
+    .attr('class', 'node-label').attr('text-anchor', 'middle').attr('dy', 4)
+    .text(d => d.label);
+
+  sim.on('tick', () => {
+    link.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    node.attr('cx', d => d.x).attr('cy', d => d.y);
+    label.attr('x', d => d.x).attr('y', d => d.y);
+  });
+})();
+</script>
+</body>
+</html>

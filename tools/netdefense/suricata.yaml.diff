@@ -1,0 +1,27 @@
+--- suricata.yaml.orig
++++ suricata.yaml
+@@ -15,3 +15,3 @@
+   address-groups:
+-    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
++    HOME_NET: "[192.168.1.79/32]"
+     #HOME_NET: "[192.168.0.0/16]"
+@@ -600,3 +600,3 @@
+ af-packet:
+-  - interface: eth0
++  - interface: wlo1
+     # Number of receive threads. "auto" uses the number of cores
+@@ -1400,3 +1400,3 @@
+ detect:
+-  profile: medium
++  profile: low
+   custom-values:
+@@ -1500,3 +1500,3 @@
+ # will make sure each packet is preallocated in memory.
+-#max-pending-packets: 1024
++max-pending-packets: 1024
+ 
+@@ -2200,3 +2200,4 @@
+ rule-files:
+   - suricata.rules
++  - local.rules
+ 

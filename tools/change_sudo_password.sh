@@ -3,7 +3,7 @@
 # RUN WITH: bash tools/change_sudo_password.sh
 # It will prompt you for the NEW password twice (you type it yourself).
 
-echo "=== Kizzy Builder — change sudo/login password ==="
+echo "=== Kizzy Harness — change sudo/login password ==="
 echo "User: nola2027"
 echo ""
 echo "You will be asked for your CURRENT sudo password first (to authorize),"

@@ -12,6 +12,7 @@ import * as byo from './providers.mjs';
 import { look } from './look.mjs';
 
 export const BRAINS = [
+  byo.DEEPSEEK, // TJ's pick, 2026-11-29; skipped until Vultr Inference is connected
   ['opencode-go', 'deepseek-v4.1-flash'], // TJ's choice for code; skipped while its plan is out
   ['nvidia-enterprise', 'nvidia/nemotron-3-ultra-550b-a55b'], // strongest that answered fast on 2026-11-28
   ['nvidia-enterprise', 'minimaxai/minimax-m3.1-flash'],
@@ -129,7 +130,7 @@ export async function briefing(root) {
   return [await head(MANUAL, 160), await head('beryl-vanity/HANDOFF.md', 70), await head(LOG, 40, true), `### git\n${git}`].filter(Boolean).join('\n\n');
 }
 
-const SYSTEM = (brief) => `You are Kizzy, lead builder in TJ's Kizzy Builder IDE, working on TJ's own computer. Your Krewe takes your orders.
+const SYSTEM = (brief) => `You are Kizzy, lead builder in TJ's Kizzy Harness IDE, working on TJ's own computer. Your Krewe takes your orders.
 Reply with exactly ONE JSON object per turn, nothing else:
 {"thought": "one short line", "tool": "<tool>", "args": {...}}
 Tools:
@@ -170,7 +171,9 @@ export function parseStep(raw) {
   return null;
 }
 
-export async function lead({ task, authority, self = '', root, krewe, send, signal = new AbortController().signal, complete = brainCall(root) }) {
+/* watch (optional): { before(tool, args) -> veto string or nothing, after(tool, args, result) }. Ashley uses it to see
+   every read and refuse edits to files that were not read in full. */
+export async function lead({ task, authority, self = '', root, krewe, send, signal = new AbortController().signal, complete = brainCall(root), watch }) {
   const impl = leadTools({ root, krewe, signal, order: String(authority ?? task).split('\n\n(Earlier')[0] });
   const messages = [{ role: 'system', content: SYSTEM(redact(await briefing(root))) + (self ? `\n\nWho you are:\n${redact(self)}` : '') }, { role: 'user', content: String(task).slice(0, 6000) }];
   const changed = new Set();
@@ -210,8 +213,13 @@ export async function lead({ task, authority, self = '', root, krewe, send, sign
     worked = true;
     send({ type: 'step', step, tool: move.tool, thought: String(move.thought || ''), detail: redact(String(args.path || args.command || args.text || args.task || args.folder || '')).slice(0, 300) });
     let result;
-    try { result = impl[move.tool] ? await impl[move.tool](args) : `unknown tool ${move.tool}`; }
-    catch (e) { result = `error: ${e.message}`; }
+    const veto = await watch?.before?.(move.tool, args);
+    if (veto) result = `error: ${veto}`;
+    else {
+      try { result = impl[move.tool] ? await impl[move.tool](args) : `unknown tool ${move.tool}`; }
+      catch (e) { result = `error: ${e.message}`; }
+      await watch?.after?.(move.tool, args, result);
+    }
     result = redact(result);
     const failed = /^(error|NOT RUN|unknown tool)/.test(result);
     if (!failed && (move.tool === 'edit_file' || move.tool === 'write_file')) changed.add(String(args.path));

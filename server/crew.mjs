@@ -19,6 +19,7 @@ export const pending = () => [...waiting.keys()];
 
 /* Kimi K3.1 Pro did not answer within 60 s on 2026-11-27, so it is not in the list. */
 const BRAINS = [
+  byo.DEEPSEEK,
   ['nvidia-enterprise', 'minimaxai/minimax-m3.1-flash'],
   ['nvidia-enterprise', 'nvidia/nemotron-3.5-super-vl-120b-a12b'],
   ['nvidia-enterprise', 'z-ai/glm-5.3-flash'],

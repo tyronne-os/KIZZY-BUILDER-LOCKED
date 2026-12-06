@@ -1,4 +1,4 @@
-"""Launch a Beryl Vanity FLAGSHIP render from this machine with your `hf auth login` (one login covers all).
+"""Launch a Kizzy Highclere FLAGSHIP render from this machine with your `hf auth login` (one login covers all).
 
 Reads a JSON request on stdin:
   {"prompt": str, "image": optional path, "ratio": "16:9|9:16|1:1", "seed": int, "audio": bool,

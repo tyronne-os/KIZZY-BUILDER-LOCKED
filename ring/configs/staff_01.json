@@ -1,0 +1,41 @@
+{
+  "_doc": "Staff-generated corner: the pipeline and CLI the harness produced on its own. Same subject, different machinery.",
+  "team": "staff",
+  "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa",
+  "pipeline": "staff-generated",
+  "models": {
+    "video": "Wan-AI/Wan2.2-I2V-A14B",
+    "speech": "Wan-AI/Wan2.2-S2V-14B",
+    "image": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+    "upscale": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+    "compiler": "Qwen/Qwen2.5-VL-7B-Instruct"
+  },
+  "guidance": {
+    "cfg": 1.0,
+    "cfg_zero_star": false,
+    "nag": true,
+    "stg": 0.0,
+    "apg": false
+  },
+  "quantization": {
+    "profile": "PROFILE_24GB_CONSUMER",
+    "weights": "gguf_q5_k_m",
+    "attention": "sdpa",
+    "offload": "model"
+  },
+  "compiler": {
+    "enhance_prompt": true,
+    "negative": "plastic skin, airbrushed, waxy face, static",
+    "audio_isolation": "no bgm unless requested"
+  },
+  "cli": {
+    "name": "staff-cli",
+    "entry": "python3 ring/staff_cli.py",
+    "budget_sec": 2.5,
+    "_doc": "The CLI the staff corner generated. It has to prove itself on the same clock."
+  },
+  "connectivity": {
+    "provider": "nvidia",
+    "route": "shared key"
+  }
+}

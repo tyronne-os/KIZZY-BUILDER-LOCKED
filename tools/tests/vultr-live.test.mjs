@@ -80,11 +80,11 @@ phase = 'ready'; await v.start({ confirm: true }); await v.tick(); copyFails = t
 await v.stop('you asked', { force: true }); check('"destroy it anyway" destroys', instances.length === 0);
 v.close();
 
-// The Vanity server: its own tag, no token, same guards.
+// The Highclere server: its own tag, no token, same guards.
 const { VANITY, vanityInit } = await import('../../server/vultr-live.mjs');
 fs.rmSync(tokenFile, { force: true }); instances = []; copyFails = false; remoteFiles = ''; phase = 'ready';
 const vg = vultrLive({ vaultDir: path.join(base, 'vault2'), dataDir: base, root, fetchImpl, keyOf: () => 'fake', exec, spawnImpl, sshDir, tokenFile, tickMs: 600000, myIp: async () => '198.51.100.7', kind: VANITY });
-check('Vanity server needs a confirm', /confirm/.test(await refused(() => vg.start({ plan: 'l40s' }))));
+check('Highclere server needs a confirm', /confirm/.test(await refused(() => vg.start({ plan: 'l40s' }))));
 check('nothing over $0.80 an hour', /cap/.test(await refused(() => vg.start({ confirm: true, plan: 'l40s' }))));
 await vg.start({ confirm: true, plan: 'a16' });
 check('smallest card, tagged on its own', instances[0].sent.plan === 'vcg-a16-6c-60g-16vram' && instances[0].sent.tags[0] === 'beryl-gpu');
@@ -132,18 +132,20 @@ hc.close();
 check('Loft and Highclere setups bring their own Python 3.12', [loftInit(root), highclereInit(root)].every((x) => x.includes('--python 3.12')));
 
 // TJ CPU test: our own CPU server, own tag and port, no token, model stays on the server's loopback.
-const { TJCPU, tjCpuInit } = await import('../../server/vultr-live.mjs');
+const { TJCPU, tjCpuInit, TJCPU_BASE, TJTALK_MODEL } = await import('../../server/vultr-live.mjs');
 const ci = tjCpuInit(root);
 fs.writeFileSync(path.join(base, 'tj.sh'), ci);
 check('CPU test setup parses, holds no token, exposes nothing', !(await refused(() => execFileSync('bash', ['-n', path.join(base, 'tj.sh')]))) && !/hf_[A-Za-z0-9]{10}|OLLAMA_HOST|0\.0\.0\.0/.test(ci));
-check('her CPU server runs Gemma 3 12B', ci.includes('gemma-3-12b') && ci.includes('kizzy-gemma'));
+/* 2026-12-01 23:58 CST, first wall audit: the hub-hosted Gemma pull was removed (nothing points at Hugging Face). Her
+   CPU server pulls the brain TJ names in ~/.config/kizzy/tj-models.json, else the Ollama library model. */
+check('her CPU server pulls its brain from no outside model hub', ci.includes(`ollama pull ${TJCPU_BASE}`) && ci.includes('kizzy-gemma') && !/hf\.co\/|huggingface/i.test(ci));
 check('TJ server is an A16 behind its own tunnel port', TJCPU.planKey === 'a16' && TJCPU.localPort === 18434 && TJCPU.remotePort === 11434);
 
 // TJ talker: our own GPU, loopback only on the server, no token, the seeing model.
 const { TJTALK, tjTalkInit } = await import('../../server/vultr-live.mjs');
 const ti = tjTalkInit(root);
 fs.writeFileSync(path.join(base, 'talk.sh'), ti);
-check('talker setup parses, loopback only, no token', !(await refused(() => execFileSync('bash', ['-n', path.join(base, 'talk.sh')]))) && ti.includes('--host 127.0.0.1') && !ti.includes('0.0.0.0') && !/hf_[A-Za-z0-9]{10}/.test(ti) && ti.includes('gemma-3-12b'));
+check('talker setup parses, loopback only, no token', !(await refused(() => execFileSync('bash', ['-n', path.join(base, 'talk.sh')]))) && ti.includes('--host 127.0.0.1') && !ti.includes('0.0.0.0') && !/hf_[A-Za-z0-9]{10}/.test(ti) && ti.includes(TJTALK_MODEL) && !/hf\.co\/|huggingface/i.test(ti));
 check('talker is an A16 behind its own port', TJTALK.planKey === 'a16' && TJTALK.localPort === 18860);
 
 // The second TJ brain: Huihui 27B on an A40, same server otherwise, its own cap.

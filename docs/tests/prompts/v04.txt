@@ -1,0 +1,104 @@
+PRIMA_DONNA: A grandfather and his seven-year-old granddaughter on a dock at first light; the shot exists to show a skill passing between generations.
+query PRIMA_DONNA {
+  star: "grandfather and granddaughter"
+  kind: "people"
+  purpose: "show a skill passing between generations"
+  must_read_as: "a real morning, not a posed portrait"
+  featured_by: "two pairs of hands on one rod"
+}
+
+WHO: She is seven, he is seventy-one; she grips the cork, he closes his hand over hers and draws the line back. Medium shot, two people.
+query WHO {
+  subject: "grandfather teaching granddaughter to cast"
+  age: "child 7, man 71"
+  look: "child small and intent, man stooped and weathered"
+  wardrobe: "her navy wool jacket and cotton shirt; his faded olive jacket and flat cap"
+  expression: "concentration, mouths slightly open, neither looking at camera"
+  action: "he guides her hands as the rod loads behind her shoulder"
+  shot_size: "medium"
+  subject_count: "2"
+}
+
+SETTING: A weathered dock on a small lake at sunrise, clear and still, dew on the planks, mist on the far water below a dark treeline. The sun sits 3–5 degrees above the treeline, 2.4 m from camera.
+query SETTING {
+  place: "wooden dock, small lake"
+  time_of_day: "sunrise, first light"
+  weather: "clear, still, cold"
+  foreground: "wet planks, dew, a dented bait tin"
+  background: "mist on the water, dark treeline, low sun"
+  light_available: "low hard sun 3–5 degrees above the treeline, sky fill"
+  subject_distance_m: "2.4"
+}
+
+REASON: Quiet instruction rather than sentiment; the beat is the half-second before the cast releases. Emphasis on the two pairs of hands and the low sun raking the line.
+query REASON {
+  feeling: "patient, unhurried"
+  story_beat: "the moment before the line goes out"
+  first_look: "the arcing line against the sun"
+  emphasis: "hands and line"
+}
+
+FACTS: Her knuckles pale on the cork, his fingers dry and roped with veins; both watch the water, not the lens. Wool and cotton with visible weave, a red-and-white float, a dented tin.
+query FACTS {
+  hands: "child's small pale hands, man's dry veined hands, both on the cork grip"
+  eyes: "both looking out at the water, catch-light from the low sun"
+  hair: "her fine hair lifting at the temple, his grey stubble"
+  skin: "pores, redness at the knuckles, sun creases, no retouching"
+  fabric: "navy wool, olive canvas, cotton weave, salt-stiff cuffs"
+  props: "fishing rod, red-and-white float, dented tin, coiled line"
+  text_on_screen: "none"
+  colours: "amber sun, slate water, navy and olive, warm skin"
+}
+
+PHYSICS: They sit across the lower two-thirds, the line arcing into the top-right. The camera pushes in 0.4 m over ten seconds as the rod tip loads and springs and the line unrolls.
+query PHYSICS {
+  frame_box: "0.16,0.10,0.94,0.97"
+  size_of_frame: "subjects fill 60 percent of frame height"
+  depth_plane: "midground, dock receding to water"
+  from: "camera 2.4 m back, both figures in medium shot"
+  to: "camera 2.0 m back, hands larger in frame"
+  path: "straight push-in along the dock axis, no arc"
+  timing: "0–6 s load, 6–10 s release and follow-through"
+  covers: "rod tip stays inside frame top-right"
+  fine_detail: "line quivers, dew drips from the rod, breath visible"
+}
+
+DIRECTOR: 85 mm at T2.8, focus on her hands with him soft 1.2 m behind; low hard sun from camera left at 3:1 with sky fill; Kodak 2383 print emulation.
+query DIRECTOR {
+  camera: "Arri Alexa 35"
+  lens: "Zeiss Supreme Prime, clean centre sharpness, gentle falloff"
+  focal_mm: "85"
+  t_stop: "T2.8"
+  focus: "child's hands and cork grip sharp, grandfather soft at 1.2 m behind"
+  shutter: "1/48 s, 180-degree"
+  key: "low hard sun from camera left, 3–5 degrees above the treeline, raking the planks"
+  fill_ratio: "3:1, sky and water bounce as fill"
+  rim: "thin warm rim on his shoulder and her hair from the same sun"
+  white_balance_k: "4300"
+  grade: "Kodak 2383 print emulation, soft highlight roll-off, true skin undertones"
+  grain: "fine organic 35 mm grain"
+  movement: "slow 0.4 m push-in on gimbal"
+  method: "motion"
+  why: "medium shot at 2.4 m with hard low sun and a story beat on hands picks motion; 85 mm at T2.8 separates the pair from the misted water"
+}
+
+OUTPUT: Ten seconds, 24 fps, 16:9, 3840x2160, diegetic lake and reel sound only.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "41720"
+  audio: "diegetic: water lap, reel click, distant gull, no music"
+}
+
+NEGATIVE: No smoothed skin, no extra fingers, no flare wash, no on-screen text, no third person in frame.
+query NEGATIVE {
+  skin: "no plastic smoothing, no airbrush, no waxy sheen"
+  hands: "no extra or fused fingers, no six-finger grip"
+  face: "no symmetry correction, no doll eyes"
+  light: "no raw overhead sun, no blown highlights, no HDR halo"
+  text: "no captions, no watermark, no signage"
+  other: "no third person, no boat, no synthetic water, no lens dirt"
+}

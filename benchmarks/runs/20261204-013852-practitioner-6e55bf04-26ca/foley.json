@@ -1,0 +1,14 @@
+{
+  "case": "foley",
+  "seed": 41003,
+  "metrics": {
+    "realism_score": 69.25,
+    "lip_sync_score": 93.61,
+    "prompt_alignment_score": 92.18,
+    "peak_vram_gb": 10.64,
+    "clip_latency_sec": 36.47,
+    "sec_per_step": 0.3678
+  },
+  "artifacts": [],
+  "note": "synthetic dry-run: this number was generated, not measured"
+}

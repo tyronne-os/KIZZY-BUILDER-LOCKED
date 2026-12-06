@@ -1,0 +1,11 @@
+import * as m from '../server/providers.mjs';
+const k = m.keyOf('vultr-inference');
+console.log('key present:', !!k, 'len:', k.length);
+const r = await fetch('https://api.vultrinference.com/v1/chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + k, 'content-type': 'application/json' }, body: JSON.stringify({ model: 'deepseek-v4.1-flash-1017:free', messages: [{ role: 'user', content: 'Say OK' }], max_tokens: 10 }), signal: AbortSignal.timeout(30000) });
+console.log('chat', r.status, (await r.text()).slice(0, 160));
+const rm = await fetch('https://api.vultrinference.com/v1/models', { headers: { authorization: 'Bearer ' + k }, signal: AbortSignal.timeout(20000) });
+const jm = await rm.json();
+const ids = (jm.data || jm.models || []).map((x) => x.id || x.name);
+console.log('models count', ids.length);
+console.log(ids.slice(0, 20).join(', '));
+console.log('has deepseek free:', ids.includes('deepseek-v4.1-flash-1017:free'));

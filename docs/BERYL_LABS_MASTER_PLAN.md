@@ -8,8 +8,8 @@ TJ wants a master plan to launch Beryl Labs as an AI engineering company the eff
 a line of Beryl models, and a path modeled on Anthropic's, from startup to public listing.
 
 Where we stand today:
-- **Assets:** Kizzy Builder IDE (local), Kizzy Neocortex (persistent memory and emotion architecture,
-  single-user), Beryl Vanity (routing studio over open video models), Vultr account with $250 credit and
+- **Assets:** Kizzy Harness IDE (local), Kizzy Neocortex (persistent memory and emotion architecture,
+  single-user), Kizzy Highclere (routing studio over open video models), Vultr account with $250 credit and
   read-only preflight lamps, Hugging Face Pro, private GitHub, 2nd-Nut as a separate adult company.
 - **Constraints:** one founder plus AI agents, no outside capital yet, $250 GPU credit. Vultr's use policy
   bans obscene content. Kizzy runs a 3-4B local model. Neocortex is not built for other people's data.
@@ -44,7 +44,7 @@ model plus Beryl's post-training and the Neocortex.
 | **Beryl Core** | Main assistant model | 24-32B open model | One 48-80 GB GPU | LoRA, then preference tuning |
 | **Beryl Grid** | Institutional build of Core | Same as Core, hardened | Customer cloud or on-prem | Audit logs, evals, red-team, no external calls |
 | **Beryl Neocortex** | Memory layer, not a model | Embedding model + graph | Beside any Beryl model | Productize what Kizzy already runs |
-| **Beryl Vanity** | Visual and video stack | Kandinsky 6, Wan 2.2 (MIT, Apache-2.0) | GPU servers | Character LoRAs, routing, finishing |
+| **Kizzy Highclere** | Visual and video stack | Kandinsky 6, Wan 2.2 (MIT, Apache-2.0) | GPU servers | Character LoRAs, routing, finishing |
 | **Beryl Voice / Live** | Speech, voice and face | Whisper, Chatterbox, talking-head model | One GPU per live session | Latency-measured prototype |
 
 ### Names: the Beryl Gems (chosen 2026-11-27)
@@ -62,7 +62,7 @@ so every name belongs to the brand. Sizes rise with rarity, the way Claude runs 
 | Live Humans (4D) | **Beryl Icon** | |
 | Voice | **Beryl Siren** | The voice that draws sailors in |
 | Kizzy IDE | **Beryl Atelier** | The jeweller's workshop |
-| Vanity | **Beryl Vanity** (kept) | |
+| Highclere | **Kizzy Highclere** (kept) | |
 | Grid | **Beryl Grid** (kept) | Defense buyers read restraint as credibility |
 
 Before using any name publicly: run a trademark search (USPTO, classes 9 and 42) and check domains.
@@ -70,7 +70,7 @@ Kizzy stays Kizzy; she is the colleague, not a product.
 
 Rules for every model:
 1. **License check first.** Only bases whose licenses allow commercial use and derivatives. Record each
-   license and pinned revision, as Beryl Vanity already does (`beryl-vanity/HANDOFF.md`).
+   license and pinned revision, as Kizzy Highclere already does (`beryl-vanity/HANDOFF.md`).
 2. **Model card per release:** base, data, evals, known limits, intended use.
 3. **Evals before claims.** A fixed evaluation suite per model; nothing ships without before-and-after scores.
 4. **Separate lines for the two companies.** Beryl Labs models stay professional and institutional. Any
@@ -79,7 +79,7 @@ Rules for every model:
 ## 3. Infrastructure, in three tiers
 
 ### Tier A: now to first revenue (0-6 months, under $5k)
-- **Dev:** Kizzy Builder on the laptop; GitHub as source of truth; Hugging Face private repos for weights.
+- **Dev:** Kizzy Harness on the laptop; GitHub as source of truth; Hugging Face private repos for weights.
 - **Compute:** Vultr on demand, one job at a time, auto-destroy; Hugging Face ZeroGPU for free demos.
   The preflight lamps already built are step one.
 - **Storage:** Vultr Object Storage (from $18/month) for datasets and checkpoints; HF private datasets for releases.
@@ -94,8 +94,7 @@ Rules for every model:
 - **Kubernetes** (Vultr offers managed v1.35-1.37) for serving with autoscaling to zero when idle.
 - **Separate environments:** dev, staging, production; separate accounts for Beryl Labs and 2nd-Nut.
 - **Observability:** logs, cost per request, latency, eval dashboards.
-- **Compliance start:** SOC 2 Type 1 readiness; data-processing agreements; a written Responsible Scaling
-  style policy ("Beryl Safety Policy").
+- **Compliance start:** SOC 2 Type 1 readiness; data-processing agreements.
 - **Neocortex multi-tenant:** per-user encryption, consent, export and delete. Required before any
   outside user's memories are stored.
 
@@ -125,7 +124,7 @@ Rules for every model:
 | 2 | Pick bases for Spark and Core by license; write the Beryl eval suite (50-200 prompts); dataset plan from Kizzy chats with consent rules |
 | 3-4 | Beryl Spark v0.1: LoRA on L40S; evals; model card; private HF release |
 | 5-6 | Beryl Core v0.1 on A100 80 GB; serving endpoint with auth; Kizzy switches to it |
-| 7-8 | Neocortex technical report and demo; Beryl Vanity Lulu LoRA (non-explicit) |
+| 7-8 | Neocortex technical report and demo; Kizzy Highclere Lulu LoRA (non-explicit) |
 | 9-12 | Pilot offer for one institution; NVIDIA Inception and credit program applications; seed deck |
 
 **Budget for 90 days:** GPU about $600-1,500 (several LoRA runs and evals, serving during demos),

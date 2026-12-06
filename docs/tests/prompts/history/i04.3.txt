@@ -1,0 +1,101 @@
+PRIMA_DONNA: A single matte stoneware coffee cup, chipped at the rim, is the star; the shot exists to sell the honesty of the object on a specialty coffee brand's editorial page.
+query PRIMA_DONNA {
+  star: "one matte stoneware coffee cup with a chipped rim"
+  kind: "thing"
+  purpose: "product hero still for a specialty coffee brand editorial"
+  must_read_as: "hand-thrown stoneware, used daily for years, not new stock"
+  featured_by: "raking morning side light cutting across the chip"
+}
+
+WHO: One cup sits still on the table, the chip rotated to face the lens at ten o'clock, no hand anywhere in frame.
+query WHO {
+  subject: "matte ceramic coffee cup"
+  age: "object — glaze aged by years of use"
+  look: "warm off-white matte glaze, fine crazing, chip at the rim exposing pale biscuit body"
+  wardrobe: "none — bare walnut beneath"
+  expression: "none — object"
+  action: "resting still, chip turned to camera"
+  shot_size: "close-up"
+  subject_count: 1
+}
+
+SETTING: A walnut table beside a window in a quiet kitchen at 7:40 on a clear morning; a linen napkin edge blurs in the left foreground and a plaster wall falls away behind.
+query SETTING {
+  place: "walnut table beside a kitchen window, interior"
+  time_of_day: "early morning, 7:40"
+  weather: "clear, low clean sun"
+  foreground: "out-of-focus coarse linen napkin edge, lower left"
+  background: "plaster wall falling into soft shadow, out of focus"
+  light_available: "one low raking window sun from camera left, bounced back off the tabletop"
+  subject_distance_m: 0.45
+}
+
+REASON: The feeling is a paused morning, lived-in and unhurried; the first thing the eye should find is the chip.
+query REASON {
+  feeling: "quiet, lived-in, honest craft"
+  story_beat: "the cup just set down mid-morning, still warm"
+  first_look: "the chipped rim"
+  emphasis: "material truth — glaze, biscuit, wood"
+}
+
+FACTS: Warm off-white matte glaze with fine crazing, exposed biscuit at the chip, open walnut grain, coarse linen weave; palette of off-white, walnut brown, pale gold and cool shadow grey.
+query FACTS {
+  hands: "none in frame"
+  eyes: "none in frame"
+  hair: "none in frame"
+  skin: "none in frame"
+  fabric: "coarse linen napkin, visible weave, soft creases"
+  props: "cup, walnut table, linen napkin edge"
+  text_on_screen: "none"
+  colours: "warm off-white, walnut brown, pale morning gold, cool shadow grey"
+}
+
+PHYSICS: The cup sits in the front third, box 0.18,0.22,0.82,0.86, filling about 55% of frame height; the chip edge, glaze crazing and walnut pores carry the fine detail, with dust motes hanging in the light shaft.
+query PHYSICS {
+  frame_box: "0.18,0.22,0.82,0.86"
+  size_of_frame: "cup fills ~55% of frame height, centred slightly left"
+  depth_plane: "front third; table surface recedes to soft background"
+  from: "n/a — still"
+  to: "n/a — still"
+  path: "n/a — still"
+  timing: "n/a — still"
+  covers: "n/a — still"
+  fine_detail: "chip edge with exposed biscuit, glaze crazing, open walnut pores, dust motes in the light shaft"
+}
+
+DIRECTOR: 85 mm macro prime at T2.8 on a large-format cinema body, focus on the chip, 1/48 s; low window key from camera left at roughly 15° elevation with negative fill camera right holding a 3:1 ratio, 5200 K, finished in a Kodak 2383 print emulation with lifted blacks, soft highlight rolloff and fine 35 mm grain.
+query DIRECTOR {
+  camera: "large-format digital cinema body"
+  lens: "85 mm macro prime"
+  focal_mm: 85
+  t_stop: 2.8
+  focus: "locked on the chipped rim, falloff through the cup body"
+  shutter: "1/48 s, 180-degree"
+  key: "low window sun, camera left, ~15° elevation, hard-edged with soft falloff"
+  fill_ratio: "3:1, negative fill camera right"
+  rim: "none — faint tabletop bounce only"
+  white_balance_k: 5200
+  grade: "Kodak 2383 print emulation, lifted blacks, soft highlight rolloff, no clipping, fine organic 35 mm grain"
+  movement: "none — locked off"
+  method: "still"
+  why: "still medium, 0.45 m subject distance and material emphasis fix a locked-off 85 mm macro at T2.8 under one raking key"
+}
+
+OUTPUT: query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: 0
+  fps: 0
+  resolution: "3200x4000"
+  seed: 41720
+  audio: "none"
+}
+
+NEGATIVE: query NEGATIVE {
+  skin: "no waxy or oily sheen on the glaze"
+  hands: "no hands, no fingers"
+  face: "no face, no person"
+  light: "no flat on-camera flash, no clipped highlight on the rim, no double shadow"
+  text: "no warped text, no watermark, no logo"
+  other: "no unbroken rim, no glossy glaze, no plastic sheen, no second cup, no floating object, no steam"
+}

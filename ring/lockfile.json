@@ -1,0 +1,33 @@
+{
+  "_doc": "Inert data. No Hugging Face client lives in this repo. `ring verify` fails closed until every revision is a 40-character commit SHA, filled on the box that actually downloads the weights.",
+  "updated": "2026-12-04",
+  "rule": "MIT or Apache-2.0 weights only. A null revision cannot protect anything, so the gate refuses to call this pinned.",
+  "models": {
+    "kandinsky_6_pro_distill": {
+      "repo": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "license": "MIT",
+      "revision": null
+    },
+    "kandinsky_6_vsr": {
+      "repo": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+      "license": "MIT",
+      "revision": null
+    },
+    "wan22_i2v_a14b": {
+      "repo": "Wan-AI/Wan2.2-I2V-A14B",
+      "license": "Apache-2.0",
+      "revision": null
+    },
+    "wan22_s2v_14b": {
+      "repo": "Wan-AI/Wan2.2-S2V-14B",
+      "license": "Apache-2.0",
+      "revision": null
+    },
+    "qwen25_vl_7b": {
+      "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "license": "Apache-2.0",
+      "revision": null
+    }
+  },
+  "cves": ["CVE-2026-44513", "CVE-2026-44827", "CVE-2026-45804"]
+}

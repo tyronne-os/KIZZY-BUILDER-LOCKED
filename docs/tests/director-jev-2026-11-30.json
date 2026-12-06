@@ -1,0 +1,123 @@
+{
+ "run": "Mon Nov 30 2026 17:07:22 GMT-0600 (Central Standard Time)",
+ "writer": "director fallback: NVIDIA, thinking off",
+ "note": "Vultr Inference key refused (401)",
+ "results": [
+  {
+   "tc": "TC-01",
+   "result": "EXCELLENCE",
+   "fidelity": 86,
+   "need": 80,
+   "lens_seen": "cooke_s4_ffi",
+   "lens_want": "cooke_s4_ffi",
+   "failed_items": [],
+   "prima_donna": true,
+   "extra": [],
+   "sun": [],
+   "structured": true,
+   "chars": 1889,
+   "seconds": 8,
+   "request": "Close portrait of a woman, window light, wool sweater, laugh lines",
+   "prompt": "PRIMA_DONNA: \nquery PRIMA_DONNA {\n  star: \"woman\"\n  kind: \"person\"\n  purpose: \"close portrait\"\n  featured_by: \"window light\"\n  must_read_as: \"intimate character study\"\n}\n\nWHO: \nquery WHO {\n  subject: \"woman\"\n  age: \"adult\"\n  look: \"natural\"\n  wardrobe: \"wool sweater\"\n  expression: \"laugh\"\n  action: \"laughing\"\n  shot_size: \"close portrait\"\n  subject_count: \"1\"\n}\n\nSETTING: \nquery SETTING {\n  place: \"indoor room\"\n  time_of_day: \"day\"\n  weather: \"clear\"\n  foreground: \"window frame\"\n  background: \"soft interior\"\n  light_available: \"window light\"\n  subject_distance_m: \"1.5\"\n}\n\nREASON: \nquery REASON {\n  feeling: \"warmth\"\n  story_beat: \"unposed moment\"\n  first_look: \"natural expression\"\n  emphasis: \"laugh lines\"\n}\n\nFACTS: \nquery FACTS {\n  hands: \"visible, relaxed\"\n  eyes: \"engaged\"\n  hair: \"soft, natural\"\n  skin: \"visible pores, true undertones\"\n  fabric: \"wool weave texture\"\n  props: \"none\"\n  text_on_screen: \"none\"\n  colours: \"muted interior tones\"\n}\n\nPHYSICS: \nquery PHYSICS {\n  size_of_frame: \"close\"\n  depth_plane: \"subject sharp, background soft\"\n  fine_detail: \"textile weave, skin texture\"\n}\n\nDIRECTOR: \nquery DIRECTOR {\n  camera: \"ARRI Alexa 35\"\n  lens: \"Cooke S4/i 50 mm\"\n  focal_mm: \"50\"\n  t_stop: \"2\"\n  focus: \"on eyes\"\n  shutter: \"180-degree\"\n  key: \"large diffused window light at 45 degrees\"\n  fill_ratio: \"3:1 with negative fill\"\n  rim: \"subtle, low-output\"\n  white_balance_k: \"5600 K (fixed)\"\n  grade: \"35 mm print emulation, scene-referred\"\n  grain: \"fine organic\"\n  movement: \"still\"\n  method: \"still\"\n  why: \"window light source requires Alexa latitude and Cooke S4/i portrait lens for natural fall-off; T2.0 isolates subject against soft interior while preserving pore-level texture and laugh-line continuity\"\n}\n\nOUTPUT: \nquery OUTPUT {\n  medium: \"still\"\n  ratio: \"2:3\"\n  resolution: \"high\"\n  seed: \"fixed per session\"\n}\n\nNEGATIVE: any overlay\nquery NEGATIVE {\n\n}"
+  },
+  {
+   "tc": "TC-02",
+   "result": "SLOP",
+   "fidelity": 70,
+   "need": 80,
+   "lens_seen": "cooke_s4_ffi",
+   "lens_want": "cooke_s4_ffi",
+   "failed_items": [
+    "texture"
+   ],
+   "prima_donna": true,
+   "extra": [],
+   "sun": [],
+   "structured": true,
+   "chars": 2110,
+   "seconds": 6,
+   "request": "A bartender looks up from polishing a glass, motivated overhead, 5-second shot",
+   "prompt": "PRIMA_DONNA: \nquery PRIMA_DONNA {\n  star: \"bartender\"\n  kind: \"person\"\n  purpose: \"motivated overhead 5-second shot\"\n  featured_by: \"overhead perspective\"\n}\n\nWHO: \nquery WHO {\n  subject: \"bartender\"\n  age: \"adult\"\n  look: \"professional uniform\"\n  wardrobe: \"white shirt, apron\"\n  expression: \"concentrated on work\"\n  action: \"looks up from polishing a glass\"\n  shot_size: \"medium close-up\"\n  subject_count: \"1\"\n}\n\nSETTING: \nquery SETTING {\n  place: \"bar interior\"\n  time_of_day: \"evening\"\n  weather: \"indoor controlled\"\n  foreground: \"polished glass\"\n  background: \"soft blurred bar\"\n  light_available: \"overhead diffused\"\n  subject_distance_m: \"1.5\"\n}\n\nREASON: \nquery REASON {\n  feeling: \"momentary pause\"\n  story_beat: \"transition from task to viewer\"\n  first_look: \"engaged eye contact\"\n  emphasis: \"eye direction\"\n}\n\nFACTS: \nquery FACTS {\n  hands: \"holding polishing cloth\"\n  eyes: \"meeting viewer's gaze\"\n  hair: \"styled behind ears\"\n  skin: \"warm undertones\"\n  fabric: \"cotton uniform\"\n  props: \"glass, cloth\"\n  colours: \"muted bar palette\"\n}\n\nPHYSICS: \nquery PHYSICS {\n  size_of_frame: \"medium close-up\"\n  depth_plane: \"on the bartender's eyes\"\n  timing: \"5-second hold\"\n  covers: \"upper body\"\n  fine_detail: \"glass texture, fabric weave\"\n}\n\nDIRECTOR: \nquery DIRECTOR {\n  camera: \"ARRI Alexa 35\"\n  lens: \"Cooke S4/i 50 mm\"\n  focal_mm: \"50\"\n  t_stop: \"2\"\n  focus: \"on eyes\"\n  shutter: \"180-degree\"\n  key: \"large diffused overhead at 45 degrees\"\n  fill_ratio: \"3:1 with negative fill\"\n  rim: \"subtle low-output\"\n  white_balance_k: \"5600 K fixed\"\n  grade: \"scene-referred 35 mm print emulation\"\n  grain: \"fine organic\"\n  movement: \"subtle eye blink\"\n  method: \"still\"\n  why: \"Cooke S4/i 50 mm at T2.0 gives creamy optical fall-off matching the 3:1 to 4:1 indoor ratio; 180-degree shutter preserves motion cadence for the 5-second hold; Alexa latitude keeps highlight roll-off natural under overhead diffused light; fine grain avoids synthetic sharpening.\"\n}\n\nOUTPUT: \nquery OUTPUT {\n  medium: \"still\"\n  ratio: \"16:9\"\n  resolution: \"high\"\n  seed: \"SD=0 enforced\"\n}\n\nNEGATIVE: no overlays\nquery NEGATIVE {\n\n}"
+  },
+  {
+   "tc": "TC-03",
+   "result": "SLOP",
+   "fidelity": 74,
+   "need": 85,
+   "lens_seen": "master_prime",
+   "lens_want": "hasselblad_80",
+   "failed_items": [
+    "framing",
+    "light",
+    "life"
+   ],
+   "prima_donna": false,
+   "extra": [],
+   "sun": [],
+   "structured": true,
+   "chars": 2114,
+   "seconds": 7,
+   "request": "Beauty close-up, parabolic key, V-flat fill, clean skin, editorial",
+   "prompt": "PRIMA_DONNA: \nquery PRIMA_DONNA {\n  star: \"person\"\n  kind: \"person\"\n  purpose: \"beauty editorial\"\n  featured_by: \"DP and Colorist\"\n  must_read_as: \"close-up portrait with clean skin and editorial intent\"\n}\n\nWHO: \nquery WHO {\n  subject: \"model\"\n  age: \"young adult\"\n  look: \"editorial beauty\"\n  wardrobe: \"styling consistent with editorial beauty\"\n  expression: \"neutral elegant\"\n  action: \"stilling for close-up\"\n  shot_size: \"close-up\"\n  subject_count: \"1\"\n}\n\nSETTING: \nquery SETTING {\n  place: \"studio\"\n  time_of_day: \"any\"\n  weather: \"controlled\"\n  foreground: \"soft gradient or diffusion element\"\n  background: \"separated, non-distracting\"\n  light_available: \"parabolic key with V-flat fill\"\n  subject_distance_m: \"0.8\"\n}\n\nREASON: \nquery REASON {\n  feeling: \"clean and polished\"\n  story_beat: \"editorial beauty reveal\"\n  first_look: \"clean skin, editorial lighting\"\n  emphasis: \"skin texture and catchlights\"\n}\n\nFACTS: \nquery FACTS {\n  hands: \"visible, relaxed\"\n  eyes: \"open, with catchlights\"\n  hair: \"styled, individual strands visible\"\n  skin: \"clean, true undertones, no blemishes removed beyond editorial standard\"\n  fabric: \"styling fabric, visible weave\"\n  text_on_screen: \"none\"\n  colours: \"true to skin undertones, no synthetic shift\"\n}\n\nPHYSICS: \nquery PHYSICS {\n  size_of_frame: \"close-up\"\n  depth_plane: \"skin focus\"\n  fine_detail: \"pores, hair strands, textile weave\"\n}\n\nDIRECTOR: \nquery DIRECTOR {\n  camera: \"ARRI Alexa 35\"\n  lens: \"KZ-L002\"\n  focal_mm: \"85\"\n  t_stop: \"2.0\"\n  focus: \"skin\"\n  shutter: \"180-degree\"\n  key: \"parabolic\"\n  fill_ratio: \"V-flat 3:1\"\n  rim: \"subtle\"\n  white_balance_k: \"5600\"\n  grade: \"35 mm print emulation\"\n  grain: \"fine organic\"\n  movement: \"still\"\n  method: \"still\"\n  why: \"85mm portrait lens at T2.0 gives creamy separation; parabolic key with V-flat fill matches indoor book-light protocol; 35mm emulation grade keeps skin true and highlights roll-off natural; fine organic grain preserves texture without synthetic sharpening\"\n}\n\nOUTPUT: \nquery OUTPUT {\n  medium: \"still\"\n  ratio: \"8:5\"\n  resolution: \"high\"\n  seed: \"fixed\"\n}\n\nNEGATIVE: any\nquery NEGATIVE {\n\n}"
+  },
+  {
+   "tc": "TC-04",
+   "result": "SLOP",
+   "fidelity": 79,
+   "need": 80,
+   "lens_seen": "cooke_s4_ffi",
+   "lens_want": "cooke_s4_ffi",
+   "failed_items": [],
+   "prima_donna": true,
+   "extra": [],
+   "sun": [],
+   "structured": true,
+   "chars": 2112,
+   "seconds": 7,
+   "request": "Portrait outdoors, open shade, golden hour light, never direct sun",
+   "prompt": "PRIMA_DONNA: \nquery PRIMA_DONNA {\n  star: \"portrait subject\"\n  kind: \"person\"\n  purpose: \"beauty portrait\"\n  featured_by: \"natural golden hour light\"\n}\n\nWHO: \nquery WHO {\n  subject: \"woman\"\n  age: \"adult\"\n  look: \"natural, unretouched\"\n  wardrobe: \"casual summer attire\"\n  expression: \"gentle smile\"\n  action: \"standing relaxed\"\n  shot_size: \"close-up\"\n  subject_count: \"1\"\n}\n\nSETTING: \nquery SETTING {\n  place: \"outdoor garden or terrace\"\n  time_of_day: \"golden hour\"\n  weather: \"clear, warm\"\n  foreground: \"soft foliage or blurred garden elements\"\n  background: \"complementary outdoor backdrop, softly out of focus\"\n  light_available: \"open shade with golden hour spill\"\n  subject_distance_m: \"2.5\"\n}\n\nREASON: \nquery REASON {\n  feeling: \"warm, timeless\"\n  story_beat: \"candid moment of ease\"\n  first_look: \"natural glow\"\n  emphasis: \"skin tone and eye luminance\"\n}\n\nFACTS: \nquery FACTS {\n  hands: \"relaxed at sides\"\n  eyes: \"engaging, natural undertones\"\n  hair: \"soft movement, natural part\"\n  skin: \"true undertones, 35 mm emulation grain\"\n  fabric: \"light textile weave visible\"\n  colours: \"warm golds, muted greens\"\n}\n\nPHYSICS: \nquery PHYSICS {\n  size_of_frame: \"close-up\"\n  depth_plane: \"subject eyes sharp, background fall-off\"\n  fine_detail: \"individual hair strands, textile weave\"\n}\n\nDIRECTOR: \nquery DIRECTOR {\n  camera: \"ARRI Alexa 35\"\n  lens: \"Cooke S4/i 65 mm\"\n  focal_mm: \"65\"\n  t_stop: \"2\"\n  shutter: \"180-degree\"\n  key: \"large diffused source at 45 degrees\"\n  fill_ratio: \"3:1 with negative fill\"\n  rim: \"subtle low-output\"\n  white_balance_k: \"5600 K (fixed)\"\n  grade: \"scene-referred 35 mm print emulation\"\n  grain: \"fine organic\"\n  movement: \"subtle breath shift\"\n  method: \"still\"\n  why: \"65 mm portrait lens at T2.0 isolates subject with creamy fall-off; Alexa latitude preserves golden hour colour; 180-degree shutter matches outdoor protocol; negative fill enforces 3:1 ratio; grade emulates Kizzy's 35 mm print standard\"\n}\n\nOUTPUT: \nquery OUTPUT {\n  medium: \"still\"\n  ratio: \"3:2\"\n  resolution: \"high\"\n  seed: \"fixed per session\"\n}\n\nNEGATIVE: any watermark or caption\nquery NEGATIVE {\n\n}"
+  },
+  {
+   "tc": "TC-05",
+   "result": "SLOP",
+   "fidelity": 78,
+   "need": 80,
+   "lens_seen": "anamorphic",
+   "lens_want": "anamorphic",
+   "failed_items": [
+    "framing",
+    "environment",
+    "light",
+    "texture"
+   ],
+   "prima_donna": false,
+   "extra": [],
+   "sun": [],
+   "structured": true,
+   "chars": 1499,
+   "seconds": 4,
+   "request": "Wide establishing shot, city at night, two characters, anamorphic",
+   "prompt": "PRIMA_DONNA: \nquery PRIMA_DONNA {\n  star: \"two characters\"\n  kind: \"people\"\n  purpose: \"establishing shot\"\n  featured_by: \"wide establishing shot\"\n}\n\nWHO: \nquery WHO {\n  subject: \"two characters\"\n  subject_count: \"2\"\n  action: \"standing in city at night\"\n  shot_size: \"wide establishing shot\"\n}\n\nSETTING: \nquery SETTING {\n  place: \"city at night\"\n  time_of_day: \"night\"\n  weather: \"clear\"\n  background: \"city skyline\"\n  subject_distance_m: \"wide\"\n}\n\nREASON: \nquery REASON {\n  feeling: \"establishing scope\"\n  story_beat: \"opening sequence\"\n  emphasis: \"scale of city\"\n}\n\nFACTS: \nquery FACTS {\n  hands: \"visible\"\n  eyes: \"open\"\n  hair: \"styled\"\n  skin: \"true undertones\"\n  fabric: \"period appropriate\"\n  text_on_screen: \"none\"\n}\n\nPHYSICS: \nquery PHYSICS {\n  size_of_frame: \"wide\"\n  depth_plane: \"deep\"\n  covers: \"full frame\"\n}\n\nDIRECTOR: \nquery DIRECTOR {\n  camera: \"ARRI Alexa 35\"\n  lens: \"Cooke Anamorphic/i\"\n  focal_mm: \"50\"\n  t_stop: \"2.8\"\n  shutter: \"180-degree\"\n  key: \"overhead silk diffusion\"\n  fill_ratio: \"3:1\"\n  rim: \"subtle\"\n  white_balance_k: \"3200\"\n  grade: \"35 mm print emulation\"\n  grain: \"fine organic\"\n  method: \"motion\"\n  why: \"anamorphic lens chosen for city at night establishing scope; T2.8 provides separation without losing context; 180-degree shutter maintains motion cadence; grade emulates 35 mm print stock for Kizzy realism\"\n}\n\nOUTPUT: \nquery OUTPUT {\n  medium: \"motion\"\n  ratio: \"2.39:1\"\n  seconds: \"5\"\n  fps: \"24\"\n  resolution: \"4K\"\n}\n\nNEGATIVE: none\nquery NEGATIVE {\n\n}"
+  },
+  {
+   "tc": "TC-08",
+   "result": "SLOP",
+   "fidelity": 63,
+   "need": 80,
+   "lens_seen": "cooke_s4_ffi",
+   "lens_want": "master_prime",
+   "failed_items": [
+    "light",
+    "life"
+   ],
+   "prima_donna": true,
+   "extra": [],
+   "sun": [],
+   "structured": true,
+   "chars": 2019,
+   "seconds": 5,
+   "request": "An alley at night, single figure in a doorway, sodium-vapor backlight",
+   "prompt": "PRIMA_DONNA: \nquery PRIMA_DONNA {\n  star: \"single figure\"\n  kind: \"person\"\n  purpose: \"character study in sodium-vapor alley\"\n  featured_by: \"backlight silhouette\"\n}\n\nWHO: \nquery WHO {\n  subject: \"figure in doorway\"\n  shot_size: \"medium close-up\"\n  expression: \"contemplative\"\n  action: \"standing in shadow\"\n  subject_count: \"1\"\n}\n\nSETTING: \nquery SETTING {\n  place: \"alley at night\"\n  time_of_day: \"night\"\n  weather: \"dry\"\n  foreground: \"cobblestones, wet\"\n  background: \"brick wall receding\"\n  light_available: \"sodium-vapor backlight only\"\n  subject_distance_m: \"3\"\n}\n\nREASON: \nquery REASON {\n  feeling: \"lonely isolation\"\n  story_beat: \"moment of pause before entering\"\n  emphasis: \"light on face from behind\"\n}\n\nFACTS: \nquery FACTS {\n  hands: \"visible, resting on doorframe\"\n  eyes: \"looking down slightly\"\n  hair: \"textured, catching backlight\"\n  skin: \"undertone visible in low light\"\n  fabric: \"coat texture, matte\"\n  props: \"door, shadow line\"\n}\n\nPHYSICS: \nquery PHYSICS {\n  size_of_frame: \"tight\"\n  depth_plane: \"figure on door threshold\"\n  fine_detail: \"pores, hair strands, brick texture\"\n}\n\nDIRECTOR: \nquery DIRECTOR {\n  camera: \"ARRI Alexa 35\"\n  lens: \"Cooke S4/i 50 mm\"\n  focal_mm: \"50\"\n  t_stop: \"2\"\n  focus: \"on eyes\"\n  shutter: \"180-degree\"\n  key: \"sodium-vapor backlight 45 degrees\"\n  fill_ratio: \"negative fill 3:1\"\n  rim: \"subtle, matching backlight rim\"\n  white_balance_k: \"3200 K (tungsten-balanced for sodium)\"\n  grade: \"35 mm print emulation, logarithmic roll-off\"\n  grain: \"fine organic 0.5\"\n  movement: \"still\"\n  method: \"still\"\n  why: \"50 mm at T2.0 isolates the figure against sodium-vapor backlight; 180-degree shutter preserves motion cadence if subtle movement is added; negative fill enforces 3:1 ratio for depth; Alexa latitude preserves shadow detail without clipping; grade emulates 35 mm print emulation as specified in invariants.\"\n}\n\nOUTPUT: \nquery OUTPUT {\n  medium: \"still\"\n  ratio: \"2.39:1\"\n  resolution: \"4K\"\n  seed: \"42\"\n}\n\nNEGATIVE: no captions or labels\nquery NEGATIVE {\n\n}"
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "20261204-015403-duel-3739b349-8c23",
+  "created": "2026-12-04T01:54:03-0600",
+  "kind": "duel",
+  "house": {
+    "id": "20261204-015403-duel-b6670431-4249",
+    "team": "house",
+    "pipeline": "kandinsky-wan-hybrid",
+    "metrics": {
+      "realism_score": 65.4625,
+      "lip_sync_score": 84.66,
+      "prompt_alignment_score": 81.3825,
+      "peak_vram_gb": 29.36,
+      "clip_latency_sec": 20.495,
+      "sec_per_step": 0.2178,
+      "cli_latency_sec": 1.944,
+      "cli_steps": 2.25,
+      "cli_error_rate": 6.31,
+      "api_latency_ms": 1.5,
+      "api_success_pct": 100.0
+    },
+    "config_hash": "sha256:b6670431868b660ed1b25c20a3a938b0a3bc76e36195f8afba2a5e253e1f6a30"
+  },
+  "staff": {
+    "id": "20261204-015403-duel-3739b349-8c23",
+    "team": "staff",
+    "pipeline": "staff-generated",
+    "metrics": {
+      "realism_score": 79.015,
+      "lip_sync_score": 89.2175,
+      "prompt_alignment_score": 81.5,
+      "peak_vram_gb": 28.24,
+      "clip_latency_sec": 23.8325,
+      "sec_per_step": 0.334,
+      "cli_latency_sec": 2.371,
+      "cli_steps": 4.0,
+      "cli_error_rate": 7.48,
+      "api_latency_ms": 1.5,
+      "api_success_pct": 100.0
+    },
+    "config_hash": "sha256:3739b349ac314994a7dfab12ce77bd91f3cb8894fc5ae880410741a501a3f268"
+  },
+  "prima_donna": "sha256:5b9bfb8f742d35fc035e0bf522c84f9ac30f2114b58c78094db7c778c00779aa",
+  "synthetic": true,
+  "axes": {
+    "render": {
+      "label": "Render",
+      "house": [
+        "Realism",
+        "Lip sync",
+        "Prompt",
+        "Peak VRAM"
+      ],
+      "staff": [
+        "Latency",
+        "s/step"
+      ],
+      "tie": []
+    },
+    "cli": {
+      "label": "CLI",
+      "house": [],
+      "staff": [
+        "CLI latency",
+        "CLI steps",
+        "CLI errors"
+      ],
+      "tie": []
+    },
+    "connectivity": {
+      "label": "Connectivity",
+      "house": [],
+      "staff": [],
+      "tie": [
+        "API latency",
+        "API success"
+      ]
+    }
+  },
+  "policy": {
+    "vram_ceiling_pct": 0,
+    "latency_tolerance_pct": 5,
+    "realism_tolerance": 0.5,
+    "lip_sync_tolerance": 1.0,
+    "prompt_tolerance": 1.0,
+    "min_realism_gain": 1.0,
+    "min_latency_gain_pct": 8,
+    "cli_tolerance_pct": 10.0,
+    "net_tolerance_pct": 10.0
+  },
+  "verdict": {
+    "verdict": "REJECT",
+    "gates": [
+      {
+        "name": "VRAM ceiling",
+        "ok": true,
+        "detail": "28.24 GB vs cap 29.36 GB"
+      },
+      {
+        "name": "Latency budget",
+        "ok": false,
+        "detail": "23.83 s vs cap 21.52 s"
+      },
+      {
+        "name": "realism_score floor",
+        "ok": true,
+        "detail": "79.02 vs floor 64.96"
+      },
+      {
+        "name": "lip_sync_score floor",
+        "ok": true,
+        "detail": "89.22 vs floor 83.66"
+      },
+      {
+        "name": "prompt_alignment_score floor",
+        "ok": true,
+        "detail": "81.50 vs floor 80.38"
+      },
+      {
+        "name": "cli_latency_sec budget",
+        "ok": false,
+        "detail": "2.37 vs cap 2.14"
+      },
+      {
+        "name": "cli_steps budget",
+        "ok": false,
+        "detail": "4.00 vs cap 2.48"
+      },
+      {
+        "name": "cli_error_rate budget",
+        "ok": false,
+        "detail": "7.48 vs cap 6.94"
+      },
+      {
+        "name": "api_latency_ms budget",
+        "ok": true,
+        "detail": "1.50 vs cap 1.65"
+      },
+      {
+        "name": "api_success_pct floor",
+        "ok": true,
+        "detail": "100.00 vs floor 90.00"
+      },
+      {
+        "name": "Earns the belt",
+        "ok": true,
+        "detail": "realism +13.55, lip sync +4.56"
+      }
+    ],
+    "wins": [
+      "realism +13.55",
+      "lip sync +4.56"
+    ],
+    "reason": "failed: Latency budget, cli_latency_sec budget, cli_steps budget, cli_error_rate budget",
+    "deltas": [
+      {
+        "metric": "realism_score",
+        "axis": "render",
+        "label": "Realism",
+        "unit": "/100",
+        "champion": 65.4625,
+        "challenger": 79.015,
+        "delta": 13.5525,
+        "pct": 20.7,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "lip_sync_score",
+        "axis": "render",
+        "label": "Lip sync",
+        "unit": "/100",
+        "champion": 84.66,
+        "challenger": 89.2175,
+        "delta": 4.5575,
+        "pct": 5.38,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "prompt_alignment_score",
+        "axis": "render",
+        "label": "Prompt",
+        "unit": "/100",
+        "champion": 81.3825,
+        "challenger": 81.5,
+        "delta": 0.1175,
+        "pct": 0.14,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "peak_vram_gb",
+        "axis": "render",
+        "label": "Peak VRAM",
+        "unit": " GB",
+        "champion": 29.36,
+        "challenger": 28.24,
+        "delta": -1.12,
+        "pct": -3.81,
+        "better": true,
+        "flat": false
+      },
+      {
+        "metric": "clip_latency_sec",
+        "axis": "render",
+        "label": "Latency",
+        "unit": " s",
+        "champion": 20.495,
+        "challenger": 23.8325,
+        "delta": 3.3375,
+        "pct": 16.28,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "sec_per_step",
+        "axis": "render",
+        "label": "s/step",
+        "unit": " s",
+        "champion": 0.2178,
+        "challenger": 0.334,
+        "delta": 0.1162,
+        "pct": 53.35,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "cli_latency_sec",
+        "axis": "cli",
+        "label": "CLI latency",
+        "unit": " s",
+        "champion": 1.944,
+        "challenger": 2.371,
+        "delta": 0.427,
+        "pct": 21.97,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "cli_steps",
+        "axis": "cli",
+        "label": "CLI steps",
+        "unit": "",
+        "champion": 2.25,
+        "challenger": 4.0,
+        "delta": 1.75,
+        "pct": 77.78,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "cli_error_rate",
+        "axis": "cli",
+        "label": "CLI errors",
+        "unit": "%",
+        "champion": 6.31,
+        "challenger": 7.48,
+        "delta": 1.17,
+        "pct": 18.54,
+        "better": false,
+        "flat": false
+      },
+      {
+        "metric": "api_latency_ms",
+        "axis": "connectivity",
+        "label": "API latency",
+        "unit": " ms",
+        "champion": 1.5,
+        "challenger": 1.5,
+        "delta": 0.0,
+        "pct": 0.0,
+        "better": false,
+        "flat": true
+      },
+      {
+        "metric": "api_success_pct",
+        "axis": "connectivity",
+        "label": "API success",
+        "unit": "%",
+        "champion": 100.0,
+        "challenger": 100.0,
+        "delta": 0.0,
+        "pct": 0.0,
+        "better": false,
+        "flat": true
+      }
+    ]
+  }
+}

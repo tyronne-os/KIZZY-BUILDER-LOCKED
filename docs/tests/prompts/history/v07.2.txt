@@ -1,0 +1,104 @@
+PRIMA_DONNA: A single stream of espresso falls into a warmed white demitasse and crema blooms across the surface — hero of a ten-second specialty coffee film that must prove freshness and body.
+query PRIMA_DONNA {
+  star: "the espresso pour — one dark stream landing in a warmed white demitasse, crema blooming and doming across the surface"
+  kind: "thing"
+  purpose: "hero product film for a specialty coffee brand, proving freshness, body and heat in ten seconds"
+  must_read_as: "a real, hot, freshly pulled shot of espresso — never a syrup, a simulation or CGI liquid"
+  featured_by: "macro framing on the crema dome and the falling stream, steam caught by the rim light"
+}
+
+WHO: A bottomless portafilter extraction, seconds old, pours into the cup; the stream narrows, thickens and folds as the crema rises and domes. Macro close-up, one subject.
+query WHO {
+  subject: "a bottomless portafilter espresso extraction pouring into a warmed demitasse"
+  age: "seconds old — a fresh extraction"
+  look: "dark walnut-brown liquid, tiger-striped crema, fine tight bubbles, glossy meniscus"
+  wardrobe: "none"
+  expression: "none"
+  action: "the stream narrows, thickens and folds into the cup as the crema rises and domes"
+  shot_size: "macro close-up"
+  subject_count: "1"
+}
+
+SETTING: A dark walnut counter in a quiet coffee bar at morning, still air, three beans soft in the foreground, matte black backsplash behind. Controlled studio light, subject at 0.35 m.
+query SETTING {
+  place: "a dark walnut counter in a quiet specialty coffee bar, matte ceramic and brushed steel within frame"
+  time_of_day: "morning"
+  weather: "indoors, still air"
+  foreground: "the demitasse rim and three coffee beans, softly out of focus"
+  background: "matte black backsplash falling into shadow, one soft gradient"
+  light_available: "controlled studio light, low ambient"
+  subject_distance_m: "0.35"
+}
+
+REASON: Warm, precise, appetising: the moment the shot is pulled, freshness made visible; the first look lands on the glossy crema dome and the falling stream.
+query REASON {
+  feeling: "warm, precise, appetising, quietly luxurious"
+  story_beat: "the shot is pulled and the crema forms — freshness made visible"
+  first_look: "the glossy crema dome and the falling stream"
+  emphasis: "crema texture and the behaviour of the stream"
+}
+
+FACTS: No hands in frame. Walnut brown, caramel, cream white, matte black, brushed steel; bottomless portafilter, warmed demitasse, three beans, no text.
+query FACTS {
+  hands: "none in frame"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "none"
+  props: "bottomless portafilter, warmed white demitasse, three coffee beans, small steel pitcher out of focus"
+  text_on_screen: "none"
+  colours: "walnut brown, caramel, cream white, matte black, brushed steel"
+}
+
+PHYSICS: The cup fills the lower two-thirds, the stream entering top-centre; the camera pushes in along the stream axis, drifting slightly left and down, from cup-and-spout to a tight crema dome across ten continuous seconds.
+query PHYSICS {
+  frame_box: "0.18,0.12,0.82,0.88"
+  size_of_frame: "demitasse fills the lower two-thirds, stream enters top-centre"
+  depth_plane: "crema surface is the focus plane; portafilter spout sits 4 cm above it"
+  from: "a wider frame holding the cup rim, the spout and the full falling stream"
+  to: "a tight frame on the crema dome as it domes, pops and settles"
+  path: "slow push-in along the stream axis, drifting 2 cm left and 1 cm down, no orbit, no rack focus"
+  timing: "0–2 s stream establishes, 2–7 s push-in as crema blooms, 7–10 s settle with steam curling"
+  covers: "the full 10 s as one continuous move"
+  fine_detail: "individual crema bubbles popping, a thin ribbon of darker liquid folding under the surface, steam bending in the key light"
+}
+
+DIRECTOR: 100 mm macro at f/5.6 on a slider, 1/48 s, large softbox key at 45° back-left, 1:3 fill, strip rim grazing the steam; warm neutral grade, fine grain.
+query DIRECTOR {
+  camera: "macro-capable cinema camera on a slider"
+  lens: "100mm macro prime"
+  focal_mm: "100"
+  t_stop: "f/5.6"
+  focus: "manual, locked on the crema surface"
+  shutter: "1/48 s, 180° at 24 fps"
+  key: "large diffused softbox, 60x90 cm, at 45° back-left, 1.5 m from subject"
+  fill_ratio: "1:3"
+  rim: "narrow strip light behind the cup at camera right, grazing the steam"
+  white_balance_k: "5200"
+  grade: "warm neutral, low contrast, rich browns, protected highlights on the crema"
+  grain: "fine 35mm-like grain, minimal"
+  movement: "slow push-in with micro drift"
+  method: "motion"
+  why: "macro shot size, 0.35 m subject distance and a texture-led emphasis demand a long lens at a working aperture; the 10 s runtime and required camera move make it motion, not a still"
+}
+
+OUTPUT: Ten seconds, 24 fps, 16:9, 4K, room tone and the gurgle of extraction.
+query OUTPUT {
+  medium: "video"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "3840x2160"
+  seed: "441207"
+  audio: "yes — quiet room tone and the soft gurgle of extraction, no music"
+}
+
+NEGATIVE: No hands, faces, text, logos, milk, latte art, hard hotspots, coloured gels or CGI liquid.
+query NEGATIVE {
+  skin: "no hands, no faces, no skin"
+  hands: "none"
+  face: "none"
+  light: "no hard specular hotspots, no flat on-camera flash, no coloured gels"
+  text: "no text, no logos, no watermarks"
+  other: "no milk, no latte art, no sugar, no spoons, no clutter, no speed ramps, no CGI liquid"
+}

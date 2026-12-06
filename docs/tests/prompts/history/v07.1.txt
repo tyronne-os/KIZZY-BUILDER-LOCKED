@@ -1,0 +1,107 @@
+PRIMA_DONNA
+The star is the espresso itself: a single dark rope of coffee falling into a warm-white demitasse, the crema blooming across the surface, and a thin column of steam. Purpose is a 10-second premium coffee spot where the liquid, not the machine, is the hero.
+
+query PRIMA_DONNA {
+  subject: "espresso pour, crema, steam"
+  hero: "the liquid"
+  purpose: "premium coffee commercial, 10 seconds"
+  human_presence: "none"
+}
+
+WHO
+Macro scale, no people, no hands. The frame is filled by three materials only: dark coffee, tan crema, and glazed ceramic.
+
+query WHO {
+  shot_size: "macro"
+  subjects: ["bottomless portafilter basket", "espresso stream", "warm-white demitasse", "crema surface", "steam"]
+  people: "none"
+  hands: "none"
+}
+
+SETTING
+A dark charcoal seamless backdrop with a soft gradient falloff, a brushed stainless steel drip tray with fine concentric machining lines, and the cup sitting on it. Lighting plan: key is a large softbox at 45 degrees camera-left, low and close, raking the crema; fill is a white bounce card camera-right at one quarter key; rim is a hard bare bulb behind and below the cup at 20 degrees, aimed up through the steam; background is unlit and falls to near-black.
+
+query SETTING {
+  subject_distance_m: 0.22
+  light_available: "controlled studio, low key"
+  key: "large softbox, 45 deg camera-left, low"
+  fill: "white bounce card camera-right, 25 percent of key"
+  rim: "hard bare bulb behind and below cup, 20 deg up, through steam"
+  background: "charcoal seamless, unlit, near-black falloff"
+  surface: "brushed stainless drip tray, fine concentric machining lines"
+  props: "warm-white glazed demitasse, thin unglazed foot"
+}
+
+REASON
+The emphasis is material truth: the wet sheen on the crema, the matte-to-gloss transition on the ceramic, the visible curl of real steam. Every reflection must have a source in the lighting plan.
+
+query REASON {
+  emphasis: "texture and material truth"
+  mood: "quiet, precise, expensive"
+  reflections: "crema sheen, ceramic specular highlight, soft steel smear on tray"
+}
+
+FACTS
+Shot A: a bottomless portafilter basket, espresso emerging as thin streams that converge into one dark rope, falling 6 cm into the cup. Shot B: the cup in profile, crema surface filling the lower half of frame, tiger-striped tan foam spreading from the center outward, steam rising in slow ribbons against the dark background.
+
+query FACTS {
+  shot_a: "bottomless basket, streams converge to one rope, 6 cm fall into cup"
+  shot_b: "cup profile, crema surface, tiger-striping spreads outward, steam ribbons"
+  cup: "warm-white glaze, 60 ml demitasse"
+  crema_color: "hazel to pale tan, mottled"
+  steam: "thin, real, backlit"
+}
+
+PHYSICS
+Shot A runs 0.0 to 5.0 s: camera starts 0.22 m from the spout at 15 degrees below the spout axis and dollies straight in to 0.16 m while rising 2 cm and tilting up 3 degrees, ease-in-out, constant slow speed; at the start the frame covers the basket rim and spout, at the end the cup rim fills the lower two-thirds with the crema surface visible. Shot B runs 5.0 to 10.0 s: camera arcs 30 degrees right around the cup from a 90-degree profile at 0.18 m to a three-quarter view at 0.20 m, easing out to a full stop at 9.6 s; at 9.2 s the last single drop falls from the spout and the crema surface ripples outward and settles by 10.0 s. Micro movement throughout: bubbles nucleate and pop on the crema, steam curls in slow asymmetric ribbons, the stream's surface shivers.
+
+query PHYSICS {
+  shot_a_from: "0.22 m, 15 deg below spout axis"
+  shot_a_to: "0.16 m, 5 deg below, +2 cm rise, +3 deg tilt up"
+  shot_a_path: "straight dolly in with slight rise"
+  shot_a_timing: "0.0-5.0 s, ease-in-out, constant slow"
+  shot_a_covers: "start: basket rim and spout; end: cup rim lower two-thirds, crema visible"
+  shot_b_from: "90 deg profile, 0.18 m, cup center-left"
+  shot_b_to: "60 deg three-quarter, 0.20 m, cup centered"
+  shot_b_path: "30 deg arc right around cup, slight pull back"
+  shot_b_timing: "5.0-10.0 s, ease-out to full stop at 9.6 s"
+  shot_b_covers: "crema surface, steam column against dark ground, rim light on cup edge"
+  micro_movement: "bubbles nucleate and pop, steam curls asymmetrically, stream surface shivers"
+  beat: "single last drop at 9.2 s, crema ripples outward, settles by 10.0 s"
+  capture: "240 fps conformed to 24 fps, 10x slow motion"
+}
+
+DIRECTOR
+100mm macro on a motion-control rig, method motion. The macro shot size, 0.22 m subject distance, texture emphasis and video medium all point to motion; the camera moves are small and mechanical so the liquid does the moving.
+
+query DIRECTOR {
+  lens: "100mm macro"
+  aperture: "f/4"
+  method: "motion"
+  rig: "motion control, repeatable"
+  why: "macro shot_size + 0.22 m distance + texture emphasis + video medium = motion"
+  shutter: "1/480 s at 240 fps"
+  focus: "locked on crema surface, no hunting"
+}
+
+OUTPUT
+Two 5-second shots, 10 seconds total, 3840x2160, 16:9, 24 fps, warm neutral low-key grade, no text burned in. Sound: low room tone, the soft hiss of the pump, the pour pitched down an octave, one delicate ceramic tick at 9.6 s.
+
+query OUTPUT {
+  medium: "video"
+  duration_s: 10
+  shots: 2
+  fps: 24
+  resolution: "3840x2160"
+  aspect_ratio: "16:9"
+  grade: "warm neutral, low key, deep blacks"
+  type_space: "lower-left third of shot B clean"
+  sound: "room tone, pump hiss, pitched-down pour, ceramic tick at 9.6 s"
+}
+
+NEGATIVE
+No hands, faces, people, text, logos or branding. No milk, sugar, spoons or pastries. No splashing, spills or messy overflow. No CG or cartoon steam, no fake volumetric fog. No whip pans, zooms, lens flare, dust motes or bokeh balls. No oversaturation, no crushed detail in the crema, no strobing or judder from the slow motion.
+
+query NEGATIVE {
+  exclude: ["hands", "faces", "people", "text", "logos", "milk", "sugar", "spoons", "splashing", "spills", "cg steam", "fog", "whip pan", "zoom", "lens flare", "dust motes", "oversaturation", "judder"]
+}

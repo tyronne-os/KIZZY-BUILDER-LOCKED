@@ -1,0 +1,32 @@
+Done. Next.
+Yes.
+Ship it.
+Two files changed.
+Green.
+No.
+Restart at nine.
+One server.
+Log it.
+Tests pass.
+Red.
+Later.
+Fixed.
+Queue empty.
+Ask TJ.
+Cost: $0.
+Ready.
+Stop.
+Same bug.
+Try again.
+One line.
+Half done.
+Clean run.
+Waiting.
+Not yet.
+Go.
+Recheck.
+Down.
+Up.
+Note it.
+Kill it.
+Enough.

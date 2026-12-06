@@ -1,0 +1,104 @@
+PRIMA_DONNA: A welder in her mid-thirties is the star, caught the instant she flips her helmet up. The purpose is to show a working tradeswoman mid-shift, read as labour rather than a fashion frame.
+query PRIMA_DONNA {
+  star: "a welder in her mid-thirties"
+  kind: "person"
+  purpose: "show a working tradeswoman mid-shift, the moment the arc goes out"
+  must_read_as: "a real fabricator at the bench, not a model styled as one"
+  featured_by: "the lifted mask hinge and the sparks still falling past her face"
+}
+
+WHO: She is 34, broad-shouldered, with a soot-smudged jaw and a squint that has not adjusted yet. She wears a scorched leather welding jacket over a grey henley, sleeves pushed to the elbow, and lifts the mask with her gloved right hand.
+query WHO {
+  subject: "a welder lifting her welding mask"
+  age: "34"
+  look: "broad-shouldered, soot-smudged jaw, faint burn scar on the left cheekbone"
+  wardrobe: "scorched oxblood leather welding jacket, grey henley, sleeves to the elbow, heavy gauntlet gloves"
+  expression: "squinting, jaw loose, relief and adrenaline settling at once"
+  action: "right hand flipping the mask up off her face"
+  shot_size: "medium close-up"
+  subject_count: "1"
+}
+
+SETTING: A fabrication shop at 4pm, roller door half open, cold daylight mixing with the arc's afterglow. Foreground is a steel bench edge and a clamp; background is a rack of stock and fume haze drifting through the light, with cool window light from camera left and warm arc residue from the weld point, subject at 1.6 m.
+query SETTING {
+  place: "steel fabrication workshop"
+  time_of_day: "late afternoon, 4pm"
+  weather: "overcast outside, roller door half open"
+  foreground: "steel bench edge, a clamp, a stinger cable"
+  background: "rack of steel stock, fume haze in the light"
+  light_available: "mixed: cool window light camera left, warm arc bounce camera right"
+  subject_distance_m: "1.6"
+}
+
+REASON: The feeling is relief and adrenaline settling at once. The story beat is the half-second between the arc going out and her seeing the room again, with the first look landing on her eyes and then the sparks.
+query REASON {
+  feeling: "relief, fatigue, adrenaline draining"
+  story_beat: "the half-second after the arc goes out"
+  first_look: "her eyes, then the falling sparks"
+  emphasis: "face and falling sparks held in the same frame"
+}
+
+FACTS: Hands are gloved, knuckles scuffed, one thumb hooked under the mask lip. Eyes are dark and watering slightly from the arc with a live catch-light; hair is pulled back, damp at the temples, strands escaping; skin shows pores, fine forearm hair and a small burn scar. Leather has stitch wear and a scorched cuff; props are the lifted helmet, a stinger and a half-finished fillet weld; colours are soot black, oxblood, steel grey and orange sparks.
+query FACTS {
+  hands: "gloved, scuffed knuckles, thumb hooked under the mask lip"
+  eyes: "dark, watering from the arc, live catch-light"
+  hair: "pulled back, damp at the temples, loose strands"
+  skin: "visible pores, fine forearm hair, small burn scar on left cheekbone, true undertones"
+  fabric: "heavy leather with stitch wear and a scorched cuff, henley with a worn collar"
+  props: "lifted welding helmet, stinger, half-finished fillet weld"
+  text_on_screen: "none"
+  colours: "soot black, oxblood leather, steel grey, orange sparks"
+}
+
+PHYSICS: She sits slightly right of centre, head and shoulders filling the upper two-thirds, sparks crossing the lower left. The frame is a still, so the sparks are frozen as short bright dashes with slight motion blur, and the fume haze catches the rim light.
+query PHYSICS {
+  frame_box: "0.18,0.06,0.86,0.94"
+  size_of_frame: "subject fills 62% of frame height"
+  depth_plane: "mid-ground, 1.6 m from lens"
+  from: "n/a, still frame"
+  to: "n/a, still frame"
+  path: "n/a, still frame"
+  timing: "n/a, still frame"
+  covers: "the eyes, the mask hinge, the falling sparks"
+  fine_detail: "spark trails as short bright dashes with slight motion blur, fume haze catching the rim light, leather grain resolved"
+}
+
+DIRECTOR: A 35 mm-format digital cinema body on a shoulder rig with a 50 mm prime, mild edge falloff, T2.2, focus on the near eye and about 12 cm of depth of field. Key is cool window light from camera left at 45 degrees, 3:1 key-to-fill, warm arc bounce as rim from camera right, 5200 K, finished with a print-emulation grade, true skin undertones, no clipping and fine organic grain.
+query DIRECTOR {
+  camera: "35 mm-format digital cinema body, handheld on a shoulder rig"
+  lens: "50 mm prime, mild field curvature, gentle edge falloff"
+  focal_mm: "50"
+  t_stop: "T2.2"
+  focus: "near eye, depth of field about 12 cm, ears and background softening"
+  shutter: "1/50 s, 180-degree shutter"
+  key: "cool window light from camera left, 45 degrees, soft"
+  fill_ratio: "3:1"
+  rim: "warm arc bounce from camera right, low intensity"
+  white_balance_k: "5200"
+  grade: "print-emulation grade, Portra 400 character, true skin undertones, no clipping, fine organic grain"
+  grain: "fine, organic, ISO 800 character"
+  movement: "none, still"
+  method: "still"
+  why: "medium close-up at 1.6 m with mixed light and emphasis on face plus sparks decides a 50 mm at T2.2, 3:1 key-to-fill and a print-emulation grade"
+}
+
+OUTPUT: A single vertical still, 4:5, full resolution, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096 x 5120"
+  seed: "41827"
+  audio: "none"
+}
+
+NEGATIVE: No waxy or airbrushed skin, no extra fingers or fused knuckles, no doll-like symmetry or dead eyes, no artificial studio light or flat on-axis flash, no warped text or logos, no CGI render or illustration.
+query NEGATIVE {
+  skin: "plastic skin, waxy sheen, airbrushed pores, uniform tone"
+  hands: "extra fingers, fused knuckles, wrong glove anatomy"
+  face: "doll-like symmetry, dead eyes, no catch-light"
+  light: "artificial studio light, flat on-axis flash, hyper-HDR glow"
+  text: "warped text, logos, watermarks"
+  other: "CGI render, illustration, extra limbs, sparks with no source"
+}

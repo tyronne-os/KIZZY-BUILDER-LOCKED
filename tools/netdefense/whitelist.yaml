@@ -1,0 +1,12 @@
+# Kizzy CrowdSec allowlist (WO-4, written 2026-12-01 23:28 CST). Installed by TJ to
+# /etc/crowdsec/parsers/s02-enrich/kizzy-whitelist.yaml (tools/netdefense/INSTALL.md step 10).
+# Events from these addresses are dropped before any decision, so CrowdSec can never ban them.
+name: kizzy/whitelists
+description: "Never block the gateway, loopback or this computer"
+whitelist:
+  reason: "own network"
+  ip:
+    - "127.0.0.1"
+    - "::1"
+    - "192.168.1.254"
+    - "192.168.1.79"

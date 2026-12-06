@@ -1,0 +1,14 @@
+{
+  "case": "dialogue",
+  "seed": 41002,
+  "metrics": {
+    "realism_score": 74.04,
+    "lip_sync_score": 70.44,
+    "prompt_alignment_score": 73.71,
+    "peak_vram_gb": 27.67,
+    "clip_latency_sec": 23.29,
+    "sec_per_step": 0.1345
+  },
+  "artifacts": [],
+  "note": "synthetic dry-run: this number was generated, not measured"
+}

@@ -1,0 +1,103 @@
+PRIMA_DONNA: The star is the sheet itself — a two-ink risograph jazz-night poster, lit so the ink sits on the paper. It must read as hand-pulled, never a digital mockup.
+query PRIMA_DONNA {
+  star: "the printed risograph sheet"
+  kind: "thing"
+  purpose: "two-ink risograph poster for a jazz night"
+  must_read_as: "hand-pulled riso print, not a digital mockup"
+  featured_by: "raking tungsten light across the paper tooth"
+}
+
+WHO: A tenor player in his forties, eyes shut, cheeks full, horn lifted and head tipped back mid-phrase, printed at medium shot inside the poster.
+query WHO {
+  subject: "tenor saxophonist printed in the poster"
+  age: "forties"
+  look: "close-cropped hair, strong jaw, broad brow"
+  wardrobe: "dark suit, open collar, no tie"
+  expression: "eyes shut, cheeks full, mouth on the mouthpiece"
+  action: "horn lifted, head tipped back mid-phrase"
+  shot_size: "medium shot within the full sheet"
+  subject_count: "1"
+}
+
+SETTING: Flat on a studio table at night, no window: single raking tungsten from upper left, white bounce card lower right, dark table falling to shadow, sheet edge curling in the foreground.
+query SETTING {
+  place: "studio table, poster flat on cream stock"
+  time_of_day: "night, no window"
+  weather: "none, indoors"
+  foreground: "trimmed sheet edge with a slight curl at lower left"
+  background: "dark neutral table falling to shadow"
+  light_available: "single raking tungsten upper left plus white bounce card lower right"
+  subject_distance_m: "0.9"
+}
+
+REASON: It exists for the hush before the horn speaks; the first look should be the pink and teal layers sliding off register. Lineage: Reid Miles' Blue Note sleeves, riso zine culture, Swiss condensed type.
+query REASON {
+  feeling: "late-set hush"
+  story_beat: "the instant before the horn speaks"
+  first_look: "pink and teal layers sliding off register"
+  emphasis: "deliberate misregistration and paper tooth"
+}
+
+FACTS: Halftone dots read as pores and fine hair; the suit is flat teal with pink dot shadow; type is condensed caps, 'JAZZ NIGHT' over a date line.
+query FACTS {
+  hands: "both hands on the horn body, keys under the fingers"
+  eyes: "closed, lashes printed as single ink strokes"
+  hair: "fine strands as individual ink lines"
+  skin: "halftone dots reading as pores and fine hair"
+  fabric: "suit flat teal with pink dot shadow"
+  props: "tenor sax, brass bell catching a pink highlight"
+  text_on_screen: "'JAZZ NIGHT' condensed caps; 'FRI 14 NOV · 9PM · THE BASEMENT'"
+  colours: "Fluorescent Pink #FF48B0, Teal #00838A, overprint plum #3A1B3F, cream stock #F2EAD9"
+}
+
+PHYSICS: Full sheet in frame; the pink layer sits 1.5 mm up-left of the teal, 45 lpi dots, ink squash at the trimmed edge.
+query PHYSICS {
+  frame_box: "0.06,0.05,0.94,0.95"
+  size_of_frame: "full sheet, edges visible"
+  depth_plane: "the paper surface"
+  from: "n/a — still"
+  to: "n/a — still"
+  path: "n/a — still"
+  timing: "n/a — still"
+  covers: "whole sheet"
+  fine_detail: "pink layer offset 1.5 mm up-left of teal; 45 lpi dots; ink squash at the trimmed edge"
+}
+
+DIRECTOR: An 80 mm macro at T8 holds the whole sheet sharp; raking tungsten at 4:1 with a white bounce card; riso print-emulation grade, paper white at 92 IRE, no clipping.
+query DIRECTOR {
+  camera: "large-format repro stand, plumb to the sheet"
+  lens: "80 mm macro, flat-field"
+  focal_mm: "80"
+  t_stop: "8"
+  focus: "full sheet sharp corner to corner, deep depth of field"
+  shutter: "1/125"
+  key: "single raking tungsten 3200 K, 25° above the sheet from upper left"
+  fill_ratio: "4:1, white bounce card at lower right"
+  rim: "none"
+  white_balance_k: "3200"
+  grade: "riso print emulation: paper white held at 92 IRE, no clipping, true ink hues, fine organic grain, no synthetic sharpening"
+  movement: "none"
+  method: "still"
+  why: "SETTING.subject_distance_m and OUTPUT.medium fix a flat still; the 4:1 raking key from SETTING.light_available is what makes ink relief and misregistration legible"
+}
+
+OUTPUT: One still, 4:5, 4096×5120, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "4417"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra fingers, warped text, four-colour CMYK look, gloss, mockup frame or watermark.
+query NEGATIVE {
+  skin: "plastic or waxy sheen, airbrushed pores, uniform digital gradient"
+  hands: "extra or fused fingers, wrong key count"
+  face: "doll-like symmetry, uncanny stare"
+  light: "flat on-camera flash, raw overhead sun, clipped highlights, blown paper white"
+  text: "warped, garbled or mis-kerned lettering, digital drop shadows"
+  other: "four-colour CMYK look, gloss stock, mockup frame, watermark, HDR glow"
+}

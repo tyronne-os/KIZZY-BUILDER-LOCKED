@@ -1,0 +1,12 @@
+{"prompt": "What is the shop?", "reply": " The shop is where the Highclere family is made."}
+{"prompt": "What does the ledger hold?", "reply": " The base hash, the license and every operation."}
+{"prompt": "Where may a run write?", "reply": " Only inside the folder it was given."}
+{"prompt": "How does a checkpoint load?", "reply": " With weights_only, and it refuses a strange path."}
+{"prompt": "Name the three stages.", "reply": " Pretrain, sft and dpo."}
+{"prompt": "What does pretrain learn?", "reply": " The shape of the language from a plain text file."}
+{"prompt": "What does sft learn?", "reply": " To answer a question with a short reply."}
+{"prompt": "What does dpo learn?", "reply": " Which of two replies a person prefers."}
+{"prompt": "Why is the tokenizer byte level?", "reply": " So no word is ever unknown."}
+{"prompt": "How many tokens does a byte level tokenizer start with?", "reply": " Two hundred and fifty six."}
+{"prompt": "What is the lab?", "reply": " This computer. The lab never leaves the house."}
+{"prompt": "When does billing end?", "reply": " When the rented server is stopped."}

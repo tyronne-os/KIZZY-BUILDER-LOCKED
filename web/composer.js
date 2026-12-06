@@ -99,17 +99,15 @@
       $id('kcGh').textContent = s.github.ok ? `● GitHub: ${s.github.user}` : `○ ${s.github.error}`;
       $id('kcHf').textContent = s.hf.ok ? `● Hugging Face: ${s.hf.user}${s.hf.pro ? ' (Pro)' : ''}` : `○ ${s.hf.error}`;
       $id('kcGhDot').classList.toggle('on', s.github.ok && s.hf.ok);
+      /* TJ, 2026-11-29: nothing points at Hugging Face, so the Space links were removed (first wall audit 2026-12-01 CST).
+         Spaces are listed as plain text, never as links out. */
       const all = s.hf.spaces || [];
-      /* Only what matters here: the Kizzy Spaces and anything running. The rest is one link away. */
       const shown = all.filter((x) => /\/kizzy/i.test(x.id) || x.stage === 'RUNNING');
-      const more = el('a', `all ${all.length} Spaces ↗`);
-      more.href = `https://huggingface.co/${s.hf.user}`; more.target = '_blank'; more.rel = 'noopener';
       $id('kcSpaces').replaceChildren(...shown.map((x) => {
-        const a = el('a', `${x.id.split('/')[1]} · ${x.stage.toLowerCase().replace(/_/g, ' ')}`, x.stage === 'RUNNING' && x.hardware && !/cpu-basic|zero/.test(x.hardware) ? 'billing' : '');
-        a.href = `https://huggingface.co/spaces/${x.id}`; a.target = '_blank'; a.rel = 'noopener';
+        const a = el('span', `${x.id.split('/')[1]} · ${x.stage.toLowerCase().replace(/_/g, ' ')}`, x.stage === 'RUNNING' && x.hardware && !/cpu-basic|zero/.test(x.hardware) ? 'billing' : '');
         a.title = `${x.private ? 'private' : 'PUBLIC'} · ${x.hardware}`;
         return a;
-      }), ...(s.hf.ok ? [more] : []));
+      }));
       return s.github.ok;
     } catch (e) { say(e.message); return false; }
   }
@@ -387,8 +385,7 @@
       const menu = document.getElementById('composerExpertSelect');
       if ([...menu.options].some((o) => o.value === mode)) menu.value = mode;
       saveSession();
-      S.messages.push({ role: 'assistant', content: mode === 'tj' ? '♥ TJ mode. Work is put away.' : '▪ Task mode. Let’s build.' });
-      renderMessages();
+      await showModeChat();
       window.KizzyLive?.switchMode(mode);
     } finally { switching = false; }
   }

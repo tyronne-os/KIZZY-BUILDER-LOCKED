@@ -1,29 +1,44 @@
 <!DOCTYPE html>
+<!-- GPU Allocation Configuration:
+     0.40 = 40% GPU allocation threshold per page.
+     Diffusion (LocalAI :8080) runs unrestricted.
+     Kizzy pages share remaining GPU with 0.40 cap each,
+     preventing smaller tasks from interrupting larger diffusion workloads.
+--!>
 <html lang="en">
 <head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Kizzy Builder — local agent workspace</title>
+<title>Kizzy Harness — local agent workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" />
 <link rel="stylesheet" href="/style.css" />
-<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');</script>
+<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');
+try { if (!localStorage.getItem('kzShowAll')) document.documentElement.classList.add('kz-hands');
+if (localStorage.getItem('kizzy.fold.settings') !== '0') document.documentElement.classList.add('kz-fold-settings'); } catch {}</script>
 <style>html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
 html.kz-shot [class*="chatItem"], html.kz-shot [class*="chat-item"], html.kz-shot .kzCaption, html.kz-shot #kzCaption, html.kz-shot textarea,
 html.kz-shot img, html.kz-shot video, html.kz-shot iframe { visibility: hidden !important; }
 html.kz-shot [style*="background-image"] { background-image: none !important; }</style>
+<style>header:has(kz-nav){position:relative;z-index:60;overflow:visible}</style>
 </head>
-<body>
+<body class="stage-idle kz-claude">
 <div id="app">
 
   <!-- ── TOPBAR ─────────────────────────────────────────────── -->
   <header id="topbar">
-    <div class="brand" aria-label="Kizzy Builder">
+    <div class="brand" aria-label="Kizzy Harness">
       <div class="brand-text">
         <div class="brand-name">
-          <span class="brand-k">K</span>izzy <span class="brand-builder">Builder</span>
+          <span class="brand-k">K</span>izzy <span class="brand-builder">Harness</span>
         </div>
         <div class="brand-sub">BRILLIANT &amp; BEAUTIFUL FOR MY HUSBAND</div>
       </div>
     </div>
+      <kz-nav></kz-nav>
+      <span id="missionPill" title="Current Krewe mission status" style="display:none;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.06em;border:1px solid;cursor:default;"></span>
 
     <div class="topmid">
       <button class="chipbtn" id="modelBtn" title="Active model">
@@ -31,7 +46,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         <span id="modelName">connecting…</span>
       </button>
       <button class="chipbtn ghost" id="presetBtn" title="Chat / work split presets">25 / 75</button>
-      <div class="top-status">
+      <div class="top-status" hidden style="display:none">
         <span class="top-pill" id="workPill">ready</span>
         <span class="top-pill subtle" id="gitPill">clean</span>
         <span class="top-pill subtle" id="gitText" style="display:none">git</span>
@@ -56,6 +71,8 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
   </header>
 
   <!-- ── MAIN 3-PANE LAYOUT ─────────────────────────────────── -->
+  <div id="stageStrip" aria-hidden="true"></div>
+
   <main id="workspace">
 
     <!-- LEFT: CHAT (tabbed) -->
@@ -71,6 +88,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       </div>
 
       <!-- Chat tabs: Hi Baby · Projects · Brain · Staff -->
+      <button type="button" class="chat-drop" id="chatTabsDrop" title="Drop the chat menu down / up" aria-label="Drop chat menu" aria-expanded="true">▾</button>
       <div class="chat-tabs" id="chatTabs">
         <button class="chat-tab on" data-chat-tab="chat">💬 Hi Baby</button>
         <button class="chat-tab" data-chat-tab="projects">📁 Projects</button>
@@ -101,6 +119,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 
       <!-- Tab: Brain (expert / model / power) -->
       <div class="chat-tab-panel" id="chatTab-brain">
+        <button type="button" class="chat-drop" id="brainDrop" title="Drop down / up" aria-label="Drop menu" aria-expanded="true">▾</button>
         <div class="brainPane">
           <div class="brainSection">
             <div class="brainLabel">Expert</div>
@@ -126,22 +145,28 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             </div>
             <p class="brainHint">Chat: conversational. Agent: builds, writes files, runs tools.</p>
           </div>
+          <div class="brainSection">
+            <div class="brainLabel">Dispatch</div>
+            <div class="brainPowerRow" style="align-items:center;gap:.7rem;">
+              <label class="brainToggle" title="Auto-route to best NIM model by task type">
+                <input type="checkbox" id="bestModelToggle" style="display:none">
+                <span class="brainToggleTrack"><span class="brainToggleThumb"></span></span>
+              </label>
+              <span id="bestModelLabel" style="font-size:12px;color:var(--muted)">Auto-route off</span>
+            </div>
+            <p class="brainHint" id="bestModelHint">Routes your prompt to the best NVIDIA NIM model by task type (code / reasoning / chat / image).</p>
+          </div>
         </div>
       </div>
 
       <!-- Tab: Staff (crew & persona) -->
       <div class="chat-tab-panel" id="chatTab-staff">
         <div class="staffPane">
-          <div class="brainSection">
-            <div class="brainLabel">TJ's Staff</div>
-            <select id="staffSelect" class="brainSelect">
-              <option value="">— none —</option>
-              <option value="beryl">Beryl Krewe — REA crew</option>
-            </select>
-          </div>
-          <div class="brainSection">
-            <div class="brainLabel">Persona</div>
-            <p class="brainHint">Expert + Staff combine for tone, memory, and skills. Change in Admin → Companion &amp; Skills for deeper customization.</p>
+          <div class="brainSection" style="display:flex;flex-direction:column;gap:.7rem;">
+            <div class="brainLabel">The Shelf</div>
+            <p class="brainHint" style="margin:0">Your staff — the longer they sit, the smarter they get.</p>
+            <div id="staff-shelf-preview" style="display:flex;gap:.5rem;flex-wrap:wrap;min-height:48px;"></div>
+            <a href="/shelf.html" style="display:inline-block;padding:.5rem 1.1rem;border-radius:8px;background:#1a1a2a;border:1px solid #2a2a3a;color:#c8b89a;font-size:.78rem;letter-spacing:.08em;text-decoration:none;text-align:center;">Open The Shelf →</a>
           </div>
         </div>
       </div>
@@ -379,9 +404,10 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             <button class="tab on" data-tab="dv">Live</button>
             <button class="tab" data-tab="browser">Browser</button>
             <button class="tab" data-tab="files">Files</button>
-            <button class="tab" data-tab="builder">Builder</button>
+            <button class="tab" data-tab="builder">Harness</button>
             <button class="tab" data-tab="studio">Voice Studio</button>
             <button class="tab" data-tab="outputs">Diffusion</button>
+            <button class="tab" data-tab="flow">Flow</button>
             <button class="tab" data-tab="voicechat" style="display:none">Voice</button>
           </div>
         </div>
@@ -428,12 +454,11 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
             <button class="btn ghost" id="storyvilleStart" title="Start Storyville">Start</button>
             <button class="btn ghost" id="storyvilleStop" title="Stop Storyville" style="display:none;">Stop</button>
           </div>
-          <a class="btn ghost" href="/krewe.html" title="Kizzy Krewe: observatory and audit trail" style="margin-left:8px;white-space:nowrap;text-decoration:none">KREWE</a>
-          <button class="btn ghost" id="openUtilities" title="Utilities: live view of Kaggle and Vultr power" style="margin-left:8px;white-space:nowrap">UTILITIES</button>
+          <a hidden style="display:none" class="btn ghost" href="/krewe.html" title="Kizzy Krewe: observatory and audit trail">KREWE</a>
+          <button class="btn ghost" id="openUtilities" hidden title="Utilities: live view of Kaggle and Vultr power" style="display:none;margin-left:8px;white-space:nowrap">UTILITIES</button>
           <button class="btn ghost" id="openVultr" title="Storyville on Vultr: preflight checks" style="margin-left:8px;white-space:nowrap">VULTR</button>
-          <button class="btn ghost" id="openBeryl" title="Kizzy Vanity Studio in the preview: video, script, image edit, assets, code" style="margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45)">◆ VANITY</button>
-          <a class="btn ghost" href="/holla.html" title="HOLLA, your voice studio" style="margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45);text-decoration:none">◆ HOLLA</a>
-          <span class="beryl-light" id="berylLight" tabindex="0" title="Kizzy Vanity"><span class="kaggle-light kaggle-light-red"></span>KIZZY VANITY</span>
+          <button hidden class="btn ghost" id="openBeryl" title="Kizzy Highclere Studio in the preview: video, script, image edit, assets, code" style="display:none;margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45)">◆ HIGHCLERE</button>
+          <a hidden class="btn ghost" href="/holla.html" title="HOLLA, your voice studio" style="display:none;margin-left:8px;white-space:nowrap;color:#f0cf7a;border-color:rgba(214,168,75,.45);text-decoration:none">◆ HOLLA</a>
           <button class="btn ghost" id="openKizzyStudio" title="Open Kizzy Studio — image & video creation" style="margin-left:12px">✦ STUDIO</button>
           
           <button class="iconbtn dvSettings" id="dvSettings" title="Director View settings & multi-view modes">
@@ -602,6 +627,11 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         </div>
       </div>
 
+      <!-- Flow canvas panel — React Flow backend graph -->
+      <div class="panel" id="panel-flow" style="padding:0;position:relative;overflow:hidden;">
+        <div id="kizzy-flow-root" style="width:100%;height:100%;background:#0a0a12;"></div>
+      </div>
+
       <!-- hidden compat for voicechat panel id used by JS; real UI is right pane -->
       <div class="panel" id="panel-voicechat" style="display:none"></div>
     </section>
@@ -611,7 +641,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <div class="panehead">
         <div class="panehead-left">
           <span class="pane-title">Kizzy Live</span>
-          <span class="pane-badge gold">VOICE AGENT</span>
+          <span class="pane-badge white">VOICE AGENT</span>
         </div>
         <div class="vcStatus" id="vcStatus">
           <span class="vcDot" id="vcDot"></span>
@@ -621,7 +651,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 
       <div class="voice-hero">
         <div class="avatar-stage">
-          <img alt="Kizzy" class="kizzy-avatar" id="kizzyAvatar" src="/assets/kizzy-task-face-tight.jpg" />
+          <img alt="Kizzy" class="kizzy-avatar" id="kizzyAvatar" src="/assets/kizzy-task-face-tight-700.jpg" fetchpriority="high" width="1400" height="1400" />
         </div>
         <div class="voice-wave" id="voiceWave" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -920,6 +950,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         <div class="admin-form">
           <div class="admin-section"><div class="admin-sect-title">Workplace</div><label class="admin-fl">Workspace folder</label><input id="adminWorkspace" class="admin-big" spellcheck="false" /><div class="admin-hint" id="adminWorkspaceHint"></div></div>
           <div class="admin-section"><div class="admin-sect-title">Device access</div><label class="admin-switchline"><input type="checkbox" id="adminPermShell" /><span class="admin-track"></span><span>Run shell commands</span></label><label class="admin-switchline"><input type="checkbox" id="adminPermWrite" /><span class="admin-track"></span><span>Write / edit files</span></label><label class="admin-switchline"><input type="checkbox" id="adminPermBrowser" /><span class="admin-track"></span><span>Drive Chrome</span></label></div>
+          <div class="admin-section"><div class="admin-sect-title">Model &amp; provider</div><div class="admin-hint">Current model: <b id="adminModelCurrent">—</b></div><label class="admin-fl">Model</label><select id="adminModel" class="admin-big"></select><div class="admin-btnrow"><button class="admin-btn ghost" id="adminModelKey" type="button">Set provider key…</button><span class="admin-hint" id="adminModelProvider"></span></div><div class="admin-btnrow"><input id="adminModelKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key, then Save" /><button class="admin-btn" id="adminModelKeySave" type="button">Save key</button><button class="admin-btn ghost" id="adminModelKeyClear" type="button">Clear</button></div><div class="admin-hint" id="adminModelKeyStatus" role="status"></div></div>
           <div class="admin-section"><div class="admin-sect-title">Security daily audit</div><div class="admin-btnrow"><button class="admin-btn ghost" id="adminSecurityDaily">Run security audit now</button><button class="admin-btn ghost" id="adminSecurityCdpLog">View CDP usage log</button></div><div class="admin-hint" id="adminSecurityResult"></div><div class="admin-hint" id="adminSecurityCdpLogResult" style="margin-top:8px"></div></div>
           <div class="admin-btnrow"><button class="admin-btn ghost" id="adminReloadPerms">Reload from settings</button><button class="admin-btn" id="adminSaveWorkplace">Save workplace</button></div>
         </div>
@@ -1023,7 +1054,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
           <button class="tab on" data-tab="dv" data-dv-close="true">Live</button>
           <button class="tab" data-tab="browser" data-dv-close="true">Browser</button>
           <button class="tab" data-tab="files" data-dv-close="true">Files</button>
-          <button class="tab" data-tab="builder" data-dv-close="true">Builder</button>
+          <button class="tab" data-tab="builder" data-dv-close="true">Harness</button>
           <button class="tab" data-tab="studio" data-dv-close="true">Voice Studio</button>
           <button class="tab" data-tab="outputs" data-dv-close="true">Diffusion</button>
         </div>
@@ -1034,7 +1065,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
           <button class="dv-mode-btn on" data-dv-mode="default">Default</button>
           <button class="dv-mode-btn" data-dv-mode="playground">Playground</button>
           <button class="dv-mode-btn" data-dv-mode="editing">Editing</button>
-          <button class="dv-mode-btn" data-dv-mode="vanity">Vanity</button>
+          <button class="dv-mode-btn" data-dv-mode="vanity">Highclere</button>
           <button class="dv-mode-btn" data-dv-mode="producer">Producer</button>
           <button class="dv-mode-btn" data-dv-mode="casting">Casting</button>
           <button class="dv-mode-btn" data-dv-mode="review">Review</button>
@@ -1270,7 +1301,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
   <div class="nc-full-canvas" id="ncFullCanvas"></div>
   <div class="nc-full-footer">
     <div class="nc-upgrades" id="ncUpgradesFull" style="flex:1"></div>
-    <div class="nc-full-hint">Click a node to open its memory section · gold/green dots carry recollection · red dots = still filing</div>
+    <div class="nc-full-hint">Click a node to open its memory section · white/green dots carry recollection · red dots = still filing</div>
   </div>
   <div class="nc-full-form" id="ncFullForm" style="display:none">
     <button class="admin-btn ghost" id="ncFullBack">◀ Back to brain</button>
@@ -1287,5 +1318,94 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 <script src="vultr.js"></script>
 <script src="utilities.js"></script>
 <script src="/kizzy-agent.js"></script>
+<style>
+header:has(#vanityMenu){position:relative;z-index:60}
+.vanityMenu{position:relative;display:inline-block}
+.vanityBtn{width:auto!important;min-width:84px;white-space:nowrap;font:700 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#ffffff!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:99px;padding:6px 10px!important}
+.vanityDrop{position:absolute;left:0;top:calc(100% + 8px);min-width:260px;padding:6px;border-radius:14px;background:#120a1f;border:1px solid rgba(246,215,122,.35);box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:999;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .18s,transform .18s}
+.vanityMenu:hover .vanityDrop,.vanityMenu.open .vanityDrop{opacity:1;transform:none;pointer-events:auto}
+.vanityDrop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;color:#f4ecff;text-decoration:none}
+.vanityDrop a:hover{background:rgba(246,215,122,.12)}
+.vanityDrop span{font-size:12px;color:#b9a8dd}
+</style>
+<script src="/kizzy-off.js"></script>
+<script src="/kizzy-relay.js"></script>
+<script src="/tj-clear.js"></script>
+<script src="/kizzy-gen.js"></script>
+<script src="/kizzy-nav.js"></script>
+<style>
+/* ── Dispatch toggle ── */
+.brainToggle{cursor:pointer;display:inline-flex;align-items:center}
+.brainToggleTrack{width:36px;height:20px;border-radius:99px;background:#2a2a3a;border:1px solid rgba(255,255,255,.1);position:relative;transition:background .15s}
+.brainToggleThumb{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#6b6b8a;transition:left .15s,background .15s}
+#bestModelToggle:checked ~ .brainToggleTrack,.brainToggleTrack.on{background:rgba(57,255,20,.2);border-color:rgba(57,255,20,.4)}
+#bestModelToggle:checked ~ .brainToggleTrack .brainToggleThumb,.brainToggleTrack.on .brainToggleThumb{left:18px;background:#39ff14}
+/* ── Mission pill ── */
+#missionPill.idle{background:rgba(57,255,20,.1);border-color:rgba(57,255,20,.4);color:#39ff14}
+#missionPill.running{background:rgba(245,158,11,.12);border-color:#f59e0b;color:#f59e0b;animation:pill-pulse 1.6s ease-in-out infinite}
+#missionPill.error{background:rgba(255,64,64,.12);border-color:#ff4040;color:#ff4040}
+@keyframes pill-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+</style>
+<script>
+/* ── Mission pill: polls /api/krewe every 10s ── */
+(function() {
+  const pill = document.getElementById('missionPill');
+  if (!pill) return;
+  function update() {
+    fetch('/api/krewe').then(r => r.json()).then(d => {
+      const running = d.mission?.running;
+      const err = d.mission?.error;
+      pill.style.display = '';
+      pill.className = err ? 'error' : running ? 'running' : 'idle';
+      pill.textContent = err ? '⚠ Mission error' : running ? `⚡ ${d.mission.name || 'Mission running'}` : '● Idle';
+    }).catch(() => { pill.style.display = 'none'; });
+  }
+  update(); setInterval(update, 10000);
+})();
+/* ── Dispatch toggle: best-model auto-routing ── */
+(function() {
+  const toggle = document.getElementById('bestModelToggle');
+  const label = document.getElementById('bestModelLabel');
+  const hint = document.getElementById('bestModelHint');
+  const track = toggle?.closest('.brainToggle')?.querySelector('.brainToggleTrack');
+  if (!toggle) return;
+  window._bestModelRoute = false;
+  toggle.addEventListener('change', () => {
+    window._bestModelRoute = toggle.checked;
+    if (track) track.classList.toggle('on', toggle.checked);
+    if (label) label.textContent = toggle.checked ? 'Auto-route on' : 'Auto-route off';
+    if (toggle.checked) {
+      /* fire a route query to show which model is selected */
+      const text = document.getElementById('chatInput')?.value || '';
+      if (text.length > 3) {
+        fetch(`/api/route-model?task=${encodeURIComponent(text.slice(0,120))}`).then(r=>r.json()).then(d => {
+          if (d.model && hint) hint.textContent = `Best match: ${d.model_label || d.model}`;
+        }).catch(()=>{});
+      }
+    }
+  });
+})();
+/* ── Flow tab: lazy-load React Flow CDN on first click ── */
+(function() {
+  let loaded = false;
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-tab="flow"]');
+    if (!btn || loaded) return;
+    loaded = true;
+    const rfcss = document.createElement('link');
+    rfcss.rel = 'stylesheet';
+    rfcss.href = 'https://cdn.jsdelivr.net/npm/reactflow@11.11.4/dist/style.css';
+    document.head.appendChild(rfcss);
+    const rfjs = document.createElement('script');
+    rfjs.src = 'https://cdn.jsdelivr.net/npm/reactflow@11.11.4/dist/umd/index.js';
+    rfjs.onload = () => {
+      const flowjs = document.createElement('script');
+      flowjs.src = '/flow.js?v=1';
+      document.head.appendChild(flowjs);
+    };
+    document.head.appendChild(rfjs);
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,104 @@
+PRIMA_DONNA: A woman in her early thirties turns from a rain-streaked window and smiles at someone off camera right, selling one beat of warm recognition.
+query PRIMA_DONNA {
+  star: "a woman in her early thirties at a rain-streaked sash window"
+  kind: "person"
+  purpose: "one ten-second turn-and-smile beat for a narrative film"
+  must_read_as: "a real person caught mid-thought, not a model posing"
+  featured_by: "her face turning into flat window light"
+}
+
+WHO: Thirty-three, unretouched, small asymmetry at the left brow, hair loosening from a low tie, grey wool jumper; she turns head and shoulders from the glass, eyes leading the smile by a half-beat.
+query WHO {
+  subject: "a woman at a window, turning to someone off camera"
+  age: "33"
+  look: "unretouched, small asymmetry at the left brow, faint freckling, no makeup beyond a little mascara"
+  wardrobe: "oatmeal-grey wool jumper, sleeves pushed to the wrist, small silver stud"
+  expression: "recognition arriving, eyes first, mouth a half-beat behind"
+  action: "turns head and shoulders from the glass and smiles off camera right"
+  shot_size: "medium close-up"
+  subject_count: "1"
+}
+
+SETTING: Second-floor flat, overcast late afternoon, steady rain; beaded glass foreground, grey street and wet brick eight metres back, flat north daylight, subject at 1.2 m.
+query SETTING {
+  place: "a rented second-floor flat with a sash window onto a narrow street"
+  time_of_day: "late afternoon, overcast"
+  weather: "steady rain, no wind"
+  foreground: "wet glass with beaded streaks and slow runners"
+  background: "grey street, one parked car, wet brick, soft bokeh"
+  light_available: "flat north daylight through the window, low contrast, no practicals"
+  subject_distance_m: 1.2
+}
+
+REASON: Recognition after a long wait: she hears the door and turns before she speaks; the first look lands on her eyes, so the turn and its catch-light carry the emphasis.
+query REASON {
+  feeling: "warm recognition after a long wait"
+  story_beat: "she hears the door and turns before she speaks"
+  first_look: "her eyes, then the smile"
+  emphasis: "the turn and the catch-light in her eyes"
+}
+
+FACTS: Hands out of frame, live catch-light and one blink, a loose strand lifting off her temple; pores and true undertone read, knit weave reads, no props or on-screen text, palette grey, oatmeal, wet slate.
+query FACTS {
+  hands: "out of frame, no hands visible"
+  eyes: "live catch-light in both, one natural blink, gaze to off-camera right"
+  hair: "dark brown, loosening from a low tie, one strand lifting off the temple"
+  skin: "visible pores, true undertone, faint freckling, slight redness at the nose"
+  fabric: "oatmeal-grey wool knit, visible weave, soft pilling at the cuff"
+  props: "none"
+  text_on_screen: "none"
+  colours: "grey, oatmeal, wet slate blue, muted brick"
+}
+
+PHYSICS: Head and shoulders fill two-thirds of frame height at 1.2 m, glass 0.9 m, street 8 m; one-axis rotation from three-quarter profile to near-frontal, no translation, rain beads sliding, strand resettling.
+query PHYSICS {
+  frame_box: "0.18,0.10,0.86,0.92"
+  size_of_frame: "medium close-up, head and shoulders filling two-thirds of frame height"
+  depth_plane: "subject 1.2 m, window glass 0.9 m, street 8 m"
+  from: "three-quarter profile facing the window, camera left"
+  to: "near-frontal, chin lifted, smile settled"
+  path: "head and shoulders rotate right on one axis, no body translation"
+  timing: "turn starts 0:02.0, completes 0:04.5, smile settles 0:06.0, holds to 0:10.0"
+  covers: "0.0-10.0 s continuous"
+  fine_detail: "rain beads slide on the glass, one strand of hair lifts and resettles, blink at 0:05.2"
+}
+
+DIRECTOR: Alexa 35, vintage-coated 50 mm prime at T2.0 — soft-edged look, near eye sharp with 12 cm depth of field, window in bokeh; soft north window key from camera left at 3:1, Portra 400 print emulation, no clipping, true skin undertones, fine organic grain.
+query DIRECTOR {
+  camera: "ARRI Alexa 35 on a fluid head with a slight handheld breath"
+  lens: "vintage-coated 50 mm prime, gentle field curvature, soft edge falloff"
+  focal_mm: 50
+  t_stop: "T2.0"
+  focus: "near eye sharp, about 12 cm depth of field, window and street falling to soft bokeh"
+  shutter: "1/48 s, 180 degree"
+  key: "soft north window light from camera left, 45 degrees off axis"
+  fill_ratio: "3:1, fill bounced from a white wall camera right"
+  rim: "none, only window edge glow on the hair"
+  white_balance_k: 5600
+  grade: "Kodak Portra 400 print emulation, no clipping, true skin undertones, fine organic grain, no hyper-HDR, no synthetic sharpening"
+  grain: "fine organic 35 mm grain, scanned-print texture"
+  movement: "slow 8 cm push-in through the turn, then settle and hold"
+  method: "motion"
+  why: "medium close-up at 1.2 m in soft window light with a narrative beat calls for a 50 mm prime at T2.0, a 3:1 window key and a Portra print grade, moved as a slow push-in rather than a turntable"
+}
+
+OUTPUT: Ten seconds, 16:9, 24 fps, 3840x2160, rain, room tone, a door latch off camera right.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: 10
+  fps: 24
+  resolution: "3840x2160"
+  seed: 41729
+  audio: "rain on glass, quiet room tone, a door latch off camera right, no music"
+}
+
+NEGATIVE: No synthetic, waxy, airbrushed or symmetrical result; no extra fingers, blown highlights, on-screen text, duplicate subject, frame drift.
+query NEGATIVE {
+  skin: "plastic skin, waxy sheen, airbrushed pores, over-smoothed, no synthetic look"
+  hands: "extra fingers, fused fingers, warped knuckles"
+  face: "symmetrical face, dead eyes, no catch-light, frozen expression, morphing features"
+  light: "blown highlights, clipped whites, HDR halo, hard flash, green cast"
+  text: "watermark, subtitle, logo, caption, on-screen text"
+  other: "duplicate subject, extra limbs, crowd, jitter, frame drift, sharpening halos, cartoon, illustration"
+}

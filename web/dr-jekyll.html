@@ -1,0 +1,590 @@
+<!doctype html>
+<!-- GPU Allocation Configuration:
+     0.40 = 40% GPU allocation threshold per page.
+     Diffusion (LocalAI :8080) runs unrestricted.
+     Kizzy pages share remaining GPU with 0.40 cap each,
+     preventing smaller tasks from interrupting larger diffusion workloads.
+--!>
+<html lang="en">
+<head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Jekyll</title>
+<link rel="stylesheet" href="studio.css">
+<script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');
+/* TJ, 2026-12-01: the composer panel's space is reserved before first paint, so the page does not jump when it opens. */
+if (localStorage.getItem('jkSideOpen') !== '0') document.documentElement.classList.add('jk-sideon');
+/* TJ, 2026-12-01: the history panel is hidden from the first paint too; the script used to click Hide after load, which shifted the page. */
+document.documentElement.classList.add('jk-nohist');</script>
+<style>
+html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
+html.kz-shot [class*="chatItem"], html.kz-shot [class*="chat-item"], html.kz-shot .kzCaption, html.kz-shot #kzCaption, html.kz-shot textarea,
+html.kz-shot img, html.kz-shot video, html.kz-shot iframe { visibility: hidden !important; }
+html.kz-shot [style*="background-image"] { background-image: none !important; }
+
+/* Jekyll overrides: pure #000 black + acid-green accents */
+:root { --jk-acid:#39ff14; --jk-acid-dim:rgba(57,255,20,.14); --jk-warn:#ff4444; }
+body { background:#000 !important; }
+.topbar { background:#000 !important; border-bottom-color:#1a1a1a !important; }
+/* 2026-12-02 CST: the topbar is hidden by script; hide it before first paint so the page does not jump. */
+header.topbar { display:none !important; }
+.params { background:#000 !important; border-right-color:#1a1a1a !important; }
+.dock   { background:#000 !important; border-top-color:#1a1a1a !important; }
+.history{ background:#000 !important; border-left-color:#1a1a1a !important; }
+
+/* TJ, 2026-12-01: reserve the composer panel's width from the first paint (was set by script after load, which shifted the page). */
+html.jk-sideon #work { padding-right: min(25vw,400px); }
+/* TJ, 2026-12-01: history panel hidden before first paint (same result as the Hide button, without the jump). */
+html.jk-nohist .work { grid-template-columns: 300px minmax(0,1fr) 0 !important; }
+html.jk-nohist.noParams .work { grid-template-columns: 0 minmax(0,1fr) 0 !important; }
+html.jk-nohist .history { display: none !important; }
+@media (max-width:1150px){ html.jk-nohist .work { grid-template-columns: 260px minmax(0,1fr) 0 !important; } }
+@media (max-width:860px){ html.jk-sideon #work { padding-right: 0; } }
+
+/* Jekyll brand */
+.jk-brand { font:700 15px/1 monospace; letter-spacing:.12em; color:var(--jk-acid); text-shadow:0 0 10px rgba(57,255,20,.35); }
+
+/* Session VPN + timer bar */
+.jk-bar { display:flex; align-items:center; gap:8px; }
+.jk-vpn { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:99px; border:1px solid #333; font:600 10px/1 monospace; cursor:pointer; user-select:none; transition:all .18s; }
+.jk-vpn.on  { border-color:var(--jk-acid); color:var(--jk-acid); background:var(--jk-acid-dim); }
+.jk-vpn.off { border-color:var(--jk-warn); color:var(--jk-warn); }
+.jk-dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.jk-timer { font:700 12px/1 monospace; color:var(--jk-acid); min-width:52px; }
+.jk-timer.idle { color:#444; }
+.jk-burn { padding:5px 12px; border-radius:99px; border:1px solid var(--jk-warn); color:var(--jk-warn); background:none; cursor:pointer; font:600 10px/1 monospace; display:none; }
+.jk-burn.on { display:block; }
+
+/* Lab panel overlay */
+.jk-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:3000; align-items:flex-end; justify-content:flex-end; padding:60px 24px 24px; }
+.jk-overlay.open { display:flex; }
+.jk-sheet { width:400px; max-height:80vh; overflow-y:auto; background:#0a0a0a; border:1px solid #222; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+.jk-sheet h3 { font:700 11px/1 monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--jk-acid); margin:0; }
+.jk-url-input { width:100%; padding:9px 11px; background:#111; border:1px solid #2a2a2a; border-radius:8px; color:#e0e0e0; font:12px/1.4 monospace; resize:vertical; min-height:52px; }
+.jk-url-input:focus { outline:none; border-color:var(--jk-acid); }
+.jk-parse-btn { padding:8px 16px; background:var(--jk-acid-dim); border:1px solid var(--jk-acid); border-radius:8px; color:var(--jk-acid); font:700 11px/1 monospace; cursor:pointer; letter-spacing:.08em; }
+.jk-model-info { background:#111; border:1px solid #222; border-radius:8px; padding:10px; font:11px/1.6 monospace; display:none; }
+.jk-model-info.on { display:block; }
+.jk-mi-name { color:#f6d77a; font-weight:700; margin-bottom:4px; }
+.jk-mi-row { display:flex; justify-content:space-between; color:#666; }
+.jk-mi-row span:last-child { color:#ccc; }
+.jk-plans { display:flex; flex-direction:column; gap:5px; max-height:200px; overflow-y:auto; }
+.jk-plan { padding:8px 10px; background:#111; border:1px solid #222; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:all .15s; }
+.jk-plan:hover, .jk-plan.sel { border-color:var(--jk-acid); background:var(--jk-acid-dim); }
+.jk-plan-name { font:600 11px/1 monospace; color:#e0e0e0; }
+.jk-plan-spec { font:10px/1 monospace; color:#555; margin-top:2px; }
+.jk-plan-price { font:700 12px/1 monospace; color:var(--jk-acid); text-align:right; }
+.jk-plan-est { font:10px/1 monospace; color:#555; text-align:right; }
+.jk-plan-fit { font:10px/1 monospace; text-align:right; }
+.jk-plan-fit.ok   { color:var(--jk-acid); }
+.jk-plan-fit.tight{ color:#f6d77a; }
+.jk-plan-fit.no   { color:var(--jk-warn); }
+.jk-launch { width:100%; padding:10px; background:var(--jk-acid); border:none; border-radius:8px; color:#000; font:900 12px/1 monospace; cursor:pointer; letter-spacing:.1em; display:none; }
+.jk-launch.on { display:block; }
+.jk-launch:disabled { opacity:.4; cursor:not-allowed; }
+.jk-log { background:#0d0d0d; border:1px solid #1a1a1a; border-radius:8px; padding:8px 10px; font:10px/1.7 monospace; color:#555; max-height:100px; overflow-y:auto; display:none; }
+.jk-log.on { display:block; }
+.jk-log-line { display:flex; gap:6px; }
+.jk-log-time { color:#333; flex-shrink:0; }
+.jk-log-ok  { color:var(--jk-acid); }
+.jk-log-err { color:var(--jk-warn); }
+
+/* Jekyll Chat panel */
+.jk-chat { display:flex; flex-direction:column; height:100%; padding:0; }
+.jk-msgs { flex:1 1 0; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:10px; scroll-behavior:smooth; }
+.jk-msg  { max-width:80%; padding:10px 13px; border-radius:12px; font:13px/1.6 sans-serif; white-space:pre-wrap; word-break:break-word; }
+.jk-msg.you  { align-self:flex-end; background:#1a1a1a; color:#e0e0e0; border-bottom-right-radius:4px; }
+.jk-msg.kiz  { align-self:flex-start; background:#0f1a0f; border:1px solid #1e3a1e; color:#c8e6c8; border-bottom-left-radius:4px; }
+.jk-msg.kiz.streaming { opacity:.7; }
+.jk-msg-meta { font:10px/1 monospace; color:#333; margin-top:4px; }
+.jk-chat-bar { display:flex; gap:8px; padding:12px 14px; border-top:1px solid #111; flex-shrink:0; align-items:flex-end; }
+.jk-chat-input { flex:1; background:#0d0d0d; border:1px solid #1e1e1e; border-radius:10px; padding:10px 12px; color:#e0e0e0; font:13px/1.5 sans-serif; resize:none; min-height:40px; max-height:140px; overflow-y:auto; }
+.jk-chat-input:focus { outline:none; border-color:#2a3a2a; }
+.jk-chat-send { padding:9px 16px; background:var(--jk-acid,#39ff14); color:#000; border:none; border-radius:10px; font:700 11px/1 monospace; cursor:pointer; flex-shrink:0; }
+.jk-chat-send:disabled { opacity:.4; cursor:not-allowed; }
+.jk-chat-clear { padding:9px 10px; background:none; border:1px solid #222; border-radius:10px; color:#444; cursor:pointer; font:11px/1 monospace; }
+.jk-chat-clear:hover { color:#888; border-color:#444; }
+.jk-enhance-btn { padding:9px 12px; background:none; border:1px solid rgba(57,255,20,.3); border-radius:10px; color:#39ff14; cursor:pointer; font:700 11px/1 monospace; flex-shrink:0; letter-spacing:.03em; }
+.jk-enhance-btn:hover { background:rgba(57,255,20,.1); }
+.jk-enhance-btn:disabled { opacity:.4; cursor:not-allowed; }
+.jk-chat-model { font:10px/1 monospace; color:#333; padding:4px 14px; }
+
+/* Model picker in estate bar composer */
+.jk-model-pick { display:flex; align-items:center; gap:6px; padding:3px 0; }
+.jk-model-pick label { font:600 10px/1 monospace; color:#555; white-space:nowrap; }
+.jk-model-pick select { padding:4px 8px; background:#111; border:1px solid #2a2a2a; border-radius:6px; color:#e0e0e0; font:11px/1 monospace; cursor:pointer; }
+.jk-model-pick select:focus { outline:none; border-color:var(--jk-acid); }
+
+/* ── Dr. Jekyll chat, decluttered (TJ, 2026-12-05) ── */
+.jk-chat-model { display:none !important; }            /* one model picker lives in the estate bar */
+.jk-msgs { padding:22px 24px; gap:14px; }
+.jk-msg { max-width:74%; border-radius:14px; padding:11px 15px; font:13.5px/1.65 Inter,system-ui,sans-serif; }
+.jk-msg.you { background:#171a1f; border:1px solid #242a33; color:#e6e8ec; }
+.jk-msg.kiz { background:#0e1512; border:1px solid #1d3327; color:#d2e6d8; }
+.jk-msg-meta { display:none; }
+.jk-chat-bar { padding:12px 16px 14px; gap:8px; background:#0a0a0b; border-top:1px solid #151515; }
+.jk-chat-input { border-radius:12px; background:#0e0e10; border:1px solid #1f1f22; }
+.jk-chat-input:focus { border-color:#2f5a3a; box-shadow:0 0 0 2px rgba(57,255,20,.08); }
+.jk-chat-send { border-radius:12px; }
+.jk-enhance-btn { border-radius:12px; letter-spacing:.04em; }
+</style>
+</head>
+<body class="sw jekyll">
+
+<!-- ═════════ top bar ═════════ -->
+<header class="topbar">
+  <button class="homebtn" id="homeBtn" title="Back to Kizzy" aria-label="Back to Kizzy">⌂ Home</button>
+  <kz-nav></kz-nav>
+  <div class="brand jk-brand">Dr. Jekyll</div>
+  <nav id="nav" aria-label="Studio">
+    <button data-view="create" class="on">Generate</button>
+    <button data-view="script">Script Studio</button>
+    <button data-view="image">Image Edit</button>
+    <button data-gallery="1">Gallery</button>
+    <button data-view="code">Code</button>
+    <button data-view="jkchat" id="jkChatTab">Chat</button>
+    <button data-invoices="1" id="invBtn">Invoices</button>
+  </nav>
+  <button type="button" class="labbtn" id="labBtn" title="⚗ Open the model launcher">⚗ LAB</button>
+  <div class="modes" role="group" aria-label="Engine">
+    <button id="mStandard" aria-pressed="false" title="Wan 2.2 · free · silent · needs a reference">Kizzy Château</button>
+    <button id="mLite" aria-pressed="true" title="Kandinsky 6 Lite · free · with sound">◆ Kizzy Loft</button>
+    <button id="mFlagship" aria-pressed="false" title="Kandinsky 6 Pro · 1080p · sound · waits for confirm">💎 Kizzy Highclere</button>
+  </div>
+  <!-- Jekyll session controls -->
+  <div class="jk-bar">
+    <button class="jk-vpn off" id="jkVpn"><span class="jk-dot"></span><span id="jkVpnLabel">VPN OFF</span></button>
+    <span class="jk-timer idle" id="jkTimer">--:--</span>
+    <button class="jk-burn" id="jkBurn">🔥 BURN</button>
+  </div>
+  <button class="iconbtn big" id="focusBtn" title="Focus: viewer only (F)" aria-label="Focus mode">◱</button>
+  <button class="iconbtn big" id="fullBtn" title="Full screen (Esc to leave)" aria-label="Full screen">⛶</button>
+  <a class="iconbtn big" href="/dr-jekyll.html" target="_blank" rel="noopener" title="Open in its own window" aria-label="Open in its own window">↗</a>
+</header>
+
+<div class="work" id="work">
+  <!-- ═════════ left: parameters (identical to studio) ═════════ -->
+  <aside class="params" id="params" aria-label="Parameters">
+    <div class="phead">
+      <input id="pFilter" type="search" placeholder="Filter parameters…" aria-label="Filter parameters">
+      <button class="iconbtn" id="hideParams" title="Hide parameters" aria-label="Hide parameters">⇚</button>
+    </div>
+
+    <div class="composer">
+      <div class="pcount"><span class="engineTag" id="engineTag"></span><span><span id="pCount">0</span> characters</span></div>
+      <textarea id="prompt" rows="3" aria-label="Shot prompt" placeholder="Who stays in frame · one action · expression · light and camera · Audio: &quot;words&quot;, sounds. No music."></textarea>
+      <div class="genwrap">
+        <button class="go" id="direct" title="Kizzy Director: rewrite to the standard, then confirm">Direct</button>
+        <button class="go" id="render">Render</button>
+      </div>
+    </div>
+    <div class="note" id="note" role="status"></div>
+
+    <details class="sec selSec" id="selSec" open data-keys="selected item reference download trash prompt edit details">
+      <summary>Selected Item</summary>
+      <div class="secbody">
+        <div class="actions" id="stageActions"></div>
+        <div class="chips" id="stageChips"></div>
+      </div>
+    </details>
+
+    <details class="sec" open data-keys="project new clear rename delete">
+      <summary>Project</summary>
+      <div class="secbody">
+        <select id="project" aria-label="Project"></select>
+        <div class="row">
+          <button id="pNew">＋ New</button><button id="pClear" title="Empty the shot. Renders are kept.">Clear</button><button id="pRename">Rename</button><button id="pDelete">Delete</button>
+        </div>
+        <form id="pForm" class="pform" hidden>
+          <span id="pAsk" class="cap"></span>
+          <input id="pName" maxlength="80" autocomplete="off" aria-label="Project name">
+          <div class="row"><button id="pOk" type="submit">OK</button><button id="pCancel" type="button">Cancel</button></div>
+        </form>
+      </div>
+    </details>
+
+    <details class="sec" open data-keys="core parameters ratio aspect length seconds duration seed film chain cut">
+      <summary>Core Parameters</summary>
+      <div class="secbody grid2">
+        <label class="prm" title="Shape of the frame">Aspect ratio
+          <select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label>
+        <label class="prm" title="Films are joined 5-second shots">Length
+          <select id="seconds"><option value="5">5 s</option><option value="10">10 s</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option></select></label>
+        <label class="prm" title="-1 picks a new seed every render">Seed
+          <span class="seedrow"><input id="seed" type="number" min="-1" value="-1"><button type="button" class="iconbtn" id="seedRand" title="Random seed" aria-label="Random seed">🎲</button></span></label>
+        <label class="prm" title="Chain: each shot continues from the last frame. Cut: every shot starts from your reference.">Film
+          <select id="filmMode"><option value="chain">Chain shots</option><option value="cut">Cut · parallel</option></select></label>
+      </div>
+    </details>
+
+    <details class="sec" open data-keys="reference init image picture continue">
+      <summary>Reference Image</summary>
+      <div class="secbody">
+        <label class="ref" title="Starting picture: sets the face, outfit and set">
+          <img id="refThumb" alt="" hidden><span id="refText">＋ Drop or pick a picture</span>
+          <input type="file" id="refFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </label>
+        <div class="row"><button id="continueLast" title="Use the last frame of the newest clip">⤳ Continue last clip</button><button id="clearRef" hidden>Remove</button></div>
+      </div>
+    </details>
+
+    <details class="sec flagOnly" open data-keys="flagship audio sound upscale 1080p">
+      <summary>Flagship Finish</summary>
+      <div class="secbody">
+        <label class="tog"><input type="checkbox" id="audio" checked> Audio with the picture</label>
+        <label class="tog"><input type="checkbox" id="upscale" checked> 1080p upscale (VSR 2.0)</label>
+      </div>
+    </details>
+
+    <details class="sec stdOnly" data-keys="negative standard">
+      <summary>Negative Prompt</summary>
+      <div class="secbody"><textarea id="negative" rows="2" placeholder="Empty = built-in quality negative. Has little effect at guidance 1.0."></textarea></div>
+    </details>
+
+    <details class="sec" open data-keys="queue jobs running">
+      <summary>Queue</summary>
+      <div class="secbody"><div id="jobs" class="jobs"></div><div class="muted small" id="jobsEmpty">Nothing rendering.</div></div>
+    </details>
+  </aside>
+  <button class="showParams" id="showParams" hidden title="Show parameters" aria-label="Show parameters">⇛</button>
+
+  <!-- ═════════ center: views ═════════ -->
+  <main class="center">
+    <div class="ctitle"><span id="title">Dr. Jekyll — Private Experiments Lab</span></div>
+
+    <section id="v-create" class="view on">
+      <div class="stage" id="stage"><div class="empty">Your render appears here</div></div>
+    </section>
+
+    <section id="v-backend" class="view">
+      <iframe id="backendFrame" title="Kizzy Highclere backend" data-src="/highclere-backend.html?embed=1"></iframe>
+    </section>
+
+    <section id="v-script" class="view">
+      <textarea id="script" rows="10" aria-label="Script" placeholder="One shot per paragraph (blank line between shots). Each shot is 5 seconds."></textarea>
+      <div class="pills">
+        <button id="saveScript">Save script</button>
+        <button id="splitScript">Split into shots</button>
+        <button class="go" id="renderScript">Render film</button>
+      </div>
+      <ol id="shots" class="shots"></ol>
+      <div class="note" id="scriptNote" role="status">Uses the engine, ratio, film style, seed and reference from the left panel.</div>
+    </section>
+
+    <section id="v-image" class="view">
+      <div class="pills">
+        <label class="btn">Open image<input type="file" id="editFile" accept="image/*" hidden></label>
+        <input id="genPrompt" class="grow" placeholder="…or describe a new picture">
+        <button id="genImage">Generate picture</button>
+      </div>
+      <div class="editor">
+        <div class="stage"><canvas id="canvas" width="960" height="540" aria-label="Image being edited"></canvas></div>
+        <div class="tools">
+          <label>Crop <select id="crop"><option value="">Original</option><option value="1.7778">16:9</option><option value="0.5625">9:16</option><option value="1">1:1</option><option value="1.3333">4:3</option><option value="2.39">2.39:1 cinema</option></select></label>
+          <div class="row"><button id="rotate">Rotate 90°</button><button id="flip">Flip</button></div>
+          <label>Brightness <input type="range" id="brightness" min="50" max="150" value="100"></label>
+          <label>Contrast <input type="range" id="contrast" min="50" max="150" value="100"></label>
+          <label>Saturation <input type="range" id="saturation" min="0" max="200" value="100"></label>
+          <label>Warmth <input type="range" id="warmth" min="-40" max="40" value="0"></label>
+          <label>Film grain <input type="range" id="grain" min="0" max="40" value="0"></label>
+          <label>Vignette <input type="range" id="vignette" min="0" max="80" value="0"></label>
+          <button id="resetEdit">Reset</button>
+          <button id="saveEdit">Save to Assets</button>
+          <button class="go" id="animateEdit">Animate with Beryl</button>
+        </div>
+      </div>
+      <div class="note" id="imageNote" role="status"></div>
+    </section>
+
+    <section id="v-assets" class="view">
+      <div class="pills">
+        <label>Show <select id="assetScope"><option value="project">This project</option><option value="all">All renders</option></select></label>
+        <label>Type <select id="assetType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option></select></label>
+        <button id="assetRefresh">Refresh</button>
+      </div>
+      <div class="stage" id="assetStage"><div class="empty">Pick an asset below</div></div>
+      <div class="pills" id="assetActions"></div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="v-code" class="view">
+      <div class="pills">
+        <button id="codeUp">Up</button>
+        <span id="codePath" class="path">.</span>
+        <button id="codeLink">Link this folder to project</button>
+        <label><input type="checkbox" id="codeScripts"> Run scripts in preview</label>
+      </div>
+      <div class="codewrap">
+        <ul id="tree" class="tree"></ul>
+        <div class="codeview">
+          <pre id="source" tabindex="0">Pick a file to view it.</pre>
+          <iframe id="live" title="File preview" sandbox="" hidden></iframe>
+        </div>
+      </div>
+      <div class="note" id="codeNote" role="status">HTML preview is sandboxed and single-file. For a running app, use the preview address bar.</div>
+    </section>
+
+    <!-- Jekyll Chat -->
+    <section id="v-jkchat" class="view">
+      <div class="jk-chat">
+        <div class="jk-chat-model" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span id="jkChatModelLabel">No local model — using NVIDIA</span>
+          <select id="jkNvidiaModelPick" style="padding:3px 7px;background:#111;border:1px solid #222;border-radius:6px;color:#888;font:10px/1 monospace;cursor:pointer">
+            <optgroup label="DeepSeek">
+              <option value="nvidia-nim/deepseek-ai/deepseek-r1">DeepSeek R1 🧠</option>
+              <option value="nvidia-nim/deepseek-ai/deepseek-r1-0528">DeepSeek R1 0528 🧠</option>
+              <option value="nvidia-nim/deepseek-ai/deepseek-v3-0324">DeepSeek V3</option>
+            </optgroup>
+            <optgroup label="Nemotron">
+              <option value="nvidia-nim/nvidia/nemotron-3.5-lightning-30b-a3b">Nemotron 3.5 Lightning 30B ⚡</option>
+              <option value="nvidia-nim/nvidia/nemotron-3-ultra-550b-a55b">Nemotron 3 Ultra 550B 🧠</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="nvidia-nim/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</option>
+              <option value="nvidia-nim/mistralai/mistral-large-4-1t-a52b">Mistral Large 4 1T</option>
+              <option value="nvidia-nim/google/gemma-3-12b-it">Gemma 3 12B</option>
+              <option value="nvidia-nim/z-ai/glm-5.3-flash">GLM-5.3 Flash</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="jk-msgs" id="jkMsgs"></div>
+        <div class="jk-chat-bar">
+          <textarea class="jk-chat-input" id="jkChatInput" rows="1" placeholder="Ask anything… (Enter sends · Shift+Enter new line)"></textarea>
+          <button class="jk-enhance-btn" id="jkEnhanceBtn" title="Inject Kizzy design system context into your prompt">✨ Enhance</button>
+          <button class="jk-chat-clear" id="jkChatClear" title="Clear history">🗑</button>
+          <button class="jk-chat-send" id="jkChatSend">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- estate bar with Jekyll model picker -->
+    <div class="estate" id="estate">
+      <div class="erow">
+        <select id="eEstate" aria-label="Estate"><option value="loft">◆ Kizzy Loft</option><option value="chateau">Kizzy Château</option><option value="highclere">💎 Kizzy Highclere</option></select>
+        <span class="storyville-siren siren-off" id="eSiren" role="img" aria-label="TJ MODE off"><span class="siren-glow"></span><span class="siren-dome"><span class="siren-bulb"></span></span><span class="siren-ring"></span><span class="siren-base"></span><span class="siren-reflection"></span></span>
+        <span class="emode"><b>TJ MODE</b><span class="estat" id="eState" role="status">checking…</span></span>
+        <button type="button" class="go" id="eBebe">Hi Bebe</button>
+        <button type="button" class="go bye" id="eByeAll" hidden>Bye Bebe</button>
+        <span class="muted small" id="eHint"></span>
+      </div>
+      <!-- Jekyll model picker row -->
+      <div class="erow jk-model-pick">
+        <label>Jekyll model</label>
+        <select id="jkModelSelect">
+          <option value="">— none (use Kizzy pipeline) —</option>
+          <option value="qwen3.5-9b" data-path="/home/nola2027/jekyll-models/qwen3.5-9b" data-vram="7">Qwen3.5-9B Defiant Fable Uncensored (GGUF)</option>
+          <option value="flux2-klein-encoder" data-path="/home/nola2027/jekyll-models/flux2-klein-encoder" data-vram="8">Flux2-klein-4b Uncensored Text Encoder</option>
+        </select>
+        <span id="jkModelStatus" style="font:10px/1 monospace;color:#555"></span>
+      </div>
+      <div class="erow">
+        <label class="btn" id="ePicBtn"><span id="ePic">＋ Picture</span><input type="file" id="eFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+        <textarea id="eText" rows="2" aria-label="What happens" placeholder="What happens… (Enter renders · Shift+Enter new line · paste or drop a picture)"></textarea>
+        <button type="button" class="go" id="eSend">Render</button>
+      </div>
+      <label class="eok" id="eOkRow" hidden><input type="checkbox" id="eOk"> This picture is a synthetic character I made, or an adult who agreed to explicit use.</label>
+      <div class="note" id="eMsg" role="status"></div>
+    </div>
+  </main>
+
+  <!-- ═════════ right: session history ═════════ -->
+  <button class="showHist" id="showHist" title="Show this session's renders" aria-label="Show session panel">⇚</button>
+  <aside class="history" aria-label="Session history">
+    <div class="hhead"><button class="iconbtn" id="hideHist" title="Hide this panel" aria-label="Hide session panel">⇛</button><span>Jekyll Session</span><span class="dspacer"></span><span class="muted small" id="histCount"></span></div>
+    <div class="htools" role="toolbar" aria-label="Actions for the selected or shown item">
+      <button id="hSave" title="Save to your Downloads">⤓ Save</button>
+      <button id="hMove" title="Move to a project">➜ Move</button>
+      <button id="hShare" title="Copy to a share folder and open it">↗ Share</button>
+      <button id="hGroup" title="Project, tags and description">🏷 Group</button>
+      <button id="hTrash" class="trash" title="Move to Trash">🗑</button>
+      <label class="hall" title="Select every item"><input type="checkbox" id="hAll"> all</label>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="empty small" id="histEmpty">This session's renders appear here.</div>
+  </aside>
+</div>
+
+<!-- ═════════ bottom dock — the same gallery as Highclere ═════════ -->
+<section class="dock" id="dock">
+  <div class="dtabs" role="tablist">
+    <button role="tab" data-dock="gallery" class="on">Full gallery</button>
+    <button role="tab" data-dock="engines">Engines</button>
+    <span class="dspacer"></span>
+    <button type="button" id="shelfDockBtn" title="Open The Shelf — talk to a model now" style="font:700 11px system-ui;padding:5px 12px;border-radius:99px;border:1px solid rgba(57,255,20,.35);background:none;color:#39ff14;cursor:pointer;letter-spacing:.04em">📚 Shelf</button>
+    <button class="iconbtn" id="dockToggle" title="Collapse the dock" aria-label="Collapse the dock">⇓</button>
+  </div>
+  <div class="dpanes">
+    <section id="gallery" class="dpane on" aria-label="Gallery">
+      <div class="pills">
+        <input id="gSearch" class="grow" type="search" placeholder="Search all renders…" aria-label="Search gallery">
+        <label>Project <select id="gProject"><option value="">All</option></select></label>
+        <label>Type <select id="gType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option><option value="unsaved">Unsaved renders</option></select></label>
+        <button id="gPrev">←</button><span id="gPage" class="note" role="status"></span><button id="gNext">→</button>
+      </div>
+      <div class="ggrid" id="gGrid"></div>
+      <div class="note" id="gNote">Same gallery as Highclere.</div>
+    </section>
+
+    <section id="engines" class="dpane" aria-label="Engines">
+      <div class="ecards">
+        <button class="ecard" data-engine="lite"><b>◆ Kizzy Loft</b><span>Kandinsky 6 Lite · 5 s · sound</span><span>Text or picture · free daily allowance</span><span class="tag ok">free</span></button>
+        <button class="ecard" data-engine="standard"><b>Kizzy Château</b><span>Wan 2.2 I2V 14B · 5 s · silent</span><span>Needs a reference picture · best motion</span><span class="tag ok">free</span></button>
+        <button class="ecard" data-engine="flagship"><b>💎 Kizzy Highclere</b><span>Kandinsky 6 Pro + VSR 2.0 · sound</span><span>RTX PRO 6000 job · waits for confirm</span><span class="tag gold">H200</span></button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ═════════ invoices overlay ═════════ -->
+<div class="overlay" id="inv" hidden role="dialog" aria-modal="true" aria-labelledby="invTitle">
+  <div class="sheet">
+    <div class="shead">
+      <h2 id="invTitle">Invoices</h2>
+      <label>Project <select id="invProject"><option value="">All projects</option></select></label>
+      <label>Period <select id="invPeriod"><option value="session">This session</option><option value="today">Today</option><option value="week">Last 7 days</option><option value="all">All time</option></select></label>
+      <span class="dspacer"></span>
+      <button class="iconbtn big" id="invClose" aria-label="Close">✕</button>
+    </div>
+    <div class="totals" id="invTotals"></div>
+    <p class="muted small">Only real usage is listed.</p>
+    <div class="scroll"><table class="itable"><thead><tr><th>Service</th><th>Provider</th><th>Usage</th><th>Your rate</th><th>Estimate</th></tr></thead><tbody id="invRows"></tbody></table></div>
+    <details class="sec"><summary>Every entry</summary><div class="secbody"><div class="scroll"><table class="itable"><thead><tr><th>When</th><th>Service</th><th>What</th><th>Usage</th></tr></thead><tbody id="invItems"></tbody></table></div></div></details>
+  </div>
+</div>
+
+<div class="overlay" id="grp" hidden role="dialog" aria-modal="true" aria-labelledby="grpTitle">
+  <form class="sheet narrow" id="grpForm">
+    <div class="shead"><h2 id="grpTitle">Group</h2><span class="muted small" id="grpCount"></span><span class="dspacer"></span><button type="button" class="iconbtn big" id="grpClose" aria-label="Close">✕</button></div>
+    <label class="prm">Project <select id="grpProject"></select></label>
+    <div id="grpMore">
+      <label class="prm">Title <input id="grpName" maxlength="120" placeholder="Leave empty to keep as is"></label>
+      <label class="prm">Tags <input id="grpTags" placeholder="comma separated, e.g. harbor, hero, v2"></label>
+      <label class="prm">Description <textarea id="grpNote" rows="4" maxlength="4000" placeholder="What this is for"></textarea></label>
+    </div>
+    <div class="note" id="grpMsg" role="status"></div>
+    <div class="row"><button type="submit" class="go">Apply</button><button type="button" id="grpCancel">Cancel</button></div>
+  </form>
+</div>
+
+<!-- ═════════ ⚗ Lab overlay — model launcher ═════════ -->
+<div class="jk-overlay" id="jkLabOverlay">
+  <div class="jk-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>⚗ Jekyll Lab — Model Launcher</h3>
+      <button onclick="document.getElementById('jkLabOverlay').classList.remove('open')" style="background:none;border:none;color:#555;font:16px/1 monospace;cursor:pointer">✕</button>
+    </div>
+    <div>
+      <label style="font:600 10px/1 monospace;color:#555;letter-spacing:.1em">PASTE AN OLLAMA URL OR MODEL NAME</label>
+      <textarea class="jk-url-input" id="jkUrlInput" placeholder="https://ollama.com/library/llama3.1:70b&#10;huihui_ai/qwen3.5-abliterated:9b"></textarea>
+    </div>
+    <button class="jk-parse-btn" id="jkParseBtn">Parse → Find GPU</button>
+    <div class="jk-model-info" id="jkModelInfo">
+      <div class="jk-mi-name" id="jkMiName"></div>
+      <div class="jk-mi-row"><span>Est. VRAM</span><span id="jkMiVram"></span></div>
+      <div class="jk-mi-row"><span>Source</span><span id="jkMiSource"></span></div>
+    </div>
+    <div id="jkPlansWrap" style="display:none;flex-direction:column;gap:6px">
+      <div style="font:600 10px/1 monospace;color:#555;letter-spacing:.1em">VULTR GPU — CHEAPEST FIRST</div>
+      <div class="jk-plans" id="jkPlansList"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font:600 10px/1 monospace;color:#555">STORE ON</span>
+      <select id="jkStorage" style="padding:4px 8px;background:#111;border:1px solid #2a2a2a;border-radius:6px;color:#ccc;font:11px/1 monospace">
+        <option value="vultr">Vultr Object Storage</option>
+        <option value="usb">USB / local</option>
+      </select>
+    </div>
+    <button class="jk-launch" id="jkLaunchBtn">⚡ Launch 2-Hour Test</button>
+    <div class="jk-log" id="jkLog"></div>
+  </div>
+</div>
+
+<!-- ═════════ JEKYLL_MODE flag + gallery override ═════════ -->
+<script>window.JEKYLL_MODE = true; window.JEKYLL_SESSION_START = Date.now();</script>
+
+<!-- All the original studio scripts — gallery.js reads the shared gallery -->
+<script src="studio.js"></script>
+<script src="gallery.js"></script>
+<script src="studio-ui.js"></script>
+<script src="estate-bar.js?v=121"></script>
+<script src="tj-prompt.js"></script>
+<script src="director.js"></script>
+<script src="invoices.js"></script>
+<script src="history.js"></script>
+<script src="fullview.js"></script>
+<script src="/kizzy-follow.js"></script>
+<script src="/kizzy-off.js"></script>
+<script src="/kizzy-relay.js"></script>
+<script src="/kizzy-nav.js"></script>
+
+<!-- Jekyll overrides: lab panel + session controls -->
+<script src="dr-jekyll.js"></script>
+
+<!-- ═════════ Shelf popup ═════════ -->
+<div id="shelfOverlay" hidden style="position:fixed;bottom:calc(var(--dock-h,180px) + 8px);right:8px;z-index:3100;width:min(380px,90vw);max-height:60vh;overflow-y:auto;background:#07070a;border:1px solid rgba(57,255,20,.4);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex:none">
+    <span style="font:700 12px system-ui;color:#39ff14;letter-spacing:.08em">📚 THE SHELF</span>
+    <button id="shelfClose" style="background:none;border:none;color:#555;font:16px/1 monospace;cursor:pointer">✕</button>
+  </div>
+  <div id="shelfModels" style="display:flex;flex-direction:column;gap:6px"></div>
+</div>
+<script>
+(() => {
+  const btn = document.getElementById('shelfDockBtn');
+  const overlay = document.getElementById('shelfOverlay');
+  const closeBtn = document.getElementById('shelfClose');
+  const models = document.getElementById('shelfModels');
+  if (!btn || !overlay) return;
+  btn.addEventListener('click', async () => {
+    if (!overlay.hidden) { overlay.hidden = true; return; }
+    models.innerHTML = '<span style="color:#555;font:11px system-ui">Loading…</span>';
+    overlay.hidden = false;
+    try {
+      const shelf = await fetch('/api/library').then(r => r.json());
+      const occupied = (shelf.shelf || shelf || []).filter(s => s.occupied);
+      if (!occupied.length) { models.innerHTML = '<span style="color:#555;font:11px system-ui">No models on The Shelf yet.</span>'; return; }
+      models.innerHTML = occupied.map(s => `<button class="shelf-pick"
+        data-slot="${s.slot}" data-model="${encodeURIComponent(s.model)}"
+        data-provider="${encodeURIComponent(s.provider || '')}" data-persona="${encodeURIComponent(s.persona || '')}"
+        style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#111;border:1px solid #222;border-radius:8px;cursor:pointer;text-align:left;width:100%">
+        <span style="font:700 11px system-ui;color:#39ff14;min-width:28px">#${s.slot}</span>
+        <span style="flex:1;min-width:0"><b style="font:700 12px system-ui;color:#e0e0e0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.persona || s.model}</b>
+        <span style="font:10px system-ui;color:#555">${s.provider || ''} · ${Math.round((s.training_minutes||0)/60)}h trained</span></span>
+        <span style="font:10px system-ui;color:#39ff14;opacity:.6">Talk →</span>
+      </button>`).join('');
+      models.querySelectorAll('.shelf-pick').forEach(b => b.addEventListener('click', () => {
+        const { model, provider, persona, slot } = b.dataset;
+        window.location.href = `/dr-jekyll.html?model=${model}&provider=${provider}&persona=${persona}&slot=${slot}`;
+      }));
+    } catch (e) { models.innerHTML = `<span style="color:#e57373;font:11px system-ui">${e.message}</span>`; }
+  });
+  closeBtn?.addEventListener('click', () => { overlay.hidden = true; });
+})();
+</script>
+<script>
+/* ✨ Enhance — injects DESIGN.md Section 6 block into the prompt */
+(function() {
+  const btn = document.getElementById('jkEnhanceBtn');
+  const inp = document.getElementById('jkChatInput');
+  if (!btn || !inp) return;
+  btn.addEventListener('click', async () => {
+    const raw = inp.value.trim();
+    if (!raw) { inp.placeholder = 'Type a prompt first…'; return; }
+    btn.disabled = true; btn.textContent = '…';
+    try {
+      const r = await fetch('/api/design-md');
+      if (!r.ok) throw new Error('design-md ' + r.status);
+      const { inject } = await r.json();
+      inp.value = raw + '\n\n' + inject;
+      inp.dispatchEvent(new Event('input'));
+    } catch (e) {
+      console.warn('[enhance]', e);
+    } finally {
+      btn.disabled = false; btn.textContent = '✨ Enhance';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "agents": [
+    {
+      "name": "deepseek",
+      "role": "build",
+      "runtime": "relay",
+      "status": "active",
+      "strikes": [],
+      "hired": "2026-12-01 15:51 CST",
+      "pardoned": "2026-12-01 15:56 CST"
+    }
+  ]
+}

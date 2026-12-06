@@ -1,0 +1,114 @@
+{
+  "id": "20261204-013852-practitioner-6e55bf04-26ca",
+  "mode": "practitioner",
+  "pipeline": "kandinsky-wan-hybrid",
+  "config_hash": "sha256:6e55bf049c16a226dda06c0f55feedd662f33d11f352482e30407f8a0a38e541",
+  "config": {
+    "_doc": "Example challenger: same models, STG on and APG off, 30% longer schedule. Contest it with `ring practitioner ring/configs/exp_01.json`.",
+    "pipeline": "kandinsky-wan-hybrid",
+    "models": {
+      "video": "Wan-AI/Wan2.2-I2V-A14B",
+      "speech": "Wan-AI/Wan2.2-S2V-14B",
+      "image": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "upscale": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+      "compiler": "Qwen/Qwen2.5-VL-7B-Instruct"
+    },
+    "guidance": {
+      "cfg": 1.0,
+      "cfg_zero_star": true,
+      "nag": false,
+      "stg": 1.2,
+      "apg": true
+    },
+    "quantization": {
+      "profile": "PROFILE_24GB_CONSUMER",
+      "weights": "gguf_q5_k_m",
+      "attention": "sage",
+      "offload": "block"
+    },
+    "compiler": {
+      "enhance_prompt": true,
+      "negative": "plastic skin, airbrushed, waxy face, static, cgi",
+      "audio_isolation": "no bgm unless requested"
+    }
+  },
+  "backend": "dryrun",
+  "synthetic": true,
+  "created": "2026-12-04T01:38:52-0600",
+  "wall_sec": 0.0,
+  "cost": {
+    "rate_per_hour": 2.8,
+    "cap_per_hour": 2.8,
+    "seconds": 0.0,
+    "usd": 0.0,
+    "max_usd": null,
+    "over_cap": false
+  },
+  "metrics": {
+    "realism_score": 80.93,
+    "lip_sync_score": 84.2475,
+    "prompt_alignment_score": 88.0,
+    "peak_vram_gb": 30.21,
+    "clip_latency_sec": 29.7175,
+    "sec_per_step": 0.3139
+  },
+  "cases": [
+    {
+      "case": "portrait",
+      "seed": 41001,
+      "metrics": {
+        "realism_score": 77.79,
+        "lip_sync_score": 75.05,
+        "prompt_alignment_score": 87.12,
+        "peak_vram_gb": 14.87,
+        "clip_latency_sec": 8.14,
+        "sec_per_step": 0.5345
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "dialogue",
+      "seed": 41002,
+      "metrics": {
+        "realism_score": 91.64,
+        "lip_sync_score": 80.98,
+        "prompt_alignment_score": 91.82,
+        "peak_vram_gb": 30.21,
+        "clip_latency_sec": 46.35,
+        "sec_per_step": 0.2169
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "foley",
+      "seed": 41003,
+      "metrics": {
+        "realism_score": 69.25,
+        "lip_sync_score": 93.61,
+        "prompt_alignment_score": 92.18,
+        "peak_vram_gb": 10.64,
+        "clip_latency_sec": 36.47,
+        "sec_per_step": 0.3678
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    },
+    {
+      "case": "i2v",
+      "seed": 41004,
+      "metrics": {
+        "realism_score": 85.04,
+        "lip_sync_score": 87.35,
+        "prompt_alignment_score": 80.88,
+        "peak_vram_gb": 14.68,
+        "clip_latency_sec": 27.91,
+        "sec_per_step": 0.1365
+      },
+      "artifacts": [],
+      "note": "synthetic dry-run: this number was generated, not measured"
+    }
+  ],
+  "artifacts": []
+}

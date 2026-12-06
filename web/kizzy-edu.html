@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<!-- GPU Allocation Configuration:
+     0.40 = 40% GPU allocation threshold per page.
+     Diffusion (LocalAI :8080) runs unrestricted.
+     Kizzy pages share remaining GPU with 0.40 cap each,
+     preventing smaller tasks from interrupting larger diffusion workloads.
+--!>
+<html lang="en">
+<head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy EDU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:url(/kizzy-edu-canvas.jpg);
+  --paper:#fafafa;--ink:#18181b;--ink-2:#3f3f46;--muted:#71717a;--hair:#e4e4e7;
+  --white:#ffffff;--gold:#f4d77a;--gold-2:#e8bf52;--gold-3:#9a6614;--white-text:#ffffff;
+  --mono:'Geist Mono',ui-monospace,monospace;--ui:Geist,system-ui,sans-serif;--serif:'Instrument Serif',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#12061f var(--canvas) center/cover fixed;font-family:var(--ui);color:var(--ink)}
+@keyframes live{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.wrap{max-width:1480px;margin:0 auto;padding:28px 24px 64px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.brand-name{display:flex;align-items:baseline;line-height:1;font-family:Georgia,"Times New Roman",serif;font-size:44px;letter-spacing:-.02em;color:#f0ebe2;font-weight:500;text-shadow:0 4px 14px rgba(0,0,0,.55)}
+.brand-k{font-size:68px;font-weight:800;line-height:1;position:relative;display:inline-block;overflow:hidden;
+  background:linear-gradient(90deg,#f6df9b 0%,#ddb45a 22%,#9a6a1f 45%,#f0cd76 58%,#b9852c 78%,#f7e4a8 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+.brand-k::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#fff 50%,transparent);
+  opacity:.55;mix-blend-mode:screen;animation:kSweep 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes kSweep{0%,55%{transform:translateX(0) rotate(18deg)}100%{transform:translateX(220px) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.brand-k::after{animation:none;opacity:0}}
+.brand-page{color:#fff;font-style:italic;font-weight:600;margin-left:.25em}
+.brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:#e8bf52;margin-top:4px;font-weight:600}
+.mission{max-width:560px;text-align:right;color:#f4f4f5}
+.mission .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--white)}
+.mission p{margin:8px 0 0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.mission p em{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--white)}
+
+/* three columns */
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:20px;align-items:start}
+@media (max-width:1180px){.cols{grid-template-columns:1fr 1fr}.main{grid-column:1/-1;order:-1}}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.shelf{gap:22px 16px}}
+
+.rail{background:rgba(18,6,31,.62);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;color:#e4e4e7;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:16px}
+.rail h3{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.rail .sub{font-size:12px;color:#a1a1aa;line-height:1.45;margin-bottom:14px}
+.track{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08);animation:rise .5s both}
+.track .n{font-family:var(--mono);font-size:11px;color:var(--white);padding-top:2px}
+.track b{display:block;font-size:13px;font-weight:600;color:#fafafa}
+.track span{font-size:11.5px;color:#a1a1aa;line-height:1.4}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.4}
+.step i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--white);box-shadow:0 0 10px rgba(255,255,255,.7)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.stat{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#a1a1aa;text-transform:uppercase}
+
+/* paper panel */
+.main{background:var(--paper);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;min-width:0}
+.status{display:flex;justify-content:space-between;padding:10px 22px 0;font-family:var(--mono);font-size:10.5px;color:#a1a1aa}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px 14px;border-bottom:1px solid var(--hair)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .tile{width:34px;height:34px;border-radius:9px;background:#3f3f46;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:7px}
+.logo .tile i{border-radius:2px;background:#d4d4d8}.logo .tile i:last-child{background:var(--gold-2)}
+.logo b{font-size:17px;font-weight:800;letter-spacing:-.02em}.logo b small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.2em;color:var(--muted);margin-left:4px}
+.logo div span{display:block;font-size:11px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:99px;padding:8px 14px;min-width:220px;background:#fff}
+.search input{border:0;outline:0;font:inherit;font-size:13px;width:100%;background:transparent}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px 6px}
+.head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.03em}
+.head h1 em{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--muted)}
+.chips{display:flex;gap:6px}
+.chip{border:1px solid var(--hair);background:#fff;border-radius:99px;padding:6px 13px;font:500 12px var(--ui);cursor:pointer;transition:transform .2s}
+.chip:hover{transform:scale(1.04)}.chip:active{transform:scale(.95)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,190px));justify-content:center;gap:30px 40px;padding:16px 22px 8px;min-height:300px}
+.shelf.inR{animation:inR .35s cubic-bezier(.3,1.2,.6,1)}.shelf.inL{animation:inL .35s cubic-bezier(.3,1.2,.6,1)}
+.book{cursor:pointer;animation:rise .45s both;container-type:inline-size}
+.cover{position:relative;aspect-ratio:.68;border-radius:3px 5px 5px 3px;overflow:hidden;
+  background:var(--bg);color:var(--fg);border-top:4px solid var(--accent);
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 24px -8px rgba(0,0,0,.45),inset 6px 0 8px -4px rgba(0,0,0,.35);
+  transition:transform .3s cubic-bezier(.3,1.4,.6,1),box-shadow .3s;display:flex;flex-direction:column;padding:6.5cqw 8cqw 6cqw 10cqw}
+.cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5cqw;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 60%,transparent)}
+.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 30%);pointer-events:none}
+.book:hover .cover{transform:translateY(-6px) scale(1.03);box-shadow:0 26px 40px -12px rgba(0,0,0,.5),inset 6px 0 8px -4px rgba(0,0,0,.35)}
+.press{display:flex;justify-content:space-between;font-family:var(--mono);font-size:4.6cqw;letter-spacing:.14em;font-weight:600}
+.press span:last-child{color:var(--accent)}
+.art{margin:4cqw -8cqw 0 -10cqw;height:36%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--art)}
+.field{margin-top:5cqw;font-family:var(--mono);font-size:4.2cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{margin-top:2cqw;font-size:10.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.size{margin-top:1cqw;font-size:26cqw;font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--accent)}
+.foot{margin-top:auto;padding-top:3cqw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:4.4cqw;letter-spacing:.08em}
+.foot b{font-weight:700}.foot span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-bar{position:absolute;bottom:0;left:0;right:0;font-family:var(--mono);font-size:3.4cqw;font-weight:700;letter-spacing:.12em;text-align:center;padding:2.2cqw 0;border-top:1px solid;background:rgba(6,6,8,.72);backdrop-filter:blur(2px)}
+.stage-bar.deployed{animation:stagePulse 2.4s ease-in-out infinite}
+@keyframes stagePulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* pipeline drawer */
+.pl-wrap{margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+.pl-head{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.pl-track{display:flex;gap:0;align-items:center;margin-bottom:12px}
+.pl-step{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.pl-step+.pl-step::before{content:'';position:absolute;top:6px;right:50%;left:-50%;height:1px;background:rgba(255,255,255,.12)}
+.pl-step.done .pl-dot{background:#39ff14;border-color:#39ff14;box-shadow:0 0 6px #39ff14}
+.pl-step.done::before{background:#39ff14;opacity:.5}
+.pl-step.active .pl-dot{background:var(--sc,#f6d77a);border-color:var(--sc,#f6d77a);box-shadow:0 0 10px var(--sc,#f6d77a);animation:stagePulse 1.6s ease-in-out infinite}
+.pl-step.future .pl-dot{background:transparent;border-color:rgba(255,255,255,.18)}
+.pl-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid;position:relative;z-index:1;flex-shrink:0}
+.pl-label{font-family:var(--mono);font-size:8px;letter-spacing:.08em;margin-top:5px;color:var(--muted);text-align:center;white-space:nowrap}
+.pl-step.active .pl-label{color:#e8e8f0;font-weight:700}
+.pl-step.done .pl-label{color:#39ff14}
+.pl-log{display:flex;flex-direction:column;gap:4px}
+.pl-log-row{display:flex;gap:8px;font-size:10px;font-family:var(--mono)}
+.pl-log-row span:first-child{color:var(--muted);white-space:nowrap;flex-shrink:0}
+.pl-log-row span:last-child{color:#a0a0c0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* pipeline mini-board (right rail) */
+.pl-mini{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.pl-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.pl-row span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--sc,var(--muted))}
+.pl-row b{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--sc,#e8e8f0)}
+/* 1-on-1 Tutor */
+.tutor-row{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.tutor-btn{display:block;width:100%;padding:11px 16px;border-radius:8px;background:#1a1a2a;border:1px solid rgba(255,255,255,.15);color:#e8e8f0;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-align:center;cursor:pointer;text-decoration:none;transition:border-color .18s,background .18s}
+.tutor-btn:hover{border-color:var(--gold-2);background:#222236}
+.tutor-btn.human-loop{border-color:rgba(255,64,64,.4);color:#ff9090}
+.tutor-btn.human-loop:hover{border-color:#ff4040;background:#1a0a0a}
+.tutor-warn{margin-top:6px;font-family:var(--mono);font-size:10px;color:#ff6060;letter-spacing:.04em;text-align:center}
+/* dark site / human loop badges */
+.dark-site-badge{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;color:#ff6eb4;border:1px solid rgba(255,110,180,.3);padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.human-loop-badge{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#ff9090;background:rgba(255,64,64,.1);border:1px solid rgba(255,64,64,.25);padding:5px 10px;border-radius:4px;margin-bottom:10px;line-height:1.4}
+.under{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.under span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.under span:last-child{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.prog{position:relative;height:2px;background:var(--hair);margin-top:8px;overflow:hidden;border-radius:2px}
+.prog i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.prog.live i{width:30%;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);animation:live 2.2s ease-in-out infinite}
+.tag{display:flex;justify-content:flex-end;margin-top:4px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
+
+.pager{display:flex;justify-content:center;gap:8px;padding:18px 0 24px}
+.pg{min-width:36px;height:36px;border-radius:99px;border:1px solid var(--hair);background:#fff;font:600 12px var(--mono);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.pg:hover{transform:scale(1.06)}.pg:active{transform:scale(.94)}.pg:disabled{opacity:.35;cursor:default;transform:none}
+.pg.on{border:0;color:#3b2503;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8bf52 45%,#9a6614);box-shadow:0 4px 12px rgba(154,102,20,.45)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,4,18,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;z-index:61;transform:translateX(100%);transition:transform .35s cubic-bezier(.3,1.1,.5,1);
+  padding:22px;display:flex;flex-direction:column;gap:16px;overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.drawer .x{border:1px solid var(--hair);background:#fff;border-radius:99px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.drawer .mini{width:150px;container-type:inline-size}
+.drawer h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.drawer .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px;word-break:break-all}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--mono);font-size:12px;text-align:right}
+.note{font-size:13.5px;line-height:1.5;color:var(--ink-2);padding:12px;border:1px solid var(--hair);border-radius:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand" aria-label="Kizzy Edu">
+      <div class="brand-name"><span class="brand-k">K</span>izzy<span class="brand-page">Edu</span></div>
+      <div class="brand-sub">SMARTER MODELS</div>
+    </div>
+    <div class="mission">
+      <div class="eyebrow">WHY THE SHELF EXISTS</div>
+      <p>Smarter, faster, task-dominant models, <em>end to end autonomous.</em></p>
+    </div>
+  </header>
+
+  <div class="cols">
+    <aside class="rail">
+      <h3>Curriculum</h3>
+      <div class="sub">Every model here is trained for one of four purposes.</div>
+      <div class="track" style="animation-delay:.05s"><div class="n">01</div><div><b>Kizzy Highclere</b><span>Custom models for Highclere renders and art direction.</span></div></div>
+      <div class="track" style="animation-delay:.1s"><div class="n">02</div><div><b>Digital humans</b><span>Custom models behind lifelike digital people.</span></div></div>
+      <div class="track" style="animation-delay:.15s"><div class="n">03</div><div><b>Wealth modeling</b><span>Trading, sports and other wealth-driven models.</span></div></div>
+      <div class="track" style="animation-delay:.2s"><div class="n">04</div><div><b>Market penetration</b><span>Custom models that find and take new markets.</span></div></div>
+    </aside>
+
+    <main class="main">
+      <div class="status"><span id="clock">--:--</span><span id="statusLine">loading shelf…</span></div>
+      <div class="bar">
+        <div class="logo"><div class="tile"><i></i><i></i><i></i><i></i></div><div><b>KIZZY<small>EDU</small></b><span>The shelf is the trainer</span></div></div>
+        <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search models"></label>
+      </div>
+      <div class="head">
+        <h1>Language <em>models</em></h1>
+        <div class="chips" id="chips"></div>
+      </div>
+      <section class="shelf" id="shelf"></section>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="rail">
+      <h3>The shelf is the trainer</h3>
+      <div class="sub">The moment a model lands on the shelf, its training starts.</div>
+      <div class="step"><i></i><span>Placed on the shelf: its profile opens.</span></div>
+      <div class="step"><i></i><span>Every conversation is logged as training time.</span></div>
+      <div class="step"><i></i><span>Each run makes it smarter and faster at its task.</span></div>
+      <div class="stats">
+        <div class="stat"><b id="sOn">0</b><span>On shelf</span></div>
+        <div class="stat"><b id="sFam">0</b><span>Families</span></div>
+        <div class="stat"><b id="sTrain">0m</b><span>Trained</span></div>
+        <div class="stat"><b id="sUses">0</b><span>Uses</span></div>
+      </div>
+      <div class="pl-mini" id="plMini"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<script>
+const PER_PAGE = 9;
+const G = (c, s) => `linear-gradient(${c} 1px,transparent 1px) 0 0/${s} ${s},linear-gradient(90deg,${c} 1px,transparent 1px) 0 0/${s} ${s}`;
+const ART = {
+  ring: (a) => `radial-gradient(circle at 70% 55%,transparent 0 22%,${a} 22% 23%,transparent 23% 34%,${a}66 34% 34.6%,transparent 35%),${G('rgba(255,255,255,.07)', '14px')}`,
+  barcode: (a, f) => `repeating-linear-gradient(90deg,${f} 0 2px,transparent 2px 9px)`,
+  grid: () => `${G('rgba(238,244,255,.18)', '20px')},${G('rgba(238,244,255,.07)', '5px')}`,
+  dots: (a, f) => `radial-gradient(circle,${f} 0 1.6px,transparent 2px) 0 0/12px 12px`,
+  beam: (a) => `repeating-linear-gradient(0deg,transparent 0 10px,${a}59 10px 11px),linear-gradient(90deg,transparent 48%,${a} 48% 52%,transparent 52%)`,
+  blocks: () => `linear-gradient(90deg,transparent 20%,rgba(255,255,255,.9) 20% 30%,transparent 30% 45%,rgba(255,255,255,.9) 45% 55%,transparent 55% 70%,rgba(255,255,255,.9) 70% 80%,transparent 80%) 0 50%/100% 40% no-repeat`,
+  hatch: (a) => `repeating-linear-gradient(45deg,transparent 0 12px,${a}80 12px 13px),repeating-linear-gradient(-45deg,transparent 0 12px,rgba(250,250,250,.12) 12px 13px)`,
+  bars: (a) => `repeating-linear-gradient(0deg,${a} 0 3px,transparent 3px 9px) 0 50%/100% 60% no-repeat`,
+  orbit: (a) => `radial-gradient(circle at 50% 55%,${a} 0 20%,transparent 20.5%),radial-gradient(circle at 50% 55%,transparent 0 30%,${a}59 30% 30.6%,transparent 31% 42%,${a}2e 42% 42.5%,transparent 43%)`,
+};
+const PROVIDER = { nvidia: 'NVIDIA API', ollama: 'LOCAL', openrouter: 'OPENROUTER', vultr: 'VULTR' };
+const S = { all: [], fam: null, filter: 'all', q: '', page: 1, dir: 0 };
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function sizeOf(model) {
+  const m = /(?:^|[-_/:])(\d+(?:\.\d+)?)([bmt])(?![a-z])/i.exec(model.replace(/^[^/]*\//, ''));
+  return m ? m[1] + m[2].toUpperCase() : null;
+}
+function mins(n) { n = Math.round(n || 0); return n >= 60 ? `${Math.floor(n / 60)}h ${String(n % 60).padStart(2, '0')}m` : `${n}m`; }
+
+const PIPELINE_STAGE = {
+  placed:          { label: 'PLACED',       color: '#6b6b8a' },
+  orientation:     { label: 'ORIENTATION',  color: '#f6d77a' },
+  vaccination:     { label: 'VACCINATION',  color: '#5ec9ff' },
+  background_check:{ label: 'BG CHECK',     color: '#ff8c42' },
+  deployed:        { label: 'DEPLOYED',     color: '#39ff14' },
+  quarantine:      { label: 'QUARANTINE',   color: '#ff4040' },
+};
+function stageOf(slot) {
+  return slot.pipeline?.stage || 'placed';
+}
+function toBook(slot, i) {
+  const id = slot.model.toLowerCase();
+  const f = S.fam.families.find((x) => id.includes(x.match)) || { ...S.fam.fallback, name: slot.persona || slot.model };
+  const stage = stageOf(slot);
+  return {
+    ...f, slot,
+    size: sizeOf(slot.model) || f.size || '—',
+    vol: 'VOL. ' + String(i + 1).padStart(2, '0'),
+    full: [f.name, f.ver].filter(Boolean).join(' '),
+    provider: PROVIDER[slot.provider] || String(slot.provider || '').toUpperCase(),
+    trained: slot.training_minutes || 0,
+    stage, stageMeta: PIPELINE_STAGE[stage] || PIPELINE_STAGE.placed,
+  };
+}
+
+function cover(b) {
+  const sc = b.stageMeta.color;
+  const stageBar = b.stage !== 'deployed'
+    ? `<div class="stage-bar" style="color:${sc};border-color:${sc}40">${b.stageMeta.label}</div>`
+    : `<div class="stage-bar deployed" style="color:${sc};border-color:${sc}40">● ACTIVE</div>`;
+  return `<div class="cover" style="--bg:${b.bg};--fg:${b.fg};--accent:${b.accent};--line:${b.line};--art:${(ART[b.art] || ART.grid)(b.accent, b.fg)}">
+    <div class="press"><span>KIZZY EDU PRESS</span><span>${b.vol}</span></div>
+    <div class="art"></div>
+    <div class="field">${esc(b.field)}</div>
+    <div class="title">${esc(b.full)}</div>
+    <div class="size">${esc(b.size)}</div>
+    <div class="foot"><b>${esc(b.house)}</b><span>${esc(b.edition)}</span></div>
+    ${stageBar}
+  </div>`;
+}
+
+function visible() {
+  const q = S.q.trim().toLowerCase();
+  return S.all.filter((b) =>
+    (S.filter === 'all' || b.slot.provider === S.filter) &&
+    (!q || `${b.full} ${b.size} ${b.house} ${b.slot.model} ${b.slot.persona}`.toLowerCase().includes(q)));
+}
+
+function render() {
+  const list = visible();
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  S.page = Math.min(S.page, pages);
+  const shown = list.slice((S.page - 1) * PER_PAGE, S.page * PER_PAGE);
+  const shelf = $('shelf');
+  shelf.className = 'shelf' + (S.dir > 0 ? ' inR' : S.dir < 0 ? ' inL' : '');
+  shelf.innerHTML = shown.length ? shown.map((b, i) => `
+    <article class="book" data-slot="${b.slot.slot}" style="animation-delay:${i * 60}ms">
+      ${cover(b)}
+      <div class="under"><span>${esc(b.full)} ${esc(b.size)}</span><span>${esc(b.provider)}</span></div>
+      <div class="prog live"><i></i></div>
+      <div class="tag">training · ${mins(b.trained)}</div>
+    </article>`).join('') : '<div class="empty">Nothing on the shelf matches.</div>';
+  void shelf.offsetWidth;
+  S.dir = 0;
+
+  const nums = pages <= 7 ? [...Array(pages)].map((_, i) => i + 1)
+    : S.page <= 4 ? [1, 2, 3, 4, 5, '…', pages]
+    : S.page >= pages - 3 ? [1, '…', pages - 4, pages - 3, pages - 2, pages - 1, pages]
+    : [1, '…', S.page - 1, S.page, S.page + 1, '…', pages];
+  $('pager').innerHTML = `<button class="pg" data-go="${S.page - 1}" ${S.page === 1 ? 'disabled' : ''} aria-label="Previous">‹</button>` +
+    nums.map((n) => n === '…' ? '<button class="pg" disabled>…</button>' : `<button class="pg${n === S.page ? ' on' : ''}" data-go="${n}">${n}</button>`).join('') +
+    `<button class="pg" data-go="${S.page + 1}" ${S.page === pages ? 'disabled' : ''} aria-label="Next">›</button>`;
+
+  const counts = { all: S.all.length };
+  for (const b of S.all) counts[b.slot.provider] = (counts[b.slot.provider] || 0) + 1;
+  $('chips').innerHTML = Object.keys(counts).map((k) =>
+    `<button class="chip${S.filter === k ? ' on' : ''}" data-f="${k}">${k === 'all' ? 'All' : PROVIDER[k] ? PROVIDER[k].replace(' API', '') : k} ${counts[k]}</button>`).join('');
+}
+
+function go(n) {
+  const pages = Math.max(1, Math.ceil(visible().length / PER_PAGE));
+  if (n < 1 || n > pages || n === S.page) return;
+  S.dir = n > S.page ? 1 : -1; S.page = n; render();
+}
+
+const STAGE_ORDER = ['placed','orientation','vaccination','background_check','deployed'];
+function pipelineSection(b) {
+  const pl = b.slot.pipeline;
+  if (!pl) return '';
+  const cur = pl.stage || 'placed';
+  const curMeta = PIPELINE_STAGE[cur] || PIPELINE_STAGE.placed;
+  const steps = STAGE_ORDER.map((st, i) => {
+    const done = STAGE_ORDER.indexOf(cur) > i;
+    const active = cur === st;
+    const m = PIPELINE_STAGE[st];
+    return `<div class="pl-step ${done ? 'done' : active ? 'active' : 'future'}" style="${active ? `--sc:${m.color}` : ''}">
+      <div class="pl-dot"></div>
+      <div class="pl-label">${m.label}</div>
+    </div>`;
+  }).join('');
+  const dep = pl.deployment || {};
+  const dept = dep.department;
+  const deptStr = dept ? ` · ${dept.replace(/_/g,' ').toUpperCase()}` : '';
+  const isDarkSite = dep.dark_site || false;
+  const isHumanLoop = dep.human_loop || false;
+  const log = (pl.log || []).slice(-4).reverse().map(e =>
+    `<div class="pl-log-row"><span>${new Date(e.ts).toLocaleString()}</span><span>${esc(e.note || e.event)}</span></div>`
+  ).join('');
+  const humanBadge = isHumanLoop
+    ? `<div class="human-loop-badge">⚠ HUMAN IN LOOP — any interaction with humans requires approval</div>` : '';
+  const darkBadge = isDarkSite
+    ? `<div class="dark-site-badge">◉ DARK SITE STAFF</div>` : '';
+  return `<div class="pl-wrap">
+    <div class="pl-head">PIPELINE <span style="color:${curMeta.color}">${curMeta.label}${deptStr}</span></div>
+    ${darkBadge}${humanBadge}
+    <div class="pl-track">${steps}</div>
+    ${log ? `<div class="pl-log">${log}</div>` : ''}
+  </div>`;
+}
+
+function open(slotNo) {
+  const b = S.all.find((x) => x.slot.slot === slotNo);
+  if (!b) return;
+  const s = b.slot;
+  $('drawer').innerHTML = `
+    <div class="top"><span>ON THE SHELF · SLOT ${s.slot}</span><button class="x" id="dx" aria-label="Close">✕</button></div>
+    <div class="mini">${cover(b)}</div>
+    <div><h2>${esc(b.full)} ${esc(b.size)}</h2><div class="meta">${esc(s.model)}</div></div>
+    ${s.notes ? `<div class="note">${esc(s.notes)}</div>` : ''}
+    <dl class="kv">
+      <dt>Persona</dt><dd>${esc(s.persona)}</dd>
+      <dt>Runs on</dt><dd>${esc(b.provider)}</dd>
+      <dt>Publisher</dt><dd>${esc(b.house || '—')}</dd>
+      <dt>Placed</dt><dd>${s.placed ? new Date(s.placed).toLocaleDateString() : '—'}</dd>
+      <dt>Training time</dt><dd>${mins(b.trained)}</dd>
+      <dt>Uses</dt><dd>${s.use_count || 0}</dd>
+      <dt>Last used</dt><dd>${s.last_used ? new Date(s.last_used).toLocaleString() : 'not yet'}</dd>
+    </dl>
+    ${pipelineSection(b)}
+    <div class="tutor-row">
+      <a class="tutor-btn${b.slot.pipeline?.deployment?.human_loop ? ' human-loop' : ''}"
+         href="/dr-jekyll.html?model=${encodeURIComponent(s.model)}&tutor=1&slot=${s.slot}"
+         target="_blank">
+        ${b.slot.pipeline?.deployment?.human_loop ? '⚠ ' : ''}1-on-1 Tutor session
+      </a>
+      ${b.slot.pipeline?.deployment?.human_loop
+        ? `<div class="tutor-warn">Human approval required before this session begins.</div>` : ''}
+    </div>`;
+  $('drawer').classList.add('on'); $('scrim').classList.add('on');
+  $('dx').onclick = close;
+}
+function close() { $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); }
+
+function stats() {
+  const t = S.all.reduce((a, b) => a + b.trained, 0);
+  $('sOn').textContent = S.all.length;
+  $('sFam').textContent = new Set(S.all.map((b) => b.id)).size;
+  $('sTrain').textContent = mins(t);
+  $('sUses').textContent = S.all.reduce((a, b) => a + (b.slot.use_count || 0), 0);
+  // Pipeline mini-board
+  const stageCounts = {};
+  for (const b of S.all) stageCounts[b.stage] = (stageCounts[b.stage] || 0) + 1;
+  $('plMini').innerHTML = Object.entries(stageCounts).map(([st, n]) => {
+    const m = PIPELINE_STAGE[st] || PIPELINE_STAGE.placed;
+    return `<div class="pl-row" style="--sc:${m.color}"><span>${m.label}</span><b>${n}</b></div>`;
+  }).join('');
+  $('statusLine').textContent = `${S.all.length} on shelf · ${mins(t)} trained`;
+}
+
+async function load() {
+  try {
+    const [fam, shelf] = await Promise.all([
+      fetch('/kizzy-edu-covers.json').then((r) => r.json()),
+      fetch('/api/library').then((r) => r.json()),
+    ]);
+    S.fam = fam;
+    S.all = shelf.filter((s) => !s.empty && s.model).map(toBook);
+    stats(); render();
+  } catch (e) {
+    $('statusLine').textContent = 'shelf offline';
+    $('shelf').innerHTML = `<div class="empty">Could not reach the shelf (${esc(e.message)}).</div>`;
+  }
+}
+
+$('pager').onclick = (e) => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) go(+g.dataset.go); };
+$('chips').onclick = (e) => { const c = e.target.closest('[data-f]'); if (c) { S.filter = c.dataset.f; S.page = 1; render(); } };
+$('shelf').onclick = (e) => { const b = e.target.closest('.book'); if (b) open(+b.dataset.slot); };
+$('q').oninput = (e) => { S.q = e.target.value; S.page = 1; render(); };
+$('scrim').onclick = close;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') close();
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') go(S.page + 1);
+  if (e.key === 'ArrowLeft') go(S.page - 1);
+});
+const tick = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+tick(); setInterval(tick, 30000);
+load();
+</script>
+<script src="/kizzy-follow.js"></script>
+<script src="/kizzy-nav.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ const j = joinWav([wav(10), wav(20)]);
 check('pieces join into one WAV', j.length === 74 && j.readUInt32LE(40) === 30 && j.readUInt32LE(4) === 66);
 const sent = [];
 await magpie('Hi there.', { key: 'k', voice: 'bad voice', fetchImpl: async (u, o) => { sent.push(o.body.get('voice')); return { ok: true, arrayBuffer: async () => wav(4) }; } });
-check('an unknown voice falls back to the default', sent[0] === 'Magpie-Multilingual.EN-US.Mia');
+check('an unknown voice falls back to the default', sent[0] === 'Magpie-Multilingual.EN-US.Aria');
 let threw = false;
 try { await magpie('Hi.', { key: 'k', fetchImpl: async () => ({ ok: false, status: 503 }) }); } catch { threw = true; }
 check('an error is raised so her own voice can take over', threw);

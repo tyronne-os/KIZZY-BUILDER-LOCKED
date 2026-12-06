@@ -1,0 +1,104 @@
+PRIMA_DONNA: A koi conjured from a drop of sumi ink in still water is the star; the purpose is to watch form assemble out of chaos and then leave the frame. It must read as ink on water, never as a photographed fish.
+query PRIMA_DONNA {
+  star: "a koi formed entirely of dispersing sumi ink in still water"
+  kind: "thing"
+  purpose: "show ink organising into a living koi that turns and swims out of frame"
+  must_read_as: "sumi ink diffusing in water on wet paper tonality, not a real fish"
+  featured_by: "macro drift, rack focus, and the negative-space eye"
+}
+
+WHO: One ageless koi built from fraying ink filaments, barbels and fins drawn by diffusion rather than anatomy. It assembles, flicks its tail once, and swims out; no wardrobe, only serene indifference.
+query WHO {
+  subject: "a koi made of sumi ink dispersing in water"
+  age: "ageless, formless"
+  look: "ink filaments, barbels and fins drawn by diffusion, no scales"
+  wardrobe: "none; the ink is the body"
+  expression: "serene indifference"
+  action: "assembles from a cloud, flicks its tail once, swims out of frame"
+  shot_size: "macro to medium"
+  subject_count: "1"
+}
+
+SETTING: A shallow glass vessel of still water on black slate at night, one hard raking source, no weather. An unclaimed ink curl sits in the foreground; a charcoal void with faint paper fibre behind. Subject 0.35 m from the lens.
+query SETTING {
+  place: "shallow glass vessel of still water on a black slate table"
+  time_of_day: "night"
+  weather: "none, still air"
+  foreground: "a curl of ink not yet claimed by the form"
+  background: "deep charcoal void with faint paper fibre"
+  light_available: "low, one hard raking source"
+  subject_distance_m: "0.35"
+}
+
+REASON: Quiet astonishment: the eye should find the negative-space eye before the body, then follow the tail as it resolves and departs.
+query REASON {
+  feeling: "quiet astonishment"
+  story_beat: "form emerging from chaos and leaving"
+  first_look: "the unpainted eye before the body"
+  emphasis: "the tail resolving, then the exit"
+}
+
+FACTS: No hands, hair or fabric. One unpainted negative-space eye with no iris; surface tension instead of skin. Props are the glass rim, one drop of ink, water. Sumi black with indigo undertone, warm grey paper, one vermilion fleck. No on-screen text.
+query FACTS {
+  hands: "none"
+  eyes: "one unpainted negative-space eye, no iris"
+  hair: "none"
+  skin: "none; ink surface tension"
+  fabric: "none"
+  props: "glass rim, one drop of ink, water"
+  text_on_screen: "none"
+  colours: "sumi black, indigo undertone, warm grey paper, one vermilion fleck"
+}
+
+PHYSICS: Koi sits in frame_box 0.18,0.22,0.82,0.78 on the mid-water plane, 3 cm behind the glass. From a cloud at 0.5,0.5 it drifts right, flicks at 0.62, exits at 1.0,0.42: 0–4 s assemble, 4–6 s turn, 6–10 s exit. Fin edges fray; micro-bubbles ride the current.
+query PHYSICS {
+  frame_box: "0.18,0.22,0.82,0.78"
+  size_of_frame: "koi spans two-thirds of frame width"
+  depth_plane: "mid-water, 3 cm behind the glass"
+  from: "ink cloud centred at 0.5,0.5"
+  to: "koi exits right edge at 1.0,0.42"
+  path: "slow left-to-right drift with a tail flick at 0.62"
+  timing: "0-4 s assemble, 4-6 s turn, 6-10 s exit"
+  covers: "full frame"
+  fine_detail: "ink filaments fraying at fin edges, micro-bubbles in the current"
+}
+
+DIRECTOR: Locked-off macro on a slider, 100 mm macro at f/2.8, focus racking from cloud to eye, 1/48 shutter. Hard key raking camera-left at 30°, 1:8 fill, cool rear-right rim, 4300 K, desaturated with lifted blacks and paper-warm highlights, fine 35 mm grain. Slow 8 cm dolly right across the 10 s with micro drift.
+query DIRECTOR {
+  camera: "locked-off macro on a slider"
+  lens: "macro prime"
+  focal_mm: "100"
+  t_stop: "2.8"
+  focus: "rack from ink cloud to the koi's eye"
+  shutter: "1/48"
+  key: "hard raking key from camera left at 30 degrees"
+  fill_ratio: "1:8"
+  rim: "cool rim from behind right"
+  white_balance_k: "4300"
+  grade: "desaturated, lifted blacks, paper-warm highlights"
+  grain: "fine 35 mm"
+  movement: "slow 8 cm dolly right over 10 s plus micro drift"
+  method: "motion"
+  why: "macro subject distance and low light with emphasis on the tail resolving demand a long macro wide open, and the 10 s exit needs a slow lateral dolly"
+}
+
+OUTPUT: Motion, 16:9, 10 seconds at 24 fps, 4K, seed 77413, with sound: water hum and one low cello note as the koi exits.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "4K"
+  seed: "77413"
+  audio: "water hum, one low cello note at the exit"
+}
+
+NEGATIVE: No human skin, hands or face; no flat even studio light or lens flare; no text or watermark; no real fish scales, cartoon outlines, aquarium decor or airstone bubbles.
+query NEGATIVE {
+  skin: "no human skin"
+  hands: "no hands"
+  face: "no face"
+  light: "no flat even studio light, no lens flare"
+  text: "no text, no watermark"
+  other: "no real fish scales, no cartoon outlines, no aquarium decor, no airstone bubbles"
+}

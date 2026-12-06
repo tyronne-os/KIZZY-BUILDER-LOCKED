@@ -1,0 +1,104 @@
+PRIMA_DONNA: A miniature city of hand-cut paper folds itself into being on a draughtsman's desk while the camera orbits. It must read as cut cardstock, never a kit.
+query PRIMA_DONNA {
+  star: "a miniature city of hand-cut paper"
+  kind: "thing"
+  purpose: "show the city folding itself into being as the camera orbits"
+  must_read_as: "cut cardstock and tracing paper, not a model kit"
+  featured_by: "a slow low orbit that keeps the city centred"
+}
+
+WHO: Some forty buildings of bone card, tracing-paper canopies and one foil tower rise from flat sheets, creasing into streets. Wide shot, one city, no people.
+query WHO {
+  subject: "a paper city of about forty buildings"
+  age: "newly made"
+  look: "bone-white card, tracing-paper canopies, one silver-foil tower, deckled edges, visible fibre"
+  wardrobe: "none — paper surfaces only"
+  expression: "no face; mood carried by the posture of the folds"
+  action: "flat sheets rise, crease and lock into towers and streets"
+  shot_size: "wide"
+  subject_count: "one city"
+}
+
+SETTING: A quiet studio desk at late afternoon; warm sun rakes through slatted blinds, a steel ruler and paper shavings sit foreground, rolled paper behind. The city is 0.6 m from the lens.
+query SETTING {
+  place: "a draughtsman's oak desk in a quiet studio"
+  time_of_day: "late afternoon"
+  weather: "clear, still air with a faint draught"
+  foreground: "steel ruler, scalpel, bone folder, paper shavings"
+  background: "shelf of rolled paper, window with slatted blinds"
+  light_available: "low warm sun raking from camera left, soft bounce from the desk"
+  subject_distance_m: "0.6"
+}
+
+REASON: The shot exists for the moment a flat plan becomes a place: quiet astonishment, the city first a white silhouette, then resolving into streets.
+query REASON {
+  feeling: "quiet astonishment"
+  story_beat: "a flat plan becomes a place"
+  first_look: "a single white silhouette that resolves into streets"
+  emphasis: "the folding motion and the orbit"
+}
+
+FACTS: Crisp folds, deckled edges, visible paper fibre, crease shadows; warm white, bone, ochre and one vermilion accent; no text.
+query FACTS {
+  hands: "none in frame"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "none"
+  props: "steel ruler, scalpel, bone folder, paper shavings"
+  text_on_screen: "none"
+  colours: "warm white, bone, ochre, one vermilion accent, silver foil"
+}
+
+PHYSICS: The city fills frame box 0.08, 0.18, 0.92, 0.86 on the desk plane; the camera arcs 140°, 200° to 340° azimuth, rising 18° to 26°, over ten continuous seconds, fold beats at 0–2, 2–6 and 6–10 s.
+query PHYSICS {
+  frame_box: "0.08,0.18,0.92,0.86"
+  size_of_frame: "city spans about 70% of frame width"
+  depth_plane: "mid-ground, on the desk surface"
+  from: "azimuth 200°, elevation 18°, 0.6 m"
+  to: "azimuth 340°, elevation 26°, 0.55 m"
+  path: "a slow rising arc around the desk, no cut"
+  timing: "10 s continuous; 0–2 s sheets rise, 2–6 s creases lock, 6–10 s final tower and street settle"
+  covers: "140° of orbit"
+  fine_detail: "paper fibre catching light, crease shadows, one sheet hovering before it snaps flat"
+}
+
+DIRECTOR: 50 mm at f/5.6, deep focus on the front street, 1/48 shutter, hard warm key camera left at 3:1, cool rim behind right, warm-bone highlights and cool shadows, fine grain. The orbit suits a small, close, moving subject.
+query DIRECTOR {
+  camera: "orbiting dolly"
+  lens: "macro prime"
+  focal_mm: "50"
+  t_stop: "5.6"
+  focus: "deep, on the front street"
+  shutter: "1/48"
+  key: "hard warm low sun through slatted blinds, camera left"
+  fill_ratio: "3:1"
+  rim: "cool 5600 K kicker from behind right to separate paper edges"
+  white_balance_k: "4300"
+  grade: "warm bone highlights, cool shadows, gentle filmic contrast, no crush"
+  grain: "fine 35 mm grain"
+  movement: "slow orbit with micro drift"
+  method: "motion"
+  why: "wide shot, 0.6 m subject distance, available raking light and emphasis on folding motion with a motion medium decide the orbiting dolly at 50 mm"
+}
+
+OUTPUT: Motion, 16:9, ten seconds, 24 fps, 1920×1080, seed 4172, paper-crease sound.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "1920x1080"
+  seed: "4172"
+  audio: "soft paper creases, room tone, a faint ruler tick"
+}
+
+NEGATIVE: No hands, faces or skin; no flat strobe or blown highlights; no text or logos; no plastic, glue, wires or digital sheen.
+query NEGATIVE {
+  skin: "no skin"
+  hands: "no hands"
+  face: "no faces"
+  light: "no flat strobe, no blown highlights"
+  text: "no text, no logos"
+  other: "no plastic, no glue, no wires, no digital sheen, no miniature train cliché"
+}

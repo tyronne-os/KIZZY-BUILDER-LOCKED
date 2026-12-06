@@ -1,6 +1,9 @@
 /* Kizzy Live in the right-hand panel, plus the voice gallery inside Admin -> Voice suite. */
 (() => {
-  const L = { ws: null, stream: null, ctx: null, node: null, play: null, at: 0, sources: [], history: [], starting: false };
+  const L = { ws: null, stream: null, ctx: null, node: null, play: null, at: 0, sources: [], past: {}, starting: false };
+  /* One history per mode, so words said in TJ mode never travel with a call to a hosted server. */
+  const past = (mode) => (L.past[mode] ||= []);
+  window.addEventListener('kizzy-clear-tj', () => { L.past.tj = []; });
   const $id = (x) => document.getElementById(x);
   const j = async (url, body) => {
     const r = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
@@ -94,22 +97,29 @@
       L.play = new AudioContext();
       unlockOnClick(L.play);
       L.play.resume().catch(() => {});
-      if (!(await waitForGpu())) return stop();
+      /* TJ mode is a call on our own machines; every other mode uses the hosted voice GPU. */
       const expert = $id('vcExpert').value;
+      const own = expert === 'tj';
+      if (!own && !(await waitForGpu())) return stop();
+      const history = past(expert);
       callMode = expert;
-      const ws = new WebSocket(`ws://${location.host}/api/voice/live`);
+      const ws = new WebSocket(`ws://${location.host}/api/voice/${own ? 'tj-live' : 'live'}`);
       ws.binaryType = 'arraybuffer';
       L.ws = ws;
       let chain = Promise.resolve();
-      ws.onopen = () => { state('Connecting her voice…'); ws.send(JSON.stringify({ type: 'start', expert, history: L.history.slice(-12) })); };
+      ws.onopen = () => { state('Connecting her voice…'); ws.send(JSON.stringify({ type: 'start', expert, history: history.slice(-12) })); };
       ws.onmessage = (ev) => {
         if (ev.data instanceof ArrayBuffer) { chain = chain.then(() => playChunk(ev.data)).catch(() => {}); return; }
         const m = JSON.parse(ev.data);
         if (m.type === 'ready') { L.starting = false; openMic(); chime(); state('Listening…'); vcSetVisual('listening'); note('She is on. Say something.'); }
         else if (m.type === 'listening') state('Hearing you…');
-        else if (m.type === 'user') { vcAddTranscript('user', m.text); L.history.push({ role: 'user', content: m.text }); state('Thinking…'); L.line = ''; }
+        else if (m.type === 'status') state(m.message);
+        else if (m.type === 'user') { vcAddTranscript('user', m.text); history.push({ role: 'user', content: m.text }); state('Thinking…'); L.line = '';
+          /* A spoken "bye bebe" still destroys her rented server and ends the call; speech never rents one here. */
+          if (own && /^\W*bye\b/i.test(m.text) && window.kizzyBebe?.(m.text)) stop();
+        }
         else if (m.type === 'audio') { if (!L.line) vcAddTranscript('agent', m.text); L.line = `${L.line || ''} ${m.text}`.trim(); vcUpdateLastTranscript('agent', L.line); if (m.first_after) { const t = $id('vcThinking'); if (t) t.textContent = `${m.first_after}s`; } }
-        else if (m.type === 'turn_end') { if (m.text) L.history.push({ role: 'assistant', content: m.text }); }
+        else if (m.type === 'turn_end') { if (m.text) history.push({ role: 'assistant', content: m.text }); }
         else if (m.type === 'interrupt') { chain = chain.then(stopPlayback); stopPlayback(); }
         else if (m.type === 'error') note(`⚠ ${m.message}`);
       };
@@ -225,6 +235,7 @@
     if (new URLSearchParams(location.search).has('nowarm')) return; /* open the page without waking the GPU */
     try {
       await new Promise((r) => setTimeout(r, 800));
+      if ($id('vcExpert').value === 'tj' || (typeof S !== 'undefined' && S.expert === 'tj')) return state('Ready · press Hi Bebe'); /* nothing hosted to wake */
       let w = await j('/api/live/prewarm', { expert: $id('vcExpert').value });
       while (['waking', 'memory'].includes(w.phase) && !loadCancelled) {
         state(w.phase === 'memory' ? 'Loading her memory…' : 'Warming up, stand by…');

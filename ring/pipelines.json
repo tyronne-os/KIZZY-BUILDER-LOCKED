@@ -1,0 +1,38 @@
+{
+  "_doc": "Adapters the ring can drive. A pipeline is ready when it answers with one JSON object of metrics. Add one entry per pipeline; nothing else in the harness changes.",
+  "registry_shape": {
+    "backend": "dryrun | command | http",
+    "what": "one line, human",
+    "how": "the exact invocation",
+    "enabled": "true only when it actually runs on this machine"
+  },
+  "pipelines": {
+    "dryrun": {
+      "backend": "dryrun",
+      "what": "Synthetic stand-in. Proves the harness, measures nothing.",
+      "how": "ring test ring/configs/stage.json",
+      "enabled": true
+    },
+    "kizzy-cluster": {
+      "backend": "command",
+      "what": "The KVPipeline worker set behind /vanity-backend.html.",
+      "how": "ring test ring/configs/kizzy.json --backend command --cmd \"node tools/ring-kizzy.mjs\"",
+      "enabled": false,
+      "needs": "a small adapter that sends one case to /api/kvpipeline and prints {metrics}"
+    },
+    "comfyui": {
+      "backend": "http",
+      "what": "A ComfyUI workflow exposed over HTTP.",
+      "how": "ring test ring/configs/comfy.json --backend http --url http://127.0.0.1:8188/ring",
+      "enabled": false,
+      "needs": "an endpoint that takes {config, case} and returns {metrics, artifacts}"
+    },
+    "kandinsky-wan": {
+      "backend": "command",
+      "what": "Kandinsky 6.0 Pro + VSR and Wan 2.2, on the rented GPU.",
+      "how": "ring test ring/configs/stage.json --backend command --cmd \"python ring/adapters/kandinsky_wan.py\" --rate 2.80",
+      "enabled": false,
+      "needs": "the GPU box, filled lockfile revisions, and ring/adapters/kandinsky_wan.py"
+    }
+  }
+}

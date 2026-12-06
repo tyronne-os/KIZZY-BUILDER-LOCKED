@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1. Laptop | Orchestration, memory (never leaves), 3B chat, sight, Kokoro voice | free | RAM |
 | 2. HF ZeroGPU | Beryl Lite and Standard renders | free | about 40 GPU-minutes a day (about 9 15 s Lite films). This was last night's wall |
-| 3. Vultr session | Whisper + 12-14B brain + Chatterbox voice for work sessions; text to image; non-explicit Vanity | A16 $0.47/h or L40S $1.67/h | bills until destroyed; use policy bans obscene content |
+| 3. Vultr session | Whisper + 12-14B brain + Chatterbox voice for work sessions; text to image; non-explicit Highclere | A16 $0.47/h or L40S $1.67/h | bills until destroyed; use policy bans obscene content |
 | 4. Kaggle | Spare draft capacity | free | never reached green; not on the critical path |
 
 Rules: one session server at a time, auto-destroy after 1 hour, Kizzy never creates a server herself.

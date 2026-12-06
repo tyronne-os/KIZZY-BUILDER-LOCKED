@@ -45,5 +45,5 @@ No factory server has been created for real. The first `up` is the test.
 - https://cloudzy.com/blog/coolify-vs-dokploy/
 - https://pethost.dev/blog/coolify-vs-dokploy-vs-caprover-vs-dokku/
 
-**Color rule (owner):** every page uses the Vanity dark purple scheme. New pages link `/style.css` and use its variables.
+**Color rule (owner):** every page uses the Highclere dark purple scheme. New pages link `/style.css` and use its variables.
 **Reach rule (owner):** every new section is added to `SECTIONS` in `web/kizzy-agent.js` so Kizzy and her team can open it.

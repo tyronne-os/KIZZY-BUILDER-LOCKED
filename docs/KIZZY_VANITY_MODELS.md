@@ -1,4 +1,4 @@
-# Kizzy Vanity (Kizzy Diffusion): the estates and their models (updated 2026-11-28 12:50 CST)
+# Kizzy Highclere (Kizzy Diffusion): the estates and their models (updated 2026-11-28 12:50 CST)
 
 | Name | Engine today | Cost | Sound | Largest frame | Use it for |
 |---|---|---|---|---|---|

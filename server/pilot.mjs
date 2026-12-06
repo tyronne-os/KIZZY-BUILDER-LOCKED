@@ -70,11 +70,7 @@ export function tools({ root, fetchPublic }) {
       const { stdout } = await run('gh', ['search', 'repos', '--limit', '8', '--json', 'fullName,description,stargazersCount,url', '--', String(query)], { env, timeout: 30000 });
       return JSON.parse(stdout).map((r) => `${r.fullName} (${r.stargazersCount}★) ${r.url}\n  ${(r.description || '').slice(0, 120)}`).join('\n') || 'no results';
     },
-    huggingface_search: async ({ query, kind = 'models' }) => {
-      const k = ['models', 'datasets', 'spaces'].includes(kind) ? kind : 'models';
-      const { buf } = await fetchPublic(`https://huggingface.co/api/${k}?search=${encodeURIComponent(query)}&sort=likes&direction=-1&limit=8`);
-      return JSON.parse(buf.toString()).map((m) => `https://huggingface.co/${k === 'models' ? '' : `${k}/`}${m.id} (${m.likes ?? 0} likes)`).join('\n') || 'no results';
-    },
+    /* The model hub search was removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 23:50 CST). */
     open_url: async ({ url }) => (await page(url)).slice(0, 3500),
     list_files: async ({ path: rel }) => (await fsp.readdir(inside(root, rel), { withFileTypes: true })).filter((e) => !['.git', 'node_modules'].includes(e.name)).slice(0, 80).map((e) => e.name + (e.isDirectory() ? '/' : '')).join('\n') || '(empty)',
     read_file: async ({ path: rel }) => (await fsp.readFile(inside(root, rel), 'utf8')).slice(0, 5000),
@@ -92,7 +88,7 @@ const NEEDS_PROJECT = ['list_files', 'read_file', 'write_file', 'run'];
 
 /* One shape per tool with its arguments required: a loose shape lets a small model send blanks. */
 const ARGS = {
-  web_search: ['query'], github_search: ['query'], huggingface_search: ['query'], open_url: ['url'],
+  web_search: ['query'], github_search: ['query'], open_url: ['url'],
   list_files: ['path'], read_file: ['path'], write_file: ['path', 'content'], run: ['command'], answer: ['text'],
 };
 function schema(names) {
@@ -111,7 +107,7 @@ function schema(names) {
 
 function system(root, names) {
   const help = {
-    web_search: 'web_search {query}', github_search: 'github_search {query}', huggingface_search: 'huggingface_search {query, kind: models|datasets|spaces}',
+    web_search: 'web_search {query}', github_search: 'github_search {query}',
     open_url: 'open_url {url}', list_files: 'list_files {path}', read_file: 'read_file {path}', write_file: 'write_file {path, content}  (needs approval)', run: 'run {command}  (needs approval; no internet)',
   };
   return `You are Pilot, a careful coding assistant. Reply with ONE JSON step: {"thought": short, "tool": name, "args": {...}}.
@@ -165,7 +161,7 @@ export async function pilot({ task, workspace, model, fetchPublic, send, signal 
     }
 
     /* Once project files have been read, a web address could carry them out, so opening one asks too. */
-    const ask = ['write_file', 'run'].includes(move.tool) || (readPrivate && ['open_url', 'web_search', 'github_search', 'huggingface_search'].includes(move.tool));
+    const ask = ['write_file', 'run'].includes(move.tool) || (readPrivate && ['open_url', 'web_search', 'github_search'].includes(move.tool));
     let result;
     if (ask) {
       const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;

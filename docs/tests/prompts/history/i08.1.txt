@@ -1,0 +1,81 @@
+PRIMA_DONNA
+The star is a pastry chef's two hands folding a mass of dough on a worn maple bench; the purpose is to show craft as touch, not as performance.
+query PRIMA_DONNA {
+  star: "pastry chef's hands, mid-fold"
+  purpose: "craft as touch"
+  kind: "people"
+}
+
+WHO
+Macro framing of both hands and forearms to just below the elbow, no face in frame; short unpolished nails, a healed nick on the left index finger, right thumbnail cut shorter than the rest, one thin plain band on the left ring finger.
+query WHO {
+  shot_size: "macro"
+  subject: "two hands and forearms of a pastry chef"
+  face_visibility: "none"
+  skin_detail: "pores, fine forearm hair, knuckle creases, faint flour dust in the lines of the palm"
+  asymmetry: "left index finger healed nick, right thumbnail shorter"
+  wardrobe: "rolled linen sleeve, unbleached, visible weave"
+}
+
+SETTING
+A working bakery bench of scarred maple at 22C, a light drift of bench flour, a steel dough scraper just out of focus at the frame edge; soft north window light from the left with a white bounce card filling the right.
+query SETTING {
+  location: "bakery bench, worn maple"
+  subject_distance_m: 0.35
+  light_available: "soft north window, 3:1 ratio, white bounce right"
+  props: "bench flour, steel scraper out of focus"
+  temperature_c: 22
+}
+
+REASON
+The emphasis is the instant the dough turns from shaggy to smooth under the heel of the hand, so the frame must make gluten, flour and skin equally legible.
+query REASON {
+  emphasis: "tactile realism of the fold"
+  mood: "quiet, absorbed, unhurried"
+  story: "the moment dough comes together"
+}
+
+FACTS
+The dough is 62% hydration, still slightly tacky, with visible gluten strands stretching at the fold; flour motes hang in the air because they were just lifted, not thrown.
+query FACTS {
+  dough_hydration: "62%"
+  dough_state: "shaggy turning smooth, tacky, gluten strands visible"
+  flour: "suspended motes, backlit, settling"
+  hands_state: "floured palms, dough on the knuckles"
+}
+
+PHYSICS
+Hands occupy the centre of the frame, dough mass fills the lower band, flour motes drift through the upper right; focus sits on the left knuckles and the fold, falling off softly to the right wrist and the bench behind.
+query PHYSICS {
+  frame_box: "0.14,0.26,0.86,0.88"
+  dough_box: "0.10,0.55,0.90,0.98"
+  flour_motes_box: "0.30,0.05,0.95,0.55"
+  focus_plane: "left knuckles and the fold"
+  dof: "shallow, f/4.0 at 0.35 m"
+  motion_blur: "none"
+}
+
+DIRECTOR
+100mm macro at T4.0 on a full-frame body, camera at bench height, slight downward tilt, handheld-still; the macro shot size, 0.35 m distance, soft window light, tactile emphasis and still medium all point to a still macro frame rather than motion or turntable.
+query DIRECTOR {
+  lens: "100mm f/2.8 Macro"
+  t_stop: "T4.0"
+  camera_height: "bench level, 10 degrees down"
+  method: "still"
+  why: "macro shot size + 0.35 m distance + soft window light + tactile emphasis + still medium"
+}
+
+OUTPUT
+A single 4:5 still, 3200x4000, graded to Portra 400 print emulation with warm neutral skin and a matte flour-white highlight roll-off.
+query OUTPUT {
+  medium: "image"
+  ratio: "4:5"
+  resolution: "3200x4000"
+  grade: "Portra 400 print emulation, warm neutral"
+}
+
+NEGATIVE
+No plastic skin, extra fingers, warped text, waxy or over-smooth hands, mannequin joints, merged or six fingers, AI gloss, HDR halo, watermark, logo, oversharpening, or studio strobe flatness.
+query NEGATIVE {
+  avoid: "plastic skin, extra fingers, warped text, waxy hands, mannequin joints, merged fingers, six fingers, AI gloss, HDR halo, watermark, logo, oversharpening, studio strobe flatness"
+}

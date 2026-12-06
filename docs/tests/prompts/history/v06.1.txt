@@ -1,0 +1,98 @@
+PRIMA_DONNA
+A single dancer — a woman of 28, mid-career contemporary, compact and strong through the back and hips — is the only figure in the frame. Her purpose here is to make the instant a turn stops feel like a physical event: weight arriving in the floor, dust still turning in the light.
+
+query PRIMA_DONNA {
+  star: "one dancer, woman, 28, contemporary, athletic build"
+  purpose: "the instant a turn resolves into stillness"
+  count: "1"
+}
+
+WHO
+Full body in frame with headroom, shot on a 50mm so the body reads at true proportion without wide-angle stretch. She wears a faded black cotton-lycra leotard and wide-leg grey trousers cropped at the ankle, bare feet, hair pulled back with a few strands escaped at the temple and nape, a thin sheen of sweat at the collarbone and hairline, no visible makeup beyond a bare lip.
+
+query WHO {
+  shot_size: "full_body"
+  subject: "dancer, woman, 28"
+  wardrobe: "black cotton-lycra leotard, grey wide-leg trousers cropped at ankle, bare feet"
+  hair: "pulled back, loose strands at temple and nape"
+  skin: "sweat sheen at collarbone and hairline, visible pores, faint tan line at the wrist"
+  asymmetry: "left shoulder sits a centimetre higher than the right"
+}
+
+SETTING
+An empty studio, roughly 12 by 9 metres, pale scuffed maple sprung floor, whitewashed brick on the far wall, a barre out of focus at frame left. One high window at camera-left throws a hard shaft of late-afternoon daylight diagonally across the floor; the air in the beam is thick with dust. Camera sits 4.5 metres from her at chest height.
+
+query SETTING {
+  location: "empty dance studio, 12x9m"
+  floor: "pale scuffed maple, sprung, black scuff marks"
+  walls: "whitewashed brick, barre out of focus frame left"
+  light_available: "single hard shaft of late daylight from high window camera-left, 1:8 ratio, pale floor bounce as fill"
+  subject_distance_m: 4.5
+  camera_height_m: 1.35
+  atmosphere: "dust suspended in the beam"
+}
+
+REASON
+The emphasis is the landing, not the spin: the frame exists to show momentum being absorbed. Camera, light, dust and breath are all arranged to make that one beat legible.
+
+query REASON {
+  emphasis: "landing_moment"
+  secondary: "dust turning in the light shaft"
+  mood: "quiet, exact, unsentimental"
+}
+
+FACTS
+Her supporting leg takes the weight with a visible compression at the ankle and knee, the free leg finishes in a low extension, the arms settle a beat after the body does. Dust motes drift and rotate slowly in the beam, denser near the window and thinning toward the floor. The boards show old scuffs and a faint rosin patch; her feet leave a slight sheen of sweat on the wood.
+
+query FACTS {
+  body_mechanics: "support leg compresses at ankle and knee, free leg low extension, arms settle one beat late"
+  dust: "slow rotation, denser near window, thinning toward floor"
+  floor_detail: "old scuffs, faint rosin patch, sweat sheen under feet"
+  breath: "visible in the shoulders on the settle"
+  eyes: "catch-light from the window, focus off-camera, alive"
+}
+
+PHYSICS
+Two 5-second shots. Shot A, 0.0–5.0s: she completes the last quarter of the turn and lands while the camera tracks a slow 30cm arc right and 20cm push in, arriving as her weight settles. Shot B, 5.0–10.0s: near-locked with a 10cm drift back, she holds the landing, chest rising, one strand of hair falling, dust still turning. Micro-movement: a single involuntary swallow and blink at 7.4s.
+
+query PHYSICS {
+  shot_a: {from: "0.0s", to: "5.0s", path: "30cm arc right, 20cm push in", timing: "ease-out, arriving with her landing", covers: "last quarter of turn through weight settle"}
+  shot_b: {from: "5.0s", to: "10.0s", path: "10cm drift back, near-locked", timing: "linear, almost imperceptible", covers: "held landing, breath, dust"}
+  micro_movement: "swallow and blink at 7.4s, hair strand falls at 8.1s"
+  frame_box: "0.18,0.06,0.82,0.96"
+  motion_blur: "only in the first 0.4s of shot A, shutter 1/48"
+}
+
+DIRECTOR
+Motion, decided by cameraMoveRequired, microMovement and the 4.5m subject distance: a 50mm at T2.8 on an ARRI Alexa 35 keeps the body at true proportion and lets the far wall fall soft without losing the floor. Grade is Kodak 2383 print emulation, slightly cool in the shadows, warm in the beam, grain left in.
+
+query DIRECTOR {
+  method: "motion"
+  why: "cameraMoveRequired + microMovement + 4.5m subject distance + daylight shaft"
+  camera_body: "ARRI Alexa 35"
+  lens: "Cooke S4 50mm"
+  t_stop: "T2.8"
+  shutter: "1/48"
+  grade: "Kodak 2383 print emulation, cool shadows, warm beam, fine grain retained"
+  movement_style: "gimbal, small and motivated, no whip"
+}
+
+OUTPUT
+10 seconds, 24fps, 2.39:1, two 5-second shots joined at 5.0s so the cut is not felt. Sound: room tone with a faint HVAC hum, bare feet on maple, fabric, one exhale at the landing, no music.
+
+query OUTPUT {
+  medium: "video"
+  seconds: 10
+  fps: 24
+  aspect_ratio: "2.39:1"
+  shots: 2
+  sound: "room tone, HVAC hum, bare feet on maple, fabric, one exhale at landing, no music"
+  delivery: "one continuous-feeling 10s piece"
+}
+
+NEGATIVE
+No plastic or airbrushed skin, no extra or fused limbs, no floating feet, no warped hands, no mirrored duplicate, no lens-flare wash, no slow-motion cliché, no speed ramps, no text, no watermark, no CGI look, no beauty retouch, no studio strobe.
+
+query NEGATIVE {
+  avoid: "plastic skin, extra limbs, floating feet, warped hands, mirrored duplicate, flare wash, speed ramps, text, watermark, CGI look, beauty retouch, strobe"
+}

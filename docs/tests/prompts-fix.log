@@ -1,0 +1,22 @@
+20 to write of 20 requested (fixing faults)
+i01 ok 4311c
+i02 ok 5098c soft prose 243 words
+i04 ok 4195c
+i05 ok 4255c soft prose 238 words
+i03 ok 4103c
+i06 ok 4902c soft prose 229 words
+i08 ok 3982c
+i09 ok 4367c soft banned in prose: render
+i10 ok 3946c
+v01 ok 6578c soft prose 500 words
+i07 FAIL The writer did not return a prompt. Try once more.
+v02 ok 5355c
+v03 ok 5449c STILL OUTPUT.medium video, want motion soft prose 333 words
+v05 ok 5009c soft prose 325 words
+v06 ok 5614c soft prose 250 words
+v07 ok 5449c STILL OUTPUT.medium video, want motion soft prose 223 words; banned in prose: cgi
+v04 ok 5508c
+v08 ok 5560c soft prose 252 words
+v10 ok 4203c STILL OUTPUT.medium video, want motion
+v09 FAIL The writer did not return a prompt. Try once more.
+wrote 18, failed 2: i07,v09

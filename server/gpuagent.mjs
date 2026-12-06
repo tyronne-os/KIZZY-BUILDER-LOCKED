@@ -10,13 +10,13 @@ import * as byo from './providers.mjs';
 
 const API = 'https://api.vultr.com/v2';
 /* Owner's rule (2026-11-27): computer use and models stay on NVIDIA (Enterprise and startup programme, under
-   Kizzy's management). GPU money goes on two things only: how Kizzy sounds and how Kizzy Vanity looks. */
+   Kizzy's management). GPU money goes on two things only: how Kizzy sounds and how Kizzy Highclere looks. */
 export const JOBS = {
   loft: { vram: 0, label: 'Kizzy Loft', first: 'it renders free on your Hugging Face ZeroGPU allowance, with sound (about 40 GPU-minutes a day, roughly 26 five-second clips by my estimate); that is the option to keep. A rented 16 GB GPU is the fallback if the allowance runs out, and running Loft on a rented one is not built yet' },
   chat: { vram: 0, label: 'chat, planning and writing', first: 'NVIDIA handles it' },
   computer: { vram: 0, label: 'computer use', first: 'it stays on NVIDIA' },
   speech: { vram: 0, label: 'text to speech', first: 'her everyday voice runs on this laptop' },
-  video: { vram: 16, label: 'Kizzy Vanity rendering' },
+  video: { vram: 16, label: 'Kizzy Highclere rendering' },
   voice: { vram: 16, label: 'live voice' },
 };
 
@@ -68,7 +68,7 @@ export function gpuAgent({ dataDir, fetchImpl = fetch, keyOf = () => byo.keyOf('
 
   async function plan(text, hours = 2) {
     const job = JOBS[text] ? text : jobOf(text);
-    if (!job) return { ok: true, rent: false, say: 'A GPU is for live voice or Kizzy Vanity. Computer use and models stay on NVIDIA.' };
+    if (!job) return { ok: true, rent: false, say: 'A GPU is for live voice or Kizzy Highclere. Computer use and models stay on NVIDIA.' };
     const j = JOBS[job], span = Math.min(24, Math.max(1, Number(hours) || 2)), p = policy();
     if (!j.vram) return { ok: true, job, rent: false, say: `No GPU for ${j.label}: ${j.first}.` };
     const plans = ((await get('/plans?type=all&per_page=500')).plans || []).filter((x) => x.id.startsWith('vcg-') && vramOf(x) >= j.vram)
@@ -125,9 +125,9 @@ export function gpuAgent({ dataDir, fetchImpl = fetch, keyOf = () => byo.keyOf('
 }
 
 export const NODE_LEAVES = [
-  ['gpu_role', 'I am the GPU Strategist. GPU money goes on two things: live voice and Kizzy Vanity. Computer use and models stay on NVIDIA, under my management. Say "GPU plan for live voice", "GPU audit" or "CPU report".'],
+  ['gpu_role', 'I am the GPU Strategist. GPU money goes on two things: live voice and Kizzy Highclere. Computer use and models stay on NVIDIA, under my management. Say "GPU plan for live voice", "GPU audit" or "CPU report".'],
   ['gpu_products', 'TJ has NVIDIA Enterprise and the NVIDIA startup programme; that model selection is enough. Vultr Cloud GPU: the A16 16 GB starts at $0.471 an hour and carries live voice.'],
-  ['gpu_sizes', 'Always start on the smallest GPU that can try the job: live voice and Kizzy Vanity both start at 16 GB, and step up only if it does not fit and the price is within the cap. CPU servers carry relays, my claw, builds and everyday speech, never live voice or video.'],
+  ['gpu_sizes', 'Always start on the smallest GPU that can try the job: live voice and Kizzy Highclere both start at 16 GB, and step up only if it does not fit and the price is within the cap. CPU servers carry relays, my claw, builds and everyday speech, never live voice or video.'],
   ['gpu_loft', 'Kizzy Loft stays, with the free Hugging Face GPU option: it renders on TJ’s ZeroGPU allowance with sound, about 40 GPU-minutes a day. Use that first; rent only if it runs out. Kizzy Château (Wan) also renders free there, silent. Kizzy Highclere is the paid job, capped at $3.50 an hour.'],
   ['gpu_waste', 'Waste rules: a stopped Vultr server is charged as if running, so destroy, never stop. Copy files home first. Hunt for snapshots, unattached volumes and unused reserved IPs. Idle GPUs are destroyed after 15 quiet minutes.'],
   ['gpu_money', 'Money rules: nothing is rented without TJ saying confirm. "Set GPU budget 50" sets a monthly ceiling I will not recommend past; the hourly cap is $0.80.'],

@@ -1,0 +1,661 @@
+{
+  "project": "harness-catchup",
+  "seal": null,
+  "events": [
+    {
+      "at": "2026-12-01 22:07 CST",
+      "what": "check all: 5/21 pass"
+    },
+    {
+      "at": "2026-12-01 22:17 CST",
+      "what": "check WO-3: 0/4 pass"
+    },
+    {
+      "at": "2026-12-01 22:29 CST",
+      "what": "check WO-3: 4/4 pass"
+    },
+    {
+      "at": "2026-12-01 22:46 CST",
+      "what": "check WO-3: 4/4 pass"
+    },
+    {
+      "at": "2026-12-01 23:00 CST",
+      "what": "check WO-1: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:00 CST",
+      "what": "check WO-1: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:02 CST",
+      "what": "check all: 9/21 pass"
+    },
+    {
+      "at": "2026-12-01 23:05 CST",
+      "what": "check WO-3: 4/4 pass"
+    },
+    {
+      "at": "2026-12-01 23:08 CST",
+      "what": "check WO-1: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "check WO-4: 0/7 pass"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "retroactive activation: WO-1, WO-2, WO-3, WO-4, WO-5"
+    },
+    {
+      "at": "2026-12-01 23:11 CST",
+      "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:17 CST",
+      "what": "check WO-4: 6/7 pass"
+    },
+    {
+      "at": "2026-12-01 23:17 CST",
+      "what": "check WO-2: 5/11 pass"
+    },
+    {
+      "at": "2026-12-01 23:19 CST",
+      "what": "check WO-2.1: 0/0 pass"
+    },
+    {
+      "at": "2026-12-01 23:19 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:19 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-01 23:20 CST",
+      "what": "OVERDUE WO5.5 by 1 min (role review, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "WO-2 review not completed (WO2.5): router to GPU plan and dashboard written"
+    },
+    {
+      "at": "2026-12-01 23:22 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-02 00:11 CST",
+      "what": "check WO-2: 7/11 pass"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO2.5 by 28 min (role review, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO2.4 by 13 min (role test, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO5.1 by 43 min (role test, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO5.2 by 28 min (role test, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-02 00:18 CST",
+      "what": "OVERDUE WO5.3 by 13 min (role test, agent kizzy-code-review-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO2.2 by 346 min (role perf, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO2.3 by 331 min (role perf, agent kizzy-webperf-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO4.7 by 286 min (role security, agent kizzy-netdefense-agent)"
+    },
+    {
+      "at": "2026-12-02 06:20 CST",
+      "what": "OVERDUE WO5.4 by 361 min (role test, agent kizzy-code-review-agent)"
+    }
+  ],
+  "results": {
+    "WO1.1": {
+      "id": "WO1.1",
+      "wo": 1,
+      "ok": true,
+      "ms": 404,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "d from the log after a restart\nPASS status counts strikes in the last hour\nPASS GET /api/firstwall/status answers from the wall\nPASS the cross-site prober is banned\nPASS Kizzy's own page on the same browser still passes\nPASS On-Site and Kizzy page polling (9300 requests in 30 min) is never refused\nPASS and never struck or banned\nPASS the board polled from a script without browser labels is not refused either\nPASS the gate costs 0.0052 ms a request on average (budget 2 ms)\nPASS 99 in 100 requests clear the gate in 0.0161 ms (budget 2 ms)\n  slowest single request: 8.893 ms (one outlier in 2000)\n"
+    },
+    "WO1.2": {
+      "id": "WO1.2",
+      "wo": 1,
+      "ok": true,
+      "ms": 852,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "rst line of the upgrade handler\nPASS the server still binds to 127.0.0.1 only\nPASS the private server came up\nPASS the live server listens on 127.0.0.1 only (127.0.0.1:44971)\nPASS an ordinary page passes the wall\nPASS and carries the security headers\nPASS the first two probes of /.env get a plain 404\nPASS the third probe has its socket destroyed with no reply\nPASS the banned test client is cut off from every page\nPASS a different client still gets in\nPASS /api/firstwall/status shows the ban\nPASS and the strikes of the last hour\nPASS data log has the strikes and the ban, each with Central time\n"
+    },
+    "WO1.3": {
+      "id": "WO1.3",
+      "wo": 1,
+      "ok": true,
+      "ms": 665,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "son data file (/kv-lenses.json) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS api route (/api/experts) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS api route the board polls (/api/tether/live) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS wall status (/api/firstwall/status) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [200]\nPASS not found (/no-such-page.html) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [404]\nPASS refused probe (/.env) carries CSP, X-Frame-Options, nosniff and Referrer-Policy [404]\n"
+    },
+    "WO1.4": {
+      "id": "WO1.4",
+      "wo": 1,
+      "ok": true,
+      "ms": 836,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "PASS finds a shell command built from request data\nPASS finds a write to a path taken from the request\nPASS finds pickle, yaml.load and torch.load without weights_only\nPASS accepts the safe loads\nPASS finds hub addresses\nPASS a clean file has no findings\nPASS the command exits 1 on findings\nPASS and prints file:line for each\nPASS and stamps its summary with Central time\nPASS --only hub narrows to hub addresses\nPASS the real tree (351 files) has no findings\nPASS the scan took 0.3 s (budget 60 s)\n2026-12-01 23:22 CST  seccheck: 0 findings in 351 files (all rules; server web tools apps) in 0.3 s\n"
+    },
+    "WO1.5": {
+      "id": "WO1.5",
+      "wo": 1,
+      "ok": true,
+      "ms": 113,
+      "at": "2026-12-01 23:22 CST",
+      "tail": "2026-12-01 23:22 CST  seccheck: 0 findings in 143 files (hub; server web) in 0.1 s\n"
+    },
+    "WO1.6": {
+      "id": "WO1.6",
+      "wo": 1,
+      "ok": true,
+      "ms": 653,
+      "at": "2026-12-01 23:22 CST",
+      "tail": ""
+    },
+    "WO2.1": {
+      "id": "WO2.1",
+      "wo": 2,
+      "ok": true,
+      "ms": 65,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS seven pages are swept\nPASS budgets are the ones in the work order\nPASS a clean sweep has no misses\nPASS the file is dated\nPASS the dated json exists\nPASS all seven pages are in the file\nPASS scores and vitals are kept\nPASS report.md has a row per page\nPASS report.md says all inside budget\nPASS a slow page is a miss\nPASS a low score is a miss\nPASS a shifting page is a miss\nPASS a blocked page is a miss\nPASS latest reads the newest file\nPASS latest on an empty folder is null\n"
+    },
+    "WO2.2": {
+      "id": "WO2.2",
+      "wo": 2,
+      "ok": false,
+      "ms": 60,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "OVER BUDGET:\nindex.html: performance 24 < 80\nindex.html: CLS 0.44 >= 0.1\nindex.html: TBT 909 ms >= 300 ms\non-site.html: performance 75 < 80\non-site.html: CLS 0.23 >= 0.1\nclassroom.html: performance 54 < 80\nclassroom.html: LCP 5560 ms >= 2500 ms\nclassroom.html: CLS 0.311 >= 0.1\nkizzy-edu.html: performance 69 < 80\nkizzy-edu.html: LCP 5409 ms >= 2500 ms\nshelf.html: performance 74 < 80\nshelf.html: TBT 579 ms >= 300 ms\ndr-jekyll.html: performance 38 < 80\ndr-jekyll.html: LCP 6506 ms >= 2500 ms\ndr-jekyll.html: CLS 0.645 >= 0.1\n"
+    },
+    "WO2.3": {
+      "id": "WO2.3",
+      "wo": 2,
+      "ok": false,
+      "ms": 53,
+      "at": "2026-12-02 00:11 CST",
+      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+    },
+    "WO2.4": {
+      "id": "WO2.4",
+      "wo": 2,
+      "ok": false,
+      "ms": 49,
+      "at": "2026-12-02 00:11 CST",
+      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+    },
+    "WO2.5": {
+      "id": "WO2.5",
+      "wo": 2,
+      "ok": false,
+      "ms": 50,
+      "at": "2026-12-02 00:11 CST",
+      "tail": " (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.13.1\n"
+    },
+    "WO2.6": {
+      "id": "WO2.6",
+      "wo": 2,
+      "ok": true,
+      "ms": 47,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS\n"
+    },
+    "WO2.7": {
+      "id": "WO2.7",
+      "wo": 2,
+      "ok": true,
+      "ms": 43,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS\n"
+    },
+    "WO2.8": {
+      "id": "WO2.8",
+      "wo": 2,
+      "ok": true,
+      "ms": 62,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS\n"
+    },
+    "WO2.9": {
+      "id": "WO2.9",
+      "wo": 2,
+      "ok": true,
+      "ms": 47,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS\n"
+    },
+    "WO2.10": {
+      "id": "WO2.10",
+      "wo": 2,
+      "ok": true,
+      "ms": 38,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS\n"
+    },
+    "WO2.11": {
+      "id": "WO2.11",
+      "wo": 2,
+      "ok": true,
+      "ms": 45,
+      "at": "2026-12-02 00:11 CST",
+      "tail": "PASS\n"
+    },
+    "WO3.1": {
+      "id": "WO3.1",
+      "wo": 3,
+      "ok": true,
+      "ms": 11061,
+      "at": "2026-12-01 23:04 CST",
+      "tail": "PASS add returns ok\nPASS add returns one memory\nPASS search returns ok\nPASS search finds the memory\nPASS get_all returns ok\nPASS get_all has the memory\nPASS search is scoped to the session\nPASS delete_all returns ok\nPASS session is empty after delete\nmem0 roundtrip: all pass\n"
+    },
+    "WO3.2": {
+      "id": "WO3.2",
+      "wo": 3,
+      "ok": true,
+      "ms": 15885,
+      "at": "2026-12-01 23:05 CST",
+      "tail": "PASS guard names all four node types\nPASS search returns ok\nPASS clean memory still returns\nPASS search never returns ManualProduct\nPASS search never returns ManualRule\nPASS search never returns InvariantSpec\nPASS search never returns CrewAuthority\nPASS get_all never returns ManualProduct\nPASS get_all never returns ManualRule\nPASS get_all never returns InvariantSpec\nPASS get_all never returns CrewAuthority\nmem0 isolation: all pass\n"
+    },
+    "WO3.3": {
+      "id": "WO3.3",
+      "wo": 3,
+      "ok": true,
+      "ms": 35,
+      "at": "2026-12-01 23:05 CST",
+      "tail": "PASS session id accepts letters, digits, dash, underscore\nPASS session id refuses empty, long, spaces, slashes\nPASS add refuses a bad session id\nPASS add refuses empty text\nPASS add refuses text over 2000 characters\nPASS add passes a good call through\nPASS search refuses a bad session id\nPASS search refuses empty query\nPASS search refuses a bad limit\nPASS search defaults the limit to 5\nPASS search is scoped to the session\nPASS a bridge failure answers 503, not a crash\nmem0 routes: all pass\n"
+    },
+    "WO3.4": {
+      "id": "WO3.4",
+      "wo": 3,
+      "ok": true,
+      "ms": 42,
+      "at": "2026-12-01 23:05 CST",
+      "tail": "PASS client source holds no outside hub address\nPASS client source holds no two-letter word\nPASS embedder and model point at the local endpoint\nPASS telemetry is off\nPASS input goes in on stdin, not through shell quotes\nPASS store path is outside the repository\nPASS store path is under the home folder\nmem0 config: all pass\n"
+    },
+    "WO4.1": {
+      "id": "WO4.1",
+      "wo": 4,
+      "ok": true,
+      "ms": 134,
+      "at": "2026-12-01 23:17 CST",
+      "tail": ""
+    },
+    "WO4.2": {
+      "id": "WO4.2",
+      "wo": 4,
+      "ok": true,
+      "ms": 135,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "PASS dry run exits 0\nPASS dry run says so\nPASS sysctl hardening listed\nPASS ufw default deny incoming and logging medium listed\nPASS ARP pin and dispatcher listed\nPASS gateway MAC printed for TJ to confirm\nPASS no block rule for any address\nPASS nothing changed (sysctl.d, dispatcher, ufw config, ARP, kernel values)\nPASS refuses without root\nPASS refusal changed nothing\nPASS rollback dry run lists the undo and changes nothing\nnetdefense dry run: all pass\n"
+    },
+    "WO4.3": {
+      "id": "WO4.3",
+      "wo": 4,
+      "ok": true,
+      "ms": 50,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "without root and has --dry-run\nPASS apply-baseline pins only after the MAC is confirmed\nPASS INSTALL never registers or enrolls CrowdSec with an outside service\nPASS INSTALL copies the allowlist before CrowdSec starts blocking\nPASS INSTALL marks every step for TJ and has a rollback for every step\nPASS Suricata diff: HOME_NET is this computer, interface wlo1, profile low, local.rules, detection only\nPASS Suricata diff hunks are well formed\nPASS a CrowdSec ban on the router or this computer is flagged\nPASS exposure fails on a LAN TCP listener and passes loopback only\nnetdefense safety: all pass\n"
+    },
+    "WO4.4": {
+      "id": "WO4.4",
+      "wo": 4,
+      "ok": true,
+      "ms": 52,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "WARN  UDP listener reachable from the LAN: 0.0.0.0:47354\nWARN  UDP listener reachable from the LAN: 224.0.0.251:5353\nWARN  UDP listener reachable from the LAN: 0.0.0.0:5353\nWARN  UDP listener reachable from the LAN: [::]:39846\nWARN  UDP listener reachable from the LAN: [::]:5353\nPASS  no non-loopback TCP listener; ufw enabled, default incoming DROP\n"
+    },
+    "WO4.5": {
+      "id": "WO4.5",
+      "wo": 4,
+      "ok": true,
+      "ms": 80,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "PASS counts only alert events and skips bad lines\nPASS alerts in the last hour\nPASS top signature and top source\nPASS the local rogue DHCP rule is seen\nPASS CrowdSec bans counted, captcha left out\nPASS no protected address banned in the sample\nPASS flat decision arrays and empty output are accepted\nPASS CLI prints the same summary as JSON\nnetdefense parse: all pass\n"
+    },
+    "WO4.6": {
+      "id": "WO4.6",
+      "wo": 4,
+      "ok": true,
+      "ms": 42,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "PASS status file path is ~/.local/share/kizzy/netdefense.json\nPASS absent file answers deployed false\nPASS a broken file answers deployed false, not a crash\nPASS fixture answers deployed true with the numbers\nPASS one inactive layer means NOT deployed\nPASS an old file is marked stale\nPASS server.mjs wires GET /api/netdefense/status to this handler\nPASS the handler runs no command and writes nothing\nnetdefense route: all pass\n"
+    },
+    "WO4.7": {
+      "id": "WO4.7",
+      "wo": 4,
+      "ok": false,
+      "ms": 70,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "Kizzy network defense verify, 2026-12-01 23:17 CST\nOK       ufw enabled, default incoming DROP\nMISSING  gateway 192.168.1.254 ARP entry pinned (permanent, f8:9b:6e:7b:12:b1)\nMISSING  arpwatch active\nMISSING  suricata active\nMISSING  crowdsec active\nMISSING  crowdsec-firewall-bouncer (nftables) active\nNOTE     ufw logging is 'low', plan wants medium (scan log for CrowdSec)\n5 layer(s) missing. TJ: see tools/netdefense/INSTALL.md.\n"
+    }
+  },
+  "strikes": {},
+  "plan": {
+    "1": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230462,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO1.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230462,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.5",
+          "role": "review",
+          "eta_min": 10,
+          "due_ms": 1796188830462,
+          "due": "2026-12-01 23:20 CST"
+        },
+        {
+          "id": "WO1.2",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796189730462,
+          "due": "2026-12-01 23:35 CST"
+        },
+        {
+          "id": "WO1.3",
+          "role": "security",
+          "eta_min": 20,
+          "due_ms": 1796190930462,
+          "due": "2026-12-01 23:55 CST"
+        },
+        {
+          "id": "WO1.4",
+          "role": "security",
+          "eta_min": 20,
+          "due_ms": 1796192130462,
+          "due": "2026-12-02 00:15 CST"
+        },
+        {
+          "id": "WO1.6",
+          "role": "security",
+          "eta_min": 20,
+          "due_ms": 1796193330462,
+          "due": "2026-12-02 00:35 CST"
+        }
+      ],
+      "due": "2026-12-02 00:35 CST",
+      "due_ms": 1796193330462
+    },
+    "2": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230462,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO2.1",
+          "role": "build",
+          "eta_min": 30,
+          "due_ms": 1796190030462,
+          "due": "2026-12-01 23:40 CST"
+        },
+        {
+          "id": "WO2.5",
+          "role": "review",
+          "eta_min": 10,
+          "due_ms": 1796190630462,
+          "due": "2026-12-01 23:50 CST"
+        },
+        {
+          "id": "WO2.6",
+          "role": "review",
+          "eta_min": 0,
+          "due_ms": 1796190630462,
+          "due": "2026-12-01 23:50 CST"
+        },
+        {
+          "id": "WO2.9",
+          "role": "review",
+          "eta_min": 0,
+          "due_ms": 1796190630462,
+          "due": "2026-12-01 23:50 CST"
+        },
+        {
+          "id": "WO2.10",
+          "role": "review",
+          "eta_min": 0,
+          "due_ms": 1796190630462,
+          "due": "2026-12-01 23:50 CST"
+        },
+        {
+          "id": "WO2.4",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796191530462,
+          "due": "2026-12-02 00:05 CST"
+        },
+        {
+          "id": "WO2.7",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796192430462,
+          "due": "2026-12-02 00:20 CST"
+        },
+        {
+          "id": "WO2.8",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796192430462,
+          "due": "2026-12-02 00:20 CST"
+        },
+        {
+          "id": "WO2.11",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796192430462,
+          "due": "2026-12-02 00:20 CST"
+        },
+        {
+          "id": "WO2.2",
+          "role": "perf",
+          "eta_min": 15,
+          "due_ms": 1796193330462,
+          "due": "2026-12-02 00:35 CST"
+        },
+        {
+          "id": "WO2.3",
+          "role": "perf",
+          "eta_min": 15,
+          "due_ms": 1796194230462,
+          "due": "2026-12-02 00:50 CST"
+        }
+      ],
+      "due": "2026-12-02 00:50 CST",
+      "due_ms": 1796194230462
+    },
+    "3": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230462,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO3.1",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230462,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230462,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.3",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230462,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.4",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230462,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230462
+    },
+    "4": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230462,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO4.1",
+          "role": "build",
+          "eta_min": 30,
+          "due_ms": 1796190030462,
+          "due": "2026-12-01 23:40 CST"
+        },
+        {
+          "id": "WO4.2",
+          "role": "build",
+          "eta_min": 30,
+          "due_ms": 1796191830462,
+          "due": "2026-12-02 00:10 CST"
+        },
+        {
+          "id": "WO4.4",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796192730462,
+          "due": "2026-12-02 00:25 CST"
+        },
+        {
+          "id": "WO4.5",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796193630462,
+          "due": "2026-12-02 00:40 CST"
+        },
+        {
+          "id": "WO4.6",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796194530462,
+          "due": "2026-12-02 00:55 CST"
+        },
+        {
+          "id": "WO4.3",
+          "role": "security",
+          "eta_min": 20,
+          "due_ms": 1796195730462,
+          "due": "2026-12-02 01:15 CST"
+        },
+        {
+          "id": "WO4.7",
+          "role": "security",
+          "eta_min": 20,
+          "due_ms": 1796196930462,
+          "due": "2026-12-02 01:35 CST"
+        }
+      ],
+      "due": "2026-12-02 01:35 CST",
+      "due_ms": 1796196930462
+    },
+    "5": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230462,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO5.5",
+          "role": "review",
+          "eta_min": 10,
+          "due_ms": 1796188830462,
+          "due": "2026-12-01 23:20 CST"
+        },
+        {
+          "id": "WO5.1",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796189730462,
+          "due": "2026-12-01 23:35 CST"
+        },
+        {
+          "id": "WO5.2",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796190630462,
+          "due": "2026-12-01 23:50 CST"
+        },
+        {
+          "id": "WO5.3",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796191530462,
+          "due": "2026-12-02 00:05 CST"
+        },
+        {
+          "id": "WO5.4",
+          "role": "test",
+          "eta_min": 15,
+          "due_ms": 1796192430462,
+          "due": "2026-12-02 00:20 CST"
+        }
+      ],
+      "due": "2026-12-02 00:20 CST",
+      "due_ms": 1796192430462
+    }
+  },
+  "sections": [
+    {
+      "at": "2026-12-01 23:22 CST",
+      "wo": 2,
+      "station": "review",
+      "completed": false,
+      "failing": [
+        "WO2.5"
+      ],
+      "next": "review",
+      "note": "router to GPU plan and dashboard written"
+    }
+  ]
+}

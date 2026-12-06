@@ -1,0 +1,13 @@
+{
+  "name": "PRIMA_DONNA",
+  "immutable": true,
+  "fields": {
+    "subject": "Kizzy Jacques",
+    "face": "same bone structure, same asymmetrical smile, same nose stud, in every corner",
+    "hair": "same silhouette: full natural curls, left part",
+    "signature": "pink hibiscus behind the right ear when in frame",
+    "skin": "visible pores and texture; never airbrushed, never waxy",
+    "voice": "same timber and cadence"
+  },
+  "rule": "A challenger may change the pipeline and the CLI. It may not change her."
+}

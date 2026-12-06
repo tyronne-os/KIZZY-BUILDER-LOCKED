@@ -1,0 +1,87 @@
+PRIMA_DONNA
+The star is a welder in her late thirties, mid-shift, lifting the flip-up visor of her welding helmet; the purpose is a portrait of the second after the arc stops. She is the only figure, chest-up, and the mask is still in her gloved hand.
+query PRIMA_DONNA {
+  star: "welder, woman, late thirties"
+  purpose: "portrait of the second after the arc stops"
+  wardrobe: "heavy leather welding jacket, soot-stained cotton cap, gauntlet glove"
+  expression: "exhale, eyes finding the camera, one eye squinting slightly more"
+}
+
+WHO
+Medium close-up, chest-up, face turned three-quarters to camera-left, chin slightly down. Her hair is flattened by the helmet liner, a faint burn scar crosses the left jaw, and the hand holding the mask is in the lower-right corner.
+query WHO {
+  shot_size: "medium close-up, chest-up"
+  subject_distance_m: 1.2
+  face_direction: "three-quarters to camera-left, chin slightly down"
+  hair: "flattened by helmet liner, loose strands at temple"
+  asymmetry: "left eye squints more, faint burn scar on left jaw"
+  hands: "left hand in gauntlet glove holding mask hinge, lower right"
+}
+
+SETTING
+A fabrication shop at night: steel bench, TIG welder, argon bottle, grinding dust, one high dirty window. The air is real welding fume and dust, lit cool from the window and warm from the weld pool just out of frame.
+query SETTING {
+  location: "fabrication shop, steel bench, TIG welder, argon bottle"
+  time: "night"
+  atmosphere: "welding fume and grinding dust, visible beams"
+  light_available: "mixed: cool 5600K window key, warm 2800K weld-pool bounce"
+  subject_distance_m: 1.2
+  background: "soft steel bench and bottle shapes, readable but out of focus"
+}
+
+REASON
+The moment is the exhale after the arc stops: mask halfway up, eyes to camera, sparks still falling behind her shoulder. Emphasis on skin texture, the mask hinge, and the hot/cool contrast in the haze.
+query REASON {
+  moment: "exhale after the arc stops, mask halfway up"
+  emphasis: "skin texture, eyes, mask hinge, hot sparks against cool haze"
+  story: "the body after the work, not the work itself"
+}
+
+FACTS
+Skin shows pores on nose and cheeks, fine vellus hair on the jaw, uneven tone, redness at the knuckles, and a small scar. Leather grain, cotton weave, glove stitching, and 6-10 sparks are visible, some sharp and some as short streaks.
+query FACTS {
+  skin: "pores, fine vellus hair, uneven tone, redness at knuckles, small scar"
+  fabric: "leather grain, cotton weave, glove stitching"
+  sparks: "6-10 hot fragments, some sharp, some short streaks, falling upper right to lower left"
+  haze: "visible beams, not fog"
+  props: "flip-up welding helmet, gauntlet glove, TIG torch out of frame"
+}
+
+PHYSICS
+Her face sits in the upper-left third, the mask hinge at frame right, the glove entering from bottom right. Sparks fall through the gap between her shoulder and the mask; the weld-pool glow rims her jaw and the mask edge from low camera-right.
+query PHYSICS {
+  frame_box: "0.20, 0.10, 0.80, 0.74"
+  subject_position: "face upper-left third, mask hinge frame right, glove bottom right"
+  spark_path: "from upper right to lower left, through the shoulder-mask gap"
+  light_geometry: "cool key high camera-left, warm bounce low camera-right, 4:1"
+  light_ratio: "4:1"
+  depth_of_field: "face and mask hinge sharp, background soft"
+}
+
+DIRECTOR
+Still photograph, medium close-up at 1.2 m, mixed low light, emphasis on eyes and skin. Chosen: Hasselblad X2D with XCD 80mm at f/2.5, because the chest-up crop and 1.2 m distance need a short telephoto to keep the face true and the shop soft but readable.
+query DIRECTOR {
+  method: "still"
+  camera: "Hasselblad X2D 100C"
+  lens: "XCD 80mm f/1.9"
+  t_stop: "f/2.5"
+  focus: "near eye and mask hinge"
+  why: "medium close-up + 1.2 m + mixed practical light + skin/eye emphasis + still medium -> 80mm medium-format portrait lens"
+  grade: "Kodak Portra 800, Noritsu scan, slight halation on sparks, cool shadows, warm highlights"
+}
+
+OUTPUT
+4:5 vertical, 4480 x 5600 px, still photograph, Portra 800 print-emulation grade, no border. The frame is judged against DIRECTOR: face true, skin unretouched, sparks with motion blur, haze with beams.
+query OUTPUT {
+  ratio: "4:5"
+  resolution: "4480x5600"
+  medium: "still photograph"
+  grade: "Kodak Portra 800 print emulation, slight spark halation"
+  border: "none"
+}
+
+NEGATIVE
+Avoid plastic skin, extra fingers, warped text, over-smoothing, doll-like symmetry, dead eyes, duplicate helmet, floating sparks without motion blur, HDR glow, illustration, painting, 3D render, watermark, logo.
+query NEGATIVE {
+  avoid: "plastic skin, extra fingers, warped text, over-smoothing, doll-like symmetry, dead eyes, duplicate helmet, floating sparks without motion blur, HDR glow, illustration, painting, 3D render, watermark, logo"
+}

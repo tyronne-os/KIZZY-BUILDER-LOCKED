@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kizzy-forge"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[project.scripts]
+kizzy = "forge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["forge*"]
+
+[tool.setuptools.package-data]
+forge = ["data/*.txt", "data/dials/*.txt"]

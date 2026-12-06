@@ -1,4 +1,4 @@
-"""Beryl Vanity: private diffusion studio.
+"""Kizzy Highclere: private diffusion studio.
 
 STANDARD  (Flagship mode OFF) : Wan 2.2 I2V 14B, Lightning 4-step, FP8 + AoT, on ZeroGPU (free PRO quota).
 FLAGSHIP  (Flagship mode ON)  : Kandinsky 6.0 Pro (10-step) + VSR 2.0 -> 1080p with synced 44 kHz audio,
@@ -168,7 +168,7 @@ def new_id():
 def flagship_render(prompt, image_path, ratio, seed, audio, upscale, enhance, grain):
     """Generator: yields status strings, finally returns (video, png, meta)."""
     if not api:
-        raise gr.Error("FLAGSHIP renders launch from Kizzy Builder with your hf login. "
+        raise gr.Error("FLAGSHIP renders launch from Kizzy Harness with your hf login. "
                        "Use the 💎 FLAGSHIP toggle there, or turn FLAGSHIP MODE off here for Standard.")
     clip_id = new_id()
     args = ["--id", clip_id, "--vault", VAULT, "--ratio", ratio, "--seed", str(int(seed)), "--audio", str(int(audio)),
@@ -320,7 +320,7 @@ def render_script(shots, image, flagship, ratio, seed, audio, upscale, grain):
     yield f"✓ {len(parts)} shots stitched", stitch_paths(parts)
 
 
-# ───────────────────────────── IDE-compatible API (Kizzy Builder) ─────────────────────────────
+# ───────────────────────────── IDE-compatible API (Kizzy Harness) ─────────────────────────────
 def api_generate(image, prompt, negative, ratio, seconds, steps, seed):
     """Same signature as the old Kizzy video Space. Image → Standard (free). Text only → Flagship if allowed."""
     seed = int(seed) if int(seed) >= 0 else random.randrange(MAX_SEED)
@@ -369,12 +369,12 @@ body, .gradio-container { background: var(--bg) !important; }
 HEAD = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">'
 THEME = gr.themes.Base(primary_hue="emerald", neutral_hue="zinc", font=[gr.themes.GoogleFont("Inter"), "sans-serif"])
 
-with gr.Blocks(title="Beryl Vanity") as demo:
+with gr.Blocks(title="Kizzy Highclere") as demo:
     asset_index = gr.State({})
     with gr.Row(equal_height=False):
         # ── sidebar
         with gr.Column(scale=1, min_width=200, elem_id="side"):
-            gr.HTML('<div id="brand"><h1>Beryl Vanity</h1><p>private diffusion studio</p></div>')
+            gr.HTML('<div id="brand"><h1>Kizzy Highclere</h1><p>private diffusion studio</p></div>')
             nav = gr.Radio(["Create", "Script Studio", "Assets"], value="Create", show_label=False, elem_id="nav")
             gr.Markdown(f"<small>Standard · Wan 2.2 14B · ZeroGPU<br>Flagship · Kandinsky 6 Pro · {FLAGSHIP_FLAVOR}<br>"
                         f"Vault · `{VAULT}`</small>")
@@ -436,7 +436,7 @@ with gr.Blocks(title="Beryl Vanity") as demo:
     refresh.click(list_assets, None, [gallery, asset_index], api_name=False)
     gallery.select(open_asset, asset_index, [asset_video, asset_info], api_name=False)
 
-    # Hidden API surface for the Kizzy Builder IDE.
+    # Hidden API surface for the Kizzy Harness IDE.
     with gr.Row(visible=False):
         a_img = gr.Image(type="filepath")
         a_prompt, a_neg = gr.Textbox(), gr.Textbox()

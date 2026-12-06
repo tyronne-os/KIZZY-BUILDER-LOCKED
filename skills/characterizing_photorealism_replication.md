@@ -4,7 +4,7 @@ This repository contains the replication materials for the **"Characterizing Pho
 
 ## Data and Stimuli
 
-- The **stimuli** is available on **[Zenodo](https://zenodo.org/records/14852020?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjkwOTdlNDNhLTQ2ODgtNGEzMC1hNDI3LTRiNzIwNzg5YTE3NyIsImRhdGEiOnt9LCJyYW5kb20iOiJmNTU4N2ZlYzEwMDgwMzgwMTIwNGYyYjUwYjZiNzlmYyJ9.lP7a_PYhXIQCNzbSa3l4ePTY5TJKEXT5Fq5mddNvIUnhRxUccVb869X6KX42VpLiMZ94hG-_EUWaH_1nPRNueQ)**.  
+- The **stimuli** is available on **[Zenodo](https://zenodo.org/records/14852020?preview=1)**.  
 
 
 - Open and run jupyter notebook CHI2025_feb.ipynb

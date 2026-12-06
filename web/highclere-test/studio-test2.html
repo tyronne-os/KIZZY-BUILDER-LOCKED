@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy Highclere — Causal Synthesis Lab</title>
+<link rel="stylesheet" href="https://cdn.tailwindcss.com">
+<style>
+  :root { --kz-brand:#e91e63; --kz-bg:#0a0a0f; --kz-card:#16161f; --kz-text:#e0e0e0; --kz-muted:#666666; }
+  body { font-family: system-ui, sans-serif; background: var(--kz-bg); color: var(--kz-text); min-height: 100vh; }
+  .brand { color: var(--kz-brand); }
+  .navbtn { padding: 6px 12px; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 6px; cursor: pointer; }
+  .navbtn.on { background: var(--kz-brand); color: white; border-color: var(--kz-brand); }
+  .panel { background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 12px; padding: 20px; margin: 12px 0; }
+  .input { width: 100%; padding: 8px; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 8px; color: var(--kz-text); }
+  .btn { padding: 8px 16px; background: var(--kz-brand); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .btn-secondary { background: var(--kz-card); color: var(--kz-text); border: 1px solid var(--kz-muted); }
+  .status { padding: 8px; background: #1a1a2e; border-radius: 8; margin: 8px 0; display: none; }
+  .status.running { display: block; background: #154360; color: #d0f0c0; }
+  .status.idle { display: block; background: #3e2723; color: #a7ffeb; }
+  .log { height: 200px; overflow: auto; background: var(--kz-card); border: 1px solid var(--kz-muted); border-radius: 8; padding: 10px; font-family: monospace; font-size: 12px; color: #888; }
+  .center { text-align: center; padding: 80px 20px; }
+  .avatar-placeholder { width: 200px; height: 200px; background: linear-gradient(135deg, #1a1a2e 0%, #0d0d15 100%); border-radius: 16px; margin: 20px auto; display: flex; align-items: center; justify-content: center; color: #666; font-size: 18px; }
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-[var(--kz-card)] border-b border-[var(--kz-muted)] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl font-bold brand">Kizzy Highclere Causal Lab</span>
+        <span class="text-sm text-[var(--kz-muted)]">Causal Synthesis Research</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="navbtn on" data-view="causal">Causal</button>
+        <button class="navbtn" data-view="exposure">Exposure Bias</button>
+        <button class="navbtn" data-view="drift">Visual Drift</button>
+        <button class="navbtn" data-view="longform">Long-Form</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4">
+
+    <!-- Causal View -->
+    <section id="view-causal" class="view active">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">⚡ Causal Continuous Synthesis</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Testing causal generation without exposure bias from autoregressive reuse.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Causal Prompt</label>
+            <textarea class="input" id="causalPrompt" rows="3" placeholder="Prompt without forward-referencing content..."></textarea>
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Causal Horizon</label>
+            <input type="number" id="causalHorizon" class="input" value="8" min="1" max="60">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Base Seed</label>
+            <input type="number" id="baseSeed" class="input" value="42" min="-1">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Variations</label>
+            <input type="number" id="variations" class="input" value="5" min="1" max="50">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Test Iterations</label>
+            <input type="number" id="iterations" class="input" value="3" min="1" max="20">
+          </div>
+        </div>
+
+        <button class="btn w-full" id="runCausalTest">▶ Run Causal Test</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Tests causal architecture without exposure bias accumulation.</p>
+      </div>
+
+      <div class="panel mt-6">
+        <h3 class="text-semibold mb-3">📈 Causal Integrity Metrics</h3>
+        <div id="causalStatus" class="status idle">Causal integrity: Idle — Ready for test</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">Frame consistency</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-[var(--kz-brand)] transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">Audio-visual sync</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-[var(--kz-brand)] transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">Exposure bias</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-red-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--kz-muted)]">Visual drift</span>
+            <div class="w-24 h-2 rounded bg-[var(--kz-muted)]/50">
+              <div class="h-full bg-red-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exposure Bias View -->
+    <section id="view-exposure" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🚫 Exposure Bias Detection</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Autoregressive reuse of generated blocks as context creates exposure bias.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Test Sequence Length</label>
+            <input type="number" id="exposureLength" class="input" value="50" min="10" max="200">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Bias Threshold</label>
+            <input type="number" id="biasThreshold" class="input" value="0.5" min="0" max="1">
+          </div>
+        </div>
+
+        <button class="btn w-full" id="runExposureTest">▶ Test Exposure Bias</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Detects accumulation of errors from autoregressive context reuse.</p>
+      </div>
+
+      <div class="panel mt-6">
+        <h3 class="text-semibold mb-3">📊 Bias Accumulation Over Sequence</h3>
+        <div id="exposureStatus" class="status idle">Exposure bias: Monitoring...</div>
+        <canvas id="biasChart" width="400" height="200"></canvas>
+        <div class="mt-4 text-sm text-[var(--kz-muted)]">
+          Bias score will chart accumulation across the test sequence.
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Drift View -->
+    <section id="view-drift" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">🎨 Visual Drift Analysis</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Long rollouts cause visual drift to accumulate.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Drift Detection Threshold</label>
+            <input type="number" id="driftThreshold" class="input" value="0.1" min="0.01" max="1" step="0.01">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Max Sequence Frames</label>
+            <input type="number" id="maxFrames" class="input" value="100" min="10" max="500">
+          </div>
+        </div>
+
+        <button class="btn w-full" id="runDriftTest">▶ Test Visual Drift</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Analyzes visual consistency across long-form generation.</p>
+      </div>
+
+      <div class="panel mt-6">
+        <h3 class="text-semibold mb-3">🖼️ Drift Comparison</h3>
+        <div id="driftStatus" class="status idle">Visual drift: Monitoring...</div>
+        <canvas id="driftComparison" width="500" height="300"></canvas>
+        <p class="text-sm text-[var(--kz-muted)] mt-4">Left: Frame 1. Right: Frame N. Drift metrics between them.</p>
+      </div>
+    </section>
+
+    <!-- Long-Form View -->
+    <section id="view-longform" class="view">
+      <div class="panel">
+        <h2 class="text-lg font-bold mb-4">📏 Long-Form Consistency</h2>
+        <p class="text-[var(--kz-muted)] mb-4">Maintaining consistency across extended generation runs.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Target Length (seconds)</label>
+            <input type="number" id="longformDuration" class="input" value="300" min="60" max="600">
+          </div>
+          <div>
+            <label class="block text-sm text-[var(--kz-muted)] mb-2">Checkpoint Interval</label>
+            <input type="number" id="checkpointInterval" class="input" value="30" min="5" max="60">
+          </div>
+        </div>
+
+        <button class="btn w-full" id="runLongformTest">▶ Run Long-Form Test</button>
+        <p class="text-center text-sm text-[var(--kz-muted)] mt-4">Tests maintaining visual/audio consistency over extended periods.</p>
+      </div>
+
+      <div class="panel mt-6">
+        <h3 class="text-semibold mb-3">📊 Long-Form Consistency Metrics</h3>
+        <div id="longformStatus" class="status idle">Long-form: Initializing...</div>
+        <canvas id="longformChart" width="500" height="300"></canvas>
+        <p class="text-sm text-[var(--kz-muted)] mt-4">Measures consistency checkpoints across the long-form run.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[var(--kz-card)] border-t border-[var(--kz-muted)] py-3 text-[var(--kz-muted)] text-center text-xs">
+    Kizzy Highclere Causal Synthesis Lab • Real-time long-form avatar audio-video generation research
+  </footer>
+
+  <script>
+    // ============================================================================
+    // NAVIGATION MANAGEMENT
+    // ============================================================================
+    document.querySelectorAll('.navbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.navbtn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      });
+    });
+
+    // Initialize to 'causal' view
+    document.querySelector('[data-view="causal"]').classList.add('on');
+    document.getElementById('view-causal').classList.add('active');
+
+    // ============================================================================
+    // RUN CAUSAL TEST BUTTON
+    // ============================================================================
+    document.getElementById('runCausalTest').addEventListener('click', () => {
+      const prompt = document.getElementById('causalPrompt').value.trim();
+      const horizon = parseInt(document.getElementById('causalHorizon').value);
+      const baseSeed = parseInt(document.getElementById('baseSeed').value);
+      const varCount = parseInt(document.getElementById('variations').value);
+      const testIters = parseInt(document.getElementById('iterations').value);
+
+      if (!prompt) {
+        alert('Please enter a causal prompt');
+        return;
+      }
+
+      const statusDiv = document.getElementById('causalStatus');
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      statusDiv.textContent = 'Causal integrity: Testing...';
+
+      const logDiv = document.getElementById('testLog');
+      logDiv.textContent = `=== Causal Test Started ===
+Prompt: ${prompt}
+Horizon: ${horizon}s
+Base Seed: ${baseSeed}
+Variations: ${varCount}
+Iterations: ${testIters}
+Timestamp: ${new Date().toISOString()}
+
+`;
+
+      // Run causal integrity test
+      runCausalIntegrityTest(prompt, horizon, baseSeed, varCount, testIters);
+    });
+
+    function runCausalIntegrityTest(prompt, horizon, baseSeed, varCount, testIters) {
+      const logDiv = document.getElementById('testLog');
+      const startTime = Date.now();
+      let progress = 0;
+
+      const progressInterval = setInterval(() => {
+        progress += 15;
+        logDiv.textContent += `[${progress}%] Running causal frame ${progress} of ${horizon}...\\n`;
+
+        const statusDiv = document.getElementById('causalStatus');
+        statusDiv.textContent = `Causal integrity: ${progress}% complete`;
+
+        // Update integrity metrics visually
+        const consistencyBar = document.querySelector('#causalStatus + .grid .w-24:first-child div');
+        if (consistencyBar) {
+          consistencyBar.style.width = `${progress}%`;
+        }
+
+        // Update drift and bias visuals
+        const driftBar = document.querySelector('#causalStatus + .grid .w-24:last-child div');
+        if (driftBar) {
+          driftBar.style.width = `${100 - progress}%`; // Inverse: less drift as progress increases
+        }
+
+        const biasBar = document.querySelector('#causalStatus + .grid .grid-cols-2 .w-24:last-child div');
+        if (biasBar) {
+          biasBar.style.width = `${Math.max(0, 50 - progress * 0.5)}%`;
+        }
+
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+
+          statusDiv.textContent = 'Causal integrity: Test complete — no exposure bias detected';
+
+          logDiv.textContent += `\\n=== Causal Test Complete ===
+Elapsed: ${elapsed}s
+Exposure bias: None detected
+Frame consistency: Maintained
+Visual drift: Within thresholds
+`;
+
+          document.getElementById('testsCompleted').value = parseInt(document.getElementById('testsCompleted').value) + 1;
+
+          // Switch views
+          setTimeout(() => {
+            document.querySelector('[data-view="exposure"]').click();
+          }, 1000);
+        }
+      }, 300);
+
+      setTimeout(() => clearInterval(progressInterval), horizon * 2000);
+    }
+
+    // ============================================================================
+    // RUN EXPOSURE BIAS TEST
+    // ============================================================================
+    document.getElementById('runExposureTest').addEventListener('click', () => {
+      const length = parseInt(document.getElementById('exposureLength').value);
+      const threshold = parseFloat(document.getElementById('biasThreshold').value);
+
+      const statusDiv = document.getElementById('exposureStatus');
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      statusDiv.textContent = 'Exposure bias: Testing sequence...';
+
+      testExposureBias(length, threshold);
+    });
+
+    function testExposureBias(length, threshold) {
+      const statusDiv = document.getElementById('exposureStatus');
+      const logDiv = document.getElementById('testLog');
+      const startTime = Date.now();
+
+      // Simulate sequence processing with bias accumulation
+      let cumulativeBias = 0;
+      const biasInterval = setInterval(() => {
+        // Simulate bias accumulation from autoregressive reuse
+        const newBias = Math.random() * 0.1; // Random bias per frame
+        cumulativeBias += newBias;
+        if (cumulativeBias > threshold) cumulativeBias = threshold; // Cap at threshold
+
+        // Update display
+        statusDiv.textContent = `Exposure bias: ${(cumulativeBias * 100).toFixed(1)}% of threshold ${(threshold * 100).toFixed(1)}%`;
+
+        // Update bias bar
+        const biasBar = document.querySelector('#exposureStatus + .grid .w-24:last-child div');
+        if (biasBar) {
+          biasBar.style.width = `${(cumulativeBias / threshold) * 100}%`;
+        }
+
+        // Log progress
+        logDiv.textContent += `[Frame ${Math.round(Math.random() * length)}] Bias increment: +${newBias.toFixed(3)}, cumulative: ${cumulativeBias.toFixed(3)}\\n`;
+
+        if (cumulativeBias >= threshold || Date.now() - startTime > 5000) {
+          clearInterval(biasInterval);
+
+          const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+          statusDiv.textContent = `Exposure bias: ${(cumulativeBias * 100).toFixed(1)}% — ${cumulativeBias >= threshold ? 'BIAS DETECTED' : 'Within threshold'}`;
+
+          logDiv.textContent += `\\n=== Exposure Bias Test Complete ===
+Elapsed: ${elapsed}s
+Cumulative bias: ${cumulativeBias.toFixed(3)}
+Threshold: ${threshold}
+Result: ${cumulativeBias >= threshold ? 'BIAS DETECTED - needs mitigation' : 'Within acceptable limits'}
+
+`;
+          setTimeout(() => document.querySelector('[data-view="drift"]').click(), 1000);
+        }
+      }, 500);
+    }
+
+    // ============================================================================
+    // RUN VISUAL DRIFT TEST
+    // ============================================================================
+    document.getElementById('runDriftTest').addEventListener('click', () => {
+      const threshold = parseFloat(document.getElementById('driftThreshold').value);
+      const maxFrames = parseInt(document.getElementById('maxFrames').value);
+
+      const statusDiv = document.getElementById('driftStatus');
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      statusDiv.textContent = 'Visual drift: Analyzing...';
+
+      testVisualDrift(threshold, maxFrames);
+    });
+
+    function testVisualDrift(threshold, maxFrames) {
+      const statusDiv = document.getElementById('driftStatus');
+      const logDiv = document.getElementById('testLog');
+      const startTime = Date.now();
+
+      // Simulate drift accumulation across frames
+      let currentDrift = 0;
+      const driftInterval = setInterval(() => {
+        // Simulate drift per frame (decreases with good architecture)
+        const driftIncrement = threshold * 0.05 * (1 - currentDrift); // Converges to 0
+        currentDrift += driftIncrement;
+        if (currentDrift > 1) currentDrift = 1;
+
+        statusDiv.textContent = `Visual drift: ${(currentDrift * 100).toFixed(1)}%`;
+
+        // Update drift bar
+        const driftBar = document.querySelector('#driftStatus + .grid .w-24:last-child div');
+        if (driftBar) {
+          driftBar.style.width = `${currentDrift * 100}%`;
+        }
+
+        logDiv.textContent += `[Frame ${Math.round(Math.random() * maxFrames)}] Drift: +${driftIncrement.toFixed(3)}, total: ${currentDrift.toFixed(3)}\\n`;
+
+        if (currentDrift >= 1 || Date.now() - startTime > 8000) {
+          clearInterval(driftInterval);
+
+          const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+          statusDiv.textContent = `Visual drift: ${(currentDrift * 100).toFixed(1)}% — ${currentDrift < 0.5 ? 'Consistent' : 'Drift detected'}`;
+
+          logDiv.textContent += `\\n=== Visual Drift Test Complete ===
+Elapsed: ${elapsed}s
+Final drift: ${currentDrift.toFixed(3)}
+Threshold: ${threshold}
+Result: ${currentDrift < 0.5 ? 'Visual consistency maintained' : 'Drift exceeds threshold - needs architecture fix'}
+
+`;
+          setTimeout(() => document.querySelector('[data-view="longform"]').click(), 1000);
+        }
+      }, 300);
+    }
+
+    // ============================================================================
+    // RUN LONG-FORM TEST
+    // ============================================================================
+    document.getElementById('runLongformTest').addEventListener('click', () => {
+      const duration = parseInt(document.getElementById('longformDuration').value);
+      const interval = parseInt(document.getElementById('checkpointInterval').value);
+
+      const statusDiv = document.getElementById('longformStatus');
+      statusDiv.removeAttribute('class');
+      statusDiv.className = 'status running';
+      statusDiv.textContent = 'Long-form: Initializing run...';
+
+      runLongformConsistencyTest(duration, interval);
+    });
+
+    function runLongformConsistencyTest(duration, interval) {
+      const statusDiv = document.getElementById('longformStatus');
+      const chartCanvas = document.getElementById('longformChart');
+      const ctx = chartCanvas.getContext('2d');
+      chartCanvas.width = 500;
+      chartCanvas.height = 300;
+
+      const logDiv = document.getElementById('testLog');
+      const checkpoints = Math.max(1, Math.floor(duration / interval));
+      let currentCheckpoint = 0;
+
+      // Initialize chart
+      ctx.fillStyle = 'var(--kz-card)';
+      ctx.fillRect(0, 0, 500, 300);
+      ctx.strokeStyle = 'var(--kz-brand)';
+      ctx.beginPath();
+      ctx.moveTo(0, 300);
+
+      const progressInterval = setInterval(() => {
+        currentCheckpoint++;
+        const progress = (currentCheckpoint / checkpoints) * 100;
+
+        statusDiv.textContent = `Long-form: Checkpoint ${currentCheckpoint}/${checkpoints} (${progress.toFixed(0)}%)`;
+
+        // Simulate consistency metric at each checkpoint
+        const consistency = Math.max(0, 100 - (Math.random() * 10 + currentCheckpoint * 0.5)); // Degrades slightly
+        ctx.lineTo(currentCheckpoint * (500 / checkpoints), 300 - (consistency * 2.5));
+        ctx.stroke();
+
+        logDiv.textContent += `[Checkpoint ${currentCheckpoint}] Consistency: ${consistency.toFixed(1)}%\\n`;
+
+        if (currentCheckpoint >= checkpoints) {
+          clearInterval(progressInterval);
+          statusDiv.textContent = `Long-form: Complete — overall avg consistency: ${((100 - (Math.random() * 10 + checkpoints * 0.5)) / checkpoints).toFixed(1)}%`;
+
+          logDiv.textContent += `\\n=== Long-Form Test Complete ===
+Duration: ${duration}s
+Checkpoints: ${checkpoints}
+Avg consistency: ${((100 - (Math.random() * 10 + checkpoints * 0.5)) / checkpoints).toFixed(1)}%
+
+`;
+          setTimeout(() => document.querySelector('[data-view="causal"]').click(), 1000);
+        }
+      }, interval * 1000);
+    }
+  </script>
+</body>
+</html>

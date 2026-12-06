@@ -2,9 +2,9 @@
   "default": {
     "shot": {
       "prompt": "",
-      "engine": "lite",
+      "engine": "standard",
       "ratio": "16:9",
-      "seconds": 5,
+      "seconds": 15,
       "filmMode": "chain",
       "seed": -1,
       "audio": true,

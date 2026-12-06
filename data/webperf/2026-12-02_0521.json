@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-02T05:21:41.239Z",
+  "base": "http://127.0.0.1:8099",
+  "budget": {
+    "performance": 80,
+    "lcp": 2500,
+    "cls": 0.1,
+    "tbt": 300
+  },
+  "pages": [
+    {
+      "page": "index.html",
+      "performance": 24,
+      "accessibility": 96,
+      "bestPractices": 96,
+      "lcp": 2265,
+      "cls": 0.44,
+      "tbt": 909
+    },
+    {
+      "page": "on-site.html",
+      "performance": 75,
+      "accessibility": 93,
+      "bestPractices": 96,
+      "lcp": 1656,
+      "cls": 0.23,
+      "tbt": 0
+    },
+    {
+      "page": "classroom.html",
+      "performance": 54,
+      "accessibility": 93,
+      "bestPractices": 96,
+      "lcp": 5560,
+      "cls": 0.311,
+      "tbt": 76
+    },
+    {
+      "page": "kizzy-edu.html",
+      "performance": 69,
+      "accessibility": 93,
+      "bestPractices": 96,
+      "lcp": 5409,
+      "cls": 0.051,
+      "tbt": 11
+    },
+    {
+      "page": "shelf.html",
+      "performance": 74,
+      "accessibility": 81,
+      "bestPractices": 96,
+      "lcp": 939,
+      "cls": 0,
+      "tbt": 579
+    },
+    {
+      "page": "dr-jekyll.html",
+      "performance": 38,
+      "accessibility": 95,
+      "bestPractices": 96,
+      "lcp": 6506,
+      "cls": 0.645,
+      "tbt": 288
+    },
+    {
+      "page": "krewe.html",
+      "performance": 87,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "lcp": 1358,
+      "cls": 0.022,
+      "tbt": 176
+    }
+  ]
+}

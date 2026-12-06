@@ -12,11 +12,12 @@
       <button id="fvIn" title="Zoom in (+)">＋</button>
       <button id="fvOne" title="Actual pixels (1)">1:1</button>
       <button id="fvFit" title="Fit to screen (0)">Fit</button>
+      <button id="fvDelete" title="Move this to Trash">🗑</button>
       <button id="fvClose" title="Close (Esc)">✕</button>
     </div>`;
   document.body.append(box);
 
-  let media = null, zoom = 1, x = 0, y = 0, drag = null, wentFull = false;
+  let media = null, zoom = 1, x = 0, y = 0, drag = null, wentFull = false, currentName = '';
   const isVid = () => media?.tagName === 'VIDEO';
 
   /* zoom 1 = fitted to the screen; "actual" is the zoom where one picture pixel is one screen pixel. */
@@ -42,7 +43,8 @@
 
   function open(name) {
     const video = isVideo(name);
-    media = el(video ? 'video' : 'img', video ? { src: viewUrl(name), loop: true, autoplay: true, playsInline: true } : { src: viewUrl(name), alt: name });
+    currentName = name;
+    media = el(video ? 'video' : 'img', video ? { src: viewUrl(name), loop: false, autoplay: true, playsInline: true } : { src: viewUrl(name), alt: name });
     media.draggable = false;
     $('#fvStage').replaceChildren(media);
     zoom = 1; x = 0; y = 0;
@@ -93,6 +95,11 @@
   $('#fvOut').onclick = () => zoomTo(zoom / 1.4);
   $('#fvOne').onclick = () => zoomTo(Math.max(actual(), 1));
   $('#fvFit').onclick = () => zoomTo(1);
+  $('#fvDelete').onclick = async () => { // move this render to Trash, then close
+    const name = currentName; close();
+    if (name && typeof trashItem === 'function') await trashItem({ name });
+    else if (name) await fetch('/api/beryl/gallery/delete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).catch(() => {});
+  };
   $('#fvClose').onclick = close;
   addEventListener('keydown', (e) => {
     if (box.hidden) return;

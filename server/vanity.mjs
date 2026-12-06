@@ -1,4 +1,4 @@
-/* Kizzy directs Kizzy Vanity: by voice, from the terminal box in the studio, or tools/vanity in a shell.
+/* Kizzy directs Kizzy Highclere: by voice, from the terminal box in the studio, or tools/vanity in a shell.
    The studio and Kizzy share one state, so what she changes appears on screen.
    Plain commands are understood here. Anything looser ("make it warmer and a bit longer") goes to a hosted
    NVIDIA model, which gets only the current shot, project names and the sentence: no memory, chats or files.
@@ -36,7 +36,7 @@ export function cleanShot(v = {}) {
   return s;
 }
 
-const SYSTEM = `You are Kizzy, directing TJ's video studio, Kizzy Vanity. Turn what TJ says into changes.
+const SYSTEM = `You are Kizzy, directing TJ's video studio, Kizzy Highclere. Turn what TJ says into changes.
 Reply with exactly ONE JSON object, nothing else:
 {"for_studio": true|false,
  "set": {"prompt": "...", "engine": "lite|standard|flagship", "ratio": "16:9|9:16|1:1", "seconds": 5|10|15|30,
@@ -322,8 +322,8 @@ export function vanity({ dataDir, outputs, call, think, now = Date.now }) {
 
 export async function thinkHosted(messages) {
   let last;
-  for (const model of BRAINS) {
-    try { return await byo.complete('nvidia-enterprise', model, messages, { signal: AbortSignal.timeout(60000), maxTokens: 2000, temperature: 0.4 }); }
+  for (const [id, model] of [byo.DEEPSEEK, ...BRAINS.map((m) => ['nvidia-enterprise', m])]) {
+    try { return await byo.complete(id, model, messages, { signal: AbortSignal.timeout(60000), maxTokens: 2000, temperature: 0.4 }); }
     catch (e) { last = e; }
   }
   throw last;

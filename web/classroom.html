@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kizzy Classroom</title>
+<link rel="stylesheet" href="/kizzy-components.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060608; --s0:#0a0a10; --s1:#0f0f1a; --s2:#1a1a2a;
+  --hair:rgba(255,255,255,.07); --border:rgba(255,255,255,.10);
+  --text:#e8e8f0; --muted:#6b6b8a;
+  --gold:#f6d77a; --green:#39ff14; --red:#ff4040; --blue:#5ec9ff; --pink:#ff6eb4;
+  --mono:'JetBrains Mono',monospace; --ui:'Outfit',system-ui,sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--ui)}
+
+/* ── Top bar ── */
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:48px;background:var(--s0);border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:0}
+.brand-k{font-family:'Georgia',serif;font-size:36px;font-weight:800;line-height:1;
+  background:linear-gradient(135deg,#f6d77a 0%,#e8b830 60%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  position:relative}
+.brand-k::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.8) 50%,transparent 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:kSweep 4.8s ease-in-out infinite}
+@keyframes kSweep{0%,70%,100%{opacity:0}40%{opacity:1}}
+.brand-izzy{font-family:'Georgia',serif;font-size:36px;font-weight:400;color:#f0ebe2;line-height:1}
+.brand-page{font-family:'Georgia',serif;font-size:36px;font-style:italic;font-weight:600;color:#fff;margin-left:.2em;line-height:1}
+.brand-sub{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--gold);margin-left:14px;align-self:flex-end;padding-bottom:5px}
+
+/* ── Layout ── */
+.frame{max-width:860px;margin:40px auto;padding:0 24px;display:flex;flex-direction:column;gap:28px}
+
+/* ── Room header ── */
+.room-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.room-title{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.room-name{font-family:'Georgia',serif;font-size:28px;font-style:italic;color:var(--text)}
+.room-id{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+
+/* ── Siren ── */
+.siren-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.siren-dot{width:18px;height:18px;border-radius:50%;background:#3a3a55;transition:background .4s,box-shadow .4s}
+.siren-dot.on{background:var(--green);box-shadow:0 0 16px var(--green),0 0 40px rgba(57,255,20,.35);animation:sirenPulse 1.4s ease-in-out infinite}
+.siren-dot.warn{background:var(--gold);box-shadow:0 0 14px var(--gold);animation:sirenPulse .8s ease-in-out infinite}
+.siren-dot.kill{background:var(--red);box-shadow:0 0 14px var(--red);animation:sirenPulse .3s ease-in-out infinite}
+@keyframes sirenPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.2)}}
+.siren-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted)}
+
+/* ── GPU Panel ── */
+.gpu-panel{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:28px 28px 24px;display:flex;flex-direction:column;gap:20px}
+.gpu-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gpu-status-row{display:flex;align-items:center;gap:10px}
+.status-chip{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:99px;border:1px solid;background:transparent}
+.status-off  {color:var(--muted);border-color:rgba(255,255,255,.12)}
+.status-boot {color:var(--gold);border-color:rgba(246,215,122,.4)}
+.status-on   {color:var(--green);border-color:rgba(57,255,20,.4)}
+.status-kill {color:var(--red);border-color:rgba(255,64,64,.4)}
+
+/* Price row */
+.price-row{display:flex;align-items:baseline;gap:6px}
+.price-val{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--gold);line-height:1}
+.price-unit{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.price-cap{font-family:var(--mono);font-size:10px;color:var(--muted);border:1px solid rgba(255,255,255,.1);padding:2px 8px;border-radius:6px;cursor:pointer}
+.price-cap:hover{border-color:rgba(246,215,122,.3);color:var(--gold)}
+
+/* Usage meters */
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.meter{background:var(--s2);border:1px solid var(--hair);border-radius:10px;padding:12px 14px}
+.meter-val{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--text);line-height:1}
+.meter-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.meter-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:8px;overflow:hidden}
+.meter-bar-fill{height:100%;border-radius:2px;background:var(--green);transition:width .6s}
+
+/* ── Two rooms and the book shelf (2026-12-01 CST) ── */
+.roombar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.roomtabs{display:flex;gap:8px;flex-wrap:wrap}
+.roomtab{--rc:var(--gold);display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:10px;background:var(--s1);border:1px solid var(--hair);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.roomtab b{font-family:'Georgia',serif;font-size:15px;font-style:italic;font-weight:500;color:var(--text);letter-spacing:0;text-transform:none}
+.roomtab .dot{width:7px;height:7px;border-radius:50%;background:var(--rc);flex-shrink:0}
+.roomtab:hover{border-color:rgba(255,255,255,.2)}
+.roomtab.on{border-color:var(--rc);color:var(--text);box-shadow:inset 0 0 0 1px var(--rc)}
+.viewtoggle{display:flex;border:1px solid var(--hair);border-radius:99px;overflow:hidden;flex-shrink:0}
+.viewtoggle button{padding:7px 15px;background:transparent;border:0;color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
+.viewtoggle button.on{background:var(--s2);color:var(--text)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.split.dual{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+.split.dual .court-play{display:flex}
+.court-play{display:none;flex-direction:column;gap:10px;position:sticky;top:60px;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:320px}
+.court-play .cp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.court-play iframe{width:100%;height:calc(100vh - 220px);min-height:420px;border:0;border-radius:10px;background:var(--s0)}
+.court-play .cp-empty{margin:auto;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--muted);padding:20px}
+.rm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rm-title{font-family:'Georgia',serif;font-size:26px;font-style:italic;color:var(--text);line-height:1.1}
+.rm-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:24px 20px;padding:4px 0 8px;min-height:200px}
+.rm-book{container-type:inline-size;cursor:pointer;animation:rise .45s both}
+.rm-book .cover{position:relative;aspect-ratio:.68;border-radius:3px 5px 5px 3px;overflow:hidden;
+  background:var(--bg);color:var(--fg);border-top:4px solid var(--accent);
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 24px -8px rgba(0,0,0,.45),inset 6px 0 8px -4px rgba(0,0,0,.35);
+  transition:transform .3s cubic-bezier(.3,1.4,.6,1),box-shadow .3s;display:flex;flex-direction:column;padding:6.5cqw 8cqw 6cqw 10cqw}
+.rm-book .cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5cqw;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 60%,transparent)}
+.rm-book .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 30%);pointer-events:none}
+.rm-book:hover .cover{transform:translateY(-6px) scale(1.03);box-shadow:0 26px 40px -12px rgba(0,0,0,.5),inset 6px 0 8px -4px rgba(0,0,0,.35)}
+.rm-book.sel .cover{transform:translateY(-6px) scale(1.03);outline:2px solid var(--gold);outline-offset:3px}
+ .press{display:flex;justify-content:space-between;font-family:var(--mono);font-size:4.6cqw;letter-spacing:.14em;font-weight:600}
+ .press span:last-child{color:var(--accent)}
+ .art{margin:4cqw -8cqw 0 -10cqw;height:36%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--art)}
+ .field{margin-top:5cqw;font-family:var(--mono);font-size:4.2cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .title{margin-top:2cqw;font-size:10.5cqw;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+ .size{margin-top:1cqw;font-size:26cqw;font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--accent)}
+ .foot{margin-top:auto;padding-top:3cqw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:4.4cqw;letter-spacing:.08em}
+ .foot b{font-weight:700}.foot span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stage-bar{position:absolute;bottom:0;left:0;right:0;font-family:var(--mono);font-size:3.4cqw;font-weight:700;letter-spacing:.12em;text-align:center;padding:2.2cqw 0;border-top:1px solid;background:rgba(6,6,8,.72);backdrop-filter:blur(2px)
+.rm-under{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;font-weight:600}
+.rm-under span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-under span:last-child{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap}
+.rm-tag{display:flex;justify-content:space-between;margin-top:4px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.rm-tag .hl{color:var(--red)}
+.rm-empty{grid-column:1/-1;padding:40px 20px;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.8;color:var(--muted);border:1px dashed var(--border);border-radius:12px}
+.rm-empty a{color:var(--gold)}
+
+/* Countdown overlay */
+.countdown-wrap{display:none;position:fixed;inset:0;background:rgba(6,6,8,.88);z-index:500;
+  align-items:center;justify-content:center;flex-direction:column;gap:24px;backdrop-filter:blur(8px)}
+.countdown-wrap.visible{display:flex}
+.countdown-num{font-family:var(--mono);font-size:96px;font-weight:900;color:var(--gold);line-height:1;animation:cdPulse 1s ease-in-out infinite}
+@keyframes cdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.countdown-msg{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted);text-align:center}
+.countdown-cancel{margin-top:8px;padding:10px 28px;border-radius:99px;background:transparent;border:1px solid rgba(255,64,64,.5);color:#ff9090;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:border-color .2s,background .2s}
+.countdown-cancel:hover{border-color:var(--red);background:rgba(255,64,64,.1)}
+
+/* Buttons */
+.btn-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-start{flex:1;min-width:160px;padding:14px 24px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(57,255,20,.15) 0%,rgba(57,255,20,.06) 100%);
+  border:1px solid rgba(57,255,20,.4);color:var(--green);
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;
+  cursor:pointer;transition:border-color .2s,background .2s;text-transform:uppercase}
+.btn-start:hover{border-color:var(--green);background:rgba(57,255,20,.2)}
+.btn-start:disabled{opacity:.35;cursor:not-allowed}
+.btn-stop{flex:1;min-width:120px;padding:14px 24px;border-radius:10px;
+  background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--muted);
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:all .2s}
+.btn-stop:hover:not(:disabled){border-color:rgba(255,64,64,.4);color:#ff9090}
+.btn-stop:disabled{opacity:.25;cursor:not-allowed}
+
+/* KILL ALL */
+.kill-zone{background:rgba(255,64,64,.05);border:1px solid rgba(255,64,64,.2);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kill-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--red);font-weight:700}
+.kill-desc{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
+.btn-kill{padding:12px 28px;border-radius:10px;background:rgba(255,64,64,.12);
+  border:1px solid rgba(255,64,64,.45);color:var(--red);
+  font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.14em;
+  cursor:pointer;transition:all .2s;text-transform:uppercase;white-space:nowrap}
+.btn-kill:hover{background:rgba(255,64,64,.25);border-color:var(--red);box-shadow:0 0 20px rgba(255,64,64,.25)}
+.btn-kill:active{transform:scale(.97)}
+
+/* Log */
+.log-panel{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden}
+.log-head{padding:12px 20px;border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between}
+.log-title{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.log-clear{font-family:var(--mono);font-size:9px;color:var(--muted);cursor:pointer;background:none;border:none;padding:2px 8px;border-radius:4px}
+.log-clear:hover{color:var(--text)}
+.log-body{font-family:var(--mono);font-size:10px;padding:12px 20px;min-height:80px;max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.log-row{display:flex;gap:10px;line-height:1.4}
+.log-ts{color:var(--muted);white-space:nowrap;flex-shrink:0}
+.log-txt{color:var(--text)}
+.log-txt.ok{color:var(--green)}.log-txt.warn{color:var(--gold)}.log-txt.err{color:var(--red)}
+
+/* Slot badge */
+.slot-info{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.slot-pill{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;
+  padding:3px 10px;border-radius:99px;border:1px solid;background:transparent}
+.pill-green{color:var(--green);border-color:rgba(57,255,20,.35)}
+.pill-gold{color:var(--gold);border-color:rgba(246,215,122,.35)}
+.pill-red{color:var(--red);border-color:rgba(255,64,64,.35)}
+.pill-blue{color:var(--blue);border-color:rgba(94,201,255,.35)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Countdown overlay -->
+<div class="countdown-wrap" id="cdWrap">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold)">GPU STARTING IN</div>
+  <div class="countdown-num" id="cdNum">5</div>
+  <div class="countdown-msg" id="cdMsg">Starting Vultr GPU · <span id="cdPrice">$0.40</span>/hr<br>Click CANCEL to abort</div>
+  <button class="countdown-cancel" id="cdCancel">CANCEL</button>
+</div>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-k">K</div>
+    <div class="brand-izzy">izzy</div>
+    <div class="brand-page">Classroom</div>
+    <div class="brand-sub">TRAIN · TEST · CONFIRM</div>
+  </div>
+  <kz-nav></kz-nav>
+</div>
+
+<div class="frame">
+
+  <!-- Two classrooms · book shelf is the main view -->
+  <div class="roombar">
+    <div class="roomtabs" id="roomTabs">
+      <button class="roomtab on" data-room="gen" style="--rc:var(--gold)"><span class="dot"></span><b>GEN EDU</b><span id="genCount">0</span></button>
+      <button class="roomtab" data-room="jekyll" style="--rc:var(--green)"><span class="dot"></span><b>Dr. Jekyll</b><span id="jkCount">0</span></button>
+    </div>
+    <div class="viewtoggle" id="viewToggle">
+      <button data-view="single" class="on">Single</button>
+      <button data-view="dual">Dual</button>
+    </div>
+  </div>
+
+  <div class="split" id="split">
+    <section class="room rm" id="rmRoom" data-room="gen">
+      <div class="rm-head">
+        <div>
+          <div class="rm-title" id="rmTitle">GEN EDU</div>
+          <div class="rm-sub" id="rmSub">Students in one-on-one</div>
+        </div>
+        <div class="rm-sub" id="rmNote">pick a book</div>
+      </div>
+      <div class="rm-grid" id="rmGrid">
+        <div class="rm-empty">Loading the shelf…</div>
+      </div>
+    </section>
+
+    <aside class="court-play" id="courtPlay" aria-label="Session panel">
+      <div class="cp-head">
+        <span id="cpTitle">SESSION</span>
+        <button class="log-clear" id="cpClose" title="Back to single view">⇥ single</button>
+      </div>
+      <div class="cp-empty" id="cpEmpty">Open a book and its session stands here, beside the shelf. The shelf stays the main face.</div>
+      <iframe id="cpFrame" title="Session" hidden></iframe>
+    </aside>
+  </div>
+
+  <!-- Room header -->
+  <div class="room-head">
+    <div>
+      <div class="room-title">THE CLASSROOM</div>
+      <div class="room-name" id="roomName">Select a staff member from the shelf</div>
+      <div class="room-id" id="roomId">No model loaded</div>
+      <div class="slot-info" id="slotInfo" style="margin-top:10px"></div>
+    </div>
+    <div class="siren-wrap">
+      <div class="siren-dot" id="sirenDot"></div>
+      <div class="siren-label" id="sirenLabel">OFFLINE</div>
+    </div>
+  </div>
+
+  <!-- GPU panel -->
+  <div class="gpu-panel">
+    <div class="gpu-panel-head">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px">COMPUTE</div>
+        <div class="price-row">
+          <div class="price-val" id="priceVal">$0.40</div>
+          <div class="price-unit">/hr</div>
+          <div class="price-cap" id="priceCap" title="Click to set spend cap">CAP: $<span id="capVal">5.00</span></div>
+        </div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:6px" id="gpuPlan">Vultr GPU · pre-wired</div>
+      </div>
+      <div class="gpu-status-row">
+        <div class="status-chip status-off" id="statusChip">OFFLINE</div>
+      </div>
+    </div>
+
+    <div class="meters" id="meters">
+      <div class="meter"><div class="meter-val" id="mCost">$0.00</div><div class="meter-lbl">Session cost</div><div class="meter-bar"><div class="meter-bar-fill" id="mCostBar" style="width:0%"></div></div></div>
+      <div class="meter"><div class="meter-val" id="mTime">0m</div><div class="meter-lbl">Uptime</div><div class="meter-bar"><div class="meter-bar-fill" id="mTimeBar" style="width:0%;background:var(--blue)"></div></div></div>
+      <div class="meter"><div class="meter-val" id="mVram">—</div><div class="meter-lbl">VRAM</div><div class="meter-bar"><div class="meter-bar-fill" id="mVramBar" style="width:0%;background:var(--gold)"></div></div></div>
+      <div class="meter"><div class="meter-val" id="mJobs">0</div><div class="meter-lbl">Jobs run</div><div class="meter-bar"><div class="meter-bar-fill" id="mJobsBar" style="width:0%;background:var(--pink)"></div></div></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-start" id="btnStart">▶ START GPU — $0.40/hr</button>
+      <button class="btn-stop" id="btnStop" disabled>■ STOP GPU</button>
+    </div>
+  </div>
+
+  <!-- KILL ALL -->
+  <div class="kill-zone">
+    <div>
+      <div class="kill-label">EMERGENCY STOP</div>
+      <div class="kill-desc">Frozen state · connectivity failure · any urgent issue<br>Kills all GPU processes and terminates the session immediately.</div>
+    </div>
+    <button class="btn-kill" id="btnKill">☠ KILL ALL</button>
+  </div>
+
+  <!-- Log -->
+  <div class="log-panel">
+    <div class="log-head">
+      <div class="log-title">SESSION LOG</div>
+      <button class="log-clear" id="logClear">CLEAR</button>
+    </div>
+    <div class="log-body" id="logBody">
+      <div class="log-row"><span class="log-ts">—</span><span class="log-txt">Classroom ready. No GPU running.</span></div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- CREW GROUP CHAT -->
+  <div class="gpu-panel" id="crewPanel" style="gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px">THE CREW — ALWAYS IN THIS ROOM</div>
+        <div style="font-family:'Georgia',serif;font-size:18px;font-style:italic;color:var(--text)">DeepSeek · Fine-Tune Agent · Neocortex</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px">Model weights · architecture · Neocortex memory — all three respond</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="slot-pill pill-blue">DeepSeek R1</span>
+        <span class="slot-pill pill-gold">Fine-Tune</span>
+        <span class="slot-pill pill-green">Neocortex</span>
+      </div>
+    </div>
+
+    <!-- Active crew list -->
+    <div id="crewRoster" style="display:flex;flex-direction:column;gap:8px"></div>
+
+    <!-- Chat input -->
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <textarea id="crewInput" placeholder="Ask the crew about weights, training, architecture, Neocortex..."
+        style="flex:1;resize:none;height:72px;padding:10px 14px;border-radius:10px;
+          background:var(--s2);border:1px solid var(--border);color:var(--text);
+          font-family:var(--mono);font-size:11px;line-height:1.5;outline:none;
+          transition:border-color .2s"
+        onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();window._crewSend()}"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button onclick="window._crewSend()" style="padding:10px 18px;border-radius:10px;
+          background:linear-gradient(135deg,rgba(94,201,255,.15),rgba(94,201,255,.06));
+          border:1px solid rgba(94,201,255,.4);color:var(--blue);
+          font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;cursor:pointer">
+          ASK CREW
+        </button>
+        <button onclick="window._crewClear()" style="padding:6px 18px;border-radius:10px;
+          background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--muted);
+          font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;cursor:pointer">
+          CLEAR
+        </button>
+      </div>
+    </div>
+
+    <!-- Thread -->
+    <div id="crewThread" style="display:flex;flex-direction:column;gap:14px;max-height:420px;overflow-y:auto;
+      padding:4px 0"></div>
+  </div>
+
+<script src="/classroom-rooms.js"></script>
+<script src="/kizzy-nav.js"></script>
+<script src="/kizzy-follow.js"></script>
+<script>
+(function () {
+  /* ── State ── */
+  const S = {
+    status: 'off',   // off | countdown | booting | on | killing
+    hourly: 0.40,
+    cap: 5.00,
+    startedAt: null,
+    jobs: 0,
+    cdTimer: null,
+    pollTimer: null,
+    model: null,
+    slot: null,
+  };
+
+  /* ── DOM refs ── */
+  const $ = (id) => document.getElementById(id);
+  const sirenDot   = $('sirenDot');
+  const sirenLabel = $('sirenLabel');
+  const statusChip = $('statusChip');
+  const priceVal   = $('priceVal');
+  const capEl      = $('capVal');
+  const gpuPlan    = $('gpuPlan');
+  const btnStart   = $('btnStart');
+  const btnStop    = $('btnStop');
+  const btnKill    = $('btnKill');
+  const cdWrap     = $('cdWrap');
+  const cdNum      = $('cdNum');
+  const cdCancel   = $('cdCancel');
+  const cdPrice    = $('cdPrice');
+  const logBody    = $('logBody');
+  const roomName   = $('roomName');
+  const roomId     = $('roomId');
+  const slotInfo   = $('slotInfo');
+
+  /* ── Log ── */
+  function log(msg, cls = '') {
+    const ts = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const row = document.createElement('div');
+    row.className = 'log-row';
+    row.innerHTML = `<span class="log-ts">${ts}</span><span class="log-txt ${cls}">${msg}</span>`;
+    logBody.prepend(row);
+    while (logBody.children.length > 60) logBody.lastElementChild.remove();
+  }
+  $('logClear').onclick = () => { logBody.innerHTML = ''; log('Log cleared.'); };
+
+  /* ── URL params: pre-load model from Kizzy Edu tutor link ── */
+  const sp = new URLSearchParams(location.search);
+  const urlModel = sp.get('model');
+  const urlSlot  = sp.get('slot');
+  if (urlModel) {
+    S.model = urlModel;
+    S.slot  = urlSlot;
+    const name = urlModel.split('/').pop().replace(/[-_]/g, ' ').toUpperCase();
+    roomName.textContent = name;
+    roomId.textContent   = urlModel;
+    slotInfo.innerHTML = `
+      <span class="slot-pill pill-gold">SLOT ${urlSlot || '?'}</span>
+      <span class="slot-pill pill-blue">1-ON-1 TUTOR SESSION</span>`;
+    log(`Session loaded: ${urlModel} (slot ${urlSlot || '?'})`);
+  }
+
+  /* ── GPU status polling ── */
+  async function poll() {
+    try {
+      const r = await fetch('/api/gpu');
+      const d = await r.json();
+      applyStatus(d);
+    } catch (e) {
+      log('Status poll failed: ' + e.message, 'warn');
+    }
+  }
+
+  function applyStatus(d) {
+    const running = d.state === 'on' || d.running;
+    if (running && S.status !== 'on') {
+      S.status = 'on';
+      S.startedAt = S.startedAt || Date.now();
+      setUi('on');
+    } else if (!running && S.status === 'on') {
+      S.status = 'off';
+      setUi('off');
+    }
+    // meters
+    const elapsed = S.startedAt ? (Date.now() - S.startedAt) / 3600000 : 0;
+    const cost = elapsed * S.hourly;
+    const capPct = Math.min(100, (cost / S.cap) * 100);
+    $('mCost').textContent = '$' + cost.toFixed(3);
+    $('mCostBar').style.width = capPct + '%';
+    $('mCostBar').style.background = capPct > 80 ? 'var(--red)' : capPct > 50 ? 'var(--gold)' : 'var(--green)';
+    const mins = Math.floor((Date.now() - (S.startedAt || Date.now())) / 60000);
+    $('mTime').textContent = running ? (mins >= 60 ? Math.floor(mins/60) + 'h ' + (mins%60) + 'm' : mins + 'm') : '0m';
+    $('mTimeBar').style.width = Math.min(100, (mins / 120) * 100) + '%';
+    if (d.vram_gb) {
+      $('mVram').textContent = d.vram_gb + 'GB';
+      $('mVramBar').style.width = Math.min(100, (d.vram_gb / 80) * 100) + '%';
+    }
+    // auto-kill at cap
+    if (cost >= S.cap && S.status === 'on') {
+      log(`SPEND CAP HIT ($${S.cap.toFixed(2)}) — triggering Kill All`, 'err');
+      killAll();
+    }
+  }
+
+  function startPoll() {
+    if (S.pollTimer) return;
+    S.pollTimer = setInterval(poll, 5000);
+    poll();
+  }
+  function stopPoll() { clearInterval(S.pollTimer); S.pollTimer = null; }
+
+  /* ── UI state ── */
+  function setUi(state) {
+    sirenDot.className = 'siren-dot';
+    statusChip.className = 'status-chip';
+    if (state === 'on') {
+      sirenDot.classList.add('on');
+      statusChip.classList.add('status-on');
+      statusChip.textContent = 'RUNNING';
+      sirenLabel.textContent = 'RUNNING';
+      btnStart.disabled = true;
+      btnStop.disabled  = false;
+      startPoll();
+    } else if (state === 'countdown') {
+      sirenDot.classList.add('warn');
+      statusChip.classList.add('status-boot');
+      statusChip.textContent = 'STARTING';
+      sirenLabel.textContent = 'STARTING';
+      btnStart.disabled = true;
+      btnStop.disabled  = true;
+    } else if (state === 'killing') {
+      sirenDot.classList.add('kill');
+      statusChip.classList.add('status-kill');
+      statusChip.textContent = 'KILLING';
+      sirenLabel.textContent = 'KILL ALL';
+      btnStart.disabled = true;
+      btnStop.disabled  = true;
+    } else {
+      statusChip.classList.add('status-off');
+      statusChip.textContent = 'OFFLINE';
+      sirenLabel.textContent = 'OFFLINE';
+      btnStart.disabled = false;
+      btnStop.disabled  = true;
+      $('mCost').textContent = '$0.000';
+      $('mTime').textContent = '0m';
+      $('mCostBar').style.width = '0%';
+      $('mTimeBar').style.width = '0%';
+      S.startedAt = null;
+      stopPoll();
+    }
+  }
+
+  /* ── Countdown ── */
+  function startCountdown() {
+    if (S.status !== 'off') return;
+    S.status = 'countdown';
+    setUi('countdown');
+    cdPrice.textContent = '$' + S.hourly.toFixed(2);
+    cdNum.textContent = '5';
+    cdWrap.classList.add('visible');
+    log(`5-second safety countdown started — $${S.hourly.toFixed(2)}/hr GPU`);
+    let n = 5;
+    S.cdTimer = setInterval(() => {
+      n--;
+      cdNum.textContent = n;
+      if (n <= 0) {
+        clearInterval(S.cdTimer);
+        cdWrap.classList.remove('visible');
+        actuallyStart();
+      }
+    }, 1000);
+  }
+
+  cdCancel.onclick = () => {
+    if (S.cdTimer) { clearInterval(S.cdTimer); S.cdTimer = null; }
+    cdWrap.classList.remove('visible');
+    S.status = 'off';
+    setUi('off');
+    log('GPU start cancelled.', 'warn');
+  };
+
+  /* ── GPU start ── */
+  async function actuallyStart() {
+    log('Starting GPU...', 'ok');
+    try {
+      const r = await fetch('/api/gpu/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason: 'classroom', model: S.model || null }) });
+      const d = await r.json();
+      if (d.ok === false) throw new Error(d.error || 'start failed');
+      S.status = 'on';
+      S.startedAt = Date.now();
+      S.jobs++;
+      $('mJobs').textContent = S.jobs;
+      setUi('on');
+      log('GPU online — billing at $' + S.hourly.toFixed(2) + '/hr', 'ok');
+    } catch (e) {
+      S.status = 'off';
+      setUi('off');
+      log('GPU start failed: ' + e.message, 'err');
+    }
+  }
+
+  /* ── GPU stop ── */
+  async function stopGpu() {
+    if (S.status !== 'on') return;
+    log('Stopping GPU...', 'warn');
+    btnStop.disabled = true;
+    try {
+      const r = await fetch('/api/gpu/stop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+      const d = await r.json();
+      S.status = 'off';
+      setUi('off');
+      log('GPU stopped.' + (d.cost_usd ? ' Session cost: $' + d.cost_usd.toFixed(3) : ''), 'ok');
+    } catch (e) {
+      log('Stop error: ' + e.message, 'err');
+      setUi('off');
+    }
+  }
+
+  /* ── KILL ALL ── */
+  async function killAll() {
+    if (S.cdTimer) { clearInterval(S.cdTimer); S.cdTimer = null; }
+    cdWrap.classList.remove('visible');
+    S.status = 'killing';
+    setUi('killing');
+    log('☠ KILL ALL — terminating all GPU processes...', 'err');
+    try {
+      await fetch('/api/gpu/stop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ force: true }) });
+      log('All processes killed. Session terminated.', 'ok');
+    } catch (e) {
+      log('Kill signal sent (connection may be gone). Session terminated.', 'warn');
+    }
+    S.status = 'off';
+    setTimeout(() => setUi('off'), 1200);
+  }
+
+  /* ── Wire buttons ── */
+  btnStart.addEventListener('click', startCountdown);
+  btnStop.addEventListener('click', stopGpu);
+  btnKill.addEventListener('click', killAll);
+
+  /* ── Spend cap editor ── */
+  $('priceCap').addEventListener('click', () => {
+    const v = prompt(`Current spend cap: $${S.cap.toFixed(2)}\nEnter new cap in USD (e.g. 10.00):`);
+    if (v && !isNaN(parseFloat(v))) {
+      S.cap = parseFloat(v);
+      capEl.textContent = S.cap.toFixed(2);
+      log(`Spend cap set to $${S.cap.toFixed(2)}`, 'warn');
+    }
+  });
+
+  /* ── Quote on load ── */
+  fetch('/api/gpu/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: 'classroom' }) })
+    .then((r) => r.json())
+    .then((d) => {
+      if (d.price_hour) {
+        S.hourly = d.price_hour;
+        priceVal.textContent = '$' + S.hourly.toFixed(2);
+        cdPrice.textContent = '$' + S.hourly.toFixed(2);
+        btnStart.textContent = `▶ START GPU — $${S.hourly.toFixed(2)}/hr`;
+        gpuPlan.textContent = (d.plan || 'Vultr GPU') + ' · pre-wired';
+        log(`GPU quoted: $${S.hourly.toFixed(2)}/hr — ${d.plan || 'Vultr'}`, 'ok');
+      }
+    }).catch(() => {});
+
+  /* ── Initial poll ── */
+  poll().then(() => {
+    if (S.status === 'off') log('Ready. GPU not running.');
+  });
+
+})();
+</script>
+
+<!-- CREW GROUP CHAT SCRIPT -->
+<script>
+(function () {
+  /* ── Crew members — always in this room ── */
+  const CREW = [
+    {
+      id: 'deepseek',
+      name: 'DeepSeek R1',
+      role: 'Reasoning · Architecture · Weights',
+      color: '#5ec9ff',
+      model: 'deepseek-ai/deepseek-r1',
+      system: 'You are a deep reasoning assistant specializing in neural network architecture, model weights, training pipelines, and fine-tuning strategy. You are part of a crew helping train and deploy staff models on the Kizzy Harness platform. Be direct, precise, and technical. Keep responses tight.',
+    },
+    {
+      id: 'finetune',
+      name: 'Fine-Tune Agent',
+      role: 'Training · Evaluation · Pipeline',
+      color: '#f6d77a',
+      model: 'nvidia/llama-3.1-nemotron-70b-instruct',
+      system: 'You are a fine-tuning specialist. You help design and execute model training pipelines, evaluate checkpoints, design LoRA and full-fine-tune strategies, and interpret training metrics. You are part of a standing crew in the Kizzy Classroom. Be concise and practical.',
+    },
+    {
+      id: 'neocortex',
+      name: 'Neocortex',
+      role: 'Memory · Context · Recall',
+      color: '#ff6eb4',
+      model: 'nvidia/llama-3.3-70b-instruct',
+      system: 'You are the Neocortex — the memory and context layer of the Beryl Labs system. You help with long-term context, recall across sessions, and connecting information from different parts of the project. You understand the full Kizzy Harness stack. Be the connective tissue of the conversation.',
+    },
+  ];
+
+  /* ── Render roster chips ── */
+  const roster = document.getElementById('crewRoster');
+  if (roster) {
+    roster.style.display = 'flex';
+    roster.style.flexDirection = 'row';
+    roster.style.gap = '8px';
+    roster.style.flexWrap = 'wrap';
+    for (const m of CREW) {
+      const chip = document.createElement('div');
+      chip.style.cssText = `display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;
+        background:rgba(10,10,22,.6);border:1px solid rgba(255,255,255,.1);flex:1;min-width:200px`;
+      chip.innerHTML = `
+        <div style="width:8px;height:8px;border-radius:50%;background:${m.color};flex-shrink:0;
+          box-shadow:0 0 8px ${m.color}"></div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:${m.color}">${m.name}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#6b6b8a;margin-top:2px">${m.role}</div>
+        </div>`;
+      roster.append(chip);
+    }
+  }
+
+  /* ── Thread state ── */
+  const thread = document.getElementById('crewThread');
+  const history = []; // shared context
+
+  function appendBubble(who, text, color) {
+    if (!thread) return;
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;flex-direction:column;gap:4px';
+    const label = document.createElement('div');
+    label.style.cssText = `font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;
+      letter-spacing:.1em;color:${color};text-transform:uppercase`;
+    label.textContent = who;
+    const bubble = document.createElement('div');
+    bubble.style.cssText = `font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;
+      padding:12px 16px;border-radius:10px;background:rgba(10,10,22,.7);
+      border:1px solid rgba(255,255,255,.08);color:#e8e8f0;white-space:pre-wrap`;
+    bubble.textContent = text;
+    wrap.append(label, bubble);
+    thread.append(wrap);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function appendUserBubble(text) {
+    if (!thread) return;
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;justify-content:flex-end';
+    const bubble = document.createElement('div');
+    bubble.style.cssText = `font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;
+      padding:10px 14px;border-radius:10px;background:rgba(246,215,122,.08);
+      border:1px solid rgba(246,215,122,.2);color:#f6d77a;max-width:85%;white-space:pre-wrap`;
+    bubble.textContent = text;
+    wrap.append(bubble);
+    thread.append(wrap);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  /* ── Ask one crew member ── */
+  async function askMember(member, question) {
+    const msgs = [
+      { role: 'system', content: member.system },
+      ...history.slice(-10),
+      { role: 'user', content: question },
+    ];
+    const r = await fetch('/api/relay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: member.model, messages: msgs, max_tokens: 600 }),
+    });
+    const d = await r.json();
+    return d.content?.[0]?.text || d.choices?.[0]?.message?.content || d.error || '(no response)';
+  }
+
+  /* ── Send to whole crew ── */
+  window._crewSend = async function () {
+    const inp = document.getElementById('crewInput');
+    const q = inp?.value?.trim();
+    if (!q) return;
+    inp.value = '';
+    inp.disabled = true;
+    appendUserBubble(q);
+    history.push({ role: 'user', content: q });
+
+    // Ask all three in parallel
+    const results = await Promise.allSettled(CREW.map((m) => askMember(m, q)));
+    for (let i = 0; i < CREW.length; i++) {
+      const m = CREW[i];
+      const res = results[i];
+      const text = res.status === 'fulfilled' ? res.value : `(error: ${res.reason?.message || 'failed'})`;
+      appendBubble(m.name, text, m.color);
+      history.push({ role: 'assistant', content: `[${m.name}]: ${text}` });
+    }
+    inp.disabled = false;
+    inp.focus();
+  };
+
+  window._crewClear = function () {
+    if (thread) thread.innerHTML = '';
+    history.length = 0;
+  };
+
+  /* ── Greet the crew on load ── */
+  setTimeout(() => {
+    appendBubble('CLASSROOM', 'Crew is standing by — DeepSeek R1, Fine-Tune Agent, Neocortex. All three respond to every question. Ctrl+Enter to send.', '#6b6b8a');
+  }, 500);
+
+})();
+</script>
+</body>
+</html>

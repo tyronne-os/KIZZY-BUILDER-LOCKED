@@ -3,6 +3,9 @@
  * KIZZY — local agent workspace
  * Binds to 127.0.0.1 only. No telemetry. No cloud.
  */
+import { hfOff } from './nohf.mjs'; // first: nothing may reach Hugging Face
+import { firstWall, firstWallUpgrade } from './firstwall.mjs'; // the first wall: every request passes it before any route
+import { send as sendStaticGz } from './staticgzip.mjs'; // gzip and ETag for web/ files
 import http from 'node:http';
 import { hfVideoClient } from './hfvideo.mjs';
 import { sight } from './sight.mjs';
@@ -19,8 +22,14 @@ import * as crewAgent from './crew.mjs';
 import { liveVoice } from './livevoice.mjs';
 import { rhythm as kizzyRhythm } from './rhythm.mjs';
 import { throatRelay } from './throat-relay.mjs';
-import { lead as kizzyLead } from './lead.mjs';
+import { lead as kizzyLead, stampNow as leadStamp } from './lead.mjs';
+import { createTether } from './tether.mjs';
+import * as raci from './raci.mjs';
 import { magpie } from './magpie.mjs';
+import { relaySwap } from './relayswap.mjs';
+import { theBar, SUITE as BAR_SUITE, RUBRIC as BAR_RUBRIC, VERSION as BAR_VERSION, savedPrompt, PROMPTS_DIR } from './thebar.mjs';
+import { masterGen, assemble as ASSEMBLE, PRESETS as GEN_PRESETS, KINDS as GEN_KINDS, TARGETS as GEN_TARGETS } from './mastergen.mjs';
+import { UI as NINE_UI } from './nine-schema.mjs';
 import { holla } from './holla.mjs';
 import { hollaVoice, SPEAKERS, allowed } from './hollavoice.mjs';
 import { layers as mindLayers, compose, waker, publicSelf } from './mind.mjs';
@@ -47,7 +56,10 @@ const clawApi = claw();
 const clawApiRef = () => clawApi;
 import { vultrLive, needOf, VANITY, LOFT, HIGHCLERE, TJCPU, TJBIG, TJSMALL, TJTALK_PORT, HOLLAVOICE } from './vultr-live.mjs';
 import { talkBridge } from './tjtalk.mjs';
+import { tjCall, callSystem } from './tjcall.mjs';
+import { director } from './director.mjs';
 let tjCpuInst = null;
+let kvDraft = null;
 let hvGpuInst = null;
 const hvServer = () => (hvGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HOLLAVOICE, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (HOLLA voice)' }) }));
 const hvSpeak = () => hollaVoice({
@@ -88,6 +100,7 @@ let loftGpuInst = null;
 import * as computerAgent from './computer.mjs';
 import { mission } from './mission.mjs';
 import { byeAll } from './bye.mjs';
+import { tjPrompt } from './tjprompt.mjs';
 import { sourceStore, NODES as NC_NODES } from './ingest.mjs';
 import * as journal from './journal.mjs';
 import { localMemory, usesLocalMemory, localSkills, exampleTurns, captureMemory, liteSystem, persona, recentTurns, personaRecall, moments } from './local-memory.mjs';
@@ -99,6 +112,12 @@ import { spawn, execSync, execFileSync, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { verifyModels, gate, QUARANTINE_DIR } from './integrity.mjs';
+import { getShelf, assign as libraryAssign, remove as libraryRemove, logUse as libraryLogUse } from './model-library.mjs';
+import { bootstrapExisting, advanceStage, completeOrientation, completeVaccination, deploy, getPipeline, getPipelineAll, DEPARTMENTS } from './model-pipeline.mjs';
+import * as mem0Client from './mem0-client.mjs';
+import { handleAdd as mem0Add, handleSearch as mem0Search } from './mem0-api.mjs';
+import { statusResponse as netdefenseStatus } from '../tools/netdefense.mjs';
+import { dashboard as securityDashboard } from './securitydash.mjs';
 
 const execFileAsync = promisify(execFile);
 function shellQuote(s) { return `'${String(s ?? '').replace(/'/g, `'\\''`)}'`; }
@@ -153,7 +172,7 @@ const DEFAULT_SETTINGS = {
     },
     huggingface: {
       label: 'Hugging Face Router',
-      baseUrl: 'https://router.huggingface.co/v1',
+      baseUrl: '', // TJ, 2026-11-29: nothing points at Hugging Face (hub address removed, first wall audit 2026-12-01 CST)
       apiKey: 'HF_TOKEN_REDACTED',
       model: 'meta-llama/Llama-3.3-70B-Instruct',
     },
@@ -176,7 +195,7 @@ const DEFAULT_SETTINGS = {
     'opencode-go': {
       label: 'OpenCode Go (paid)',
       baseUrl: 'https://opencode.ai/inference/go/openai/v1',
-      apiKey: 'oc_sk_f2673aa9076a_Sb-KpK7Sp8g7rU4QIz_SGmf5CmI8wsEJ',
+      apiKey: '',
       model: 'deepseek-v4.1-flash',
     },
   },
@@ -313,14 +332,8 @@ async function discoverKaggleTunnel({ apply = true, account = 'primary', ghPath 
   const repoPath = ghPath || ghPathForTag(acct.tag);
   try {
     /* The private HF vault first (read with this computer's `hf auth login`), then the older GitHub file. */
+    /* The hub vault read was removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 CST). */
     let info = logTunnels[acct.id]?.info || null;
-    if (!info) try {
-      const token = (await fsp.readFile(path.join(os.homedir(), '.cache/huggingface/token'), 'utf8')).trim();
-      const v = await fetch(`https://huggingface.co/datasets/AIBRUH/beryl-vanity-vault/resolve/main/${repoPath}`, {
-        headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000),
-      });
-      if (v.ok) info = await v.json();
-    } catch {}
     if (!info) {
       if (!gh) return { ok: false, error: 'no tunnel info yet', account };
       const r = await fetch(`https://api.github.com/repos/tyronne-os/KIZZY-BUILDER-LOCKED/contents/${repoPath}`, {
@@ -580,6 +593,18 @@ function loadChatStore() {
   } catch { return blankChatStore(); }
 }
 let chatStore = loadChatStore();
+/* Every chat belongs to one mode (TJ, 2026-11-29). A chat that ever held TJ talk is a TJ chat. */
+const chatMode = (c) => c.mode || ((c.messages || []).some((m) => m.lane === 'tj') ? 'tj' : 'task');
+for (const c of chatStore.chats) if (!c.mode && chatMode(c) === 'tj') c.mode = 'tj';
+/* One-time moves TJ asked for: chat ids listed in data/chats/move-to-tj.json become TJ chats at the next start. */
+try {
+  const list = path.join(CHATS_DIR, 'move-to-tj.json');
+  const ids = new Set(JSON.parse(fs.readFileSync(list, 'utf8')));
+  for (const c of chatStore.chats) if (ids.has(c.id)) c.mode = 'tj';
+  fs.writeFileSync(`${CHATS_DIR}/index.json.tmp`, JSON.stringify(chatStore, null, 2), { mode: 0o600 });
+  fs.renameSync(`${CHATS_DIR}/index.json.tmp`, path.join(CHATS_DIR, 'index.json'));
+  fs.renameSync(list, `${list}.done`);
+} catch (e) { if (e.code !== 'ENOENT') console.warn(`[chats] move to TJ: ${e.message}`); }
 function saveChatStore() {
   const tmp = `${CHATS_FILE}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(chatStore, null, 2), { mode: 0o600 });
@@ -598,6 +623,7 @@ function chatSummary(c) {
     id: c.id, projectId: c.projectId, title: c.title,
     createdAt: c.createdAt, updatedAt: c.updatedAt,
     count: (c.messages || []).length, tokens: c.tokens || 0,
+    mode: chatMode(c), split: c.split === true,
   };
 }
 function builderAudit(entry) {
@@ -1701,7 +1727,7 @@ async function withRecall(messages, expert) {
   const found = personaRecall(PERSONA_KB, expert, last.content);
   /* A memory is only handed to her when it fits what he just said. */
   const felt = ['kizzy', 'task', 'tj'].includes(expert)
-    ? moments(path.join(DATA, 'neocortex.json'), last.content, { seen: messages.map((m) => m.content), latest: 0 }) : '';
+    ? moments(path.join(DATA, 'neocortex.json'), last.content, { seen: messages.map((m) => m.content), latest: 0, own: expert === 'tj' }) : '';
   const store = sourceStore(DATA, ROOT);
   const studied = ['task', 'tj'].includes(expert) ? await store.search(last.content).catch(() => '') : ''; // TJ too: her industry knowledge (stays on our machines)
   const becoming = ['kizzy', 'tj'].includes(expert) ? store.absorbed() : '';
@@ -1767,6 +1793,8 @@ async function streamChat(messages, { model, temperature, maxTokens, tools = fal
   if ((settings.provider === 'local' || cfg.tj) && settings.thinking !== true) payload.reasoning_effort = 'none';
   if (settings.top_p != null) payload.top_p = settings.top_p;
   if (settings.top_k != null) payload.top_k = settings.top_k;
+  /* Her own models loop on a phrase without this (TJ, 2026-11-29). Local servers only. */
+  if (/\/\/(127\.0\.0\.1|localhost)[:/]/.test(cfg.baseUrl || '')) Object.assign(payload, { frequency_penalty: 0.7, presence_penalty: 0.4, repeat_penalty: 1.18 });
   const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
     method: 'POST',
     headers: headersFor(cfg),
@@ -1838,6 +1866,18 @@ function parseToolBlock(text) {
 }
 
 let leadBusy = false, missionBusy = false;
+/* DeepSeek on the Vultr account through Kizzy Lead, tethered to the On-Site board (server/tether.mjs). */
+const tether = createTether({
+  root: ROOT, dataDir: DATA, central: () => leadStamp(),
+  run: async ({ task, send, signal }) => {
+    const off = ['write', 'shell'].filter((k) => settings.permissions?.[k] !== true);
+    if (off.length) return send({ type: 'error', text: `Turn on the ${off.join(' and ')} permission in Settings, then ask again.` });
+    if (leadBusy) return send({ type: 'error', text: 'Kizzy is already working on a task. Stop it or wait.' });
+    leadBusy = true;
+    try { await kizzyLead({ task, self: publicSelf(path.join(DATA, 'neocortex.json')), root: ROOT, krewe: clawApiRef(), send, signal }); }
+    finally { leadBusy = false; builderAudit({ action: 'lead.task', ok: true }); }
+  },
+});
 async function runLead(res, task, shape, tail = []) {
   const stop = new AbortController();
   res.on('close', () => stop.abort());
@@ -1926,8 +1966,8 @@ async function runAgent(req, res, messages, opts) {
   }
   const lite = opts.cfg?.provider === 'local' && usesLocalMemory(opts.expert, `local/${opts.model}`);
   if (lite) {
-    const saved = captureMemory(path.join(DATA, 'neocortex.json'), lastUserAgent);
-    if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
+    const saved = captureMemory(path.join(DATA, 'neocortex.json'), lastUserAgent, { own: opts.expert === 'tj' });
+    if (saved && opts.expert !== 'tj') { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
     opts = { ...opts, maxTokens: opts.expert === 'task' ? 220 : 170, temperature: opts.expert === 'task' ? 0.45 : 0.8 };
     messages = [...exampleTurns(path.join(ROOT, 'skills'), opts.expert).slice(0, 8), ...await withRecall(recentTurns(messages), opts.expert)];
   }
@@ -1994,16 +2034,14 @@ const MIME = { '.jpg': 'image/jpeg',
   '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
 };
 
-async function serveStatic(res, pathname) {
+async function serveStatic(res, pathname, req) {
   const rel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   const abs = path.resolve(WEB, rel);
   if (!abs.startsWith(WEB + path.sep) && abs !== path.join(WEB, 'index.html')) {
     return json(res, 403, { error: 'forbidden' });
   }
   try {
-    const data = await fsp.readFile(abs);
-    res.writeHead(200, { 'content-type': MIME[path.extname(abs)] || 'application/octet-stream', 'cache-control': 'no-cache' });
-    res.end(data);
+    await sendStaticGz({ res, req, abs, mime: MIME[path.extname(abs)] || 'application/octet-stream', cacheControl: 'no-cache' });
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain' });
     res.end('not found');
@@ -2021,6 +2059,13 @@ try {
 /* Gallery index: what each render was made from, so it can be searched. Backed up to the vault, kept out of git. */
 const MEDIA_FILE = path.join(DATA, 'media-index.json');
 function readMedia() { try { return JSON.parse(fs.readFileSync(MEDIA_FILE, 'utf8')); } catch { return {}; } }
+/* TJ, 2026-11-29: a render becomes part of the session panel and the portfolio only when TJ saves it. Everything
+   made before this rule stays in the portfolio. Nothing is ever deleted by it. */
+function keepSince() {
+  const f = path.join(DATA, 'keep-since');
+  try { return Number(fs.readFileSync(f, 'utf8')) || 0; }
+  catch { const now = Date.now(); fs.writeFileSync(f, String(now), { mode: 0o600 }); return now; }
+}
 function recordMedia(name, meta) {
   try {
     const all = readMedia();
@@ -2030,7 +2075,8 @@ function recordMedia(name, meta) {
   } catch (e) { console.warn(`[gallery] ${e.message}`); }
 }
 
-/* Everything rendered or edited here is copied to the private HF vault (tools/vault_backup.py). */
+/* Everything rendered or edited here is mirrored to a LOCAL vault (tools/vault_backup.py).
+   NOTE 2026-12-05: the Hugging Face vault upload was removed — HF is off until TJ pays the account. */
 const vaultBackup = { running: false, seen: 0, at: null, last: null };
 function newestRender() {
   let newest = 0;
@@ -2069,7 +2115,7 @@ const ledger = usageLedger({ dataDir: DATA });
 byo.hooks.onCall = ({ label, model, usage: u }) => ledger.record({ service: `${label} (hosted models)`, provider: label, what: model,
   units: { calls: 1, tokens: Number(u?.total_tokens) || undefined } });
 const kizzyLive = () => (kizzyLiveInst ||= vultrLive({ dataDir: DATA, root: ROOT, onUsage: (e) => ledger.record(e) }));
-/* ── Kizzy directs Kizzy Vanity (server/vanity.mjs) ── */
+/* ── Kizzy directs Kizzy Highclere (server/vanity.mjs) ── */
 let vanityInst = null;
 const vanityApi = () => (vanityInst ||= vanity({
   dataDir: DATA, outputs: path.join(ROOT, 'diffusion', 'outputs'), think: thinkHosted,
@@ -2119,7 +2165,18 @@ function ensureEars() {
   } catch {}
 }
 
+let voiceStarting = 0;
+function ensureVoice() {
+  if (Date.now() - voiceStarting < 60000) return;
+  voiceStarting = Date.now();
+  try {
+    const out = fs.openSync(path.join(ROOT, 'logs', 'voice.log'), 'a');
+    spawn('python3', [path.join(ROOT, 'server', 'voice.py')], { cwd: ROOT, detached: true, stdio: ['ignore', out, out] }).unref();
+  } catch {}
+}
+
 const server = http.createServer(async (req, res) => {
+  if (!firstWall(req, res)) return; // throttled, rejected, banned or answered by the wall (server/firstwall.mjs)
   const url = new URL(req.url, `http://${req.headers.host}`);
   const p = url.pathname;
 
@@ -2171,6 +2228,28 @@ const server = http.createServer(async (req, res) => {
         cpu: os.loadavg()[0],
         chrome: !!(await chromeVersion()),
       });
+    }
+
+    /* ── mem0 session memory (Lane 7) ─────────────────────────── */
+    if (req.method === 'POST' && p === '/api/mem0/add') {
+      const out = mem0Add(mem0Client, await body(req, 64 * 1024));
+      return json(res, out.status, out.body);
+    }
+    if (req.method === 'POST' && p === '/api/mem0/search') {
+      const out = mem0Search(mem0Client, await body(req, 64 * 1024));
+      return json(res, out.status, out.body);
+    }
+
+    /* ── security dashboard (five layers, router to GPU account): read-only, never throws ── */
+    if (req.method === 'GET' && p === '/api/security/dashboard') {
+      const out = await securityDashboard();
+      return json(res, 200, out);
+    }
+
+    /* ── network defense status (WO-4): reads ~/.local/share/kizzy/netdefense.json only ── */
+    if (req.method === 'GET' && p === '/api/netdefense/status') {
+      const out = netdefenseStatus();
+      return json(res, out.status, out.body);
     }
 
     /* ── model integrity ─────────────────────────────────────── */
@@ -2276,7 +2355,7 @@ const server = http.createServer(async (req, res) => {
     /* Our own Loft GPU wins while it is up; otherwise the free Space. */
     const loftUp = loftGpuInst?.target();
     if (loftUp) loftGpuInst.touch();
-    const liteSpace = loftUp?.url || settings.providers?.beryl?.liteUrl || 'https://aibruh-beryl-lite.hf.space';
+    const liteSpace = loftUp?.url || settings.providers?.beryl?.liteUrl || ''; // no hub Space default (first wall audit 2026-12-01 CST)
     /* flagship = paid Pro, lite = free with sound, standard = free silent Wan. Paid only when asked for by name. */
     const berylEngine = (b) => (['flagship', 'lite', 'standard'].includes(b.engine) ? b.engine : b.flagship === true ? 'flagship' : 'lite');
     const berylLastFrame = async (video) => {
@@ -2303,7 +2382,16 @@ const server = http.createServer(async (req, res) => {
     /* Runs beryl-vanity/flagship_local.py: uploads the reference, starts the H200 job, waits, downloads the clip. */
     /* Flagship runs on the Top tier's card from beryl-vanity/tiers.json, within its cap; every run is logged. */
     const vanityTiers = () => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'beryl-vanity', 'tiers.json'), 'utf8')); } catch { return { capHourlyUsd: 0.8, tiers: {} }; } };
+    const lensById = (id) => { try { const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')); return inv.lenses.find((l) => l.id === id) || null; } catch { return null; } };
+    const lensProfileById = (id) => lensById(id)?.optics || null;
     const berylFlagship = async (reqBody) => {
+      /* Resolve lens: a string ID looks up the optics profile from the canonical inventory. */
+      const lensProfile = typeof reqBody.lens === 'string' && reqBody.lens ? (lensProfileById(reqBody.lens) || {}) : (reqBody.lens && typeof reqBody.lens === 'object' ? reqBody.lens : {});
+      /* Lens-driven: the render prompt opens with the lens, so the model sees through it before it sees the subject. */
+      const lensRec = typeof reqBody.lens === 'string' ? lensById(reqBody.lens) : null;
+      if (lensRec && reqBody.prompt && !String(reqBody.prompt).startsWith('Shot through')) {
+        reqBody = { ...reqBody, prompt: `Shot through ${lensRec.name} (${lensRec.item_no}), ${lensRec.prompt_words.slice(0, 3).join(', ')}. ${reqBody.prompt}` };
+      }
       /* Our own Highclere server wins while it is up; otherwise the Hugging Face job. */
       const own = highclereGpuInst?.target();
       if (own) {
@@ -2312,7 +2400,7 @@ const server = http.createServer(async (req, res) => {
         const hourly = highclereGpuInst.status().hourly;
         const beat = setInterval(() => highclereGpuInst.touch(), 60000);
         try {
-          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed });
+          const out = await hfClient(own.url).lite({ image: reqBody.image, prompt: reqBody.prompt, ratio: reqBody.ratio, seed: reqBody.seed, lens: lensProfile }); // Highclere declares five inputs; lens optics come from kv-lens-inventory.json
           const minutes = (Date.now() - began) / 60000;
           const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'hc-'));
           const video = path.join(dir, 'clip.mp4'), last = path.join(dir, 'last.png');
@@ -2507,7 +2595,7 @@ const server = http.createServer(async (req, res) => {
         caps.note = caps.video ? 'Video models loaded' : `Only image checkpoint(s) present (${ckpts.join(', ')}). Video weights (clip_vision + SVD/LTX VAE) not yet baked into this kernel — see notebook update.`;
       }
       if (hfSpace) { caps.video = true; caps.note = 'Video: Wan 2.2 on Hugging Face ZeroGPU'; }
-      if (berylSpace) { caps.video = true; caps.note = 'Video: Kizzy Vanity (Flagship Kandinsky 6 Pro / Standard Wan 2.2 14B)'; }
+      if (berylSpace) { caps.video = true; caps.note = 'Video: Kizzy Highclere (Flagship Kandinsky 6 Pro / Standard Wan 2.2 14B)'; }
       return json(res, 200, caps);
     }
 
@@ -2516,7 +2604,7 @@ const server = http.createServer(async (req, res) => {
       const prompt = berylPrompt(b.prompt);
       if (!prompt) return json(res, 400, { ok: false, error: 'prompt required' });
       if (berylSpace) {
-        /* Kizzy Vanity: FLAGSHIP (Kandinsky 6 Pro, paid job) unless the caller turns it off and gives an image. */
+        /* Kizzy Highclere: FLAGSHIP (Kandinsky 6 Pro, paid job) unless the caller turns it off and gives an image. */
         try {
           const image = berylImage(hfRef(b.firstImage || b.refImages?.[0]));
           const engine = berylEngine(b);
@@ -2526,9 +2614,10 @@ const server = http.createServer(async (req, res) => {
           const ratio = r > 1.2 ? '16:9' : (r < 0.83 ? '9:16' : '1:1');
           if (flagship) {
             /* FLAGSHIP launches from this machine with the `hf auth login` token: one login covers everything. */
-            const out = await berylFlagship({ prompt, image, ratio, project: b.project, seed: Number(b.seed ?? -1), audio: b.audio !== false,
+            const out = await berylFlagship({ prompt, image, ratio, project: b.project, lens: b.lens, seed: Number(b.seed ?? -1), audio: b.audio !== false,
                                               upscale: b.upscale !== false, enhance: !!b.enhance });
             const f = await hfSave(`beryl_flagship_${Date.now()}.mp4`, await fsp.readFile(out.video));
+            if (out.meta?.job === 'vultr') fsp.rm(path.dirname(out.video), { recursive: true, force: true }).catch(() => {});
             return json(res, 200, { ok: true, video: f.name, url: f.url, engine: 'beryl-flagship-kandinsky6-pro',
                                     seed: out.meta.seed, costUsd: out.meta.cost_usd_est, job: out.meta.job });
           }
@@ -2722,10 +2811,13 @@ const server = http.createServer(async (req, res) => {
         };
         LONG_JOBS.set(job.id, job);
         const renderShot = async (i, image) => {
+          if (job.cancel) throw new Error('stopped');
           if (ownGpu && !ownGpu.target()) throw new Error('your server is gone, so nothing was sent anywhere else');
           if (flagship) {
-            const out = await berylFlagship({ prompt: shots[i], image, ratio, project: b.project, seed: seed + i, audio: b.audio !== false, upscale: b.upscale !== false });
-            return { video: await fsp.readFile(out.video), lastFrame: await fsp.readFile(out.last_frame) };
+            const out = await berylFlagship({ prompt: shots[i], image, ratio, project: b.project, lens: b.lens, seed: seed + i, audio: b.audio !== false, upscale: b.upscale !== false });
+            const made = { video: await fsp.readFile(out.video), lastFrame: await fsp.readFile(out.last_frame) };
+            if (out.meta?.job === 'vultr') fsp.rm(path.dirname(out.video), { recursive: true, force: true }).catch(() => {});
+            return made;
           }
           if (engine === 'lite') {
             /* A long render on our own card keeps the idle timer from destroying it halfway. */
@@ -2881,6 +2973,13 @@ const server = http.createServer(async (req, res) => {
       })();
       return json(res, 202, { ok: true, job: job.id, frames, seconds, segments: job.segmentsTotal, estimateHours: job.estimateHours });
     }
+    /* Stop: no further shots start. The one already on the GPU runs to its end. */
+    if (req.method === 'POST' && /^\/api\/diffusion\/long\/[^/]+\/cancel$/.test(p)) {
+      const job = LONG_JOBS.get(p.split('/')[4]);
+      if (!job) return json(res, 404, { ok: false, error: 'unknown job' });
+      job.cancel = true;
+      return json(res, 200, { ok: true });
+    }
     if (req.method === 'GET' && p.startsWith('/api/diffusion/long/')) {
       const job = LONG_JOBS.get(p.slice('/api/diffusion/long/'.length));
       if (!job) return json(res, 404, { ok: false, error: 'unknown job' });
@@ -2933,8 +3032,9 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/gallery/usb' && req.method === 'POST') {
       const b = await body(req);
       // Never wipe/format automatically — mirror only into a mounted USB folder.
-      const target = String(b.path || '').trim();
-      if (!target || !path.isAbsolute(target)) return json(res, 400, { ok: false, error: 'absolute USB mount path required' });
+      const target = path.resolve(String(b.path || '').trim() || '/');
+      /* First wall audit, 2026-12-01 23:45 CST: only a mounted drive, never an arbitrary folder on this computer. */
+      if (!['/media/', '/run/media/', '/mnt/'].some((m) => target.startsWith(m))) return json(res, 400, { ok: false, error: 'USB mount path required (under /media, /run/media or /mnt)' });
       try {
         await fsp.mkdir(target, { recursive: true });
         const src = path.join(ROOT, 'data', 'gallery');
@@ -2989,15 +3089,34 @@ const server = http.createServer(async (req, res) => {
       return fs.createReadStream(abs, { start, end }).on('error', () => res.destroy()).pipe(res);
     }
 
+    if (req.method === 'GET' && p.startsWith('/diffusion/jekyll-outputs/')) {
+      const root = path.join(ROOT, 'diffusion', 'jekyll-outputs');
+      const abs = path.resolve(root, p.replace(/^\/diffusion\/jekyll-outputs\//, ''));
+      if (!abs.startsWith(root + path.sep)) return json(res, 403, { error: 'forbidden' });
+      const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm', '.gif': 'image/gif' };
+      const type = types[path.extname(abs).toLowerCase()];
+      let st;
+      try { st = await fsp.stat(abs); } catch { return json(res, 404, { error: 'not found' }); }
+      if (!type || !st.isFile()) return json(res, 404, { error: 'not found' });
+      const headers = { 'content-type': type, 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=3600' };
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      let start = 0, end = st.size - 1, status = 200;
+      if (range && (range[1] || range[2])) {
+        start = range[1] ? Number(range[1]) : Math.max(st.size - Number(range[2]), 0);
+        end = range[1] && range[2] ? Math.min(Number(range[2]), st.size - 1) : st.size - 1;
+        if (start > end || start >= st.size) { res.writeHead(416, { 'content-range': `bytes */${st.size}` }); return res.end(); }
+        status = 206; headers['content-range'] = `bytes ${start}-${end}/${st.size}`;
+      }
+      headers['content-length'] = end - start + 1;
+      res.writeHead(status, headers);
+      return fs.createReadStream(abs, { start, end }).on('error', () => res.destroy()).pipe(res);
+    }
+
     /* ── Beryl Studio: per-project notes, script, asset list and edited images ── */
     if (p === '/api/beryl/engines' && req.method === 'GET') {
       let hfToken = '';
       try { hfToken = (await fsp.readFile(path.join(os.homedir(), '.cache/huggingface/token'), 'utf8')).trim(); } catch {}
-      let space = 'unknown';
-      try {
-        const r = await fetch('https://huggingface.co/api/spaces/AIBRUH/beryl-vanity', { headers: { authorization: `Bearer ${hfToken}` }, signal: AbortSignal.timeout(8000) });
-        if (r.ok) space = (await r.json()).runtime?.stage || 'unknown';
-      } catch {}
+      const space = 'SWITCHED OFF'; // hub Space lookup removed (TJ, 2026-11-29; first wall audit 2026-12-01 CST)
       return json(res, 200, { ok: true,
         flagship: hfToken ? { state: lastFlagshipFallback ? 'partial' : 'ready', detail: lastFlagshipFallback ? `Last render fell back to RTX PRO 6000: ${lastFlagshipFallback.why}` : 'Signed in. H200 first, RTX PRO 6000 as fallback.' }
                           : { state: 'fault', detail: 'Not signed in: run hf auth login once.' },
@@ -3067,6 +3186,17 @@ const server = http.createServer(async (req, res) => {
       try { await promisify(execFile)('gio', ['open', out], { timeout: 15000 }); } catch { opened = false; }
       return json(res, 200, { ok: true, count: list.length, folder: '~/Downloads/Beryl Share', opened });
     }
+    if (p === '/api/beryl/gallery/keep' && req.method === 'POST') {
+      const b = await body(req);
+      const name = String(b.name || '');
+      if (!/^[\w][\w.-]{0,200}\.(mp4|webm|png|jpe?g|webp)$/i.test(name) || !fs.existsSync(path.join(ROOT, 'diffusion', 'outputs', name))) return json(res, 400, { ok: false, error: 'not a gallery file' });
+      keepSince();
+      const media = readMedia();
+      media[name] = { ...(media[name] || {}) };
+      if (b.keep === false) delete media[name].kept; else media[name].kept ||= Date.now();
+      await fsp.writeFile(MEDIA_FILE, JSON.stringify(media));
+      return json(res, 200, { ok: true, kept: media[name].kept || 0 });
+    }
     if (p === '/api/beryl/gallery' && req.method === 'GET') {
       const dir = path.join(ROOT, 'diffusion', 'outputs');
       const index = readMedia();
@@ -3075,6 +3205,8 @@ const server = http.createServer(async (req, res) => {
       const type = url.searchParams.get('type') || '';
       const project = url.searchParams.get('project') || '';
       const thisSession = url.searchParams.get('since') === 'session';
+      const since = keepSince();
+      const all = url.searchParams.get('all') === '1';
       const names = new Map((chatStore.projects || []).map((x) => [x.id, x.name]));
       const mine = new Set(studio[project]?.assets || []);
       let items = [];
@@ -3083,12 +3215,14 @@ const server = http.createServer(async (req, res) => {
         if (!e.isFile() || e.name.startsWith('_') || (!video && !/\.(png|jpe?g|webp)$/i.test(e.name))) continue;
         if ((type === 'video' && !video) || (type === 'image' && video)) continue;
         const m = index[e.name] || {};
+        const made = fs.statSync(path.join(dir, e.name)).mtimeMs;
+        const inPortfolio = !!m.kept || made < since;
+        if (!all && (thisSession ? !(m.kept >= SESSION) : type === 'unsaved' ? inPortfolio : !inPortfolio)) continue;
         if (project && m.project !== project && !mine.has(e.name)) continue;
         const text = `${e.name} ${m.title || ''} ${(m.tags || []).join(' ')} ${m.note || ''} ${m.prompt || ''} ${m.engine || ''} ${names.get(m.project) || ''}`.toLowerCase();
         if (q && !q.split(/\s+/).every((w) => text.includes(w))) continue;
-        const mtime = fs.statSync(path.join(dir, e.name)).mtimeMs;
-        if (thisSession && mtime < SESSION) continue;
-        items.push({ name: e.name, video, prompt: m.prompt || '', engine: m.engine || '', mtime,
+        const mtime = made;
+        items.push({ kept: m.kept || 0, name: e.name, video, prompt: m.prompt || '', engine: m.engine || '', mtime,
           title: m.title || '', tags: m.tags || [], note: m.note || '', project: m.project || '' });
       }
       items.sort((a, b) => b.mtime - a.mtime);
@@ -3266,6 +3400,123 @@ const server = http.createServer(async (req, res) => {
       MODEL_HEALTH = {};
       saveModelHealth();
       return json(res, 200, { ok: true, cleared: 'all' });
+    }
+
+    /* ── Model Library (The Shelf) ───────────────────────────────── */
+    if (req.method === 'GET' && p === '/api/library') {
+      return json(res, 200, getShelf());
+    }
+    if (req.method === 'POST' && p.startsWith('/api/library/')) {
+      const slot = parseInt(p.split('/')[3]);
+      if (!slot) return json(res, 400, { error: 'bad slot' });
+      const b = await body(req);
+      try { return json(res, 200, libraryAssign(slot, b)); }
+      catch (e) { return json(res, 400, { error: e.message }); }
+    }
+    if (req.method === 'DELETE' && p.startsWith('/api/library/')) {
+      const slot = parseInt(p.split('/')[3]);
+      return json(res, 200, { removed: libraryRemove(slot) });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/library-use/')) {
+      const slot = parseInt(p.split('/')[3]);
+      const b = await body(req);
+      libraryLogUse(slot, b.durationMs || 0);
+      return json(res, 200, { ok: true });
+    }
+
+    /* ── Model Pipeline (Shelf Training) ────────────────────────── */
+    if (req.method === 'POST' && p === '/api/pipeline/bootstrap') {
+      const n = bootstrapExisting();
+      return json(res, 200, { bootstrapped: n });
+    }
+    if (req.method === 'GET' && p === '/api/pipeline') {
+      return json(res, 200, { departments: DEPARTMENTS, staff: getPipelineAll() });
+    }
+    if (req.method === 'GET' && p.startsWith('/api/pipeline/')) {
+      const slot = p.split('/')[3];
+      const pl = getPipeline(slot);
+      if (!pl) return json(res, 404, { error: 'no pipeline for slot' });
+      return json(res, 200, pl);
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/advance')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const stage = advanceStage(slot, b);
+      return json(res, 200, { stage });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/orientation')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const stage = completeOrientation(slot, b);
+      return json(res, 200, { stage });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/vaccination')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const stage = completeVaccination(slot, b);
+      return json(res, 200, { stage });
+    }
+    if (req.method === 'POST' && p.startsWith('/api/pipeline/') && p.endsWith('/deploy')) {
+      const slot = p.split('/')[3];
+      const b = await body(req);
+      const pl = deploy(slot, b);
+      return json(res, 200, pl);
+    }
+
+    /* ── Dispatch: auto-route to best NIM model by task type ──── */
+    if (req.method === 'GET' && p === '/api/route-model') {
+      const task = url.searchParams.get('task') || '';
+      const t = task.toLowerCase();
+      let model = 'nvidia/llama-3.1-nemotron-70b-instruct';
+      if (/\bcode\b|function|class|bug|debug|script|sql|python|js|ts/.test(t)) model = 'nvidia/llama-3.3-70b-instruct';
+      else if (/reason|think|plan|analyz|math|logic|step/.test(t)) model = 'nvidia-nim/deepseek-ai/deepseek-r1';
+      else if (/image|photo|draw|art|render|diffus|style|visual/.test(t)) model = null;
+      return json(res, 200, { task, model, provider: model ? 'nvidia' : 'diffusion' });
+    }
+
+    /* ── Design MD: serve .kizzy/DESIGN.md Section 6 block ───── */
+    if (req.method === 'GET' && p === '/api/design-md') {
+      try {
+        const dm = fs.readFileSync(path.join(ROOT, '.kizzy', 'DESIGN.md'), 'utf8');
+        const s6start = dm.indexOf('## 6.');
+        const block = s6start !== -1 ? dm.slice(s6start) : dm.slice(dm.lastIndexOf('```\nDESIGN SYSTEM'));
+        const fenceStart = block.indexOf('```\nDESIGN SYSTEM');
+        const fenceEnd = block.indexOf('\n```', fenceStart + 4);
+        const inject = fenceStart !== -1 && fenceEnd !== -1 ? block.slice(fenceStart + 4, fenceEnd).trim() : block.trim();
+        return json(res, 200, { inject, full: dm });
+      } catch (e) { return json(res, 500, { error: e.message }); }
+    }
+
+    /* ── Ashley (Mz Pi) live check API ──────────────────────────── */
+    if (p.startsWith('/api/ashley/')) {
+      const { execFile } = await import('node:child_process');
+      const ASHLEY_PROJECTS = ['kizzy-forge', 'harness-catchup'];
+      const ashley = (...args) => new Promise((resolve) => {
+        execFile('node', [path.join(ROOT, 'tools', 'ashley-json.mjs'), ...args], { cwd: ROOT, timeout: 20 * 60e3, maxBuffer: 8e6 },
+          (err, stdout) => { try { resolve(JSON.parse(stdout)); } catch { resolve({ blocked: err?.message || 'Ashley gave no answer', items: [] }); } });
+      });
+
+      if (req.method === 'POST' && p === '/api/ashley/check-all') {
+        const runs = await Promise.all(ASHLEY_PROJECTS.map((name) => ashley('check', name)));
+        return json(res, 200, { runs, last_run: new Date().toISOString() });
+      }
+
+      const woMatch = p.match(/^\/api\/ashley\/check\/([a-z0-9-]+)\/(\d+)$/);
+      if (req.method === 'POST' && woMatch && ASHLEY_PROJECTS.includes(woMatch[1])) {
+        const r = await ashley('check', woMatch[1], woMatch[2]);
+        return json(res, 200, { runs: [r], last_run: new Date().toISOString() });
+      }
+
+      if (req.method === 'GET' && p === '/api/ashley/status') {
+        const runs = await ashley('status', ...ASHLEY_PROJECTS);
+        return json(res, 200, { runs: Array.isArray(runs) ? runs : [runs] });
+      }
+
+      /* harness-catchup WO2.4: the newest Lighthouse sweep, for the On-Site panel */
+      if (req.method === 'GET' && p === '/api/webperf/latest') {
+        const { latest } = await import('./webperf-latest.mjs');
+        return json(res, 200, latest());
+      }
     }
 
     /* Production Reward System */
@@ -3691,6 +3942,42 @@ if (req.method === 'POST' && p === '/api/experts') {
       const b = await body(req);
       return json(res, 200, { ok: crewAgent.approve(String(b.id || ''), b.ok === true) });
     }
+    /* RACI for every work order: open to read and edit, no restrictions (TJ, 2026-12-02) */
+    if (p === '/api/raci') {
+      if (req.method === 'GET') return json(res, 200, raci.load(ROOT));
+      if (req.method === 'POST') {
+        try { return json(res, 200, { ok: true, ...raci.save(ROOT, await body(req)) }); }
+        catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+      }
+    }
+    /* DeepSeek tethered to the project board */
+    if (p.startsWith('/api/tether/')) {
+      if (req.method === 'GET' && p === '/api/tether/live') return json(res, 200, tether.live());
+      if (req.method === 'GET' && p === '/api/tether/stream') return tether.subscribe(res);
+      if (req.method === 'GET' && p === '/api/tether/file') {
+        const want = String(new URL(req.url, 'http://x').searchParams.get('path') || '');
+        const abs = path.resolve(ROOT, want);
+        const relp = path.relative(ROOT, abs);
+        const okDir = /^(server|web|tools|docs|apps|skills|\.kizzy|\.claude)\//.test(relp);
+        const secret = /(^|\/)(\.env|settings|neocortex|secrets?|tokens?|keys?|chats?|voices?)[^/]*$|\.(pem|key|gguf|safetensors)$|\/\.venv\/|node_modules/i.test(relp);
+        if (relp.startsWith('..') || !okDir || secret) return json(res, 403, { ok: false, error: 'not a project file I can show' });
+        try {
+          const st = await fsp.stat(abs);
+          if (!st.isFile() || st.size > 300000) return json(res, 404, { ok: false, error: 'not a readable file' });
+          return json(res, 200, { ok: true, path: relp, size: st.size, mtime: st.mtimeMs, text: await fsp.readFile(abs, 'utf8') });
+        } catch { return json(res, 404, { ok: false, error: 'file does not exist yet' }); }
+      }
+      if (req.method === 'POST' && p === '/api/tether/assign') {
+        const b = await body(req);
+        const agent = /^kizzy-[a-z-]+-agent$/.test(String(b.agent || '')) ? b.agent : undefined;
+        try { return json(res, 200, { ok: true, rec: await tether.assign({ text: b.text, agent }) }); }
+        catch (e) { return json(res, 409, { ok: false, error: String(e.message || e) }); }
+      }
+      if (req.method === 'POST' && p === '/api/tether/stop') {
+        try { return json(res, 200, { ok: true, rec: tether.stop() }); }
+        catch (e) { return json(res, 409, { ok: false, error: String(e.message || e) }); }
+      }
+    }
     /* Kizzy Lead (server/lead.mjs): she builds in this IDE, on this computer. */
     if (req.method === 'POST' && p === '/api/lead') {
       const b = await body(req);
@@ -3727,6 +4014,93 @@ if (req.method === 'POST' && p === '/api/experts') {
         await pilotAgent.pilot({ task, workspace: settings.workspace, model: 'phi-4-mini-heretic', fetchPublic: sourceStore(DATA, ROOT).fetchPublic, send, signal: stop.signal });
       } catch (e) { send({ type: 'error', text: String(e.message || e) }); }
       return res.end();
+    }
+    /* ── Dr. Jekyll: private uncensored inference lab ── */
+    if (req.method === 'GET' && p === '/api/jekyll/gpu-plans') {
+      const key = byo.keyOf('vultr');
+      try {
+        const r = await fetch('https://api.vultr.com/v2/plans?type=vcg&per_page=50', { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw new Error('vultr ' + r.status);
+        const d = await r.json();
+        const plans = (d.plans || []).map(p => ({ id: p.id, label: `${p.gpu_type || p.id} · ${p.gpu_vram_gb || '?'} GB VRAM`, vram: p.gpu_vram_gb || 0, price_hour: (p.monthly_cost || 0) / 720, ram_gb: Math.round((p.ram || 0) / 1024), vcpu: p.vcpu_count || 0 })).sort((a, b) => a.price_hour - b.price_hour);
+        return json(res, 200, { ok: true, plans });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'POST' && p === '/api/jekyll/launch') {
+      const key = byo.keyOf('vultr');
+      try {
+        const b = await body(req);
+        /* Podman-first; air-gapped network (none) — model must already be on disk.
+           Container can only talk to localhost:8000.  No outbound internet.
+           GGUF text → llama.cpp:server-cuda.  Flux encoder → text-embeddings-inference.
+           Model files are mounted read-only from /jekyll-models on the host.          */
+        const isFlux = /flux/i.test(b.model_slug || '');
+        const modelDir = '/jekyll-models';   // pre-downloaded to host before launch
+        const modelMount = `--volume ${modelDir}:${modelDir}:ro,z`;
+        const noNet = `--network none`;       // air-gap: no internet access inside pod
+        const gpuFlags = `--device nvidia.com/gpu=all`;
+        const container = isFlux
+          ? `podman run -d ${noNet} ${gpuFlags} ${modelMount} -p 127.0.0.1:8000:8000 --name jekyll-flux ghcr.io/huggingface/text-embeddings-inference:latest --model-id "${modelDir}/${b.model_slug}" --port 8000`
+          : `podman run -d ${noNet} ${gpuFlags} ${modelMount} -p 127.0.0.1:8000:8000 --name jekyll-llm ghcr.io/ggerganov/llama.cpp:server-cuda --host 0.0.0.0 --port 8000 --n-gpu-layers 999 --model ${modelDir}/${b.model_slug}`;
+        const script = [
+          '#!/bin/bash', 'set -e',
+          '# install podman + nvidia-container-toolkit if not present',
+          'command -v podman >/dev/null 2>&1 || apt-get install -y podman nvidia-container-toolkit',
+          '# pull image BEFORE cutting network — container itself runs air-gapped',
+          isFlux
+            ? 'podman pull ghcr.io/huggingface/text-embeddings-inference:latest'
+            : 'podman pull ghcr.io/ggerganov/llama.cpp:server-cuda',
+          container,
+          'echo "READY"',
+        ].join('\n');
+        const r = await fetch('https://api.vultr.com/v2/instances', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' }, signal: AbortSignal.timeout(30000),
+          body: JSON.stringify({ region: 'ewr', plan: b.plan_id, os_id: 1743, label: 'jekyll-' + Date.now(), user_data: Buffer.from(script).toString('base64'), backups: 'disabled', ddos_protection: false, activation_email: false }) });
+        if (!r.ok) { const t = await r.text(); throw new Error(t.slice(0, 200)); }
+        const { instance } = await r.json();
+        log(`[jekyll] launched ${instance.id} plan=${b.plan_id} model=${b.model_slug}`);
+        return json(res, 200, { ok: true, instance_id: instance.id, ip: instance.main_ip || 'pending', port: 8000 });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'GET' && p === '/api/jekyll/gallery') {
+      const q = new URL(req.url, 'http://127.0.0.1').searchParams;
+      const jekyllDir = path.join(ROOT, 'diffusion', 'jekyll-outputs');
+      await fsp.mkdir(jekyllDir, { recursive: true });
+      try {
+        const page = Math.max(1, parseInt(q.get('page') || '1'));
+        const pageSize = 48;
+        let files = await fsp.readdir(jekyllDir);
+        const search = (q.get('q') || '').toLowerCase();
+        if (search) files = files.filter(f => f.toLowerCase().includes(search));
+        const type = q.get('type') || '';
+        if (type === 'video') files = files.filter(f => /\.(mp4|webm|mov)$/i.test(f));
+        else if (type === 'image') files = files.filter(f => /\.(png|jpg|jpeg|webp|gif)$/i.test(f));
+        const stats = await Promise.all(files.map(async f => ({ name: f, mt: (await fsp.stat(path.join(jekyllDir, f))).mtimeMs })));
+        stats.sort((a, b) => b.mt - a.mt);
+        const total = stats.length;
+        const slice = stats.slice((page - 1) * pageSize, page * pageSize);
+        const items = slice.map(s => ({ name: s.name, url: `/diffusion/jekyll-outputs/${s.name}`, type: /\.(mp4|webm|mov)$/i.test(s.name) ? 'video' : 'image', project: 'jekyll', mt: s.mt }));
+        return json(res, 200, { ok: true, items, page, pages: Math.max(1, Math.ceil(total / pageSize)), total });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'POST' && p === '/api/jekyll/burn') {
+      const key = byo.keyOf('vultr');
+      try {
+        const { instance_id } = await body(req);
+        if (instance_id) {
+          await fetch(`https://api.vultr.com/v2/instances/${instance_id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) });
+          log(`[jekyll] burned instance ${instance_id}`);
+        }
+        /* wipe local jekyll outputs */
+        const jekyllDir = path.join(ROOT, 'diffusion', 'jekyll-outputs');
+        try { await fs.rm(jekyllDir, { recursive: true, force: true }); } catch (_) {}
+        log('[jekyll] session wiped');
+        return json(res, 200, { ok: true });
+      } catch (e) { return json(res, 500, { ok: false, error: String(e.message) }); }
+    }
+    if (req.method === 'POST' && p === '/api/jekyll/add-model') {
+      const { instance_id, model_url, model_slug } = await body(req);
+      log(`[jekyll] add-model ${model_slug} to ${instance_id} (manual SSH pull — not automated yet)`);
+      return json(res, 200, { ok: true, note: 'Model swap requires SSH into the instance; full automation coming in v2.' });
     }
     if (req.method === 'GET' && p === '/api/vultr/preflight') {
       const q = new URL(req.url, 'http://127.0.0.1').searchParams;
@@ -3773,6 +4147,8 @@ if (req.method === 'POST' && p === '/api/experts') {
     if (p.startsWith('/api/live/')) {
       try {
         const act = p.slice('/api/live/'.length);
+        /* With Hugging Face off there is no hosted voice server to wake: the call runs here with an NVIDIA mind. */
+        if (hfOff && ['status', 'prewarm', 'wake', 'pause'].includes(act)) return json(res, 200, { ok: true, ready: true, stage: 'LOCAL', phase: 'ready', detail: 'Local voice, NVIDIA mind' });
         if (req.method === 'GET' && act === 'status') return json(res, 200, { ok: true, ...(await live.status()) });
         if (req.method === 'POST' && act === 'prewarm') {
           const asked = await body(req);
@@ -4048,9 +4424,10 @@ if (req.method === 'POST' && p === '/api/experts') {
 
     /* ── Hugging Face private storage sync ── */
     const HF_TOKEN = settings.providers?.huggingface?.apiKey || 'HF_TOKEN_REDACTED';
-    const HF_API = 'https://huggingface.co/api';
+    const HF_API = ''; // hub address removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 CST)
 
     async function hfRequest(path, opts = {}) {
+      if (!HF_API) throw new Error('Hugging Face is switched off in Kizzy (TJ, 2026-11-29)');
       const r = await fetch(`${HF_API}${path}`, {
         headers: { ...(opts.headers || {}), authorization: `Bearer ${HF_TOKEN}` },
         ...opts,
@@ -4293,6 +4670,7 @@ if (req.method === 'POST' && p === '/api/experts') {
       const chat = {
         id: newId('chat'), projectId,
         title: String(b.title || 'New chat').slice(0, 120),
+        mode: b.mode === 'tj' ? 'tj' : 'task', split: true,
         createdAt: now, updatedAt: now, messages: [], tokens: 0,
       };
       chatStore.chats.push(chat);
@@ -4301,6 +4679,23 @@ if (req.method === 'POST' && p === '/api/experts') {
       saveChatStore();
       builderAudit({ action: 'chat.create', id: chat.id });
       return json(res, 200, { ok: true, chat: { ...chatSummary(chat), messages: [] } });
+    }
+
+    /* ✕ Clear TJ (web/tj-clear.js): only TJ mode lines go; the rest of each chat stays. */
+    if (req.method === 'POST' && p === '/api/chats/clear-tj') {
+      let removed = 0;
+      for (const c of chatStore.chats) {
+        const kept = chatMode(c) === 'tj' ? [] : (c.messages || []).filter((x) => x.lane !== 'tj' && !/^♥ TJ mode\./.test(x.content || ''));
+        const gone = (c.messages || []).length - kept.length;
+        if (!gone) continue;
+        removed += gone;
+        c.mode = chatMode(c);
+        c.messages = kept;
+        if (c.title !== 'New chat') c.title = 'Chat';
+      }
+      if (removed) saveChatStore();
+      builderAudit({ action: 'chat.clear-tj', removed });
+      return json(res, 200, { ok: true, removed });
     }
 
     let m;
@@ -4405,6 +4800,17 @@ if (req.method === 'POST' && p === '/api/experts') {
       const b = await body(req);
       req.kizzyBody = b;
       lockTJ(b, settings.expert); // TJ mode never reaches a hosted model
+      if (b.expert === 'tj') {
+        /* The same block on sexual content involving minors that her voice and image routes use. */
+        const said = [...(b.messages || [])].reverse().find((m) => m.role === 'user')?.content;
+        const no = allowed({ text: String(said || ''), kind: 'preset' });
+        if (no) {
+          const sse = p === '/api/chat';
+          res.writeHead(200, { 'content-type': sse ? 'text/event-stream; charset=utf-8' : 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
+          for (const o of [{ type: 'delta', text: no }, { type: 'end' }]) res.write(sse ? `data: ${JSON.stringify(o)}\n\n` : `${JSON.stringify(o)}\n`);
+          return res.end();
+        }
+      }
       if (byo.isProviderModel(b.model)) {
         const sse = p === '/api/chat';
         res.writeHead(200, { 'content-type': sse ? 'text/event-stream; charset=utf-8' : 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
@@ -4556,8 +4962,8 @@ if (req.method === 'POST' && p === '/api/experts') {
         let turns = b.messages || [];
         if (usesLocalMemory(b.expert, b.model)) {
           const said = [...turns].reverse().find((m) => m.role === 'user')?.content;
-          const saved = captureMemory(path.join(DATA, 'neocortex.json'), said);
-          if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
+          const saved = captureMemory(path.join(DATA, 'neocortex.json'), said, { own: b.expert === 'tj' });
+          if (saved && b.expert !== 'tj') { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
           chatOpts.temperature = b.expert === 'task' ? 0.45 : 0.8;
           chatOpts.maxTokens = b.expert === 'task' ? 220 : 170;
           /* On her own GPU server she may speak at length, hears more of the recent talk, and gets fewer set examples. */
@@ -4670,6 +5076,46 @@ if (req.method === 'POST' && p === '/api/experts') {
       try { const b = await body(req); return json(res, 200, { ok: true, rates: ledger.setRate(String(b.service || '').slice(0, 60), b) }); }
       catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
+    /* Kizzy Director crew: ART_DIRECTOR · STYLIST (intake) · DIRECTOR · CAMERA · JEV. server/director.mjs */
+    if (p.startsWith('/api/director/')) {
+      try {
+        /* With Accept: text/event-stream, crew events (with the model that answered) stream as the run goes, then one
+           final result. An error after the stream opened is sent as a final event, never as a second response. */
+        const wantsStream = req.headers.accept?.includes('text/event-stream');
+        const crewEvents = [];
+        let sseRes = null;
+        const onCrew = (step, status, info = {}) => {
+          if (sseRes) { try { sseRes.write(`data: ${JSON.stringify({ crew: step, status, ...info })}\n\n`); } catch {} }
+          else crewEvents.push({ step, status, ...info, t: Date.now() });
+        };
+        const D = director({ root: ROOT, onCrew });
+        const answer = async (fn) => {
+          if (!wantsStream) return json(res, 200, { ok: true, ...(await fn()), crewEvents });
+          res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
+          sseRes = res;
+          try { res.write(`data: ${JSON.stringify({ ok: true, ...(await fn()) })}\n\n`); }
+          catch (e) { res.write(`data: ${JSON.stringify({ ok: false, error: String(e.message || e) })}\n\n`); }
+          return res.end();
+        };
+
+        if (req.method === 'GET' && p === '/api/director/status') return json(res, 200, { ok: true, ...D.status() });
+        if (req.method === 'GET' && p === '/api/director/health') return json(res, 200, { ok: true, ...(await D.health()) });
+        if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
+        const b = await body(req, 20 * 1024 * 1024);
+        if (p === '/api/director/keys') return json(res, 200, { ok: true, ...D.setKeys(b) });
+        if (p === '/api/director/intake') return answer(() => D.intake(String(b.request || ''), b.image, String(b.photoNote || '')));
+        if (p === '/api/director/compose') return answer(() => D.produce(String(b.request || ''), { estate: b.estate, image: b.image, photoNote: String(b.photoNote || ''), intake: b.intake || null, fix: String(b.fix || '').slice(0, 1500) }));
+        if (p === '/api/director/confirm') return answer(async () => {
+          const v = await D.confirm(String(b.prompt || ''), b.frame, b.run || null);
+          /* Run ledger: who answered each seat and which gates passed. No request or prompt text. */
+          const line = { at: new Date().toISOString(), pass: v.pass, jevPass: v.jevPass, fidelity: v.fidelity, failed: v.failedGates, crew: (b.run?.crew || []).map((c) => ({ role: String(c.role), model: String(c.model), ok: !!c.ok, fallback: !!c.fallback })) };
+          await fsp.appendFile(path.join(DATA, 'crew-runs.jsonl'), JSON.stringify(line) + '\n').catch(() => {});
+          return v;
+        });
+
+        return json(res, 404, { ok: false, error: 'not found' });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
     if (p.startsWith('/api/vanity')) {
       const V = vanityApi();
       try {
@@ -4745,9 +5191,9 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 400, { ok: false, error: 'unknown factory action' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
-    /* The Kizzy Vanity GPU: same confirm, limits and files-come-home rules as Kizzy's. */
+    /* The Kizzy Highclere GPU: same confirm, limits and files-come-home rules as Kizzy's. */
     if (p === '/api/render-gpu') {
-      const G = (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Vanity)' }) }));
+      const G = (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Highclere)' }) }));
       try {
         if (req.method === 'GET') return json(res, 200, G.status());
         const b = await body(req);
@@ -4779,7 +5225,21 @@ if (req.method === 'POST' && p === '/api/experts') {
           if (!r.ok || d.ok === false) throw new Error(d.error || `HTTP ${r.status}`);
           return d;
         } }));
-      if (req.method === 'GET' && p === '/api/kv/session') return json(res, 200, { ok: true, items: K.recent() });
+      /* Kizzy hands a prompt to the cluster's gold node (from her floating panel or by voice). Kept in memory only. */
+      if (p === '/api/kv/draft') {
+        if (req.method === 'POST') { const b = await body(req); const text = String(b.prompt || '').trim().slice(0, 6000); if (!text) return json(res, 400, { ok: false, error: 'no prompt' }); kvDraft = { prompt: text, at: Date.now(), from: String(b.from || 'Kizzy').slice(0, 40) }; return json(res, 200, { ok: true, at: kvDraft.at }); }
+        return json(res, 200, { ok: true, draft: kvDraft });
+      }
+      /* Snapshots from inside a Highclere render (beryl-vanity/highclere/app.py), read through our tunnel only. */
+      if (req.method === 'GET' && p === '/api/kv/previews') {
+        const own = highclereGpuInst?.target();
+        if (!own) return json(res, 200, { ok: true, preview: null });
+        try {
+          const r = await fetch(`${own.url.replace(/\/$/, '')}/gradio_api/file=/root/kizzy-out/preview/latest.json`, { signal: AbortSignal.timeout(8000) });
+          return json(res, 200, { ok: true, preview: r.ok ? await r.json() : null });
+        } catch { return json(res, 200, { ok: true, preview: null }); }
+      }
+      if (req.method === 'GET' && p === '/api/kv/session') { const media = readMedia(); return json(res, 200, { ok: true, items: K.recent().filter((r) => media[r.file]?.kept >= SESSION) }); }
       if (req.method === 'GET' && p === '/api/kv/learn') return json(res, 200, { ok: true, stages: STAGES, ...K.stats() });
       /* Renders started anywhere (studio, voice, canvas) so the cluster can follow them. */
       if (req.method === 'GET' && p === '/api/kv/live') {
@@ -4858,13 +5318,75 @@ if (req.method === 'POST' && p === '/api/experts') {
         return json(res, 404, { ok: false, error: 'not found' });
       } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
     }
+    /* TJ's master prompt generator: templates and filling stay on this computer (server/tjprompt.mjs). */
+    if (p === '/api/tj-prompt' || p.startsWith('/api/tj-prompt/')) {
+      try {
+        const P = tjPrompt({ dataDir: DATA, root: ROOT });
+        if (req.method === 'GET' && p === '/api/tj-prompt') return json(res, 200, { ok: true, templates: P.list() });
+        if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
+        const b = await body(req, 2 * 1024 * 1024);
+        if (p === '/api/tj-prompt/generate') return json(res, 200, { ok: true, ...(await P.generate(String(b.name || ''))) });
+        if (p === '/api/tj-prompt/save') return json(res, 200, { ok: true, templates: P.save(b.templates) });
+        return json(res, 404, { ok: false, error: 'not found' });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
+    /* Master prompt generator (server/mastergen.mjs). GET also lists the saved THE BAR prompts by item. */
+    if (p === '/api/mastergen' || p === '/api/mastergen/saved' || p === '/api/mastergen/assemble') {
+      try {
+        if (req.method === 'GET' && p === '/api/mastergen/saved') {
+          const id = String(url.searchParams.get('id') || '');
+          const c = BAR_SUITE.find((x) => x.id === id);
+          if (!c) return json(res, 404, { ok: false, error: `no such item: ${id}` });
+          const prompt = savedPrompt(PROMPTS_DIR, id);
+          if (!prompt) return json(res, 404, { ok: false, error: `no saved prompt for ${id} yet` });
+          return json(res, 200, { ok: true, id, type: c.type, kind: c.kind, request: c.request, prompt });
+        }
+        if (req.method === 'POST' && p === '/api/mastergen/assemble') return json(res, 200, { ok: true, ...ASSEMBLE(await body(req)) });
+        if (req.method === 'GET') return json(res, 200, { ok: true, presets: GEN_PRESETS, kinds: Object.keys(GEN_KINDS), targets: Object.keys(GEN_TARGETS), schema: NINE_UI(),
+          saved: BAR_SUITE.map((c) => ({ id: c.id, type: c.type, kind: c.kind, request: c.request, saved: !!savedPrompt(PROMPTS_DIR, c.id) })) });
+        return json(res, 200, { ok: true, result: await (masterGenInst ||= masterGen({ dataDir: DATA })).generate(await body(req)) });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
+    /* THE BAR (server/thebar.mjs): fixed suite, DeepSeek and Jev officiate. Writes prompts and scores them; never renders. */
+    if (p.startsWith('/api/thebar')) {
+      const B = (theBarInst ||= theBar({ dataDir: DATA, writer: (b) => (masterGenInst ||= masterGen({ dataDir: DATA })).generate({ ...b, mode: 'task' }),
+        jev: async (prompt) => { const D = director({ root: ROOT }); if (!D.status().jev) throw new Error('no Jev key'); return D.confirm(prompt); },
+        intake: (request) => director({ root: ROOT }).intake(request) }));
+      try {
+        if (req.method === 'GET') return json(res, 200, { ok: true, version: BAR_VERSION, suite: BAR_SUITE, rubric: BAR_RUBRIC, settings: B.settings(), history: B.history().slice(0, 10).map(({ results, ...r }) => r), saved: BAR_SUITE.filter((c) => savedPrompt(PROMPTS_DIR, c.id)).map((c) => c.id), lenses: (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'kv-lens-inventory.json'), 'utf8')).lenses.map((x) => ({ id: x.id, name: x.name, generation_type: x.generation_type })); } catch { return []; } })(), last: B.history()[0] || null });
+        const b = await body(req);
+        if (p === '/api/thebar/settings') return json(res, 200, { ok: true, settings: B.save(b.settings) });
+        if (p === '/api/thebar/run') {
+          res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
+          const send = (o) => { if (!res.writableEnded) res.write(JSON.stringify(o) + '\n'); };
+          try { send({ done: await B.run({ only: Array.isArray(b.only) ? b.only : [], lens: String(b.lens || ''), saved: b.saved === true }, (r) => send({ case: r })) }); } catch (e) { send({ error: String(e.message || e) }); }
+          return res.end();
+        }
+        return json(res, 404, { ok: false, error: 'not found' });
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
+    /* Rate relay set from Kizzy's page (server/relayswap.mjs). It can start a coding run, so her own page only. */
+    if (p === '/api/relay-swap') {
+      try {
+        if (req.method === 'GET') return json(res, 200, await rateRelay.status());
+        if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin || '')) return json(res, 403, { ok: false, error: 'only from Kizzy herself' });
+        return json(res, 200, await rateRelay.act(await body(req)));
+      } catch (e) { return json(res, 400, { ok: false, error: String(e.message || e) }); }
+    }
+    /* Turn Kizzy off completely: the same script as the desktop Bye Bebe, run apart from this process. */
+    if (p === '/api/off' && req.method === 'POST') {
+      const from = req.headers.origin || '';
+      if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(from)) return json(res, 403, { ok: false, error: 'only from Kizzy herself' });
+      spawn('setsid', ['-f', 'bash', path.join(ROOT, 'bye-bebe.sh')], { cwd: ROOT, detached: true, stdio: 'ignore' }).unref();
+      return json(res, 200, { ok: true });
+    }
     /* One Bye Bebe: every rented server, whatever screen asked (server/bye.mjs). */
     if (p === '/api/bye') {
       const guards = [
         { name: 'TJ brain', G: tjServer() }, { name: 'HOLLA voice', G: hvServer() }, { name: 'Kizzy Live', G: kizzyLive() },
         { name: 'Kizzy Loft', G: (loftGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: LOFT, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Loft)' }) })) },
         { name: 'Kizzy Highclere', G: (highclereGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HIGHCLERE, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Highclere)' }) })) },
-        { name: 'Vanity server', G: (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Vanity)' }) })) },
+        { name: 'Render server', G: (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY, onUsage: (e) => ledger.record({ ...e, service: 'Vultr GPU (Highclere)' }) })) },
       ];
       if (req.method === 'GET') return json(res, 200, { ok: true, up: guards.filter((g) => g.G.status().up).map((g) => g.name) });
       if (req.method !== 'POST') return json(res, 404, { ok: false, error: 'not found' });
@@ -5018,7 +5540,7 @@ if (req.method === 'POST' && p === '/api/experts') {
       }
     }
 
-    if (req.method === 'GET') return await serveStatic(res, p);
+    if (req.method === 'GET') return await serveStatic(res, p, req);
     return json(res, 404, { error: 'not found' });
   } catch (e) {
     if (!res.headersSent) return json(res, 500, { error: String(e.message || e) });
@@ -5043,7 +5565,7 @@ function liveStart(msg, voice, own = false) {
     .filter((m) => ['user', 'assistant'].includes(m.role)).slice(-12)
     .filter((m) => !/how can i (assist|help) you/i.test(String(m.content)))
     .map((m) => ({ role: m.role, content: String(m.content).slice(0, 1000) }));
-  const felt = moments(path.join(DATA, 'neocortex.json'), '', { seen: history.map((m) => m.content) });
+  const felt = moments(path.join(DATA, 'neocortex.json'), '', { seen: history.map((m) => m.content), own: expert === 'tj' });
   if (felt) system += `\n\nHOW HE HAS BEEN LATELY (remember, do not recite):\n${felt}`;
   if (expert !== 'task') {
     const lastHeard = [...history].reverse().find((m) => m.role === 'user')?.content || '';
@@ -5057,12 +5579,35 @@ function liveStart(msg, voice, own = false) {
   if (expert !== 'task') { try { system += `\n\n${fs.readFileSync(path.join(ROOT, 'skills', 'persona', 'voice.md'), 'utf8').trim()}`; } catch {} }
   return { system, history: [...exampleTurns(path.join(ROOT, 'skills'), expert), ...history] };
 }
+/* TJ's own calls pass own: what he says there stays out of every other mode. */
+const tjHeard = (text) => { captureMemory(path.join(DATA, 'neocortex.json'), text, { own: true }); };
 function liveHeard(text) {
   const saved = captureMemory(path.join(DATA, 'neocortex.json'), text);
   if (saved) { rebuildNeocortexInjection(saved); neo.record('core', 'itHappenedToMe', saved.sections.itHappenedToMe.entries.at(-1)); }
 }
 
+/* Task and Kizzy calls: our ears and voice, NVIDIA's mind. No memory or persona files go to the hosted model. */
+function nvidiaCallBrain() {
+  const key = byo.keyOf('nvidia-enterprise') || byo.keyOf('nvidia-nim');
+  if (!key) throw new Error('connect your NVIDIA key in Providers first');
+  return { baseUrl: 'https://integrate.api.nvidia.com/v1', model: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', headers: { authorization: `Bearer ${key}` },
+    system: 'You are Kizzy, speaking on a live voice call. Be warm and direct. Everything you write is spoken aloud: answer in one or two short sentences.', maxTokens: 200, keep: 12 };
+}
+
+/* TJ's live call answers from the same places as typed TJ chat: our server when it is ready, else this computer. */
+function tjCallBrain() {
+  const st = tjCpuInst?.status();
+  if (st?.up && !st.ready) throw new Error(`her server is still getting ready (${st.phase}). Wait for the green light.`);
+  const cfg = tjRoute();
+  if (tjCpuInst?.target()) return { ...cfg, system: `${tjMind().system()}\n\nThis is a live voice call. Everything you write is spoken aloud.`, maxTokens: 300, keep: 16 };
+  /* Laptop calls may use a faster local model, picked by tools/kizzy-go.sh. */
+  let model = cfg.model;
+  try { model = fs.readFileSync(path.join(DATA, 'tj-call-model'), 'utf8').trim() || cfg.model; } catch {}
+  return { ...cfg, model, system: callSystem(path.join(DATA, 'neocortex.json'), path.join(ROOT, 'skills')), maxTokens: 100, keep: 12 };
+}
+
 server.on('upgrade', (req, socket, head) => {
+  if (!firstWallUpgrade(req, socket)) return; // banned or probing clients lose the socket here too
   /* Every WebSocket: loopback Host only, and a browser Origin (when sent) must be Kizzy itself. */
   const wsHost = String(req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(wsHost)) return socket.destroy();
@@ -5071,7 +5616,27 @@ server.on('upgrade', (req, socket, head) => {
   if (url.pathname === '/api/voice/live') {
     /* Browsers do not apply same-origin rules to WebSockets, so check it here. */
     if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin)) return socket.destroy();
-    liveWss.handleUpgrade(req, socket, head, (ws) => live.bridge(ws, liveStart, liveHeard));
+    liveWss.handleUpgrade(req, socket, head, (ws) => (hfOff ? tjCall(ws, {
+      hostedOk: true,
+      brain: nvidiaCallBrain,
+      /* Task mode has its own voice (TJ, 2026-11-29). TJ's call below never gets this. */
+      speak: async (words, expert) => (expert === 'task' && settings.taskVoice !== 'local' ? magpie(words, { voice: settings.taskVoice }) : null),
+      allowed,
+      heard: liveHeard,
+      wake: { ears: ensureEars, voice: ensureVoice },
+    }) : live.bridge(ws, liveStart, liveHeard)));
+    return;
+  }
+  if (url.pathname === '/api/voice/tj-live') {
+    /* TJ mode's live call: ears, mind and voice all on our own machines (server/tjcall.mjs). */
+    if (![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin)) return socket.destroy();
+    liveWss.handleUpgrade(req, socket, head, (ws) => tjCall(ws, {
+      brain: tjCallBrain,
+      allowed,
+      heard: tjHeard,
+      touch: () => { tjTalkedAt = Date.now(); tjCpuInst?.touch(); },
+      wake: { ears: ensureEars, voice: ensureVoice },
+    }));
     return;
   }
   if (url.pathname === '/api/tj/talk') {
@@ -5086,7 +5651,7 @@ server.on('upgrade', (req, socket, head) => {
         const voice = d.voices.find((x) => x.id === d.active) || d.voices[0];
         return voice ? { ref: (await fsp.readFile(live.audioPath(voice.id))).toString('base64'), temperature: voice.temperature } : null;
       },
-      heard: liveHeard,
+      heard: tjHeard,
       touch: () => tjCpuInst?.touch(),
     }));
     return;
@@ -5283,6 +5848,10 @@ server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 server.requestTimeout = 0; // SSE streams can run for minutes
 
+let masterGenInst = null, theBarInst = null;
+const rateRelay = relaySwap({ dataDir: DATA, root: ROOT });
+setInterval(() => rateRelay.tick().catch((e) => console.warn(`[relay] ${e.message}`)), 15000).unref();
+
 server.listen(PORT, HOST, () => {
   if (PORT === 8099) { setInterval(wakeHer, 5000); throatRelay({ target: () => kizzyLive().target(), onActivity: () => kizzyLive().touch() }); kizzyLive().reconcile(); (vanityGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: VANITY })).reconcile(); (loftGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: LOFT })).reconcile(); (highclereGpuInst ||= vultrLive({ dataDir: DATA, root: ROOT, kind: HIGHCLERE })).reconcile(); tjServer().reconcile(); hvServer().reconcile(); rhythmApi(); fetch('http://127.0.0.1:8097/health').catch(() => ensureEars()); }
   if (PORT === 8099) { // only the real IDE backs up, never a test copy
@@ -5290,7 +5859,8 @@ server.listen(PORT, HOST, () => {
     setInterval(() => backupToVault(), 90000);
   }
   setTimeout(() => sourceStore(DATA, ROOT).resume(), 5000); // finish reading anything interrupted
-  /* Her memory goes to the private Hugging Face store when it has changed, at most every 15 minutes. */
+  /* Her memory is backed up LOCALLY (tools/memory_backup.py) when it has changed, at most every 15 minutes.
+     NOTE 2026-12-05: the Hugging Face upload was removed — HF is off until TJ pays the account. */
   let backedUp = Date.now();
   setInterval(() => {
     const watched = ['neocortex.json', 'neocortex-sources/index.json', 'chats/index.json'].map((f) => { try { return fs.statSync(path.join(DATA, f)).mtimeMs; } catch { return 0; } });

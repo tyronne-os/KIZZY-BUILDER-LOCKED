@@ -1,0 +1,699 @@
+{
+  "project": "kizzy-forge",
+  "seal": null,
+  "events": [
+    {
+      "at": "2026-12-01 15:47 CST",
+      "what": "sealed by TJ"
+    },
+    {
+      "at": "2026-12-01 15:54 CST",
+      "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 15:54 CST",
+      "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 15:54 CST",
+      "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:01 CST",
+      "what": "check WO-1: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:08 CST",
+      "what": "check WO-1: 2/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:14 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:15 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:16 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:30 CST",
+      "what": "check WO-2: 2/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:35 CST",
+      "what": "check WO-2: 2/6 pass"
+    },
+    {
+      "at": "2026-12-01 16:44 CST",
+      "what": "check WO-2: 4/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:05 CST",
+      "what": "check WO-2: 4/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:05 CST",
+      "what": "check WO-3: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:20 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:20 CST",
+      "what": "check WO-2: 4/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:20 CST",
+      "what": "check WO-3: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:20 CST",
+      "what": "check WO-4: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 21:20 CST",
+      "what": "check WO-5: 0/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:02 CST",
+      "what": "resealed by TJ; amended: MASTER.md"
+    },
+    {
+      "at": "2026-12-01 22:03 CST",
+      "what": "check all: 12/30 pass"
+    },
+    {
+      "at": "2026-12-01 22:20 CST",
+      "what": "seal removed by TJ's order; nothing is locked"
+    },
+    {
+      "at": "2026-12-01 22:30 CST",
+      "what": "check WO-2: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:31 CST",
+      "what": "check WO-2: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:32 CST",
+      "what": "check WO-3: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:33 CST",
+      "what": "check WO-3: 2/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:34 CST",
+      "what": "check WO-3: 4/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:36 CST",
+      "what": "check WO-3: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:37 CST",
+      "what": "check WO-3: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:41 CST",
+      "what": "check WO-1: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:41 CST",
+      "what": "check WO-1: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:42 CST",
+      "what": "check WO-6: 0/0 pass"
+    },
+    {
+      "at": "2026-12-01 22:42 CST",
+      "what": "check WO-6: 0/0 pass"
+    },
+    {
+      "at": "2026-12-01 22:42 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:43 CST",
+      "what": "check WO-4: 1/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:44 CST",
+      "what": "check WO-4: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:45 CST",
+      "what": "check WO-4: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:46 CST",
+      "what": "check all: 26/30 pass"
+    },
+    {
+      "at": "2026-12-01 22:54 CST",
+      "what": "check WO-1: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:54 CST",
+      "what": "check WO-5: 3/6 pass"
+    },
+    {
+      "at": "2026-12-01 22:55 CST",
+      "what": "check WO-5: 4/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:03 CST",
+      "what": "check all: 28/30 pass"
+    },
+    {
+      "at": "2026-12-01 23:06 CST",
+      "what": "check WO-5: 5/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:08 CST",
+      "what": "check WO-5: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "retroactive activation: WO-1, WO-2, WO-3, WO-4, WO-5"
+    },
+    {
+      "at": "2026-12-01 23:10 CST",
+      "what": "check WO-5: 6/6 pass"
+    },
+    {
+      "at": "2026-12-01 23:17 CST",
+      "what": "check WO-5: 6/6 pass"
+    }
+  ],
+  "results": {
+    "WO1.1": {
+      "id": "WO1.1",
+      "wo": 1,
+      "ok": true,
+      "ms": 2225,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ""
+    },
+    "WO1.2": {
+      "id": "WO1.2",
+      "wo": 1,
+      "ok": true,
+      "ms": 2733,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 1.92s\n"
+    },
+    "WO1.3": {
+      "id": "WO1.3",
+      "wo": 1,
+      "ok": true,
+      "ms": 2506,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.64s\n"
+    },
+    "WO1.4": {
+      "id": "WO1.4",
+      "wo": 1,
+      "ok": true,
+      "ms": 2468,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.53s\n"
+    },
+    "WO1.5": {
+      "id": "WO1.5",
+      "wo": 1,
+      "ok": true,
+      "ms": 2446,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.60s\n"
+    },
+    "WO1.6": {
+      "id": "WO1.6",
+      "wo": 1,
+      "ok": true,
+      "ms": 13,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ""
+    },
+    "WO2.1": {
+      "id": "WO2.1",
+      "wo": 2,
+      "ok": true,
+      "ms": 2266,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 1.41s\n"
+    },
+    "WO2.2": {
+      "id": "WO2.2",
+      "wo": 2,
+      "ok": true,
+      "ms": 2499,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "....                                                                     [100%]\n4 passed in 1.55s\n"
+    },
+    "WO2.3": {
+      "id": "WO2.3",
+      "wo": 2,
+      "ok": true,
+      "ms": 4030,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 2.97s\n"
+    },
+    "WO2.4": {
+      "id": "WO2.4",
+      "wo": 2,
+      "ok": true,
+      "ms": 2639,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...........                                                              [100%]\n11 passed in 1.77s\n"
+    },
+    "WO2.5": {
+      "id": "WO2.5",
+      "wo": 2,
+      "ok": true,
+      "ms": 2934,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ": 0, 'strength': 1.7562348727818908, 'span': 1}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 23:02:44,442] Trial 5 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.8346096047342539, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 23:02:44,542] Trial 6 finished with value: 0.0 and parameters: {'layer': 0, 'strength': 0.3962029781697576, 'span': 2}. Best is trial 0 with value: 0.0.\n[I 2026-12-01 23:02:44,641] Trial 7 finished with value: 0.0 and parameters: {'layer': 1, 'strength': 0.6268483563184857, 'span': 2}. Best is trial 0 with value: 0.0.\n2.92 s 243472 KB\n"
+    },
+    "WO2.6": {
+      "id": "WO2.6",
+      "wo": 2,
+      "ok": true,
+      "ms": 2567,
+      "at": "2026-12-01 23:02 CST",
+      "tail": ".......................                                                  [100%]\n23 passed in 1.69s\n"
+    },
+    "WO3.1": {
+      "id": "WO3.1",
+      "wo": 3,
+      "ok": true,
+      "ms": 2255,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "..............                                                           [100%]\n14 passed in 1.44s\n"
+    },
+    "WO3.2": {
+      "id": "WO3.2",
+      "wo": 3,
+      "ok": true,
+      "ms": 436,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "...........                                                              [100%]\n11 passed in 0.18s\n"
+    },
+    "WO3.3": {
+      "id": "WO3.3",
+      "wo": 3,
+      "ok": true,
+      "ms": 5764,
+      "at": "2026-12-01 23:02 CST",
+      "tail": "..........                                                               [100%]\n10 passed in 4.57s\n"
+    },
+    "WO3.4": {
+      "id": "WO3.4",
+      "wo": 3,
+      "ok": true,
+      "ms": 4542,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 3.18s\n"
+    },
+    "WO3.5": {
+      "id": "WO3.5",
+      "wo": 3,
+      "ok": true,
+      "ms": 10562,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "{\"stage\": \"pretrain\", \"steps\": 200, \"first\": 6.972849, \"last\": 1.316969, \"run\": \"/tmp/forge-perf\"}\n10.55 s 358660 KB\n"
+    },
+    "WO3.6": {
+      "id": "WO3.6",
+      "wo": 3,
+      "ok": true,
+      "ms": 4282,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "ty.py::test_pickle_payload_refused\n  /home/nola2027/KIZZY-BUILDER-LOCKED/apps/kizzy-forge/.venv/lib/python3.12/site-packages/torch/_weights_only_unpickler.py:604: UserWarning: Detected pickle protocol 4 in the checkpoint, which was not the default pickle protocol used by `torch.load` (2). The weights_only Unpickler might not support all instructions implemented by this protocol, please file an issue for adding support if you encounter this.\n    return Unpickler(file, encoding=encoding).load()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 1 warning in 3.01s\n"
+    },
+    "WO4.1": {
+      "id": "WO4.1",
+      "wo": 4,
+      "ok": true,
+      "ms": 3007,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 2.17s\n"
+    },
+    "WO4.2": {
+      "id": "WO4.2",
+      "wo": 4,
+      "ok": true,
+      "ms": 2240,
+      "at": "2026-12-01 23:03 CST",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.43s\n"
+    },
+    "WO4.3": {
+      "id": "WO4.3",
+      "wo": 4,
+      "ok": true,
+      "ms": 287,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 0.04s\n"
+    },
+    "WO4.4": {
+      "id": "WO4.4",
+      "wo": 4,
+      "ok": true,
+      "ms": 2213,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "........                                                                 [100%]\n8 passed in 1.41s\n"
+    },
+    "WO4.5": {
+      "id": "WO4.5",
+      "wo": 4,
+      "ok": true,
+      "ms": 2081,
+      "at": "2026-12-01 23:03 CST",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.34s\n"
+    },
+    "WO4.6": {
+      "id": "WO4.6",
+      "wo": 4,
+      "ok": true,
+      "ms": 2065,
+      "at": "2026-12-01 23:03 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.28s\n"
+    },
+    "WO5.1": {
+      "id": "WO5.1",
+      "wo": 5,
+      "ok": true,
+      "ms": 3194,
+      "at": "2026-12-01 23:17 CST",
+      "tail": ".......                                                                  [100%]\n7 passed in 2.34s\n"
+    },
+    "WO5.2": {
+      "id": "WO5.2",
+      "wo": 5,
+      "ok": true,
+      "ms": 3541,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "...                                                                      [100%]\n3 passed in 2.54s\n"
+    },
+    "WO5.3": {
+      "id": "WO5.3",
+      "wo": 5,
+      "ok": true,
+      "ms": 2743,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "......                                                                   [100%]\n6 passed in 1.92s\n"
+    },
+    "WO5.4": {
+      "id": "WO5.4",
+      "wo": 5,
+      "ok": true,
+      "ms": 1916,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "{\n  \"out\": \"/tmp/forge-ii_hh00j/parent0/breed\",\n  \"best\": {\n    \"candidate\": 3,\n    \"method\": \"linear\",\n    \"weights\": [\n      [\n        0.43526223329922265,\n        0.5647377667007774\n      ],\n      [\n        0.5,\n        0.5\n      ]\n    ],\n    \"global\": [\n      0.5142542277970114,\n      0.4857457722029887\n    ],\n    \"trim\": 0.2,\n    \"quality\": 0.015656597353462462,\n    \"tokens_per_second\": 1197.78,\n    \"speed_term\": 1.0,\n    \"fitness\": 0.015656597353462462\n  }\n}\n1.90 s 239996 KB\n"
+    },
+    "WO5.5": {
+      "id": "WO5.5",
+      "wo": 5,
+      "ok": true,
+      "ms": 2564,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "...............                                                          [100%]\n15 passed in 1.80s\n"
+    },
+    "WO5.6": {
+      "id": "WO5.6",
+      "wo": 5,
+      "ok": true,
+      "ms": 3021,
+      "at": "2026-12-01 23:17 CST",
+      "tail": "...........................................................              [100%]\n59 passed in 2.13s\n"
+    }
+  },
+  "strikes": {},
+  "plan": {
+    "1": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO1.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.2",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.3",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.5",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO1.4",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "2": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO2.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.3",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.4",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO2.5",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "3": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO3.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.2",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.3",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.4",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO3.5",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "4": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO4.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.4",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.5",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.3",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO4.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    },
+    "5": {
+      "activated_at": "2026-12-01 23:10 CST",
+      "activated_ms": 1796188230390,
+      "retroactive": true,
+      "spec_review": "retroactive, none existed",
+      "items": [
+        {
+          "id": "WO5.1",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.5",
+          "role": "build",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.2",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.3",
+          "role": "test",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.6",
+          "role": "security",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        },
+        {
+          "id": "WO5.4",
+          "role": "perf",
+          "eta_min": 0,
+          "due_ms": 1796188230390,
+          "due": "2026-12-01 23:10 CST"
+        }
+      ],
+      "due": "2026-12-01 23:10 CST",
+      "due_ms": 1796188230390
+    }
+  }
+}

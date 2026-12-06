@@ -1,4 +1,4 @@
-# BERYL VANITY: 60-MINUTE MASTER BUILD PROMPT (for Claude Cowork)
+# BERYL HIGHCLERE: 60-MINUTE MASTER BUILD PROMPT (for Claude Cowork)
 
 > Paste everything below the line into Claude Cowork. Attach `beryl_vanity.yaml` alongside it.
 > Before you start, make sure the **Hugging Face connector** is connected in Cowork and that your
@@ -7,7 +7,7 @@
 ---
 
 ## MISSION
-Build **Beryl Vanity v0.1**, my own open video+audio diffusion system, in **60 minutes wall-clock**.
+Build **Kizzy Highclere v0.1**, my own open video+audio diffusion system, in **60 minutes wall-clock**.
 It assembles proven open models (MIT / Apache-2.0 only) with **no training and no weight merging**,
 runs on Hugging Face Jobs GPUs, and is controlled entirely by `beryl_vanity.yaml`, so I can grow
 from the `spark` tier (L4, $0.80/hr) to `studio` and `flagship` by editing one line.
@@ -112,7 +112,7 @@ beryl_vanity.yaml  lockfile.json  SPEND.md  BACKLOG.md  README.md  LICENSE  NOTI
 
 ### PHASE 6: Package & release (T+53–60)
 1. Create the private repo `AIBRUH/beryl-vanity` (code + yaml + `lockfile.json` + `bench/results.jsonl`; **no third-party weights**, which stay referenced by pinned SHA).
-2. **`README.md` (model card):** name **Beryl Vanity**, routes, tiers, `$/clip` from the bench, and a usage block:
+2. **`README.md` (model card):** name **Kizzy Highclere**, routes, tiers, `$/clip` from the bench, and a usage block:
 ```python
 from beryl_vanity import BerylVanity
 bv = BerylVanity.from_config("beryl_vanity.yaml")

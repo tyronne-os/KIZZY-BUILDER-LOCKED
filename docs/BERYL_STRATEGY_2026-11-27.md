@@ -1,6 +1,6 @@
 # Beryl Labs strategy, 27 November 2026: what Vultr changes
 
-Covers Kizzy IDE, Beryl Grid, Beryl Live Humans, Kizzy Neocortex and Beryl Vanity.
+Covers Kizzy IDE, Beryl Grid, Beryl Live Humans, Kizzy Neocortex and Kizzy Highclere.
 Based on a walk through the Vultr console, its Marketplace and use policy, and the repo, all on 2026-11-27.
 Not legal advice. No keys in this file.
 
@@ -26,7 +26,7 @@ objectionable", and bans reselling access without written permission.
 
 So:
 - **Vultr is for Beryl Labs work:** Kizzy IDE, Neocortex, Beryl Grid, Live Humans engineering, and
-  non-explicit Beryl Vanity renders (portraits, Storyville atmosphere, dressed Lulu scenes).
+  non-explicit Kizzy Highclere renders (portraits, Storyville atmosphere, dressed Lulu scenes).
 - **Explicit 2nd-Nut generation does not go on Vultr.** Moving it there risks losing the account and the
   credit. Hugging Face's content policy also applies to private Spaces. Before any explicit rendering at
   scale, choose a host whose terms allow adult content, in writing.
@@ -47,7 +47,7 @@ So:
 5. The memory file itself stays on the laptop. Only the job's text goes to the server, and the server is
    destroyed after.
 
-### Beryl Vanity
+### Kizzy Highclere
 1. **Fix text to image today** with the Marketplace ComfyUI image instead of repairing the Space.
 2. **Standard without quotas:** Wan 2.2 14B on an L40S, no daily cap, no `xlarge` double counting.
 3. **Flagship at half the price:** Kandinsky 6 Pro on an A100 80 GB at $2.40/h versus the H200 at $5/h,
@@ -81,7 +81,7 @@ So:
 | Item | GPU | Hours | Cost |
 |---|---|---|---|
 | Wiring test | A16 | 1 | $0.50 |
-| ComfyUI text to image, Vanity benchmarks | L40S | 6 | $10 |
+| ComfyUI text to image, Highclere benchmarks | L40S | 6 | $10 |
 | Neocortex consolidation and embeddings | L40S | 4 | $7 |
 | Live voice and face prototype | L40S | 6 | $10 |
 | Flagship fit test | A100 | 3 | $7 |
@@ -94,7 +94,7 @@ So:
 | When | Step |
 |---|---|
 | Today | P2: SSH key, firewall, setup script, auto-destroy (free). Turn on Vultr 2FA. |
-| Nov 28 | A16 wiring test, then ComfyUI image on L40S: text to image works again. Vanity benchmarks. |
+| Nov 28 | A16 wiring test, then ComfyUI image on L40S: text to image works again. Highclere benchmarks. |
 | Nov 29 | Clip library renders (non-explicit). First Neocortex consolidation run. |
 | Nov 30 | Live voice on L40S with a bigger brain; site walkthrough with pre-rendered media. |
 | Dec 1 | Private prototype shown. |

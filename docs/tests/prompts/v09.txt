@@ -1,0 +1,104 @@
+PRIMA_DONNA: A 0.6 m paper city of hand-cut card is the star; the shot shows it folding itself shut on a desk while the camera orbits.
+query PRIMA_DONNA {
+  star: "a 0.6 m paper city, hand-cut from card"
+  kind: "thing"
+  purpose: "show the city folding itself shut as the camera orbits"
+  must_read_as: "a real, tactile paper model, not CGI"
+  featured_by: "wide deep-focus orbit at desk height"
+}
+
+WHO: Forty-odd buildings of cream card, ochre and vermilion ink, silver foil windows, caught mid-fold: walls hinge inward, roofs flatten, one spire quivers upright.
+query WHO {
+  subject: "a paper city folding itself"
+  age: "hours old, freshly built"
+  look: "hand-cut card architecture, deckle edges, printed façades"
+  wardrobe: "ochre and vermilion ink, silver foil windows, ink-black doorways"
+  expression: "mid-fold, half-collapsed, one spire still standing"
+  action: "walls hinge inward, roofs flatten, streets close like a book"
+  shot_size: "wide"
+  subject_count: "1 city, 40+ buildings"
+}
+
+SETTING: An oak desk by an overcast studio window, late afternoon; offcuts, a scalpel and tweezers foreground, grey wall behind.
+query SETTING {
+  place: "oak desk in a studio, window camera-left"
+  time_of_day: "late afternoon"
+  weather: "overcast, soft"
+  foreground: "card offcuts, scalpel, steel ruler, tweezers"
+  background: "grey studio wall, softly out of focus"
+  light_available: "diffused window light, 3.5:1 with negative fill camera-right"
+  subject_distance_m: 1.2
+}
+
+REASON: Quiet astonishment: the city gives itself back to the desk, and the fold, not the buildings, is the first thing you see.
+query REASON {
+  feeling: "quiet astonishment"
+  story_beat: "the city gives itself back to the desk"
+  first_look: "the hinge lines, not the skyline"
+  emphasis: "the fold and the orbit"
+}
+
+FACTS: Paper only: 220 gsm card with deckle edges and visible fibre, hinge creases whitening, silver foil catching the key; no people, no text.
+query FACTS {
+  hands: "none in frame"
+  eyes: "none"
+  hair: "none"
+  skin: "none"
+  fabric: "220 gsm card, deckle edges, visible fibre, matte tooth"
+  props: "scalpel, steel ruler, tweezers, PVA bottle, offcuts"
+  text_on_screen: "none"
+  colours: "cream, ochre, vermilion, silver foil, ink-black"
+}
+
+PHYSICS: The city sits mid-frame on the desk plane; the camera orbits 140° clockwise at 1.2 m, rising 8 cm, linear over ten seconds, easing at the end.
+query PHYSICS {
+  frame_box: "0.08,0.18,0.92,0.86"
+  size_of_frame: "city spans 70% of frame width"
+  depth_plane: "mid-ground, on the desk surface"
+  from: "azimuth 200°, height 0.35 m, radius 1.2 m"
+  to: "azimuth 340°, height 0.43 m, radius 1.2 m"
+  path: "clockwise orbit, constant radius, 8 cm rise"
+  timing: "0–5 s 200°→270°, 5–10 s 270°→340°, constant rate, ease-out from 9 s"
+  covers: "140° arc, full city in frame throughout"
+  fine_detail: "hinge creases whitening as they bend, foil windows flexing, a spire quivering, dust motes in the key"
+}
+
+DIRECTOR: A 35 mm macro at f/11 holds the miniature sharp front to back, lit by a diffused window key at 3.5:1 with negative fill, finished in Portra 400 print emulation.
+query DIRECTOR {
+  camera: "ARRI Alexa 35"
+  lens: "35 mm macro prime, flat field, no focus breathing"
+  focal_mm: 35
+  t_stop: "T11"
+  focus: "deep — desk front edge to the city's back wall all sharp"
+  shutter: "180°"
+  key: "diffused window key, camera-left, 45° elevation"
+  fill_ratio: "3.5:1"
+  rim: "none; negative fill camera-right"
+  white_balance_k: 5600
+  grade: "Kodak Portra 400 print emulation, soft toe, no clipping, fine organic grain"
+  grain: "fine 35 mm grain, no synthetic sharpening"
+  movement: "clockwise orbit, 140°"
+  method: "motion"
+  why: "WHO.shot_size wide plus SETTING.subject_distance_m 1.2 and REASON.emphasis on the fold demand deep focus on a 0.6 m miniature, so the 35 mm macro at f/11 overrides the 50–85 mm standard; 180° shutter, 3.5:1 diffused key and print-emulation grade held."
+}
+
+OUTPUT: Ten seconds, 16:9, 4K at 24 fps, with room tone, paper creak and soft hinge snaps.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: 10
+  fps: 24
+  resolution: "4K"
+  seed: 41720
+  audio: "room tone, paper creak, soft hinge snaps, no music"
+}
+
+NEGATIVE: No hands, faces, raw overhead sun, hard hotspots, captions, logos, plastic sheen or synthetic sharpening.
+query NEGATIVE {
+  skin: "no skin, no waxy sheen"
+  hands: "no hands, no fingers"
+  face: "no faces"
+  light: "no raw overhead sun, no hard specular hotspots, no HDR glow"
+  text: "no captions, no logos, no readable signage"
+  other: "no CGI plastic sheen, no lens flare, no extra cities, no synthetic sharpening"
+}

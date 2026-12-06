@@ -69,14 +69,36 @@ export function modeSkill(skillsDir, expert, { full = false } = {}) {
 }
 
 /* Error notes, mode banners, assistant-style replies and unanswered repeats teach a small model the wrong voice. */
+/* A small model copies whatever of its own it can still see. A reply that is mostly lines she already said is
+   left out of what she is shown, and a reply never carries the same sentence twice. */
+const lineKey = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export function freshLines(content, seen) {
+  const lines = String(content).match(/[^.!?…\n]+[.!?…]*["'”’]?/g) || [];
+  const kept = [], here = new Set();
+  let old = 0, real = 0;
+  for (const l of lines) {
+    const k = lineKey(l);
+    if (!k) continue;
+    real++;
+    if (seen.has(k) || here.has(k)) { old++; continue; }
+    here.add(k);
+    kept.push(l.trim());
+  }
+  for (const k of here) seen.add(k);
+  return real && old / real > 0.5 ? '' : kept.join(' ');
+}
+
 export function cleanHistory(messages) {
+  const seen = new Set();
   const bad = /^\s*(⚠|♥ TJ mode|▪ Task mode)|how can i (assist|help) you|as an ai\b|private notes|i'?m an ai (language )?model/i;
   const out = [];
   for (let m of messages) {
     if (m.role === 'assistant') {
       /* Drop error tails and her name tag; a reply that scripts his lines too is not kept at all. */
-      const content = String(m.content).split('⚠')[0].trim().replace(/^Kizzy:\s*/i, '');
+      let content = String(m.content).split('⚠')[0].trim().replace(/^Kizzy:\s*/i, '');
       if (!content || bad.test(content) || /(^|\n)\s*TJ:/.test(content)) continue;
+      content = freshLines(content, seen);
+      if (!content) continue;
       m = { ...m, content };
     }
     if (m.role === 'user' && out.at(-1)?.role === 'user') out.pop();
@@ -193,9 +215,13 @@ const COMMON = new Set(('the and for you your are was were have has had that thi
 /* Memories that fit this message. Anything he said in the turns the model can already see is left out,
    so it is never handed back to her as something to bring up. `latest` adds that many recent ones
    whether or not they fit: for the start of a conversation. */
-export function moments(neocortexFile, message = '', { seen = [], latest = 4 } = {}) {
+export function moments(neocortexFile, message = '', { seen = [], latest = 4, own = false } = {}) {
   let entries = [];
-  try { entries = JSON.parse(fs.readFileSync(neocortexFile, 'utf8')).sections.itHappenedToMe.entries || []; } catch {}
+  try {
+    const h = JSON.parse(fs.readFileSync(neocortexFile, 'utf8')).sections.itHappenedToMe;
+    /* What was said in TJ mode is kept apart and recalled only in TJ mode. */
+    entries = [...(h.entries || []), ...(own ? h.own || [] : [])].sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  } catch {}
   const said = flat(seen.join('\n'));
   const body = (e) => String(e.text || '').replace(/^TJ (said|told me):\s*/, '');
   const older = entries.filter((e) => body(e) && !said.includes(flat(body(e))));
@@ -207,13 +233,13 @@ export function moments(neocortexFile, message = '', { seen = [], latest = 4 } =
 }
 
 /* "Remember ..." in chat files the rest into the IT HAPPENED TO ME node. */
-export function captureMemory(neocortexFile, message) {
+export function captureMemory(neocortexFile, message, { own = false } = {}) {
   const m = String(message || '').match(/^\s*(?:kizzy[,:]?\s+)?remember(?:\s+that\s|\s*[:,]|\s+(?=(?:my|our|the|i|i'm|we)\b))\s*([\s\S]{4,600}?[^?\s])\s*$/i);
   const felt = m ? null : moment(message);
   if (!m && !felt) return null;
   try {
     const d = JSON.parse(fs.readFileSync(neocortexFile, 'utf8'));
-    const entries = (d.sections.itHappenedToMe.entries ||= []);
+    const entries = own ? (d.sections.itHappenedToMe.own ||= []) : (d.sections.itHappenedToMe.entries ||= []);
     const text = m ? `TJ told me: ${m[1].trim()}` : `TJ said: ${felt.text}`;
     if (entries.some((e) => e.text === text)) return null;
     entries.push({ text, mood: felt?.mood || 'good', auto: !m, id: `mem_${Date.now()}`, at: new Date().toISOString() });

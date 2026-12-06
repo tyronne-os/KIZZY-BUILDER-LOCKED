@@ -7,20 +7,26 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 
+import './nohf.mjs';
+
 const DIR = path.join(os.homedir(), '.config', 'kizzy');
 const FILE = path.join(DIR, 'providers.json');
 const SESSION = crypto.randomUUID();
 
 export const PROVIDERS = {
-  huggingface: { label: 'Hugging Face', aliases: 'hf inference router', models: 'https://router.huggingface.co/v1/models', chat: 'https://router.huggingface.co/v1/chat/completions', hint: 'Token from huggingface.co/settings/tokens', editable: false },
+  /* The Hugging Face router was removed (TJ, 2026-11-29: nothing points at Hugging Face; first wall audit 2026-12-01 23:50 CST). */
   'nvidia-nim': { label: 'NVIDIA NGC NIM', aliases: 'nvidia developer ngc nim build', models: 'https://integrate.api.nvidia.com/v1/models', chat: 'https://integrate.api.nvidia.com/v1/chat/completions', hint: 'nvapi- key from build.nvidia.com', editable: true },
   'nvidia-enterprise': { label: 'NVIDIA Enterprise', aliases: 'nvidia ai enterprise exclusive', models: 'https://integrate.api.nvidia.com/v1/models', chat: 'https://integrate.api.nvidia.com/v1/chat/completions', hint: 'Your Enterprise key (and endpoint, if you were given one)', editable: true },
   'opencode-go': { label: 'OpenCode Go', aliases: 'opencode go subscription', models: 'https://opencode.ai/inference/go/v1/models', chat: 'https://opencode.ai/inference/go/openai/v1/chat/completions', hint: 'Key from your OpenCode console', editable: false },
   'opencode-zen': { label: 'OpenCode Zen', aliases: 'opencode zen console pay as you go', models: 'https://opencode.ai/inference/v1/models', chat: 'https://opencode.ai/inference/openai/v1/chat/completions', hint: 'Key from your OpenCode console', editable: false, skip: /^(claude|gpt|gemini|grok|muse|qwen3\.8-flash|qwen3\.6-plus|qwen3\.5-plus)/i },
   /* media: makes video and pictures, so it adds no chat models; the key is proved by reading the credit balance. */
   runway: { label: 'Runway', aliases: 'runway runwayml runway dev video veo', media: true, balance: 'https://api.dev.runwayml.com/v1/organization', hint: 'API key from dev.runwayml.com', editable: false },
+  /* Vultr's hosted models. Its key is separate from the account key below. */
+  'vultr-inference': { label: 'Vultr Inference', aliases: 'vultr serverless inference deepseek', models: 'https://api.vultrinference.com/v1/models', chat: 'https://api.vultrinference.com/v1/chat/completions', hint: 'Key from console.vultr.com, Serverless, Inference', editable: false },
   /* GPU rental: no chat models. The key only reads the account here; nothing is ever created or charged. */
   vultr: { label: 'Vultr GPU', aliases: 'vultr cloud gpu storyville server', media: true, money: true, balance: 'https://api.vultr.com/v2/account', hint: 'API key from console.vultr.com, Account, API. Allow this computer’s IP there', editable: false },
+  /* TJ, 2026-11-30: free models only. Paid ones are filtered from the list and refused at call time. */
+  openrouter: { label: 'OpenRouter (free only)', aliases: 'openrouter open router free', models: 'https://openrouter.ai/api/v1/models', chat: 'https://openrouter.ai/api/v1/chat/completions', hint: 'Key from openrouter.ai/keys', editable: false, freeOnly: true },
   anthropic: { label: 'Claude (Anthropic API)', aliases: 'claude anthropic opus sonnet haiku', hint: 'API key from platform.claude.com. Billed per use, separate from Claude Pro', editable: false },
 };
 
@@ -31,8 +37,11 @@ function store(d) {
   fs.chmodSync(FILE, 0o600);
 }
 
+export const isFreeModel = (m) => m === 'openrouter/free' || String(m).endsWith(':free');
+const paidBlocked = (id, model) => { if (PROVIDERS[id]?.freeOnly && !isFreeModel(model)) throw new Error(`${PROVIDERS[id].label}: ${model} is not a free model, so it was not called`); };
+
 const COSTS = {
-  huggingface: 'Monthly credits come with Pro; use beyond them is billed to your Hugging Face account',
+  openrouter: 'Free models only. Free providers may log or train on what is sent',
   'nvidia-nim': 'Developer program access has usage limits; check build.nvidia.com',
   'nvidia-enterprise': 'Covered by your NVIDIA Enterprise agreement; check its terms',
   'opencode-go': 'Your OpenCode Go subscription, with usage limits',
@@ -71,6 +80,18 @@ function note(d, id, event) { d._log = [...(d._log || []), { at: new Date().toIS
 
 /* For server code only. Never put the result in a response or a log. */
 export const keyOf = (id) => load()[id]?.key || '';
+/* TJ's pick for building work: DeepSeek 1017 on Vultr's no-charge tier. Callers fall through when it is not connected. */
+export const DEEPSEEK = ['vultr-inference', 'deepseek-v4.1-flash-1017:free'];
+/* Crew — four roles, all on NVIDIA NIM (free tier). */
+export const NVIDIA        = ['nvidia-nim', 'nvidia/nemotron-3-ultra-550b-a55b'];       // DIRECTOR
+export const NVIDIA_STYLIST = ['nvidia-nim', 'nvidia/nemotron-3.5-bolt-e4b'];          // STYLIST (fast, non-reasoning)
+export const NVIDIA_CAMERA  = ['nvidia-nim', 'nvidia/nemotron-3.5-super-vl-120b-a12b']; // CAMERA (vision)
+export const ART_DIRECTOR   = ['vultr-inference', 'qwen3.8-27b'];                       // ART DIRECTOR (intake, eyes)
+/* Fallback order per seat from docs/CREW_EVAL_2026-11-30.md (fixed checks on one shot, same inputs for every model). */
+export const NVIDIA_AD_FAST = ['nvidia-nim', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning']; // AD 9/10 in 6 s
+export const NVIDIA_AD_BEST = ['nvidia-nim', 'moonshotai/kimi-k3.1-pro'];                     // AD 10/10 in 70 s; Director 7/7 in 98 s
+export const NVIDIA_LIGHTNING = ['nvidia-nim', 'nvidia/nemotron-3.5-lightning-30b-a3b'];      // Stylist 7/7 in 3 s
+export const QWEN_IMAGE     = ['vultr-inference', 'qwen-image-2.1'];                    // photo repair, not wired: price per image unconfirmed
 
 export const history = () => (load()._log || []).slice().reverse();
 
@@ -154,13 +175,13 @@ async function fetchModels(id, key, base) {
   const d = await r.json();
   /* Safety filters, detectors and translators are not chat partners. */
   const notChat = /embed|rerank|guard|safety|detector|calibration|translate|reward|ocr|parse|whisper|tts/i;
-  return (d.data || d.models || []).map((m) => m.id || m).filter((m) => typeof m === 'string' && !PROVIDERS[id].skip?.test(m) && !notChat.test(m)).sort();
+  return (d.data || d.models || []).map((m) => m.id || m).filter((m) => typeof m === 'string' && !PROVIDERS[id].skip?.test(m) && !notChat.test(m) && (!PROVIDERS[id].freeOnly || isFreeModel(m))).sort();
 }
 
 /* Some providers show their model list to anyone, so ask for a one-word reply: a bad key is refused there. */
 async function proveKey(id, key, base, models) {
   /* Try well-known chat models first; many listed models are not chat models, or are not on every account. */
-  const known = ['meta/llama-3.1-8b-instruct', 'meta/llama-3.3-70b-instruct', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'google/gemma-3-12b-it'].filter((m) => models.includes(m));
+  const known = ['deepseek-v4.1-flash-1017:free', 'deepseek-v4.1-flash-1017', 'meta/llama-3.1-8b-instruct', 'meta/llama-3.3-70b-instruct', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'google/gemma-3-12b-it'].filter((m) => models.includes(m));
   const likely = models.filter((m) => /instruct|chat|nemotron|llama|qwen|gemma|mistral|deepseek|glm|kimi|flash|free/i.test(m) && !/embed|rerank|guard|reward|vision|parse|safety/i.test(m));
   const seen = [];
   for (const model of [...new Set([...known, ...likely, ...models])].slice(0, 12)) {
@@ -249,13 +270,14 @@ export const isProviderModel = (model) => String(model || '').startsWith('prov/'
 export async function chat(model, history, emit, signal) {
   const [, id, ...rest] = String(model).split('/');
   const name = rest.join('/');
+  paidBlocked(id, name);
   const saved = load()[id];
   if (!saved) throw new Error(`${PROVIDERS[id]?.label || id} is not connected. Open Providers and add its key.`);
   const last = [...history].reverse().find((m) => m.role === 'user');
   if (!last) throw new Error('nothing to send');
   const user = String(last.content);
   const messages = [...ownTurns(id, history.slice(0, history.lastIndexOf(last))), { role: 'user', content: user }];
-  const system = `You are a helpful, direct assistant inside Kizzy Builder, a local workspace. Help with coding, projects and questions. Today is ${new Date().toDateString()}.`;
+  const system = `You are a helpful, direct assistant inside Kizzy Harness, a local workspace. Help with coding, projects and questions. Today is ${new Date().toDateString()}.`;
   let reply = '';
   const out = (t) => { reply += t; emit({ type: 'delta', text: t }); };
 
@@ -304,13 +326,14 @@ export async function chat(model, history, emit, signal) {
    The caller decides what goes in: work text only, never Kizzy's memory or persona. */
 /* The usage ledger listens here: one entry per hosted call, with the tokens the provider reported. */
 export const hooks = { onCall: null };
-export async function complete(id, model, messages, { signal, maxTokens = 4000, temperature = 0.2 } = {}) {
+export async function complete(id, model, messages, { signal, maxTokens = 4000, temperature = 0.2, reasoning = null } = {}) {
+  paidBlocked(id, model);
   const saved = load()[id];
   if (!saved?.key) throw new Error(`${PROVIDERS[id]?.label || id} is not connected`);
   const r = await fetch(endpoints(id, saved.base).chat, {
     method: 'POST', signal,
     headers: { ...headers(saved.key), 'content-type': 'application/json' },
-    body: JSON.stringify({ model, stream: false, max_tokens: maxTokens, temperature, messages }),
+    body: JSON.stringify({ model, stream: false, max_tokens: maxTokens, temperature, messages, ...(reasoning ? { reasoning_effort: reasoning } : {}) }),
   });
   if (!r.ok) throw new Error(`${PROVIDERS[id].label} answered ${r.status}: ${(await r.text().catch(() => '')).replaceAll(saved.key, '…').slice(0, 200)}`);
   const d = await r.json();

@@ -1,0 +1,50 @@
+/* Kizzy Flow Canvas — dark theme overlay for React Flow 11 */
+.react-flow{background:#0a0a12}
+.react-flow__background{background-image:radial-gradient(circle,#1c1c2a 1px,transparent 1px);background-size:20px 20px}
+.react-flow__edge-path,.react-flow__connection-path{stroke:#2a2a40;stroke-width:2}
+.react-flow__edge.animated .react-flow__edge-path{stroke-dasharray:6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.react-flow__edge.nvidia .react-flow__edge-path{stroke:#39ff14}
+.react-flow__edge.gpu .react-flow__edge-path{stroke:#f59e0b}
+.react-flow__edge.diffusion .react-flow__edge-path{stroke:#a78bfa}
+.react-flow__edge.shelf .react-flow__edge-path{stroke:#60a5fa}
+.react-flow__node{cursor:default}
+.react-flow__handle{background:#2a2a40!important;border:1.5px solid #3a3a55!important;width:8px!important;height:8px!important}
+.react-flow__handle:hover{background:#39ff14!important}
+.react-flow__controls{background:#12121e;border:1px solid rgba(255,255,255,.08);border-radius:8px}
+.react-flow__controls button{background:none;border:none;color:#6b6b8a;border-bottom:1px solid rgba(255,255,255,.06)}
+.react-flow__controls button:hover{color:#e8e8f0;background:rgba(255,255,255,.04)}
+.react-flow__controls button:last-child{border-bottom:none}
+.react-flow__controls svg{fill:currentColor;stroke:none}
+.react-flow__minimap{background:#0d0d18;border:1px solid rgba(255,255,255,.08);border-radius:8px}
+.react-flow__minimap-node{fill:#1a1a2a;stroke:#2a2a40}
+
+/* Kizzy node cards */
+.kf-node{
+  min-width:150px;background:#12121e;border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:12px 14px;font-family:system-ui,sans-serif;
+  color:#e8e8f0;box-shadow:0 4px 20px rgba(0,0,0,.4);
+  transition:border-color .2s,box-shadow .2s;
+}
+.kf-node:hover{border-color:rgba(255,255,255,.22);box-shadow:0 6px 28px rgba(0,0,0,.55)}
+.kf-node.active{border-color:rgba(57,255,20,.4);box-shadow:0 0 16px rgba(57,255,20,.15)}
+.kf-node.warn{border-color:rgba(245,158,11,.4);box-shadow:0 0 14px rgba(245,158,11,.12)}
+.kf-node.fault{border-color:rgba(255,64,64,.4)}
+.kf-node-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.kf-siren{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.kf-siren.on{background:#39ff14;box-shadow:0 0 6px #39ff14}
+.kf-siren.warn{background:#f59e0b;animation:kf-pulse 1.4s ease-in-out infinite}
+.kf-siren.off{background:#2a2a40}
+.kf-siren.fault{background:#ff4040;animation:kf-pulse .7s ease-in-out infinite}
+@keyframes kf-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.kf-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a0a0c0;flex:1}
+.kf-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
+.kf-badge.nvidia{background:rgba(57,255,20,.15);color:#39ff14;border:1px solid rgba(57,255,20,.3)}
+.kf-badge.gpu{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.3)}
+.kf-badge.shelf{background:rgba(96,165,250,.15);color:#60a5fa;border:1px solid rgba(96,165,250,.3)}
+.kf-badge.orch{background:rgba(246,215,122,.15);color:#f6d77a;border:1px solid rgba(246,215,122,.3)}
+.kf-badge.diff{background:rgba(167,139,250,.15);color:#a78bfa;border:1px solid rgba(167,139,250,.3)}
+.kf-stat{font-size:12px;color:#6b6b8a;margin-bottom:3px;display:flex;justify-content:space-between;gap:8px}
+.kf-stat-val{color:#e8e8f0;font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap}
+.kf-action{margin-top:8px;padding:5px 10px;border-radius:6px;border:1px solid rgba(57,255,20,.35);background:none;color:#39ff14;font-size:11px;font-weight:600;cursor:pointer;width:100%;letter-spacing:.04em}
+.kf-action:hover{background:rgba(57,255,20,.1)}

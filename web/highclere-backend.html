@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzy Highclere · Backend</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700;800;900&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#07030f;font-family:'Geist',system-ui,sans-serif}
+@keyframes kgold{0%{background-position:0 0}100%{background-position:220% 0}}
+@keyframes kpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes kring{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes kscan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.kvMono{font-family:'Geist Mono',ui-monospace,monospace}
+.kvGoldAnim{animation:kgold 4s linear infinite}
+.kvK{font-weight:900;font-size:150px;line-height:1;letter-spacing:-.04em;background:linear-gradient(115deg,#7a5a12 0%,#f6d77a 18%,#fffbe6 30%,#d4a017 46%,#8a6410 60%,#f9e08f 76%,#fff6cf 86%,#b8860b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,236,170,.5);filter:drop-shadow(0 0 18px rgba(255,200,70,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.7));animation:kgold 4s linear infinite}
+.kvName{white-space:nowrap;font-size:52px;font-weight:800;letter-spacing:.14em;line-height:1;background:linear-gradient(100deg,#8d8d96,#fff 25%,#b4b4bc 50%,#fff 75%,#9a9aa3);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kgold 5s linear infinite}
+.kvDot{width:9px;height:9px;border-radius:99px;background:#34d399;animation:kpulse 1.6s infinite}
+.kvRing{position:absolute;inset:0;border-radius:99px;border:2px solid #f6d77a;animation:kring 2s ease-out infinite}
+.kvScan{position:absolute;left:0;right:0;height:40%;background:linear-gradient(transparent,rgba(255,255,255,.14),transparent);animation:kscan 3s linear infinite;pointer-events:none}
+.kvPanel{background:rgba(13,6,24,.9);border:1px solid rgba(246,215,122,.35);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.kvTab{font:600 13px 'Geist',system-ui,sans-serif;color:#b9a8dd;background:none;border:1px solid transparent;border-radius:8px;padding:3px 10px;cursor:pointer}
+.kvTab.on{color:#f6d77a;border-color:rgba(246,215,122,.45)}
+.kvBar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;flex:0 0 8px}
+.kvBar i{display:block;height:100%;background:linear-gradient(90deg,#c9a5ff,#f6d77a,#34d399);transition:width .6s}
+.kvStep{flex:1;min-width:0;border:1px solid rgba(190,150,255,.22);border-radius:8px;padding:3px 7px;font-size:11px;color:#8f82ad;white-space:nowrap;overflow:hidden}
+.kvStep b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.kvStep.ok{color:#a7f3d0;border-color:rgba(52,211,153,.45)}
+.kvStep.run{color:#f6d77a;border-color:#f6d77a;animation:kpulse 1.2s infinite}
+.kvExplain{font-size:13.5px;line-height:1.45;color:#ded4f5;overflow:auto}
+.kvScroll{overflow:auto;font-size:12.5px;color:#ded4f5;white-space:pre-wrap;line-height:1.5}
+.kvBtn{font:600 18px 'Geist',system-ui,sans-serif;color:#f6d77a;background:rgba(13,6,24,.85);border:1px solid rgba(246,215,122,.5);border-radius:10px;padding:10px 18px;text-decoration:none;cursor:pointer}
+.kvThumb{position:relative;flex:0 0 110px;height:62px;padding:0;border:1px solid rgba(190,150,255,.4);border-radius:8px;overflow:hidden;background:#12061f;cursor:pointer}
+.kvThumb video{width:100%;height:100%;object-fit:cover}
+.kvThumb span{position:absolute;right:3px;bottom:3px;font-size:10px;color:#eafff3;background:rgba(0,0,0,.7);border-radius:99px;padding:1px 6px}
+.kvVeil{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:rgba(5,2,12,.82)}
+.kvCard{width:1100px;display:flex;flex-direction:column;gap:12px;background:#0d0618;border:1px solid rgba(246,215,122,.4);border-radius:20px;padding:24px;font-size:16px}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px solid #f6d77a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Progress meter, large type (TJ, 2026-11-29: hard to read). Sizes are artboard pixels. */
+.kvPanel{padding:16px 22px;gap:12px;border-width:2px;border-radius:22px;overflow:hidden}
+.kvPanel .kvTab{font-size:28px;padding:5px 20px;border-width:2px;border-radius:12px}
+.kvPanel>div>.kvMono{font-size:28px!important}
+.kvPanel .kvBar{height:18px;flex:0 0 18px}
+.kvPanel .kvStep{padding:10px 12px;border-width:3px;border-radius:14px;font-size:25px;line-height:1.2;white-space:normal;min-height:112px;color:#b9a8dd}
+.kvPanel .kvStep b{font-size:27px;line-height:1.15;margin-bottom:4px}
+.kvPanel .kvStep.ok{color:#a7f3d0;background:rgba(52,211,153,.12)}
+.kvPanel .kvStep.run{color:#f6d77a;background:rgba(246,215,122,.14)}
+.kvPanel .kvExplain,.kvPanel .kvExplain .kvMono{font-size:26px;line-height:1.35}
+.kvPanel .kvScroll{font-size:24px;line-height:1.45}
+.kvSecTitle{color:#f6d77a;font:800 22px 'Geist',system-ui,sans-serif;letter-spacing:.12em;margin-bottom:10px}
+.kvLook{cursor:pointer;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid rgba(246,215,122,.3);background:#160b2a;color:#fff;font:18px 'Geist',system-ui,sans-serif;min-height:96px}
+.kvLook b{display:block;font-size:20px;margin-bottom:4px}.kvLook span{color:#b9a8dd;font-size:17px}
+.kvLook.on{border-color:#f6d77a;background:linear-gradient(135deg,#3a2a08,#160b2a);box-shadow:0 0 20px rgba(246,215,122,.45)}
+.kvField{display:flex;flex-direction:column;gap:6px;color:#d9c8ff;font:18px 'Geist',system-ui,sans-serif}
+.kvField select,.kvField input{font:19px 'Geist',system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid rgba(246,215,122,.4);background:#160b2a;color:#fff}
+.kvTitle{font:900 64px 'Geist',system-ui,sans-serif;letter-spacing:.08em;white-space:nowrap;background:linear-gradient(100deg,#8a6410,#f6d77a 20%,#fff6cf 38%,#d4a017 56%,#f9e08f 78%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<script src="/kv-looks.js"></script>
+<script src="/highclere-backend.js"></script>
+<script src="/kizzy-follow.js"></script>
+<script src="/kizzy-off.js"></script>
+<script src="/kizzy-relay.js"></script>
+<script src="/kizzy-nav.js"></script>
+</body>
+</html>

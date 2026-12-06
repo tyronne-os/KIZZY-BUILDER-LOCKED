@@ -58,7 +58,7 @@ data/rhythm.json.tmp
 data/vultr-live.json
 data/vultr-live.json.tmp
 
-# Private: Vanity director state, reference pictures and the private guide
+# Private: Highclere director state, reference pictures and the private guide
 data/vanity.json
 data/vanity-refs/
 docs/private/
@@ -88,3 +88,32 @@ data/vultr-*.json
 
 # TJ's Studio Krewe: the team and its work stay on this computer
 data/tj-team/
+
+# TJ's prompt templates stay local; the library is reinstalled with pip
+data/tj-prompt/
+pylibs-prompts/
+
+# code knowledge graph, rebuilt locally by graphify
+graphify-out/
+
+# private copies and local choices
+data/*.bak*
+data/tj-call-model
+
+# reference pictures stay on this computer
+beryl-vanity/director/benchmarks/*.jpg
+data/keep-since
+beryl-vanity/director/optics-samples/
+
+# private, never in Git (2026-11-29)
+data/neocortex.json*
+data/mastergen.jsonl
+data/thebar-runs.jsonl
+data/thebar-settings.json
+data/relay-swap.json
+data/vanity-runs.jsonl
+data/crew-runs.jsonl
+
+# DeepSeek tether (live state and step log)
+data/tether.json
+data/tether.jsonl

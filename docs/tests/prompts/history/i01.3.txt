@@ -1,0 +1,104 @@
+PRIMA_DONNA: Maren, 64, retired bookbinder, is the star: a close portrait proving unretouched age reads as beauty, featured by the laugh lines the window carves.
+query PRIMA_DONNA {
+  star: "Maren, 64, retired bookbinder"
+  kind: "person"
+  purpose: "close portrait proving unretouched age reads as beauty"
+  must_read_as: "a real woman photographed, not a model"
+  featured_by: "deep laugh lines in window light"
+}
+
+WHO: A woman in her sixties turns from the window toward the camera, mid-laugh. Close-up, head and shoulders, one subject, oatmeal wool crewneck, silver hair escaping at the temple.
+query WHO {
+  subject: "a woman in her sixties"
+  age: "64"
+  look: "weathered, unretouched, deep laugh lines"
+  wardrobe: "oatmeal wool crewneck sweater"
+  expression: "mid-laugh, eyes crinkled, caught"
+  action: "turning from the window toward the camera"
+  shot_size: "close-up, head and shoulders"
+  subject_count: 1
+}
+
+SETTING: Bare room, one north window, late morning, overcast. Her shoulder blurs in the foreground; pale plaster falls to shadow 2.4 m behind, subject at 0.9 m, one soft source, no fill.
+query SETTING {
+  place: "bare room with one north-facing window"
+  time_of_day: "late morning"
+  weather: "overcast, soft"
+  foreground: "out-of-focus sweater shoulder"
+  background: "pale plaster wall falling to shadow"
+  light_available: "single soft window, no fill"
+  subject_distance_m: 0.9
+}
+
+REASON: Warm, unguarded, a little tired — the second after a real laugh. First look lands on the lines around her eyes; emphasis is skin texture and light geometry.
+query REASON {
+  feeling: "warm, unguarded, a little tired"
+  story_beat: "the second after a real laugh"
+  first_look: "the lines around her eyes"
+  emphasis: "skin texture and light geometry"
+}
+
+FACTS: Grey-green eyes with one catch-light each, silver fine hair, pores, vellus hair, sun freckles, cheek capillaries, visible wool ply. No props, no text; oatmeal, bone, cool grey, warm skin.
+query FACTS {
+  hands: "out of frame"
+  eyes: "grey-green, wet, one catch-light each"
+  hair: "silver, fine, escaping at the temple"
+  skin: "pores, vellus hair, sun freckles, broken capillaries on the cheek"
+  fabric: "wool knit, visible ply, slight pilling"
+  props: "none"
+  text_on_screen: "none"
+  colours: "oatmeal, bone, cool grey, warm skin"
+}
+
+PHYSICS: She fills 0.18,0.06 to 0.86,0.92, eyes on the upper third, head and shoulders, wall behind. One locked-off frame: no path, no timing; temple hairs, knit ply, pore shadows.
+query PHYSICS {
+  frame_box: "0.18,0.06,0.86,0.92"
+  size_of_frame: "close-up filling 4:5"
+  depth_plane: "subject at 0.9 m, wall at 2.4 m"
+  from: "single frame, eyes on upper third"
+  to: "identical frame, still"
+  path: "none, locked off"
+  timing: "n/a, single frame"
+  covers: "head, shoulders, upper chest"
+  fine_detail: "temple hairs, knit ply, pore shadows"
+}
+
+DIRECTOR: 85 mm prime on a 35 mm body at T2.0, 1/125, near eye sharp, north window 45 degrees camera left as key, 1:3 fill, no rim, 5600 K, Portra 400 grade, fine grain. Still, because close size, 0.9 m and soft window light with skin emphasis ask for one held frame.
+query DIRECTOR {
+  camera: "35 mm SLR body, no grip"
+  lens: "85 mm prime"
+  focal_mm: 85
+  t_stop: "T2.0"
+  focus: "near eye, far ear falling off"
+  shutter: "1/125"
+  key: "north window, 45 degrees camera left, soft"
+  fill_ratio: "1:3"
+  rim: "none"
+  white_balance_k: 5600
+  grade: "Portra 400 print emulation, slight green shadows"
+  grain: "fine, visible in shadow"
+  movement: "none"
+  method: "still"
+  why: "close shot size, 0.9 m distance, soft window light and skin emphasis decide a still 85 mm at T2.0"
+}
+
+OUTPUT: One still, 4:5, 4096x5120, seed 4172, silent.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: 0
+  fps: 0
+  resolution: "4096x5120"
+  seed: 4172
+  audio: "none"
+}
+
+NEGATIVE: No plastic or airbrushed skin, extra fingers, symmetry-perfect face, flat flash, warped text, watermark, CGI, HDR halo.
+query NEGATIVE {
+  skin: "plastic skin, airbrushed, waxy, no pores"
+  hands: "extra fingers, mangled hands"
+  face: "symmetry-perfect, doll eyes, merged teeth"
+  light: "flat on-camera flash, hard specular"
+  text: "warped text, watermark"
+  other: "CGI, 3D render, HDR halo"
+}

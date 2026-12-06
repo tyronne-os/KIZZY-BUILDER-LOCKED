@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Direct Beryl Vanity from a terminal:  tools/vanity "new project Ocean"
+# Direct Kizzy Highclere from a terminal:  tools/vanity "new project Ocean"
 set -euo pipefail
 text="$*"
 [ -n "$text" ] || text="status"

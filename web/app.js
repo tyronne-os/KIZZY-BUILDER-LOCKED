@@ -75,7 +75,7 @@ function loadSession(){
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return;
     const data = JSON.parse(raw);
-    if(Array.isArray(data.messages)) S.messages = data.messages;
+    /* Messages come from the saved chat for the current mode, never from the browser's own copy. */
     if(data.mode) S.mode = data.mode;
     if(data.projectId) S.projectId = data.projectId;
     if(data.activeChatId) S.activeChatId = data.activeChatId;
@@ -186,9 +186,9 @@ async function boot() {
   const img = $('#kizzyAvatar');
   const selectVal = $('#vcExpert') ? $('#vcExpert').value : '';
   if (selectVal === 'tj') {
-    img.src = '/assets/kizzy-tj.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-tj-700.jpg?t=' + Date.now();
   } else {
-    img.src = '/assets/kizzy-task-face-tight.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-task-face-tight-700.jpg?t=' + Date.now();
   }
 }
 
@@ -300,11 +300,44 @@ function initDivider() {
 }
 
 /* ── chat / project manager ───────────────────────────────── */
+/* TJ chats and Task chats are separate: each mode lists and opens only its own (TJ, 2026-11-29). */
+const modeNow = () => (S.expert === 'tj' ? 'tj' : 'task');
+let shownMode = null, switchingChat = false;
+async function showModeChat() {
+  if (switchingChat || S.streaming) return;
+  switchingChat = true;
+  try {
+    const mode = modeNow();
+    await loadChatStore();
+    /* TJ carries on in its latest chat. Task opens only a chat made since the split, otherwise it is empty. */
+    const mine = S.chats.find((c) => c.id === S.activeChatId) || S.chats.find((c) => mode === 'tj' || c.split);
+    S.activeChatId = null; S.messages = []; S.tokens = 0; S.view = 'thread';
+    if (mine) await openChat(mine.id); else renderMessages();
+    shownMode = mode;
+    saveSession();
+  } finally { switchingChat = false; }
+}
+setTimeout(() => { setInterval(() => { if (modeNow() !== shownMode) showModeChat(); }, 400); }, 1500);
+/* A finished master prompt lands in this mode's chat. */
+window.addEventListener('kizzy-prompt', async (e) => {
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
+  S.view = 'thread';
+  S.messages.push({ role: 'assistant', content: e.detail.text, lane: modeNow() });
+  renderMessages(); persistActiveChat();
+});
+/* A finished master prompt lands in the open chat of this mode. */
+window.addEventListener('kizzy-prompt', async (e) => {
+  const r = e.detail, lane = modeNow();
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
+  S.messages.push({ role: 'user', content: `✦ Prompt: ${r.request}`, lane }, { role: 'assistant', content: `✦ ${r.kind} · ${r.target}${r.why ? ` · ${r.why}` : ''}\n\n${r.prompt}${r.note ? `\n\n${r.note}` : ''}`, lane });
+  S.view = 'thread'; renderMessages(); persistActiveChat();
+});
+
 async function loadChatStore() {
   try {
     const d = await api('/api/chats');
     S.projects = d.projects || [];
-    S.chats = d.chats || [];
+    S.chats = (d.chats || []).filter((c) => !c.mode || c.mode === modeNow()); // no mode: an older server still running
     if (d.clock) S.clock = d.clock;
     if (S.activeChatId && !S.chats.find((c) => c.id === S.activeChatId)) S.activeChatId = null;
   } catch (e) {
@@ -377,6 +410,27 @@ function updateKagglePowerIndicator() {
   updateBerylLights();
 }
 
+/* Home siren must go GREEN whenever a GPU is actually rented and billing — not only when Storyville
+   answers. TJ, 2026-12-05. Reads the same rented-server list that Bye Bebe uses (GET /api/bye). */
+function updateRentedSiren() {
+  fetch('/api/bye').then((r) => r.json()).then((d) => {
+    const up = Array.isArray(d.up) ? d.up : [];
+    const siren = document.getElementById('storyvilleSiren');
+    const text = document.getElementById('kaggleText');
+    const light = document.getElementById('kaggleLight');
+    if (!siren) return;
+    if (up.length) {
+      siren.classList.remove('siren-off', 'siren-warm', 'siren-fault');
+      siren.classList.add('siren-on');
+      siren.title = `Charging now: ${up.join(', ')}`;
+      if (light) light.className = 'kaggle-light kaggle-light-green';
+      if (text && /OFF|FAULT|WARMING|PARTLY/.test(text.textContent)) text.textContent = 'RENTED · CHARGING';
+    }
+  }).catch(() => {});
+}
+setTimeout(updateRentedSiren, 2000);
+setInterval(updateRentedSiren, 8000);
+
 function updateBerylLights() {
   fetch('/api/beryl/engines')
     .then((res) => res.json())
@@ -384,13 +438,13 @@ function updateBerylLights() {
       if (!d.ok) return;
       const wrap = document.getElementById('berylLight');
       if (!wrap) return;
-      /* One Kizzy Vanity light: green when either engine is ready, amber while one is starting. */
+      /* One Kizzy Highclere light: green when either engine is ready, amber while one is starting. */
       const states = [d.flagship, d.standard].filter(Boolean);
       const dot = states.some((e) => e.state === 'ready') ? 'green'
         : states.some((e) => ['starting', 'partial'].includes(e.state)) ? 'amber'
         : states.every((e) => e.state === 'fault') ? 'fault' : 'red';
       wrap.querySelector('.kaggle-light').className = `kaggle-light kaggle-light-${dot}`;
-      wrap.title = `Kizzy Vanity\nFlagship: ${d.flagship?.detail || '—'}\nStandard: ${d.standard?.detail || '—'}`;
+      wrap.title = `Kizzy Highclere\nFlagship: ${d.flagship?.detail || '—'}\nStandard: ${d.standard?.detail || '—'}`;
     })
     .catch(() => {});
 }
@@ -464,6 +518,7 @@ function persistActiveChat() {
 async function openChat(id) {
   try {
     const d = await api('/api/chats/' + encodeURIComponent(id));
+    if (d.chat.mode && d.chat.mode !== modeNow()) { S.activeChatId = null; S.messages = []; renderMessages(); return; }
     S.activeChatId = id;
     S.messages = d.chat.messages || [];
     S.tokens = d.chat.tokens || 0;
@@ -477,7 +532,7 @@ async function openChat(id) {
 
 async function newChat(projectId = S.projectId || 'default') {
   try {
-    const d = await api('/api/chats', { method: 'POST', body: { projectId, title: 'New chat' } });
+    const d = await api('/api/chats', { method: 'POST', body: { projectId, title: 'New chat', mode: modeNow() } });
     S.chats.unshift(d.chat);
     S.activeChatId = d.chat.id;
     S.projectId = d.chat.projectId;
@@ -971,7 +1026,7 @@ function updateLenLabel() {
   if (!lab) return;
   const t = sec >= 60 ? `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s` : `${sec}s`;
   const eng = document.getElementById('cEngine')?.value;
-  if (eng) { // Kizzy Vanity: 5 s shots
+  if (eng) { // Kizzy Highclere: 5 s shots
     const shots = Math.ceil(sec / 5);
     const cut = document.getElementById('cFilmMode')?.value === 'cut';
     const mins = eng === 'flagship' ? (cut ? 7 : shots * 6.5) : shots;
@@ -999,7 +1054,8 @@ document.getElementById('cFps')?.addEventListener('change', updateLenLabel);
 async function createFromComposer(text, kind) {
   const input = $('#input');
   input.value = ''; autosize();
-  if (!S.activeChatId) await newChat(S.projectId || 'default');
+  if (shownMode !== modeNow()) await showModeChat();
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
   S.view = 'thread';
   window.stage?.work();
   S.messages.push({ role: 'user', content: `${kind === 'video' ? '🎬' : '🖼'} ${text}` });
@@ -1027,7 +1083,7 @@ async function createFromComposer(text, kind) {
       const engine = $('#cEngine')?.value || 'lite';
       const flagship = engine === 'flagship';
       if (engine === 'standard' && window.REF_IMAGES.length && !hasScenes && seconds <= 5) {
-        // Kizzy Vanity: one 5 s shot. FLAGSHIP = Kandinsky 6 Pro 1080p + audio; off = Wan 2.2 Standard (needs a reference).
+        // Kizzy Highclere: one 5 s shot. FLAGSHIP = Kandinsky 6 Pro 1080p + audio; off = Wan 2.2 Standard (needs a reference).
         msg.content = '● Standard render on ZeroGPU (~40 s)…';
         updateLastMessage();
         r = await api('/api/diffusion/video', { method: 'POST', body: {
@@ -1113,11 +1169,25 @@ async function send() {
   /* "hi bebe" / "bye bebe" typed on their own make or destroy her server instead of going to a model. */
   if (window.kizzyBebe?.(text)) { const box = $('#input'); if (box) box.value = ''; return; }
 
-  if (!S.activeChatId) await newChat(S.projectId || 'default');
+  if (shownMode !== modeNow()) await showModeChat();
+  if (!S.chats.some((c) => c.id === S.activeChatId)) await newChat(S.projectId || 'default');
   const active = S.chats.find((c) => c.id === S.activeChatId);
   if (active && active.title === 'New chat') active.title = localTitle(text);
   S.view = 'thread';
   S.projectId = active?.projectId || S.projectId;
+
+  /* "/ds <task>" hands the task to DeepSeek (Kizzy Lead on the Vultr account); the On Site board follows it live. "/ds stop" stops it. */
+  const ds = /^\/(?:ds|deepseek)\b\s*([\s\S]*)$/i.exec(text);
+  if (ds) {
+    const ask = ds[1].trim();
+    const r = /^stop$/i.test(ask)
+      ? await fetch('/api/tether/stop', { method: 'POST' }).then((x) => x.json()).catch((e) => ({ ok: false, error: String(e) }))
+      : await fetch('/api/tether/assign', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: ask || 'Take the Start here item in the briefing.' }) }).then((x) => x.json()).catch((e) => ({ ok: false, error: String(e) }));
+    S.messages.push({ role: 'user', content: text, lane: S.expert });
+    S.messages.push({ role: 'assistant', content: r.ok ? (/^stop$/i.test(ask) ? 'Stopped DeepSeek.' : 'DeepSeek has it. Watch him live on the On Site page: /on-site.html') : `DeepSeek did not start: ${r.error}`, lane: S.expert });
+    renderMessages(); saveSession(); persistActiveChat();
+    return;
+  }
 
   /* Each turn remembers its mode, so words said in TJ mode never travel with a Task request to a hosted model. */
   const lane = S.expert;
@@ -1812,7 +1882,7 @@ function setTab(name) {
   $$('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === name));
   $$('.panel').forEach((p) => p.classList.toggle('on', p.id === 'panel-' + name));
   const centerMode = $('#centerMode');
-  if (centerMode) centerMode.textContent = ({dv:'DIRECTORS VIEW',browser:'BROWSER',files:'FILES',builder:'BUILDER',studio:'VOICE STUDIO',outputs:'DIFFUSION'})[name] || name.toUpperCase();
+  if (centerMode) centerMode.textContent = ({dv:'DIRECTORS VIEW',browser:'BROWSER',files:'FILES',builder:'HARNESS',studio:'VOICE STUDIO',outputs:'DIFFUSION'})[name] || name.toUpperCase();
   if (name === 'files') loadFiles($('#filePath').value);
   if (name === 'browser') refreshBrowserShot();
   if (name === 'builder') loadBuilderStatus();
@@ -2082,7 +2152,66 @@ async function openAdmin() {
   await loadAdminVoices();
   await runSecurityDaily();
   setAdminTab('chat');
+  wireAdminModel(); updateAdminModel();
   $('#admin').classList.add('show');
+}
+
+/* Model & provider in Settings: the same model the composer uses, now reachable from the Settings button. */
+function wireAdminModel() {
+  const sel = $('#adminModel'); if (!sel || sel.dataset.wired) return; sel.dataset.wired = '1';
+  sel.addEventListener('change', async () => {
+    const id = sel.value;
+    await setSelectedModel(id);
+    const composer = $('#modelSelect'); if (composer) composer.value = id;
+    renderModelMenu();
+    updateAdminModel();
+  });
+  $('#adminModelKey')?.addEventListener('click', () => {
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    if (m) promptProviderKey(m.provider);
+  });
+  $('#adminModelKey')?.addEventListener('click', () => {
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    if (m) promptProviderKey(m.provider);
+  });
+  $('#adminModelKeySave')?.addEventListener('click', async () => { // inline paste -> save -> confirm user + usage owed -> one store for all
+    const inp = $('#adminModelKeyInput'), st = $('#adminModelKeyStatus');
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    const provider = m ? m.provider : 'vultr-inference';
+    const key = (inp?.value || '').trim();
+    if (!key) { if (st) st.textContent = 'Paste a key first.'; return; }
+    if (st) st.textContent = 'Checking…';
+    let saved = false;
+    try { saved = (await api('/api/byo/connect', { method: 'POST', body: { id: provider, key } })).ok; } catch {} // serverless/byo store, never echo key
+    // confirm the account + usage/owed on the key's provider, without reading the key back
+    let line = saved ? `Saved to ${provider}.` : `Save failed for ${provider}.`;
+    try {
+      const h = await (await fetch('/api/director/health')).json();
+      const row = (h.providers || []).find((x) => new RegExp(provider.replace(/[^a-z0-9]/gi, ''), 'i').test((x.name || '').replace(/[^a-z0-9]/gi, '')));
+      if (row) line += row.ok ? ' Account confirmed.' : ` Account check: ${row.why || 'not verified'}.`;
+    } catch {}
+    try { const acct = await api(`/api/${provider}/account`).catch(() => null); if (acct && (acct.credit || acct.balance || acct.owed || acct.pending)) line += ` Usage: credit ${acct.credit ?? acct.balance ?? '?'}, owed ${acct.owed ?? acct.pending ?? 0}.`; } catch {}
+    if (inp) inp.value = '';
+    if (st) st.textContent = line + ' Saved to your key store for all Kizzy use; not printed.';
+    updateAdminModel();
+  });
+  $('#adminModelKeyClear')?.addEventListener('click', async () => { // clear input + any stored key
+    const inp = $('#adminModelKeyInput'), st = $('#adminModelKeyStatus');
+    const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+    const provider = m ? m.provider : 'vultr-inference';
+    if (inp) inp.value = '';
+    try { await api('/api/byo/disconnect', { method: 'POST', body: { id: provider } }); } catch {}
+    try { await api('/api/providers/key', { method: 'POST', body: { provider, apiKey: '' } }); } catch {}
+    if (st) st.textContent = `Cleared ${provider}. Key removed.`;
+  });
+}
+function updateAdminModel() {
+  const sel = $('#adminModel'); if (!sel) return;
+  sel.innerHTML = (S.modelCatalog || []).map((m) => `<option value="${esc(m.id)}">${esc(m.label)}${m.heavy ? ' ⚡' : ''}</option>`).join('');
+  sel.value = S.selectedModel || (S.modelCatalog[0]?.id || '');
+  const cur = $('#adminModelCurrent'); if (cur) cur.textContent = currentModelLabel();
+  const m = (S.modelCatalog || []).find((x) => x.id === sel.value);
+  const prov = $('#adminModelProvider'); if (prov) prov.textContent = m ? `provider: ${m.provider}` : '';
 }
 
 async function setAdminTab(name) {
@@ -2341,11 +2470,37 @@ function wireUI() {
     $$('.chat-tab-panel').forEach(p => p.classList.toggle('on', p.id === 'chatTab-' + name));
     if (name === 'projects') renderProjectsTab();
     if (name === 'brain') { updateBrain(); syncBrainModeButtons(); }
+    if (name === 'staff') loadStaffPreview();
     localStorage.setItem('kizzy.chatTab', String(name));
   }
   $$('.chat-tab').forEach(t => t.addEventListener('click', () => setChatTab(t.dataset.chatTab)));
   const savedTab = localStorage.getItem('kizzy.chatTab');
   setChatTab(savedTab && ['chat','projects','brain','staff'].includes(savedTab) ? savedTab : 'chat');
+
+  async function loadStaffPreview() {
+    const wrap = document.getElementById('staff-shelf-preview');
+    if (!wrap) return;
+    try {
+      const shelf = await fetch('/api/library').then(r => r.json());
+      const seated = shelf.filter(s => !s.empty).slice(0, 8);
+      wrap.innerHTML = seated.length ? '' : '<span style="color:#3a3028;font-size:.72rem">No staff seated yet — open The Shelf to add them.</span>';
+      seated.forEach(s => {
+        const chip = document.createElement('a');
+        chip.href = `/dr-jekyll.html?model=${encodeURIComponent(s.model)}&provider=${encodeURIComponent(s.provider)}&persona=${encodeURIComponent(s.persona||'')}&slot=${s.slot}`;
+        chip.style.cssText = 'display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border-radius:6px;background:#1a1a2a;border:1px solid #2a2a3a;color:#c8b89a;font-size:.7rem;text-decoration:none;white-space:nowrap';
+        chip.title = s.model;
+        chip.textContent = s.persona || s.model.split('/').pop();
+        wrap.appendChild(chip);
+      });
+      if (seated.length) {
+        const more = document.createElement('a');
+        more.href = '/library.html';
+        more.style.cssText = 'display:inline-flex;align-items:center;padding:.3rem .6rem;border-radius:6px;background:none;border:1px dashed #2a2a3a;color:#4a4a5a;font-size:.7rem;text-decoration:none';
+        more.textContent = `+${shelf.filter(s=>!s.empty).length - seated.length} more →`;
+        wrap.appendChild(more);
+      }
+    } catch { wrap.innerHTML = '<span style="color:#3a3028;font-size:.72rem">Could not load staff.</span>'; }
+  }
 
   // Brain: update provider display when provider/model change
   function updateBrain() {
@@ -3107,14 +3262,14 @@ function setVoiceMode(mode) {
   const sel = $('#vcExpert');
   const showMe = $('#vcShowMe');
   if (mode === 'tj') {
-    img.src = '/assets/kizzy-tj.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-tj-700.jpg?t=' + Date.now();
     vc.expert = 'tj';
     if (sel) sel.value = 'tj';
     btnTask.classList.remove('on'); btnTJ.classList.add('on');
     if (showMe) showMe.classList.add('visible');
     toast('TJ MODE — uncensored premium voice agent', '');
   } else {
-    img.src = '/assets/kizzy-task-face-tight.jpg?t=' + Date.now();
+    img.src = '/assets/kizzy-task-face-tight-700.jpg?t=' + Date.now();
     vc.expert = 'task';
     if (sel) sel.value = 'task';
     btnTask.classList.add('on'); btnTJ.classList.remove('on');
@@ -4002,3 +4157,24 @@ document.querySelectorAll('.ks-nav').forEach((b) => b.addEventListener('click', 
   if (where === 'gallery') { renderKSAssets(); document.getElementById('ksAssets')?.scrollIntoView({ behavior: 'smooth' }); return; }
   document.getElementById('ksPrompt')?.focus();
 }));
+
+/* Drop-down for the chat menu (2026-12-05): fold tabs; remember choice; nothing covers Kizzy. */
+(() => {
+  const drop = $('#chatTabsDrop'), tabs = $('#chatTabs'); if (!drop || !tabs) return;
+  const KEY = 'kz.chatTabsDropped';
+  const apply = (on) => { tabs.classList.toggle('dropped', on); drop.setAttribute('aria-expanded', String(!on)); drop.textContent = on ? '▾' : '▴'; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {} };
+  let on = false; try { on = localStorage.getItem(KEY) === '1'; } catch {}
+  apply(on);
+  drop.addEventListener('click', () => apply(!tabs.classList.contains('dropped')));
+  // also fold the Brain/Expert/Model/Power pane
+})();
+
+/* Drop-down for the Brain pane (Expert / Model / Power / Mode / Dispatch), 2026-12-05 */
+(() => {
+  const drop = $('#brainDrop'); const pane = document.querySelector('.brainPane'); if (!drop || !pane) return;
+  const KEY = 'kz.brainDropped';
+  const apply = (on) => { pane.classList.toggle('dropped', on); drop.setAttribute('aria-expanded', String(!on)); drop.textContent = on ? '▾' : '▴'; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {} };
+  let on = false; try { on = localStorage.getItem(KEY) === '1'; } catch {}
+  apply(on);
+  drop.addEventListener('click', () => apply(!pane.classList.contains('dropped')));
+})();

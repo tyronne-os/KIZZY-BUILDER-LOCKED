@@ -1,0 +1,104 @@
+PRIMA_DONNA: A koi conjured from sumi and vermilion ink in still water, proving a dispersion can read as an animal with intent.
+query PRIMA_DONNA {
+  star: "a koi formed from a bloom of sumi and vermilion ink in still water"
+  kind: "thing"
+  purpose: "show ink dispersing into a living koi that swims out of frame"
+  must_read_as: "wet sumi ink on paper come alive in water, not a real fish"
+  featured_by: "65 mm macro cinema lens, close focus"
+}
+
+WHO: One newly formed koi, zero seconds old, with a translucent ink body, feathering fins and a single gold-leaf eye.
+query WHO {
+  subject: "a koi conjured from black and vermilion ink in still water"
+  age: "newly formed, 0 seconds old"
+  look: "translucent ink body, feathering fins, one gold-leaf fleck eye"
+  wardrobe: "none — bare ink"
+  expression: "serene, alive, faintly curious"
+  action: "completes its form, flutters gills once, swims out of frame"
+  shot_size: "macro close-up"
+  subject_count: "1"
+}
+
+SETTING: A clear glass tank of still water on black velvet at night, no air movement, silk-diffused key top-left at 3.5:1.
+query SETTING {
+  place: "clear glass tank of still water on black velvet"
+  time_of_day: "night studio"
+  weather: "none, still air"
+  foreground: "a few suspended ink filaments and dust motes"
+  background: "deep charcoal void with faint paper-fibre texture"
+  light_available: "diffused silk key top-left, black negative fill right, 3.5:1"
+  subject_distance_m: "0.35"
+}
+
+REASON: The shot exists for the half-second when the tail separates from the cloud and the ink becomes an animal.
+query REASON {
+  feeling: "quiet astonishment"
+  story_beat: "ink becomes animal and leaves"
+  first_look: "the single gold-leaf eye"
+  emphasis: "the tail separating from the ink cloud at 5 s"
+}
+
+FACTS: No hands or human face; one gold-leaf eye, no hair or fabric, and a wet-on-wet ink surface with 200+ feathering filaments.
+query FACTS {
+  hands: "none"
+  eyes: "one gold-leaf fleck eye with a black pupil"
+  hair: "none"
+  skin: "not applicable — ink surface with wet-on-wet blooms"
+  fabric: "none"
+  props: "glass tank, black velvet, a single glass dropper"
+  text_on_screen: "none"
+  colours: "sumi black, vermilion, indigo, one gold fleck, warm grey water"
+}
+
+PHYSICS: At 0.35 m inside frame_box 0.18,0.22,0.82,0.78, the cloud condenses to a head by 2 s, the tail flick lands at 5 s / x=0.62, y=0.58, and the koi exits right at 9.5 s.
+query PHYSICS {
+  frame_box: "0.18,0.22,0.82,0.78"
+  size_of_frame: "koi spans 60% of frame width"
+  depth_plane: "mid-water, 0.35 m from lens"
+  from: "ink cloud centred at x=0.50, y=0.55"
+  to: "koi exits frame right at x=0.95, y=0.40"
+  path: "cloud to head 0–2 s, body draws out 2–5 s, tail flick at 5 s / x=0.62, y=0.58, then right and up to exit at 9.5 s"
+  timing: "10 s single take"
+  covers: "full frame"
+  fine_detail: "200+ ink filaments, meniscus line at top, dust motes, one gill flutter at 3 s"
+}
+
+DIRECTOR: A 65 mm macro prime at T2.8, 180° shutter, focus racking from cloud to gold eye at 2 s, diffused top-left key with black negative fill at 3.5:1, print-emulation grade.
+query DIRECTOR {
+  camera: "ARRI Alexa 35"
+  lens: "65 mm macro prime, close focus, gentle focus falloff"
+  focal_mm: "65"
+  t_stop: "2.8"
+  focus: "shallow depth of field, rack from ink cloud to gold eye at 2 s, then hold"
+  shutter: "180° / 1/48 s at 24 fps"
+  key: "diffused silk key top-left"
+  fill_ratio: "3.5:1 with black negative fill right"
+  rim: "faint cool rim from behind at 1/8"
+  white_balance_k: "5600"
+  grade: "print-emulation grade, Kodak 2383 LUT, no clipping, fine organic grain, no hyper-HDR or synthetic sharpening"
+  grain: "fine 35 mm grain"
+  movement: "slow 5% push-in over 10 s, then drift right with the koi"
+  method: "motion"
+  why: "macro shot size, 0.35 m subject distance and emphasis on the tail separation choose motion with a 65 mm macro at T2.8, 3.5:1 diffused key and print-emulation grade"
+}
+
+OUTPUT: 10 s, 16:9, 4K, 24 fps, water hum and one low cello note at the tail flick.
+query OUTPUT {
+  medium: "motion"
+  ratio: "16:9"
+  seconds: "10"
+  fps: "24"
+  resolution: "4K"
+  seed: "7314"
+  audio: "subtle water hum, one low cello note at the 5 s tail flick"
+}
+
+NEGATIVE: No human skin, hands or face; no raw overhead sun or hard hotspots; no text, cartoon outlines, CGI sheen, hyper-HDR or extra fish.
+query NEGATIVE {
+  skin: "no human skin"
+  hands: "no hands"
+  face: "no human face"
+  light: "no raw overhead sun, no hard specular hotspots, no flat on-camera flash"
+  text: "no text, no watermark"
+  other: "no cartoon outlines, no CGI plastic sheen, no waxy or oily sheen, no hyper-HDR, no synthetic sharpening, no extra fish"
+}

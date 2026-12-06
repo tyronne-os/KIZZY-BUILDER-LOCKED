@@ -1,0 +1,104 @@
+PRIMA_DONNA: A luxury automatic watch is the star, selling brushed-and-polished finish and water resistance from a low three-quarter hero angle.
+query PRIMA_DONNA {
+  star: "a single luxury automatic watch"
+  kind: "thing"
+  purpose: "sell the brushed-and-polished finish and water resistance"
+  must_read_as: "a real luxury dive watch, not a catalogue cutout"
+  featured_by: "low three-quarter hero angle with the crystal drop catching the key"
+}
+
+WHO: One new 40 mm steel watch, deep green sunburst dial, sapphire crystal, rests on wet slate with one bead on the crystal; close-up product hero.
+query WHO {
+  subject: "a luxury automatic watch"
+  age: "new"
+  look: "40 mm brushed steel case, polished bezel, deep green sunburst dial, applied indices, sapphire crystal"
+  wardrobe: "brushed steel bracelet with polished centre links"
+  expression: "none; dial reads calm and precise"
+  action: "resting on wet slate, one water bead on the crystal"
+  shot_size: "close-up product hero"
+  subject_count: "1"
+}
+
+SETTING: Dark studio tabletop, wet black slate, controlled light, water sheen foreground, charcoal falloff behind, diffused key, negative fill and rim at 0.45 m.
+query SETTING {
+  place: "dark studio tabletop, wet black slate slab"
+  time_of_day: "controlled studio, no daylight"
+  weather: "none, indoor"
+  foreground: "water sheen and a few beads on slate"
+  background: "deep charcoal falloff"
+  light_available: "controlled strobe: diffused key, negative fill, rim strip"
+  subject_distance_m: "0.45"
+}
+
+REASON: Quietly expensive and precise, the beat after a dive; first look is the crystal drop, emphasis on polished steel against wet stone.
+query REASON {
+  feeling: "quiet precision and expensive calm"
+  story_beat: "the moment after a dive, water still beading"
+  first_look: "the single water bead on the crystal"
+  emphasis: "material contrast: polished steel, brushed steel, wet stone"
+}
+
+FACTS: Hands at 10:10 with lume fill, no on-screen text; deep green, steel grey, black slate, cool white highlights; bead, slate grain, faint mist.
+query FACTS {
+  hands: "hour, minute and seconds hands set to 10:10, lume-filled"
+  eyes: "n/a"
+  hair: "n/a"
+  skin: "n/a"
+  fabric: "n/a"
+  props: "single water bead, slate grain, faint mist"
+  text_on_screen: "none"
+  colours: "deep green dial, steel grey, black slate, cool white highlights"
+}
+
+PHYSICS: Frame box 0.12,0.10,0.88,0.90; watch fills 55% of width on the front plane, slate receding; bead meniscus, brushed grain, bezel knurling, sapphire AR tint.
+query PHYSICS {
+  frame_box: "0.12,0.10,0.88,0.90"
+  size_of_frame: "watch fills about 55% of width"
+  depth_plane: "front third, slate recedes"
+  from: "n/a"
+  to: "n/a"
+  path: "n/a"
+  timing: "n/a"
+  covers: "n/a"
+  fine_detail: "bead meniscus, brushed grain direction, bezel knurling, sapphire AR tint"
+}
+
+DIRECTOR: 85 mm macro at T2.8, 1/100 s, focus on bead and dial; diffused key camera left at 45°, 3:1 negative fill right, rim behind right, 5600 K; print-emulation grade, gentle rolloff, no clipping, fine grain.
+query DIRECTOR {
+  camera: "large-format cinema camera"
+  lens: "85 mm macro prime"
+  focal_mm: "85"
+  t_stop: "2.8"
+  focus: "bead and dial, shallow falloff to slate"
+  shutter: "1/100 s, 180-degree"
+  key: "diffused softbox camera left at 45°"
+  fill_ratio: "3:1 with negative fill camera right"
+  rim: "strip light behind right"
+  white_balance_k: "5600"
+  grade: "print-emulation grade, gentle highlight rolloff, no clipping, fine organic grain, no synthetic sharpening"
+  grain: "fine organic"
+  movement: "none"
+  method: "still"
+  why: "close-up shot_size, 0.45 m subject distance, controlled light and material emphasis, medium still → still with 85 mm macro"
+}
+
+OUTPUT: Commercial product still, 4:5, 4096x5120, seed 4127, no audio.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "4127"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra fingers, warped text, logos, duplicate watch, dry slate, dust, clutter, flat flash or blown highlights.
+query NEGATIVE {
+  skin: "no plastic skin"
+  hands: "no extra fingers"
+  face: "none"
+  light: "no flat on-camera flash, no blown highlights, no hard shadows"
+  text: "no logos, no brand names, no warped text"
+  other: "no duplicate watch, no floating watch, no dry slate, no dust, no clutter"
+}

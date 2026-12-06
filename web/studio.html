@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kizzy Vanity Studio</title>
+<title>Kizzy Highclere Studio</title>
 <link rel="stylesheet" href="studio.css">
 <script>if (new URLSearchParams(location.search).get('shot') === '1') document.documentElement.classList.add('kz-shot');</script>
 <style>html.kz-shot .messages, html.kz-shot .admin-messages, html.kz-shot #adminMessages, html.kz-shot .chat-list, html.kz-shot #chatList,
@@ -15,8 +16,8 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 <!-- ═════════ top bar: brand · workspaces · engine ═════════ -->
 <header class="topbar">
   <button class="homebtn" id="homeBtn" title="Back to Kizzy" aria-label="Back to Kizzy">⌂ Home</button>
-  <a class="homebtn sitelink" href="/studio.html" target="_top" aria-current="page">Vanity</a><a class="homebtn sitelink" href="/holla.html" target="_top">Holla</a><a class="homebtn sitelink" href="/krewe.html" target="_top">Krewe</a><a class="homebtn sitelink" href="/#utilities" target="_top">Utilities</a>
-  <div class="brand"><span class="bk">K</span>izzy&nbsp;<em>Vanity</em></div>
+  <kz-nav></kz-nav>
+  <div class="brand"><span class="bk">K</span>izzy&nbsp;<em>Highclere</em></div>
   <nav id="nav" aria-label="Studio">
     <button data-view="create" class="on">Generate</button>
     <button data-view="script">Script Studio</button>
@@ -48,6 +49,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <div class="pcount"><span class="engineTag" id="engineTag"></span><span><span id="pCount">0</span> characters</span></div>
       <textarea id="prompt" rows="3" aria-label="Shot prompt" placeholder="Who stays in frame · one action · expression · light and camera · Audio: &quot;words&quot;, sounds. No music."></textarea>
       <div class="genwrap">
+        <button class="go" id="direct" title="Kizzy Director: rewrite to the standard, then confirm">Direct</button>
         <button class="go" id="render">Render</button>
       </div>
     </div>
@@ -123,14 +125,14 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 
   <!-- ═════════ center: the workspace views ═════════ -->
   <main class="center">
-    <div class="ctitle"><span id="title">What are we shooting today?</span></div>
+    <div class="ctitle"><span id="title">What are we shooting today?</span><button type="button" class="iconbtn" id="stageFold" title="Fold the preview panel" aria-label="Fold the preview panel" aria-expanded="true">⌄</button></div>
 
     <section id="v-create" class="view on">
       <div class="stage" id="stage"><div class="empty">Your render appears here</div></div>
     </section>
 
     <section id="v-backend" class="view">
-      <iframe id="backendFrame" title="Kizzy Vanity backend" data-src="/vanity-backend.html?embed=1"></iframe>
+      <iframe id="backendFrame" title="Kizzy Highclere backend" data-src="/highclere-backend.html?embed=1"></iframe>
     </section>
 
     <section id="v-script" class="view">
@@ -205,10 +207,31 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
         <button type="button" class="go" id="eBebe">Hi Bebe</button>
         <button type="button" class="go bye" id="eByeAll" hidden>Bye Bebe</button>
         <span class="muted small" id="eHint"></span>
+        <span class="egrow"></span>
+        <button type="button" class="iconbtn" id="eFold" title="Fold the composer down / open it" aria-label="Fold composer">▾</button>
       </div>
-      <div class="erow">
+      <div class="erow ecompose">
         <label class="btn" id="ePicBtn"><span id="ePic">＋ Picture</span><input type="file" id="eFile" accept="image/png,image/jpeg,image/webp" hidden></label>
-        <textarea id="eText" rows="2" aria-label="What happens" placeholder="What happens… (Enter renders · Shift+Enter new line · paste or drop a picture)"></textarea>
+        <div class="ebox">
+          <textarea id="eText" rows="2" aria-label="What happens" placeholder="What happens… (Enter renders · Shift+Enter new line · paste or drop a picture)"></textarea>
+          <div class="efmt" role="toolbar" aria-label="Render format">
+            <span class="seg" role="group" aria-label="Aspect ratio">
+              <button type="button" data-ratio="16:9" class="on" title="Wide 16:9">16:9</button>
+              <button type="button" data-ratio="9:16" title="Tall 9:16">9:16</button>
+              <button type="button" data-ratio="1:1" title="Square 1:1">1:1</button>
+            </span>
+            <label class="epick" title="Each 5 s is one shot; a longer clip costs more">Length
+              <select id="eLen"><option value="15">15 s</option><option value="30">30 s</option></select>
+            </label>
+            <label class="epick" title="-1 picks a new seed every render">Seed
+              <input id="eSeed" type="number" min="-1" inputmode="numeric" value="-1">
+              <button type="button" class="iconbtn" id="eSeedRand" title="Random seed" aria-label="Random seed">🎲</button>
+            </label>
+            <span class="egrow"></span>
+            <span class="ecount" id="eCount">0</span>
+            <button type="button" class="eclear" id="eClear" hidden title="Clear the words">✕</button>
+          </div>
+        </div>
         <button type="button" class="go" id="eSend">Render</button>
       </div>
       <label class="eok" id="eOkRow" hidden><input type="checkbox" id="eOk"> This picture is a synthetic character I made, or an adult who agreed to explicit use.</label>
@@ -229,14 +252,14 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <label class="hall" title="Select every item"><input type="checkbox" id="hAll"> all</label>
     </div>
     <div class="strip" id="strip"></div>
-    <div class="empty small" id="histEmpty">Pictures and videos you make this session show here.</div>
+    <div class="empty small" id="histEmpty">What you save this session shows here. Press ★ Save on a render.</div>
   </aside>
 </div>
 
 <!-- ═════════ bottom dock ═════════ -->
 <section class="dock" id="dock">
   <div class="dtabs" role="tablist">
-    <button role="tab" data-dock="gallery" class="on">Gallery</button>
+    <button role="tab" data-dock="gallery" class="on">Portfolio</button>
     <button role="tab" data-dock="engines">Engines</button>
     <span class="dspacer"></span>
     <button class="iconbtn" id="dockToggle" title="Collapse the dock" aria-label="Collapse the dock">⇓</button>
@@ -246,7 +269,7 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
       <div class="pills">
         <input id="gSearch" class="grow" type="search" placeholder="Search prompts, names, engine, project…" aria-label="Search gallery">
         <label>Project <select id="gProject"><option value="">All</option></select></label>
-        <label>Type <select id="gType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option></select></label>
+        <label>Type <select id="gType"><option value="">Everything</option><option value="video">Videos</option><option value="image">Images</option><option value="unsaved">Unsaved renders</option></select></label>
         <button id="gPrev">←</button><span id="gPage" class="note" role="status"></span><button id="gNext">→</button>
       </div>
       <div class="ggrid" id="gGrid"></div>
@@ -299,9 +322,14 @@ html.kz-shot [style*="background-image"] { background-image: none !important; }<
 <script src="gallery.js"></script>
 <script src="studio-ui.js"></script>
 <script src="estate-bar.js"></script>
+<script src="tj-prompt.js"></script>
+<script src="director.js"></script>
 <script src="invoices.js"></script>
 <script src="history.js"></script>
 <script src="fullview.js"></script>
 <script src="/kizzy-follow.js"></script>
+<script src="/kizzy-off.js"></script>
+<script src="/kizzy-relay.js"></script>
+<script src="/kizzy-nav.js"></script>
 </body>
 </html>

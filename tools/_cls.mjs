@@ -1,0 +1,11 @@
+import { findChrome } from './webperf.mjs';
+const { default: lighthouse } = await import('lighthouse');
+const chromeLauncher = await import('chrome-launcher');
+const chrome = await chromeLauncher.launch({ chromePath: findChrome(), chromeFlags: ['--headless=new','--no-sandbox','--disable-gpu'] });
+const page = process.argv[2] || 'index.html';
+const r = await lighthouse(`http://127.0.0.1:8099/${page}`, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'], formFactor: 'desktop', screenEmulation: { mobile:false, width:1350, height:940, deviceScaleFactor:1, disabled:false }, throttlingMethod: 'simulate' });
+const a = r.lhr.audits;
+console.log('CLS', a['cumulative-layout-shift'].numericValue.toFixed(3));
+for (const it of (a['layout-shift-elements']?.details?.items||[])) console.log('CLS el:', (it.node?.selector||'').slice(0,140), 'score', it.score);
+for (const [k,v] of Object.entries(a)) if (/lcp-breakdown|largest-contentful-paint-element/.test(k)) console.log(k, JSON.stringify(v.details||{}).slice(0,900));
+await chrome.kill();

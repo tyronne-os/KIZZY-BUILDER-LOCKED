@@ -1,0 +1,104 @@
+PRIMA_DONNA: A woman in her sixties is the star; the purpose is a close portrait of a lived-in face in soft window light. She must read as a real person caught mid-thought.
+query PRIMA_DONNA {
+  star: "woman in her sixties"
+  kind: "person"
+  purpose: "close portrait of a lived-in face in window light"
+  must_read_as: "a real person caught mid-thought"
+  featured_by: "window light and wool knit texture"
+}
+
+WHO: One woman, 64, deep laugh lines, wry half-smile, turns slightly toward the window in an oatmeal wool crewneck. Close-up, one subject.
+query WHO {
+  subject: "woman"
+  age: "64"
+  look: "deep laugh lines, weathered skin, silver hair"
+  wardrobe: "oatmeal wool crewneck sweater"
+  expression: "wry half-smile"
+  action: "turning slightly toward the window"
+  shot_size: "close-up"
+  subject_count: "1"
+}
+
+SETTING: A quiet room beside a tall window, late afternoon overcast, curtain edge foreground, dim wall behind. Diffused daylight only, subject at 0.9 m.
+query SETTING {
+  place: "quiet room beside a tall window"
+  time_of_day: "late afternoon"
+  weather: "overcast"
+  foreground: "edge of a linen curtain"
+  background: "dim interior wall"
+  light_available: "diffused window light"
+  subject_distance_m: "0.9"
+}
+
+REASON: Warmth and recognition; the beat is a pause between sentences. The first look lands on the eyes, emphasis on skin texture and laugh lines.
+query REASON {
+  feeling: "warmth and recognition"
+  story_beat: "a pause between sentences"
+  first_look: "the eyes"
+  emphasis: "skin texture and laugh lines"
+}
+
+FACTS: Hands out of frame, catch-light in both eyes, loose silver strands at the temple. Pores and fine hair read, knit weave reads, colours oatmeal, grey, warm brown.
+query FACTS {
+  hands: "out of frame"
+  eyes: "catch-light in both"
+  hair: "silver, loose strands at temple"
+  skin: "pores and fine hair"
+  fabric: "wool knit weave visible"
+  props: "none"
+  text_on_screen: "none"
+  colours: "oatmeal, grey, warm brown"
+}
+
+PHYSICS: Head and shoulders fill the 4:5 frame from 0.18,0.08 to 0.86,0.92 on the subject plane. Fine detail holds temple hairs and knit loops at the collar.
+query PHYSICS {
+  frame_box: "0.18,0.08,0.86,0.92"
+  size_of_frame: "head and shoulders fill"
+  depth_plane: "subject plane"
+  from: "n/a"
+  to: "n/a"
+  path: "n/a"
+  timing: "n/a"
+  covers: "face and sweater collar"
+  fine_detail: "individual hairs at temple, knit loops at collar"
+}
+
+DIRECTOR: 85 mm prime at T2.5, cinema body, 180-degree shutter, focus on the near eye; diffused window key from camera left, negative fill 3.5:1, Portra 400 print-emulation grade, fine grain. Static still.
+query DIRECTOR {
+  camera: "cinema camera"
+  lens: "85mm prime"
+  focal_mm: "85"
+  t_stop: "2.5"
+  focus: "near eye"
+  shutter: "180-degree"
+  key: "diffused window light from camera left"
+  fill_ratio: "3.5:1"
+  rim: "none"
+  white_balance_k: "5200"
+  grade: "Kodak Portra 400 print emulation"
+  grain: "fine"
+  movement: "static"
+  method: "still"
+  why: "close-up at 0.9 m in soft window light with 4:5 ratio fixes an 85 mm still at T2.5"
+}
+
+OUTPUT: One still, 4:5, 4096 by 5120.
+query OUTPUT {
+  medium: "still"
+  ratio: "4:5"
+  seconds: "0"
+  fps: "0"
+  resolution: "4096x5120"
+  seed: "0"
+  audio: "none"
+}
+
+NEGATIVE: No plastic skin, extra fingers, unnaturally symmetrical face, flat on-camera flash, warped text, or synthetic illustration look.
+query NEGATIVE {
+  skin: "plastic skin, waxy sheen"
+  hands: "extra fingers, fused knuckles"
+  face: "unnaturally symmetrical"
+  light: "flat on-camera flash"
+  text: "warped text"
+  other: "synthetic illustration look"
+}

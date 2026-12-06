@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shelf — Kizzy Workforce</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a12;--surface:#12121e;--card:#1a1a2a;--border:rgba(255,255,255,.08);
+  --text:#e8e8f0;--muted:#6b6b8a;--dim:#3a3a55;
+  --nvidia:#39ff14;--ollama:#60a5fa;--openrouter:#a78bfa;--vultr:#009bde;
+  --accent:#39ff14;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
+/* ── HEADER ── */
+.shelf-header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(to bottom,var(--bg) 85%,transparent);
+  padding:24px 28px 16px;
+}
+.shelf-brand{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.shelf-title{font-size:22px;font-weight:700;letter-spacing:.06em;color:#fff}
+.shelf-title span{color:var(--nvidia);filter:drop-shadow(0 0 6px rgba(57,255,20,.5))}
+.shelf-subtitle{font-size:13px;color:var(--muted)}
+.shelf-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  padding:5px 14px;border-radius:99px;border:1px solid var(--border);
+  background:none;color:var(--muted);font-size:12px;cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.pill:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+.pill.active{background:rgba(57,255,20,.12);border-color:var(--nvidia);color:var(--nvidia)}
+.pill[data-p="ollama"].active{background:rgba(96,165,250,.12);border-color:var(--ollama);color:var(--ollama)}
+.pill[data-p="openrouter"].active{background:rgba(167,139,250,.12);border-color:var(--openrouter);color:var(--openrouter)}
+.pill[data-p="vultr"].active{background:rgba(0,155,222,.12);border-color:var(--vultr);color:var(--vultr)}
+.search-box{
+  flex:1;min-width:140px;max-width:260px;padding:5px 12px;
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  color:var(--text);font-size:13px;outline:none;
+}
+.search-box:focus{border-color:rgba(255,255,255,.2)}
+.sort-select{
+  padding:5px 10px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);color:var(--muted);font-size:12px;cursor:pointer;outline:none;
+}
+/* ── STATS BAR ── */
+.stats-bar{
+  display:flex;gap:20px;padding:12px 28px;border-bottom:1px solid var(--border);
+  font-size:12px;color:var(--muted);background:var(--bg);
+}
+.stat{display:flex;align-items:center;gap:6px}
+.stat-val{font-size:15px;font-weight:600;color:var(--text)}
+.stat-sep{color:var(--dim)}
+/* ── BOOKSHELF ── */
+.shelf-section{padding:20px 28px 40px}
+.shelf-row-label{
+  font-size:11px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;
+  margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--border);
+}
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  gap:14px;
+  margin-bottom:32px;
+}
+/* ── BOOK CARD ── */
+.book{
+  position:relative;cursor:pointer;
+  border-radius:8px;overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,0,.2,1),box-shadow .18s;
+}
+.book:hover{transform:translateY(-6px) scale(1.03);z-index:10}
+.book:hover .book-actions{opacity:1}
+.book:hover .book-cover-overlay{opacity:1}
+.book-cover{
+  width:100%;aspect-ratio:2/3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;border-radius:8px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.book-cover::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.07) 0%,transparent 50%);
+  pointer-events:none;
+}
+/* Book spine shadow */
+.book-cover::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:6px;
+  background:linear-gradient(to right,rgba(0,0,0,.4),transparent);
+}
+.book-initials{
+  font-size:38px;font-weight:800;letter-spacing:-.02em;
+  color:rgba(255,255,255,.85);text-shadow:0 2px 8px rgba(0,0,0,.4);
+  line-height:1;margin-bottom:4px;
+}
+.book-slot-num{
+  position:absolute;top:8px;left:10px;
+  font-size:9px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:.06em;
+}
+.book-training{
+  position:absolute;top:8px;right:8px;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+  border-radius:6px;padding:3px 7px;font-size:10px;font-weight:600;
+  color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.12);
+}
+.book-provider-dot{
+  position:absolute;bottom:36px;right:8px;
+  width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(0,0,0,.4);
+}
+.book-name-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(2px);
+  padding:7px 8px 7px;text-align:center;
+}
+.book-persona{font-size:11px;font-weight:600;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-model{font-size:9px;color:rgba(255,255,255,.4);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Hover overlay */
+.book-cover-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.72);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:12px;opacity:0;transition:opacity .15s;border-radius:8px;
+}
+.book-actions{
+  display:flex;flex-direction:column;gap:6px;width:100%;opacity:0;transition:opacity .15s;
+  position:absolute;bottom:0;left:0;right:0;padding:8px;background:rgba(0,0,0,.8);border-radius:0 0 8px 8px;
+}
+.book-btn{
+  width:100%;padding:7px;border-radius:6px;border:none;
+  font-size:11px;font-weight:600;cursor:pointer;letter-spacing:.03em;
+  transition:opacity .1s;
+}
+.book-btn:hover{opacity:.85}
+.btn-talk{background:var(--nvidia);color:#000}
+.btn-info{background:rgba(255,255,255,.12);color:#fff}
+/* Empty slot */
+.book.empty .book-cover{
+  background:var(--surface);border-style:dashed;border-color:var(--dim);
+}
+.book.empty:hover{transform:translateY(-2px) scale(1.01)}
+.book.empty .book-initials{font-size:28px;color:var(--dim)}
+.book.empty .book-name-strip{background:rgba(0,0,0,.4)}
+.book.empty .book-persona{color:var(--dim);font-weight:400}
+/* ── DETAIL DRAWER ── */
+#detail-drawer{
+  display:none;position:fixed;right:0;top:0;bottom:0;width:340px;
+  background:var(--surface);border-left:1px solid var(--border);
+  z-index:200;padding:24px;overflow-y:auto;
+  box-shadow:-8px 0 32px rgba(0,0,0,.5);
+}
+#detail-drawer.open{display:flex;flex-direction:column;gap:16px}
+.drawer-close{
+  position:absolute;top:16px;right:16px;width:32px;height:32px;
+  background:none;border:1px solid var(--border);border-radius:6px;
+  color:var(--muted);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;
+}
+.drawer-close:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.drawer-cover{
+  width:100px;aspect-ratio:2/3;border-radius:8px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;
+  color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.08);
+  flex-shrink:0;
+}
+.drawer-persona{font-size:20px;font-weight:700;text-align:center;color:#fff}
+.drawer-model{font-size:12px;color:var(--muted);text-align:center;word-break:break-all}
+.drawer-fields{display:flex;flex-direction:column;gap:8px}
+.drawer-field{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.field-label{color:var(--muted)}
+.field-val{color:var(--text);font-weight:500;text-align:right}
+.drawer-btn{
+  padding:12px;border-radius:8px;border:none;font-size:14px;font-weight:700;
+  cursor:pointer;letter-spacing:.04em;width:100%;transition:opacity .1s;
+}
+.drawer-btn:hover{opacity:.85}
+.drawer-btn-talk{background:var(--nvidia);color:#000;margin-top:4px}
+.drawer-btn-remove{background:rgba(255,60,60,.15);color:#ff4040;border:1px solid rgba(255,60,60,.2)}
+.drawer-notes{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  color:var(--text);padding:10px;border-radius:8px;font-size:13px;
+  resize:vertical;min-height:70px;font-family:inherit;
+}
+.drawer-notes:focus{outline:none;border-color:rgba(255,255,255,.2)}
+/* ── ASSIGN MODAL ── */
+#assign-modal{
+  display:none;position:fixed;inset:0;z-index:300;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+}
+#assign-modal.open{display:flex}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:28px;width:min(440px,90vw);display:flex;flex-direction:column;gap:16px;
+}
+.modal-title{font-size:18px;font-weight:700;color:#fff}
+.modal-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.modal-input{
+  width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;
+  background:var(--card);color:var(--text);font-size:13px;outline:none;
+}
+.modal-input:focus{border-color:rgba(255,255,255,.25)}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-btn{flex:1;padding:11px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer}
+.modal-btn-cancel{background:rgba(255,255,255,.08);color:var(--text)}
+.modal-btn-save{background:var(--nvidia);color:#000}
+/* ── LOADING / EMPTY ── */
+.loading{text-align:center;padding:60px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="shelf-header">
+  <div class="shelf-brand">
+    <div class="shelf-title">📚 THE <span>SHELF</span></div>
+    <div class="shelf-subtitle" id="headSubtitle">Loading…</div>
+  </div>
+  <div class="shelf-controls">
+    <div class="filter-pills">
+      <button class="pill active" data-p="all">All</button>
+      <button class="pill" data-p="nvidia">NVIDIA</button>
+      <button class="pill" data-p="ollama">Local</button>
+      <button class="pill" data-p="openrouter">OpenRouter</button>
+      <button class="pill" data-p="vultr">Vultr</button>
+    </div>
+    <input class="search-box" type="search" placeholder="Search by name or model…" id="searchBox">
+    <select class="sort-select" id="sortSel">
+      <option value="slot">By slot</option>
+      <option value="name">By name</option>
+      <option value="training">Most trained</option>
+      <option value="used">Most used</option>
+      <option value="recent">Recently used</option>
+    </select>
+  </div>
+</header>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat"><span class="stat-val" id="sOccupied">—</span> on duty</div>
+  <div class="stat-sep">·</div>
+  <div class="stat"><span class="stat-val" id="sEmpty">—</span> open slots</div>
+  <div class="stat-sep">·</div>
+  <div class="stat"><span class="stat-val" id="sTraining">—</span> total training hrs</div>
+  <div class="stat-sep">·</div>
+  <div class="stat"><span class="stat-val" id="sUses">—</span> total conversations</div>
+</div>
+
+<main class="shelf-section">
+  <div class="book-grid" id="bookGrid">
+    <div class="loading">Loading workforce…</div>
+  </div>
+</main>
+
+<!-- Detail Drawer -->
+<div id="detail-drawer">
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <div class="drawer-cover" id="dCover"></div>
+  <div class="drawer-persona" id="dPersona"></div>
+  <div class="drawer-model" id="dModel"></div>
+  <div class="drawer-fields" id="dFields"></div>
+  <textarea class="drawer-notes" id="dNotes" placeholder="Notes about this staff member…"></textarea>
+  <button class="drawer-btn drawer-btn-talk" id="dTalkBtn">💬 Talk Now</button>
+  <button class="drawer-btn drawer-btn-remove" id="dRemoveBtn">Remove from shelf</button>
+</div>
+
+<!-- Assign Modal -->
+<div id="assign-modal" id="assignModal">
+  <div class="modal-box">
+    <div class="modal-title">Assign Staff Member</div>
+    <div>
+      <div class="modal-label">Slot #</div>
+      <input class="modal-input" id="mSlot" type="number" min="1" max="1000" readonly>
+    </div>
+    <div class="modal-row">
+      <div>
+        <div class="modal-label">Model ID</div>
+        <input class="modal-input" id="mModel" placeholder="nvidia/llama-3.3-70b-instruct">
+      </div>
+      <div>
+        <div class="modal-label">Provider</div>
+        <select class="modal-input" id="mProvider">
+          <option value="nvidia">NVIDIA NIM</option>
+          <option value="ollama">Local (Ollama)</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="vultr">Vultr</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <div class="modal-label">Persona name</div>
+      <input class="modal-input" id="mPersona" placeholder="Auto from model ID">
+    </div>
+    <div>
+      <div class="modal-label">Notes</div>
+      <input class="modal-input" id="mNotes" placeholder="Specialty, context…">
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" id="mCancel">Cancel</button>
+      <button class="modal-btn modal-btn-save" id="mSave">Assign to shelf</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── PALETTE ── */
+const PROVIDER_COLORS = {
+  nvidia:     ['#0d2d08','#1a5c0f','#39ff14'],
+  ollama:     ['#0a1a30','#1a3a60','#60a5fa'],
+  openrouter: ['#1a0d30','#2d1a5c','#a78bfa'],
+  vultr:      ['#001a2d','#003a5c','#009bde'],
+};
+function providerColor(p) { return (PROVIDER_COLORS[p] || PROVIDER_COLORS.nvidia); }
+
+/* ── COVER HASH ── for picking shade variation per model ── */
+function nameHash(s) {
+  let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) & 0xfffffff; return h;
+}
+
+/* ── INITIALS ── */
+function initials(persona) {
+  const w = persona.trim().split(/\s+/);
+  if (w.length >= 2) return (w[0][0] + w[1][0]).toUpperCase();
+  return persona.slice(0, 2).toUpperCase();
+}
+
+/* ── TRAINING TIME ── */
+function trainingLabel(item) {
+  if (!item || item.empty) return '';
+  const totalMins = (item.training_minutes || 0) +
+    (item.placed ? Math.floor((Date.now() - new Date(item.placed)) / 60000) : 0);
+  if (totalMins < 60) return `${totalMins}m`;
+  const hrs = Math.floor(totalMins / 60);
+  if (hrs < 24) return `${hrs}h`;
+  return `${Math.floor(hrs / 24)}d ${hrs % 24}h`;
+}
+
+function fmtDate(iso) {
+  if (!iso) return 'never';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+
+/* ── STATE ── */
+let allSlots = [];
+let activeFilter = 'all';
+let sortMode = 'slot';
+let searchQuery = '';
+let openSlot = null;
+let notesSaveTimer = null;
+
+/* ── RENDER BOOK ── */
+function renderBook(item) {
+  const div = document.createElement('div');
+  div.className = item.empty ? 'book empty' : 'book';
+  div.dataset.slot = item.slot;
+
+  if (item.empty) {
+    const [bg1, bg2] = providerColor('nvidia');
+    div.innerHTML = `
+      <div class="book-cover" style="background:linear-gradient(145deg,#111118,#0d0d16)">
+        <span class="book-slot-num">#${item.slot}</span>
+        <span class="book-initials" style="color:#2a2a40;font-size:28px">+</span>
+        <div class="book-name-strip"><div class="book-persona" style="color:#2a2a40">Open slot</div></div>
+      </div>`;
+    div.addEventListener('click', () => openAssign(item.slot));
+    return div;
+  }
+
+  const [bg1, bg2, accent] = providerColor(item.provider || 'nvidia');
+  const h = nameHash(item.model || '');
+  const bgAngle = 110 + (h % 80);
+  const bgMid = `hsl(${(h % 360)}, 30%, 15%)`;
+
+  const ini = initials(item.persona || item.model || '??');
+  const tLabel = trainingLabel(item);
+  const dotColor = { nvidia:'#39ff14', ollama:'#60a5fa', openrouter:'#a78bfa', vultr:'#009bde' }[item.provider] || '#888';
+  const shortModel = (item.model || '').split('/').pop();
+
+  div.innerHTML = `
+    <div class="book-cover" style="background:linear-gradient(${bgAngle}deg,${bg1},${bg2},${bgMid})">
+      <span class="book-slot-num">#${item.slot}</span>
+      ${tLabel ? `<span class="book-training">${tLabel}</span>` : ''}
+      <div class="book-initials">${ini}</div>
+      <span class="book-provider-dot" style="background:${dotColor}"></span>
+      <div class="book-name-strip">
+        <div class="book-persona">${item.persona || shortModel}</div>
+        <div class="book-model">${shortModel}</div>
+      </div>
+      <div class="book-actions">
+        <button class="book-btn btn-talk" data-slot="${item.slot}">💬 Talk Now</button>
+      </div>
+    </div>`;
+
+  div.querySelector('.btn-talk').addEventListener('click', (e) => {
+    e.stopPropagation();
+    talkNow(item);
+  });
+  div.addEventListener('click', () => openDrawer(item));
+  return div;
+}
+
+/* ── FILTER + SORT + RENDER GRID ── */
+function getFiltered() {
+  let list = [...allSlots];
+  if (activeFilter !== 'all') list = list.filter(s => !s.empty && s.provider === activeFilter);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(s => !s.empty &&
+      ((s.persona || '').toLowerCase().includes(q) || (s.model || '').toLowerCase().includes(q)));
+  }
+  list.sort((a, b) => {
+    if (a.empty && !b.empty) return 1;
+    if (!a.empty && b.empty) return -1;
+    if (a.empty && b.empty) return a.slot - b.slot;
+    switch (sortMode) {
+      case 'name':     return (a.persona || '').localeCompare(b.persona || '');
+      case 'training': return (b.training_minutes || 0) - (a.training_minutes || 0);
+      case 'used':     return (b.use_count || 0) - (a.use_count || 0);
+      case 'recent':   return (b.last_used || '0') > (a.last_used || '0') ? 1 : -1;
+      default:         return a.slot - b.slot;
+    }
+  });
+  return list;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('bookGrid');
+  const list = getFiltered();
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = '<div class="loading">No staff members match this filter.</div>';
+    return;
+  }
+  list.forEach(item => grid.appendChild(renderBook(item)));
+}
+
+/* ── STATS ── */
+function renderStats() {
+  const occupied = allSlots.filter(s => !s.empty);
+  const totalTraining = occupied.reduce((s, m) => s + Math.floor((m.training_minutes || 0) / 60), 0);
+  const totalUses = occupied.reduce((s, m) => s + (m.use_count || 0), 0);
+  document.getElementById('sOccupied').textContent = occupied.length;
+  document.getElementById('sEmpty').textContent = allSlots.length - occupied.length;
+  document.getElementById('sTraining').textContent = totalTraining.toLocaleString();
+  document.getElementById('sUses').textContent = totalUses.toLocaleString();
+  document.getElementById('headSubtitle').textContent =
+    `Kizzy Workforce · ${occupied.length} on duty · ${allSlots.length - occupied.length} open`;
+}
+
+/* ── LOAD ── */
+async function load() {
+  try {
+    const r = await fetch('/api/library');
+    const data = await r.json();
+    allSlots = Array.isArray(data) ? data : (data.shelf || data.slots || []);
+    renderStats();
+    renderGrid();
+  } catch (e) {
+    document.getElementById('bookGrid').innerHTML =
+      '<div class="loading">Could not load shelf. Is Kizzy running?</div>';
+  }
+}
+
+/* ── DRAWER ── */
+function openDrawer(item) {
+  openSlot = item;
+  const [bg1, bg2] = providerColor(item.provider || 'nvidia');
+  const h = nameHash(item.model || '');
+  const bgAngle = 110 + (h % 80);
+  const cover = document.getElementById('dCover');
+  cover.style.background = `linear-gradient(${bgAngle}deg,${bg1},${bg2})`;
+  cover.textContent = initials(item.persona || item.model || '??');
+  document.getElementById('dPersona').textContent = item.persona || '';
+  document.getElementById('dModel').textContent = item.model || '';
+  const pLabel = { nvidia:'NVIDIA NIM', ollama:'Local (Ollama)', openrouter:'OpenRouter', vultr:'Vultr' }[item.provider] || item.provider;
+  document.getElementById('dFields').innerHTML = `
+    <div class="drawer-field"><span class="field-label">Provider</span><span class="field-val">${pLabel}</span></div>
+    <div class="drawer-field"><span class="field-label">Slot</span><span class="field-val">#${item.slot}</span></div>
+    <div class="drawer-field"><span class="field-label">On shelf since</span><span class="field-val">${fmtDate(item.placed)}</span></div>
+    <div class="drawer-field"><span class="field-label">Training time</span><span class="field-val">${trainingLabel(item)}</span></div>
+    <div class="drawer-field"><span class="field-label">Conversations</span><span class="field-val">${item.use_count || 0}</span></div>
+    <div class="drawer-field"><span class="field-label">Last used</span><span class="field-val">${fmtDate(item.last_used)}</span></div>
+  `;
+  document.getElementById('dNotes').value = item.notes || '';
+  document.getElementById('dTalkBtn').onclick = () => talkNow(item);
+  document.getElementById('dRemoveBtn').onclick = () => removeStaff(item.slot);
+  document.getElementById('detail-drawer').className = 'open';
+  /* auto-save notes on change */
+  clearTimeout(notesSaveTimer);
+  document.getElementById('dNotes').oninput = () => {
+    clearTimeout(notesSaveTimer);
+    notesSaveTimer = setTimeout(() => saveNotes(item.slot), 1200);
+  };
+}
+
+document.getElementById('drawerClose').onclick = () => {
+  document.getElementById('detail-drawer').className = '';
+  openSlot = null;
+};
+
+async function saveNotes(slot) {
+  const notes = document.getElementById('dNotes').value;
+  await fetch(`/api/library/${slot}`, {
+    method: 'POST',
+    headers: {'content-type':'application/json'},
+    body: JSON.stringify({ notes })
+  });
+}
+
+async function removeStaff(slot) {
+  if (!confirm(`Remove slot #${slot} from The Shelf? Training history will be lost.`)) return;
+  await fetch(`/api/library/${slot}`, { method: 'DELETE' });
+  document.getElementById('detail-drawer').className = '';
+  await load();
+}
+
+/* ── ASSIGN MODAL ── */
+function openAssign(slot) {
+  document.getElementById('mSlot').value = slot;
+  document.getElementById('mModel').value = '';
+  document.getElementById('mPersona').value = '';
+  document.getElementById('mNotes').value = '';
+  document.getElementById('mProvider').value = 'nvidia';
+  const modal = document.getElementById('assign-modal');
+  modal.className = 'open';
+  document.getElementById('mModel').focus();
+}
+
+document.getElementById('mCancel').onclick = () => {
+  document.getElementById('assign-modal').className = '';
+};
+
+document.getElementById('mSave').onclick = async () => {
+  const slot = document.getElementById('mSlot').value;
+  const model = document.getElementById('mModel').value.trim();
+  if (!model) { alert('Enter a model ID.'); return; }
+  const provider = document.getElementById('mProvider').value;
+  const persona = document.getElementById('mPersona').value.trim() || model.split('/').pop().replace(/[-_]/g,' ');
+  const notes = document.getElementById('mNotes').value.trim();
+  await fetch(`/api/library/${slot}`, {
+    method: 'POST',
+    headers: {'content-type':'application/json'},
+    body: JSON.stringify({ model, provider, persona, notes })
+  });
+  document.getElementById('assign-modal').className = '';
+  await load();
+};
+
+/* ── TALK NOW ── */
+function talkNow(item) {
+  const p = encodeURIComponent(item.provider || 'nvidia');
+  const m = encodeURIComponent(item.model || '');
+  window.open(`/dr-jekyll.html?provider=${p}&model=${m}`, '_blank');
+}
+
+/* ── FILTER / SORT / SEARCH ── */
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.p;
+    renderGrid();
+  });
+});
+
+document.getElementById('sortSel').addEventListener('change', e => {
+  sortMode = e.target.value;
+  renderGrid();
+});
+
+document.getElementById('searchBox').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  renderGrid();
+});
+
+/* Close drawer on outside click */
+document.addEventListener('click', e => {
+  const drawer = document.getElementById('detail-drawer');
+  if (drawer.classList.contains('open') && !drawer.contains(e.target) && !e.target.closest('.book')) {
+    drawer.className = '';
+    openSlot = null;
+  }
+  const modal = document.getElementById('assign-modal');
+  if (modal.classList.contains('open') && e.target === modal) {
+    modal.className = '';
+  }
+});
+
+/* Close modal on Escape */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('assign-modal').className = '';
+    document.getElementById('detail-drawer').className = '';
+  }
+});
+
+/* Auto-refresh training clocks every minute */
+setInterval(() => { renderStats(); renderGrid(); }, 60000);
+
+load();
+</script>
+<style id="kz-nav-pad">body{padding-top:48px!important}</style>
+<script src="/kizzy-nav.js"></script>
+</body>
+</html>
